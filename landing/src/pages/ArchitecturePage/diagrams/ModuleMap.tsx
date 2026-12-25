@@ -99,8 +99,7 @@ export function ModuleMap() {
         DEPENDS ON
       </text>
       <text x={70} y={404} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        Every arrow points down and none point back up. A layer never imports
-        from the one above it.
+        Every arrow points down. A layer never imports from the one above it.
       </text>
     </svg>
   );

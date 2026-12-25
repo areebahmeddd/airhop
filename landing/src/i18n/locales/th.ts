@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "การนำทางหลัก",
   "nav.home": "หน้าแรกของ Airhop",
   "nav.skip": "ข้ามไปยังเนื้อหา",
-  "nav.menu.open": "เปิดเมนู",
-  "nav.menu.close": "ปิดเมนู",
-  "nav.how_it_works": "วิธีการทำงาน",
   "nav.architecture": "สถาปัตยกรรม",
+  "nav.whitepaper": "เอกสารไวท์เปเปอร์",
   "nav.faq": "คำถามที่พบบ่อย",
 
   "footer.aria": "ส่วนท้าย",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "สถาปัตยกรรม",
   "footer.link.brand": "ชุดแบรนด์",
-  "footer.link.faq": "คำถามที่พบบ่อย",
+  "footer.link.blog": "บล็อก",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "ข้อกำหนดในการให้บริการ",
   "footer.link.privacy": "นโยบายความเป็นส่วนตัว",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "โปรโตคอลการรับส่ง",
   "home.about.link.security_model": "แบบจำลองความปลอดภัย",
   "home.about.body.built":
-    "Airhop เป็นแอปโอเพนซอร์สสำหรับ iOS และ Android สำหรับการส่งข้อความส่วนตัวระหว่างเครื่องโดยตรงผ่าน {mesh} แอปนี้สร้างบนรากฐานของ {bitchat} โดยนำ {wire_protocol} และ{security_model}มาใช้ซ้ำ ทำงานได้โดยไม่ต้องมีอินเทอร์เน็ตเลย และข้อความจะถูกส่งต่ออัตโนมัติผ่านอุปกรณ์ที่อยู่ใกล้เคียง (ราว 30 ถึง 50 เมตรต่อทอดในอาคาร และไกลกว่านั้นในที่โล่ง) สูงสุด 7 ทอด",
+    "Airhop เป็นแอปโอเพนซอร์สที่ใช้ได้หลายแพลตฟอร์มสำหรับการส่งข้อความส่วนตัวระหว่างเครื่องโดยตรงผ่าน {mesh} แอปนี้สร้างบนรากฐานของ {bitchat} โดยนำ {wire_protocol} และ{security_model}มาใช้ซ้ำ ทำงานได้โดยไม่ต้องมีอินเทอร์เน็ตเลย และข้อความจะถูกส่งต่ออัตโนมัติผ่านอุปกรณ์ที่อยู่ใกล้เคียง (ราว 30 ถึง 50 เมตรต่อทอดในอาคาร และไกลกว่านั้นในที่โล่ง) สูงสุด 7 ทอด",
   "home.about.body.identity":
     "ตัวตนของคุณคือคู่กุญแจ {ed25519} ที่สร้างขึ้นบนเครื่องของคุณและเก็บไว้ใน {ios_keychain} หรือ {android_keystore} ไม่มีบัญชี ไม่มีการลงทะเบียน และไม่มีสิ่งใดที่แตะเซิร์ฟเวอร์ กล่าวคือเมื่อลบแอปแล้วจะไม่เหลือสิ่งใดย้อนกลับมาถึงคุณ",
   "home.about.body.crypto":
@@ -127,8 +125,6 @@ const strings: Strings = {
   "home.how.title": "เมชก่อตัวขึ้นเอง",
   "home.how.sub":
     "โหนดที่อยู่ใกล้กันก่อตัวเป็นเมชที่ซ่อมแซมตัวเองผ่าน Bluetooth เมื่อมีอินเทอร์เน็ต รีเลย์ของ Nostr จะขยายมันออกไป โดยไม่มีโครงสร้างพื้นฐานที่ใครควบคุม",
-  "home.how.cta": "อ่านสถาปัตยกรรม",
-  "home.how.paper": "อ่านเอกสารไวท์เปเปอร์",
   "home.how.discover.title": "ค้นพบ",
   "home.how.discover.line":
     "โทรศัพท์ที่ใช้ Airhop หรือ bitchat จะค้นพบกันเองผ่าน Bluetooth ไม่ต้องจับคู่ ไม่ต้องตั้งค่า",
@@ -306,6 +302,10 @@ const strings: Strings = {
   "page.architecture.title": "สถาปัตยกรรม",
   "page.architecture.toc": "ในหน้านี้",
 
+  "page.blog.title": "บล็อก",
+  "page.blog.meta": "บทความเกี่ยวกับเครือข่าย การเข้ารหัส การชำระเงินออฟไลน์ และวิทยุ",
+  "page.blog.back": "กลับสู่หน้าบล็อก",
+
   "page.faq.eyebrow": "คำถามที่พบบ่อย",
   "page.faq.title": "คำถามที่พบบ่อย",
   "page.faq.meta": "คำถามทั่วไปเกี่ยวกับ Airhop",
@@ -340,6 +340,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "การแยกแยะทางเทคนิคทั้งหมดของ Airhop: ตัวตน ช่องทางรับส่ง เมช Bluetooth การเข้ารหัส ชั้นอินเทอร์เน็ต Nostr, Tor, กระเป๋าเงิน Cashu และรูปแบบการรับส่ง",
 
+  "seo.blog.title": "บล็อก — Airhop",
   "seo.faq.title": "คำถามที่พบบ่อย — Airhop",
   "seo.faq.description":
     "คำตอบเกี่ยวกับการส่งข้อความผ่านเมช Bluetooth ของ Airhop การเข้ารหัส การชำระเงินออฟไลน์ ชั้นอินเทอร์เน็ต Nostr และความเข้ากันได้กับ bitchat",

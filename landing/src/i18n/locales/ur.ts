@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "بنیادی",
   "nav.home": "Airhop ہوم",
   "nav.skip": "مواد پر جائیں",
-  "nav.menu.open": "مینو کھولیں",
-  "nav.menu.close": "مینو بند کریں",
-  "nav.how_it_works": "یہ کیسے کام کرتا ہے",
   "nav.architecture": "فن تعمیر",
+  "nav.whitepaper": "وائٹ پیپر",
   "nav.faq": "عام سوالات",
 
   "footer.aria": "فوٹر",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "فن تعمیر",
   "footer.link.brand": "برانڈ کٹ",
-  "footer.link.faq": "عام سوالات",
+  "footer.link.blog": "بلاگ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "شرائط استعمال",
   "footer.link.privacy": "رازداری کی پالیسی",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "ترسیلی پروٹوکول",
   "home.about.link.security_model": "سیکیورٹی ماڈل",
   "home.about.body.built":
-    "Airhop ایک اوپن سورس ایپ ہے جو iOS اور Android کے لیے {mesh} پر نجی، آلہ سے آلہ پیغام رسانی فراہم کرتی ہے۔ یہ {bitchat} کی بنیاد پر بنی ہے، اس کے {wire_protocol} اور {security_model} کو دوبارہ استعمال کرتی ہے۔ یہ بغیر کسی انٹرنیٹ کنیکشن کے کام کرتی ہے، اور پیغامات قریبی آلات کے ذریعے خود بخود آگے بڑھتے ہیں (عمارت کے اندر ہر چھلانگ تقریباً 30 سے 50 میٹر، کھلی جگہ میں اس سے زیادہ)، 7 چھلانگوں تک۔",
+    "Airhop ایک اوپن سورس، کراس پلیٹ فارم ایپ ہے جو {mesh} پر نجی، آلہ سے آلہ پیغام رسانی فراہم کرتی ہے۔ یہ {bitchat} کی بنیاد پر بنی ہے، اس کے {wire_protocol} اور {security_model} کو دوبارہ استعمال کرتی ہے۔ یہ بغیر کسی انٹرنیٹ کنیکشن کے کام کرتی ہے، اور پیغامات قریبی آلات کے ذریعے خود بخود آگے بڑھتے ہیں (عمارت کے اندر ہر چھلانگ تقریباً 30 سے 50 میٹر، کھلی جگہ میں اس سے زیادہ)، 7 چھلانگوں تک۔",
   "home.about.body.identity":
     "آپ کی شناخت ایک {ed25519} کلید جوڑا ہے جو آپ کے آلے پر بنتا ہے اور {ios_keychain} یا {android_keystore} میں محفوظ رہتا ہے۔ نہ کوئی اکاؤنٹ ہے، نہ رجسٹریشن، اور نہ کوئی ایسی چیز جو کسی سرور کو چھوئے، یعنی ایپ حذف کرنے کے بعد آپ تک پہنچنے والا کچھ باقی نہیں رہتا۔",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "میش خود بن جاتا ہے۔",
   "home.how.sub":
     "قریبی نوڈ Bluetooth پر خود کو درست کرنے والا میش بنا لیتے ہیں۔ جب انٹرنیٹ ہو تو Nostr ریلے اسے مزید پھیلا دیتے ہیں، اور ایسا کوئی ڈھانچہ نہیں جس پر کسی کا اختیار ہو۔",
-  "home.how.cta": "فن تعمیر پڑھیں",
-  "home.how.paper": "وائٹ پیپر پڑھیں",
   "home.how.discover.title": "دریافت",
   "home.how.discover.line":
     "Airhop یا bitchat چلانے والے فون Bluetooth پر ایک دوسرے کو خود بخود ڈھونڈ لیتے ہیں۔ نہ جوڑا بنانا، نہ ترتیب دینا۔",
@@ -323,6 +319,11 @@ const strings: Strings = {
   "page.architecture.title": "فن تعمیر",
   "page.architecture.toc": "اس صفحے پر",
 
+  "page.blog.title": "بلاگ",
+  "page.blog.meta":
+    "نیٹ ورکس، خفیہ کاری، آف لائن ادائیگیوں اور ریڈیو پر مضامین۔",
+  "page.blog.back": "بلاگ پر واپس",
+
   "page.faq.eyebrow": "عام سوالات",
   "page.faq.title": "اکثر پوچھے جانے والے سوالات",
   "page.faq.meta": "Airhop کے بارے میں عام سوالات۔",
@@ -358,6 +359,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop کا مکمل تکنیکی جائزہ: شناخت، ترسیل کے ذرائع، Bluetooth میش، خفیہ کاری، Nostr انٹرنیٹ تہہ، Tor، Cashu والٹ، اور ترسیلی فارمیٹ۔",
 
+  "seo.blog.title": "بلاگ — Airhop",
   "seo.faq.title": "اکثر پوچھے جانے والے سوالات — Airhop",
   "seo.faq.description":
     "Airhop کی Bluetooth میش پیغام رسانی، خفیہ کاری، آف لائن ادائیگیوں، Nostr انٹرنیٹ تہہ اور bitchat سے ہم آہنگی کے بارے میں جوابات۔",

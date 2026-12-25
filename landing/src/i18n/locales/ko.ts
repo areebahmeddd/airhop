@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "주요 탐색",
   "nav.home": "Airhop 홈",
   "nav.skip": "본문으로 건너뛰기",
-  "nav.menu.open": "메뉴 열기",
-  "nav.menu.close": "메뉴 닫기",
-  "nav.how_it_works": "작동 방식",
   "nav.architecture": "아키텍처",
+  "nav.whitepaper": "백서",
   "nav.faq": "자주 묻는 질문",
 
   "footer.aria": "바닥글",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "아키텍처",
   "footer.link.brand": "브랜드 키트",
-  "footer.link.faq": "자주 묻는 질문",
+  "footer.link.blog": "블로그",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "이용약관",
   "footer.link.privacy": "개인정보 처리방침",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "전송 프로토콜",
   "home.about.link.security_model": "보안 모델",
   "home.about.body.built":
-    "Airhop은 {mesh}를 통해 기기 간에 사적으로 메시지를 주고받기 위한 iOS·Android용 오픈소스 앱입니다. {bitchat}의 기반 위에 세워졌고, 그 {wire_protocol}과 {security_model}을 다시 사용합니다. 인터넷 연결이 전혀 없어도 작동하며, 메시지는 주변 기기를 거쳐 자동으로 전달됩니다 (실내에서는 홉당 대략 30~50미터, 야외에서는 더 멀리). 최대 7홉입니다.",
+    "Airhop은 {mesh}를 통해 기기 간에 사적으로 메시지를 주고받기 위한 오픈소스 크로스 플랫폼 앱입니다. {bitchat}의 기반 위에 세워졌고, 그 {wire_protocol}과 {security_model}을 다시 사용합니다. 인터넷 연결이 전혀 없어도 작동하며, 메시지는 주변 기기를 거쳐 자동으로 전달됩니다 (실내에서는 홉당 대략 30~50미터, 야외에서는 더 멀리). 최대 7홉입니다.",
   "home.about.body.identity":
     "당신의 신원은 기기에서 생성되어 {ios_keychain} 또는 {android_keystore}에 저장되는 {ed25519} 키 쌍입니다. 계정도 가입도 없고 서버에 닿는 것도 없습니다. 즉 앱을 삭제하면 당신으로 이어지는 흔적이 남지 않습니다.",
   "home.about.body.crypto":
@@ -132,8 +130,6 @@ const strings: Strings = {
   "home.how.title": "메시는 스스로 만들어집니다.",
   "home.how.sub":
     "가까운 노드들이 Bluetooth 위에서 스스로 복구하는 메시를 이룹니다. 인터넷이 있으면 Nostr 릴레이가 이를 넓히며, 누구도 통제하는 기반 시설은 없습니다.",
-  "home.how.cta": "아키텍처 읽기",
-  "home.how.paper": "백서 읽기",
   "home.how.discover.title": "발견",
   "home.how.discover.line":
     "Airhop이나 bitchat을 실행하는 휴대폰들은 Bluetooth로 자동으로 서로를 찾습니다. 페어링도 설정도 없습니다.",
@@ -322,6 +318,10 @@ const strings: Strings = {
   "page.architecture.title": "아키텍처",
   "page.architecture.toc": "이 페이지의 목차",
 
+  "page.blog.title": "블로그",
+  "page.blog.meta": "네트워크, 암호화, 오프라인 결제, 무선에 관한 글.",
+  "page.blog.back": "블로그로 돌아가기",
+
   "page.faq.eyebrow": "자주 묻는 질문",
   "page.faq.title": "자주 묻는 질문",
   "page.faq.meta": "Airhop에 대해 자주 묻는 질문.",
@@ -356,6 +356,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop의 완전한 기술 해설: 신원, 전송 방식, Bluetooth 메시, 암호화, Nostr 인터넷 계층, Tor, Cashu 지갑, 전송 형식.",
 
+  "seo.blog.title": "블로그 — Airhop",
   "seo.faq.title": "자주 묻는 질문 — Airhop",
   "seo.faq.description":
     "Airhop의 Bluetooth 메시 메시징, 암호화, 오프라인 결제, Nostr 인터넷 계층, bitchat 호환성에 대한 답변.",

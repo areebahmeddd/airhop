@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Hoofdnavigatie",
   "nav.home": "Airhop home",
   "nav.skip": "Naar de inhoud",
-  "nav.menu.open": "Menu openen",
-  "nav.menu.close": "Menu sluiten",
-  "nav.how_it_works": "Hoe het werkt",
   "nav.architecture": "Architectuur",
+  "nav.whitepaper": "Whitepaper",
   "nav.faq": "FAQ",
 
   "footer.aria": "Voettekst",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Architectuur",
   "footer.link.brand": "Merkkit",
-  "footer.link.faq": "FAQ",
+  "footer.link.blog": "Blog",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Gebruiksvoorwaarden",
   "footer.link.privacy": "Privacybeleid",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "wire-protocol",
   "home.about.link.security_model": "beveiligingsmodel",
   "home.about.body.built":
-    "Airhop is een opensource-app voor iOS en Android voor privé peer-to-peer berichten via {mesh}. De app is gebouwd op de basis van {bitchat}, hergebruikt het {wire_protocol} en het {security_model}. Het werkt zonder enige internetverbinding en berichten worden automatisch doorgestuurd via apparaten in de buurt (ongeveer 30 tot 50 meter per hop binnen, verder in de open lucht), tot 7 hops.",
+    "Airhop is een platformonafhankelijke opensource-app voor privé peer-to-peer berichten via {mesh}. De app is gebouwd op de basis van {bitchat}, hergebruikt het {wire_protocol} en het {security_model}. Het werkt zonder enige internetverbinding en berichten worden automatisch doorgestuurd via apparaten in de buurt (ongeveer 30 tot 50 meter per hop binnen, verder in de open lucht), tot 7 hops.",
   "home.about.body.identity":
     "Je identiteit is een {ed25519}-sleutelpaar dat op je apparaat wordt aangemaakt en bewaard in {ios_keychain} of {android_keystore}. Er zijn geen accounts, geen registraties en niets dat een server raakt, oftewel na het verwijderen van de app blijft er niets achter dat naar jou leidt.",
   "home.about.body.crypto":
@@ -132,8 +130,6 @@ const strings: Strings = {
   "home.how.title": "De mesh vormt zichzelf.",
   "home.how.sub":
     "Nabije knooppunten vormen via Bluetooth een zelfherstellende mesh. Als er internet is, breiden Nostr-relays hem uit, zonder infrastructuur die iemand beheert.",
-  "home.how.cta": "Lees de architectuur",
-  "home.how.paper": "Lees de whitepaper",
   "home.how.discover.title": "Ontdekken",
   "home.how.discover.line":
     "Telefoons met Airhop of bitchat vinden elkaar automatisch via Bluetooth. Geen koppelen, geen instellen.",
@@ -325,6 +321,11 @@ const strings: Strings = {
   "page.architecture.title": "Architectuur",
   "page.architecture.toc": "Op deze pagina",
 
+  "page.blog.title": "Blog",
+  "page.blog.meta":
+    "Artikelen over netwerken, versleuteling, offline betalingen en radio.",
+  "page.blog.back": "Terug naar blog",
+
   "page.faq.eyebrow": "FAQ",
   "page.faq.title": "Veelgestelde vragen",
   "page.faq.meta": "Veelvoorkomende vragen over Airhop.",
@@ -359,6 +360,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Een volledige technische uitsplitsing van Airhop: identiteit, transporten, de Bluetooth-mesh, versleuteling, de Nostr-internetlaag, Tor, de Cashu-wallet en het wire-formaat.",
 
+  "seo.blog.title": "Blog — Airhop",
   "seo.faq.title": "Veelgestelde vragen — Airhop",
   "seo.faq.description":
     "Antwoorden over Airhops Bluetooth-mesh-berichten, versleuteling, offline betalingen, de Nostr-internetlaag en bitchat-compatibiliteit.",

@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Pangunahing nabigasyon",
   "nav.home": "Home ng Airhop",
   "nav.skip": "Lumaktaw sa nilalaman",
-  "nav.menu.open": "Buksan ang menu",
-  "nav.menu.close": "Isara ang menu",
-  "nav.how_it_works": "Paano ito gumagana",
   "nav.architecture": "Arkitektura",
+  "nav.whitepaper": "Whitepaper",
   "nav.faq": "Mga madalas itanong",
 
   "footer.aria": "Footer",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Arkitektura",
   "footer.link.brand": "Brand Kit",
-  "footer.link.faq": "Mga madalas itanong",
+  "footer.link.blog": "Blog",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Mga Tuntunin ng Serbisyo",
   "footer.link.privacy": "Patakaran sa Privacy",
@@ -68,7 +66,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "protokol ng paghahatid",
   "home.about.link.security_model": "modelo ng seguridad",
   "home.about.body.built":
-    "Ang Airhop ay open source na app para sa iOS at Android para sa pribadong pagmemensahe nang direkta sa pagitan ng mga device sa pamamagitan ng {mesh}. Nakabatay ito sa pundasyon ng {bitchat}, ginagamit muli ang {wire_protocol} at {security_model} nito. Gumagana ito nang walang anumang koneksyon sa internet, at ang mga mensahe ay awtomatikong ipinapasa sa mga device na malapit (humigit-kumulang 30 hanggang 50 metro bawat hakbang sa loob ng gusali, mas malayo sa labas), hanggang 7 hakbang.",
+    "Ang Airhop ay open source at cross-platform na app para sa pribadong pagmemensahe nang direkta sa pagitan ng mga device sa pamamagitan ng {mesh}. Nakabatay ito sa pundasyon ng {bitchat}, ginagamit muli ang {wire_protocol} at {security_model} nito. Gumagana ito nang walang anumang koneksyon sa internet, at ang mga mensahe ay awtomatikong ipinapasa sa mga device na malapit (humigit-kumulang 30 hanggang 50 metro bawat hakbang sa loob ng gusali, mas malayo sa labas), hanggang 7 hakbang.",
   "home.about.body.identity":
     "Ang iyong pagkakakilanlan ay isang pares ng susing {ed25519} na nilikha sa iyong device at nakaimbak sa {ios_keychain} o {android_keystore}. Walang account, walang pagpaparehistro, at walang anumang dumadaan sa server, kaya kapag binura mo ang app, walang naiiwang anumang makakaugnay sa iyo.",
   "home.about.body.crypto":
@@ -134,8 +132,6 @@ const strings: Strings = {
   "home.how.title": "Kusang nabubuo ang mesh.",
   "home.how.sub":
     "Ang malalapit na node ay bumubuo ng mesh na kusang nag-aayos sa pamamagitan ng Bluetooth. Kapag may internet, pinalalawak ito ng mga relay ng Nostr, nang walang imprastrakturang kontrolado ninuman.",
-  "home.how.cta": "Basahin ang arkitektura",
-  "home.how.paper": "Basahin ang whitepaper",
   "home.how.discover.title": "Pagtuklas",
   "home.how.discover.line":
     "Ang mga teleponong may Airhop o bitchat ay awtomatikong nagkikita sa Bluetooth. Walang pagpapares, walang setup.",
@@ -329,6 +325,11 @@ const strings: Strings = {
   "page.architecture.title": "Arkitektura",
   "page.architecture.toc": "Sa pahinang ito",
 
+  "page.blog.title": "Blog",
+  "page.blog.meta":
+    "Mga post tungkol sa mga network, pag-encrypt, offline na bayad at radyo.",
+  "page.blog.back": "Bumalik sa blog",
+
   "page.faq.eyebrow": "Mga madalas itanong",
   "page.faq.title": "Mga madalas itanong",
   "page.faq.meta": "Mga karaniwang tanong tungkol sa Airhop.",
@@ -363,6 +364,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Buong teknikal na paliwanag ng Airhop: pagkakakilanlan, mga transport, ang Bluetooth mesh, pag-encrypt, ang Nostr internet layer, Tor, ang Cashu wallet, at ang anyo ng paghahatid.",
 
+  "seo.blog.title": "Blog — Airhop",
   "seo.faq.title": "Mga Madalas Itanong — Airhop",
   "seo.faq.description":
     "Mga sagot tungkol sa pagmemensahe sa Bluetooth mesh ng Airhop, pag-encrypt, offline na bayad, ang Nostr internet layer, at pagiging tugma sa bitchat.",

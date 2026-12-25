@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "ዋና አሰሳ",
   "nav.home": "የ Airhop መነሻ ገጽ",
   "nav.skip": "ወደ ይዘቱ ዝለል",
-  "nav.menu.open": "ምናሌ ክፈት",
-  "nav.menu.close": "ምናሌ ዝጋ",
-  "nav.how_it_works": "እንዴት እንደሚሠራ",
   "nav.architecture": "አወቃቀር",
+  "nav.whitepaper": "ነጭ ወረቀት",
   "nav.faq": "ተደጋጋሚ ጥያቄዎች",
 
   "footer.aria": "የግርጌ ክፍል",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "አወቃቀር",
   "footer.link.brand": "የምልክት ስብስብ",
-  "footer.link.faq": "ተደጋጋሚ ጥያቄዎች",
+  "footer.link.blog": "ብሎግ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "የአገልግሎት ውሎች",
   "footer.link.privacy": "የግላዊነት ፖሊሲ",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "የማስተላለፊያ ፕሮቶኮል",
   "home.about.link.security_model": "የደህንነት አሠራር",
   "home.about.body.built":
-    "Airhop ለ iOS እና Android የተዘጋጀ ክፍት ምንጭ መተግበሪያ ሲሆን በ {mesh} ላይ በመሣሪያዎች መካከል በቀጥታ የግል መልእክት ለመላላክ ያገልግላል። በ {bitchat} መሠረት ላይ የተገነባ ሲሆን የእሱን {wire_protocol} እና {security_model} እንደገና ይጠቀማል። ምንም የኢንተርኔት ግንኙነት ሳይኖር ይሠራል፤ መልእክቶችም በአቅራቢያ ባሉ መሣሪያዎች በኩል በራስ ሰር ይተላለፋሉ (በህንፃ ውስጥ በአንድ ዝላይ በግምት ከ 30 እስከ 50 ሜትር፣ በክፍት ቦታ ደግሞ የበለጠ)፣ እስከ 7 ዝላይ ድረስ።",
+    "Airhop በተለያዩ መድረኮች ላይ የሚሰራ ክፍት ምንጭ መተግበሪያ ሲሆን በ {mesh} ላይ በመሣሪያዎች መካከል በቀጥታ የግል መልእክት ለመላላክ ያገልግላል። በ {bitchat} መሠረት ላይ የተገነባ ሲሆን የእሱን {wire_protocol} እና {security_model} እንደገና ይጠቀማል። ምንም የኢንተርኔት ግንኙነት ሳይኖር ይሠራል፤ መልእክቶችም በአቅራቢያ ባሉ መሣሪያዎች በኩል በራስ ሰር ይተላለፋሉ (በህንፃ ውስጥ በአንድ ዝላይ በግምት ከ 30 እስከ 50 ሜትር፣ በክፍት ቦታ ደግሞ የበለጠ)፣ እስከ 7 ዝላይ ድረስ።",
   "home.about.body.identity":
     "ማንነትዎ በመሣሪያዎ ላይ የተፈጠረና በ {ios_keychain} ወይም በ {android_keystore} ውስጥ የተቀመጠ የ {ed25519} ቁልፍ ጥንድ ነው። መለያ የለም፣ ምዝገባ የለም፣ አገልጋይን የሚነካ ነገርም የለም። መተግበሪያውን ሲሰርዙት ወደ እርስዎ የሚመራ ምንም አይቀርም።",
   "home.about.body.crypto":
@@ -131,8 +129,6 @@ const strings: Strings = {
   "home.how.title": "መረቡ በራሱ ይመሠረታል።",
   "home.how.sub":
     "በአቅራቢያ ያሉ መስቀለኞች በ Bluetooth ላይ ራሱን የሚጠግን መረብ ይመሠርታሉ። ኢንተርኔት ሲኖር የ Nostr ማስተላለፊያዎች ያሰፉታል፤ ማንም የሚቆጣጠረው መሠረተ ልማት ሳይኖር።",
-  "home.how.cta": "አወቃቀሩን ያንብቡ",
-  "home.how.paper": "የነጭ ወረቀቱን ያንብቡ",
   "home.how.discover.title": "ማግኘት",
   "home.how.discover.line":
     "Airhop ወይም bitchat የሚያሄዱ ስልኮች በ Bluetooth እርስ በርስ በራስ ሰር ይገኛኛሉ። ማጣመር የለም፣ ማዋቀር የለም።",
@@ -313,6 +309,10 @@ const strings: Strings = {
   "page.architecture.title": "አወቃቀር",
   "page.architecture.toc": "በዚህ ገጽ ላይ",
 
+  "page.blog.title": "ብሎግ",
+  "page.blog.meta": "ስለ መረቦች፣ ምስጠራ፣ ከመስመር ውጭ ክፍያ እና ሬዲዮ የተጻፉ ጽሑፎች።",
+  "page.blog.back": "ወደ ብሎግ ተመለስ",
+
   "page.faq.eyebrow": "ተደጋጋሚ ጥያቄዎች",
   "page.faq.title": "በተደጋጋሚ የሚጠየቁ ጥያቄዎች",
   "page.faq.meta": "ስለ Airhop የተለመዱ ጥያቄዎች።",
@@ -347,6 +347,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "የ Airhop ሙሉ ቴክኒካዊ ትንተና: ማንነት፣ ማስተላለፊያዎች፣ የ Bluetooth መረብ፣ ምስጠራ፣ የ Nostr ኢንተርኔት ንብርብር፣ Tor፣ የ Cashu ቦርሳ እና የማስተላለፊያ ቅርጸት።",
 
+  "seo.blog.title": "ብሎግ — Airhop",
   "seo.faq.title": "በተደጋጋሚ የሚጠየቁ ጥያቄዎች — Airhop",
   "seo.faq.description":
     "ስለ Airhop የ Bluetooth መረብ መልእክት፣ ምስጠራ፣ ከመስመር ውጭ ክፍያ፣ የ Nostr ኢንተርኔት ንብርብርና ከ bitchat ጋር ስላለው መጣጣም መልሶች።",

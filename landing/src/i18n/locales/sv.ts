@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Huvudnavigering",
   "nav.home": "Airhop startsida",
   "nav.skip": "Hoppa till innehållet",
-  "nav.menu.open": "Öppna menyn",
-  "nav.menu.close": "Stäng menyn",
-  "nav.how_it_works": "Så fungerar det",
   "nav.architecture": "Arkitektur",
+  "nav.whitepaper": "Vitbok",
   "nav.faq": "Vanliga frågor",
 
   "footer.aria": "Sidfot",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Arkitektur",
   "footer.link.brand": "Varumärkespaket",
-  "footer.link.faq": "Vanliga frågor",
+  "footer.link.blog": "Blogg",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Användarvillkor",
   "footer.link.privacy": "Integritetspolicy",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "överföringsprotokoll",
   "home.about.link.security_model": "säkerhetsmodell",
   "home.about.body.built":
-    "Airhop är en app med öppen källkod för iOS och Android för privata meddelanden direkt mellan enheter över {mesh}. Den bygger på grunden från {bitchat}, återanvänder dess {wire_protocol} och {security_model}. Den fungerar helt utan internetuppkoppling, och meddelanden skickas automatiskt vidare mellan enheter i närheten (ungefär 30 till 50 meter per hopp inomhus, längre utomhus), i upp till 7 hopp.",
+    "Airhop är en plattformsoberoende app med öppen källkod för privata meddelanden direkt mellan enheter över {mesh}. Den bygger på grunden från {bitchat}, återanvänder dess {wire_protocol} och {security_model}. Den fungerar helt utan internetuppkoppling, och meddelanden skickas automatiskt vidare mellan enheter i närheten (ungefär 30 till 50 meter per hopp inomhus, längre utomhus), i upp till 7 hopp.",
   "home.about.body.identity":
     "Din identitet är ett {ed25519}-nyckelpar som skapas på din enhet och sparas i {ios_keychain} eller {android_keystore}. Det finns inga konton, ingen registrering och inget som rör en server, det vill säga när appen raderas finns inget kvar som leder tillbaka till dig.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "Meshet bildar sig självt.",
   "home.how.sub":
     "Närliggande noder bildar ett självläkande mesh över Bluetooth. När det finns internet utökar Nostr-reläer det, utan infrastruktur som någon styr.",
-  "home.how.cta": "Läs om arkitekturen",
-  "home.how.paper": "Läs vitboken",
   "home.how.discover.title": "Hitta",
   "home.how.discover.line":
     "Telefoner med Airhop eller bitchat hittar varandra automatiskt över Bluetooth. Ingen parkoppling, ingen inställning.",
@@ -326,6 +322,11 @@ const strings: Strings = {
   "page.architecture.title": "Arkitektur",
   "page.architecture.toc": "På den här sidan",
 
+  "page.blog.title": "Blogg",
+  "page.blog.meta":
+    "Inlägg om nätverk, kryptering, betalningar offline och radio.",
+  "page.blog.back": "Tillbaka till bloggen",
+
   "page.faq.eyebrow": "Vanliga frågor",
   "page.faq.title": "Vanliga frågor",
   "page.faq.meta": "Vanliga frågor om Airhop.",
@@ -360,6 +361,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "En fullständig teknisk genomgång av Airhop: identitet, transporter, Bluetooth-meshet, kryptering, Nostr-internetlagret, Tor, Cashu-plånboken och överföringsformatet.",
 
+  "seo.blog.title": "Blogg — Airhop",
   "seo.faq.title": "Vanliga frågor — Airhop",
   "seo.faq.description":
     "Svar om Airhops Bluetooth-mesh-meddelanden, kryptering, betalningar offline, Nostr-internetlagret och kompatibiliteten med bitchat.",

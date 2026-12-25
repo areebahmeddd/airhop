@@ -356,8 +356,8 @@ export default function ArchitecturePage() {
               </Figure>
 
               <p>
-                Everything follows from one split. The whole protocol, every
-                packet, every handshake, every routing decision, lives in{" "}
+                Everything follows from one split. The whole protocol (every
+                packet, handshake and routing decision) lives in{" "}
                 <C>src/core/</C> as pure TypeScript with no native imports. The
                 Bluetooth code in Swift and Kotlin does four things: advertise,
                 scan, hand raw bytes up, and write raw bytes out.{" "}
@@ -369,11 +369,11 @@ export default function ArchitecturePage() {
               </p>
               <p>
                 That constraint buys two things. The entire protocol is testable
-                in CI without a phone, which is why thousands of tests can cover
-                the wire format, the handshakes and whole multi-device scenarios
-                before a radio is ever involved. And a bug fixed in gossip sync
-                is fixed on both platforms at once, because there is only one
-                implementation of it.
+                in CI without a phone, so thousands of tests cover the wire
+                format, the handshakes and whole multi-device scenarios before a
+                radio is involved. And a bug fixed in gossip sync is fixed on
+                both platforms at once, because there is only one implementation
+                of it.
               </p>
             </Section>
 
@@ -440,12 +440,12 @@ export default function ArchitecturePage() {
               </p>
               <p>
                 The second is size. A direct message holds at most 255 bytes of
-                text, and the composer counts down to it, because the Noise
-                session, Nostr and a courier all carry one bitchat
-                PrivateMessagePacket and bitchat cannot parse a split one. An
-                ecash token with its proofs runs past that, so a token in a
-                queued message can only go by the Double Ratchet between two
-                Airhop phones, and the app says so.
+                text, and the composer counts down to it. The Noise session,
+                Nostr and a courier all carry one bitchat PrivateMessagePacket,
+                and bitchat cannot parse a split one. An ecash token with its
+                proofs runs past that, so a token in a queued message can only
+                go by the Double Ratchet between two Airhop phones. The app says
+                so.
               </p>
 
               <Note label="The choice is automatic">
@@ -453,9 +453,9 @@ export default function ArchitecturePage() {
                   Airhop picks a tier for you on every message,
                 </strong>{" "}
                 and picks again on the next one, because peers move in and out
-                of range between the two. There is one send button and the
-                ladder runs underneath it, so a message carried by courier and
-                one that went over Wi-Fi look identical to whoever sent it.
+                of range between the two. There is one send button, and a
+                message carried by courier looks the same to the sender as one
+                that went over Wi-Fi.
               </Note>
             </Section>
 
@@ -631,8 +631,8 @@ export default function ArchitecturePage() {
                   ],
                   [
                     "BIP-39",
-                    "Twelve words that encode a seed",
-                    "The recovery phrase. Created when the wallet is first set up so every coin is derived from it; backup counts as on once you have viewed the words, and as safe once you prove you wrote them down",
+                    "12 words that encode a seed",
+                    "The recovery phrase. Created when the wallet is first set up, so every coin is derived from it. Backup counts as on once you have viewed the words, and as safe once you prove you wrote them down",
                   ],
                 ]}
               />
@@ -662,9 +662,8 @@ export default function ArchitecturePage() {
                   HKDF
                 </TextLink>{" "}
                 with the label <C>airhop-nostr-key-v1</C> yields one stable
-                Nostr identity: the same keys always give the same one, so it
-                moves with them to a new phone, without linking to anything
-                real.
+                Nostr identity. The same keys always give the same one, so it
+                moves with them to a new phone, and it links to nothing real.
               </p>
               <p>
                 Location channels go one step further and derive a fresh
@@ -728,11 +727,10 @@ export default function ArchitecturePage() {
                 to derive from.
               </p>
               <p>
-                Your generated display name is fixed after setup, so it stays
-                stable. Once either person holds the other's keys, they may
-                assign the other a local nickname for their conversations. It
-                changes only the local display label, never the cryptographic
-                identity.
+                Your generated display name is fixed after setup. Once either
+                person holds the other's keys, they may assign the other a local
+                nickname for their conversations. It changes only the local
+                display label, never the cryptographic identity.
               </p>
               <h3 className="pt-2 text-base font-bold text-ink">
                 Moving to a new phone
@@ -859,12 +857,12 @@ export default function ArchitecturePage() {
                 It shines where Bluetooth struggles but a network already
                 exists, like a ship with steel between decks, or a home or
                 office network. Venue Wi-Fi, such as a hotel or conference
-                network, is its weak spot. Where a network hides phones from
-                discovery but lets them connect, two that have already talked
-                hand each other their address inside their session and connect
-                directly; where it blocks phones from reaching each other at
-                all, which nothing announces in advance, the mesh stays on
-                Bluetooth.
+                network, is its weak spot. Some networks hide phones from
+                discovery but still let them connect. There, two phones that
+                have already talked hand each other their address inside their
+                session and connect directly. Others block phones from reaching
+                each other at all, with no warning in advance, and there the
+                mesh stays on Bluetooth.
               </p>
 
               <h3 className="pt-2 text-base font-bold text-ink">Wi-Fi Aware</h3>
@@ -880,10 +878,9 @@ export default function ArchitecturePage() {
                   complete,
                 </strong>{" "}
                 so it links Android to Android or iPhone to iPhone (iOS 26.0 and
-                up), never across. The two Wi-Fi paths do not overlap: Aware
-                works with no network at all, which LAN cannot do, and LAN
-                reaches every phone on a network across both platforms, which
-                Aware cannot do.
+                up), never across. The two Wi-Fi paths cover different cases.
+                Aware works with no network at all. LAN needs a network, but
+                reaches every phone on it across both platforms.
               </p>
 
               <h3 className="pt-2 text-base font-bold text-ink">
@@ -898,11 +895,10 @@ export default function ArchitecturePage() {
                 <TextLink href="https://github.com/hzrd149/blossom">
                   Blossom
                 </TextLink>
-                : encrypted on the phone under a key of its own, uploaded to a
-                public media server, and pointed at by a message that carries
+                . It is encrypted on the phone under a key of its own and
+                uploaded to a public media server. The message carries the link,
                 the key and the digests the recipient checks. Videos and other
-                files travel over Bluetooth, LAN or Wi-Fi Aware, or they do not
-                travel.
+                files travel only over Bluetooth, LAN or Wi-Fi Aware.
               </p>
 
               <h3 className="pt-2 text-base font-bold text-ink">Courier</h3>
@@ -918,9 +914,9 @@ export default function ArchitecturePage() {
                 directly linked more than one way, a packet addressed to it
                 takes the fastest link: Wi-Fi Aware, then LAN, then Bluetooth.
                 If that link drops mid-transfer, another link wide enough for
-                the fragments already cut carries on, and the receiver
-                reassembles by index, so a file that started over Wi-Fi and
-                finished over Bluetooth looks the same on arrival.
+                the fragments already cut carries on. The receiver reassembles
+                by index, so a file that started over Wi-Fi and finished over
+                Bluetooth looks the same on arrival.
               </Note>
             </Section>
 
@@ -937,9 +933,9 @@ export default function ArchitecturePage() {
                   That is the entire routing algorithm.
                 </strong>{" "}
                 A cleverer one would need state that a mesh of strangers cannot
-                agree on. Four mechanisms stop the obvious failure modes, and
-                the relay rules are bitchat's own, so both apps spread a message
-                the same distance.
+                agree on. Four mechanisms stop the obvious failure modes. The
+                relay rules are bitchat's own, so both apps spread a message the
+                same distance.
               </p>
 
               <Figure caption="A message crossing 4 hops of the 7 it is allowed. Both arms of each loop deliver a copy, but a phone forwards only the first one it sees.">
@@ -980,9 +976,10 @@ export default function ArchitecturePage() {
               <p>
                 A BLE write is small. Anything larger than one fragment is
                 split, paced and reassembled on the far side. A send is cut
-                once, for the narrowest Bluetooth link it goes down: 464 bytes
-                of data in a full 512-byte frame, fewer where a phone negotiated
-                less, and a link too narrow for even one fragment is left out.
+                once, for the narrowest Bluetooth link it goes down. That is 464
+                bytes of data in a full 512-byte frame, or fewer where a phone
+                negotiated less. A link too narrow for even one fragment is left
+                out.
               </p>
 
               <Figure caption="Fragmentation of a file at the 1 MiB cap. The cap exists to stay compatible with bitchat's decoder and to keep a transfer down to something a person will actually wait for.">
@@ -993,9 +990,9 @@ export default function ArchitecturePage() {
               <p>
                 Flooding only helps if you were there when it happened. Someone
                 who walks back into range has missed everything in between, and
-                re-broadcasting the world at them would be enormously wasteful.
-                Instead, phones exchange a compact probabilistic summary of what
-                they have seen and send back only the difference.
+                re-broadcasting the world at them would be wasteful. Instead,
+                phones exchange a compact probabilistic summary of what they
+                have seen and send back only the difference.
               </p>
 
               <Figure
@@ -1054,11 +1051,11 @@ export default function ArchitecturePage() {
                 <strong className="text-ink">
                   The carrier cannot read it:
                 </strong>{" "}
-                it is encrypted to the recipient before it ever leaves the
-                sender, using a one-way Noise X seal to a one-time prekey so
-                that even a later key compromise does not expose it. That needs
-                a prekey bundle under a week old; without one, the seal is to
-                their long-term key.
+                it is encrypted to the recipient before it leaves the sender.
+                The one-way Noise X seal uses a one-time prekey, so even a later
+                key compromise does not expose it. That needs a prekey bundle
+                under a week old. Without one, the seal is to their long-term
+                key.
               </p>
 
               <Table
@@ -1099,9 +1096,8 @@ export default function ArchitecturePage() {
 
               <Note label="A carrier judges by its own limits">
                 An envelope stamped with a longer expiry than the carrier allows
-                is not clamped down to the limit, it is refused. A sender that
-                asks for more carriage does not get more, it gets none. That is
-                what closes the storage-pinning vector.
+                is refused, not clamped down to the limit. That stops a sender
+                from pinning a carrier's storage.
               </Note>
 
               <h3 className="pt-2 text-base font-bold text-ink">Relay nodes</h3>
@@ -1146,13 +1142,11 @@ export default function ArchitecturePage() {
               />
 
               <p>
-                One ordering property matters before you deploy any of this: a
-                relay does not make two strangers reachable, it makes their
-                announces reachable. A public message is checked against a
-                signing key learned from an ANNOUNCE, so a message sent before
-                that announce has crossed the relay is dropped at the far end.
-                That is correct behavior, and in the field it looks exactly like
-                a delivery bug.
+                One ordering property matters before you deploy a relay. A
+                public message is checked against a signing key learned from an
+                ANNOUNCE, so a message sent before that announce has crossed the
+                relay is dropped at the far end. That is correct behavior, but
+                in the field it looks exactly like a delivery bug.
               </p>
 
               <h3 className="pt-2 text-base font-bold text-ink">
@@ -1221,10 +1215,10 @@ export default function ArchitecturePage() {
                 Once the app leaves the foreground, CoreBluetooth moves the
                 service UUID into the advertisement's overflow area. Only
                 another iOS device scanning for that exact UUID can see it
-                there. iPhone-to-iPhone discovery keeps working, an already
-                connected link keeps carrying traffic, but iPhone-to-Android
-                discovery stops until the app is reopened. This is a platform
-                behavior and cannot be fixed in application code.
+                there. iPhone-to-iPhone discovery keeps working and connected
+                links keep carrying traffic, but iPhone-to-Android discovery
+                stops until the app is reopened. This is a platform behavior and
+                cannot be fixed in application code.
               </Note>
 
               <p>
@@ -1295,10 +1289,10 @@ export default function ArchitecturePage() {
                 A direct attachment is sealed inside the recipient's Noise
                 session as payload type <C>0x20</C>, like the message it arrives
                 with. It goes only to a peer that has proven inside that session
-                it can open one; an app that cannot is told so, and nothing goes
-                out in the clear. The older signed cleartext form is still
-                accepted on receipt. In the public Bluetooth room there is
-                nobody to seal to, so{" "}
+                it can open one. For an app that cannot, the send is refused,
+                and nothing goes out in the clear. The older signed cleartext
+                form is still accepted on receipt. In the public Bluetooth room
+                there is nobody to seal to, so{" "}
                 <strong className="text-ink">
                   any device relaying that one can open it
                 </strong>
@@ -1347,7 +1341,7 @@ export default function ArchitecturePage() {
               title="Rooms"
               lede="Four kinds of room, and what separates them is entirely a question of who holds the key."
             >
-              <Figure caption="The four room types. The two on the right are encrypted; the two on the left are readable by anyone in range, by design.">
+              <Figure caption="The four room types. The two on the right are encrypted. The two on the left are readable by anyone in range, by design.">
                 <RoomTypes />
               </Figure>
 
@@ -1366,12 +1360,12 @@ export default function ArchitecturePage() {
                 the key to each member individually inside their Noise session,
                 so no link exists and nobody can forward their way in. Messages
                 go out as <C>0x25</C> with the group ID and key epoch in the
-                clear, so relays can carry them without being members, and
-                rotating the key bumps the epoch so an old key cannot be
-                replayed. With the internet on, a member out of radio range gets
-                each message and roster change over Nostr instead, gift-wrapped
-                to them alone, and a roster change no relay has accepted yet
-                waits on disk until one does.
+                clear, so relays can carry them without being members. Rotating
+                the key bumps the epoch, so an old key cannot be replayed. With
+                the internet on, a member out of radio range gets each message
+                and roster change over Nostr instead, gift-wrapped to them
+                alone. A roster change no relay has accepted yet waits on disk
+                until one does.
               </p>
 
               <Note label="Why not relay-hosted groups">
@@ -1430,7 +1424,7 @@ export default function ArchitecturePage() {
                 then resolution once quality alone stops helping. Most photos
                 need one pass. A JPEG or WebP is always re-encoded, even when it
                 already fits, because that is what strips its metadata, GPS
-                included, and one the encoder cannot open is refused rather than
+                included. One the encoder cannot open is refused rather than
                 sent as it is. A GIF or PNG that fits goes unchanged, so an
                 animation stays animated and a screenshot stays lossless.
               </p>
@@ -1441,12 +1435,12 @@ export default function ArchitecturePage() {
                   up to 1 minute of it is sent
                 </strong>
                 . Before sending, a trimmer under the preview lets you pick
-                which minute, or any shorter part; left alone, a longer video
+                which minute, or any shorter part. Left alone, a longer video
                 sends its first minute. That part is then shrunk to whoever
                 receives it, the same way a photo is. Anything a bitchat phone
                 might get, in the Bluetooth room or a DM with someone not known
                 to run Airhop, is fitted to 100 KiB, the size bitchat sends its
-                own clips at; another Airhop phone gets the full 1 MiB. The
+                own clips at. Another Airhop phone gets the full 1 MiB. The
                 picture size, frame rate and sound follow from what that budget
                 affords, so a short clip stays sharp and a full minute becomes a
                 small, silent one. Like a photo, a picked or recorded video is
@@ -1468,20 +1462,20 @@ export default function ArchitecturePage() {
               </Note>
 
               <p>
-                Two checks earn their keep. The MIME type is resolved, not
-                passed through, because pickers routinely return nothing and a
-                file with no type is dropped on arrival by both apps, which
-                looks exactly like a successful send from the other end. And on
-                receive, the declared type is checked against the file's magic
-                bytes, so a file cannot claim to be a photo and arrive as
+                Two checks guard the file type. On send, the MIME type is
+                resolved, not passed through, because pickers routinely return
+                nothing. A file with no type is dropped on arrival by both apps,
+                which looks exactly like a successful send from the other end.
+                On receive, the declared type is checked against the file's
+                magic bytes, so a file cannot claim to be a photo and arrive as
                 something else.
               </p>
               <p>
                 Received files live in the app's own cache, not your gallery,
                 within a 100 MiB budget that drops the oldest first, and every
                 file is deleted after the retention window you choose (7, 14 or
-                30 days). Settings shows what they cost with a button that
-                actually frees it. Saving one to the gallery is something you do
+                30 days). Settings shows the space they use, with a button to
+                clear it. Saving one to the gallery is something you do
                 yourself, from the photo viewer or the long-press menu.
               </p>
             </Section>
@@ -1490,7 +1484,7 @@ export default function ArchitecturePage() {
               id="voice"
               eyebrow="The system · 11"
               title="Live voice"
-              lede="Turned on, holding the mic is a walkie-talkie, not a recording. Audio leaves as you speak and arrives about half a second later."
+              lede="Once turned on, holding the mic works like a walkie-talkie. Audio leaves as you speak and arrives about half a second later."
             >
               <p>
                 A voice note is a file: you record it, it sends, they play it.
@@ -1506,14 +1500,14 @@ export default function ArchitecturePage() {
               </p>
               <p>
                 Staying out of the fragment scheduler is the hard part, and it
-                is solved with size. A burst is capped at 210 bytes, comfortably
-                under the 464 bytes a fragment carries, so live audio is never
-                split: a Bluetooth link too narrow for a burst is passed over,
-                and a frame that waits over 1.5 s behind other traffic is
-                dropped rather than played late.
+                is solved with size. A burst is capped at 210 bytes, well under
+                the 464 bytes a fragment carries, so live audio is never split.
+                A Bluetooth link too narrow for a burst is passed over, and a
+                frame that waits over 1.5 s behind other traffic is dropped
+                rather than played late.
               </p>
 
-              <Figure caption="Live frames on top, the reliable copy underneath. Both rows carry the same audio; only the timing is different.">
+              <Figure caption="Live frames on top, the reliable copy underneath. Both rows carry the same audio, and only the timing differs.">
                 <VoiceBurst />
               </Figure>
 
@@ -1577,9 +1571,9 @@ export default function ArchitecturePage() {
               </p>
               <p>
                 One voice plays at a time. A speaker who goes quiet or walks
-                away ends after 3 seconds of silence, the last few hundred
-                milliseconds of a burst play out before the next speaker starts,
-                and a voice note you are listening to pauses when someone starts
+                away ends after 3 seconds of silence. The last few hundred
+                milliseconds of a burst play out before the next speaker starts.
+                A voice note you are listening to pauses when someone starts
                 talking.
               </p>
               <p>
@@ -1588,9 +1582,8 @@ export default function ArchitecturePage() {
                 to every member in range inside their own session, with no voice
                 note after it, so a member out of range misses it. A private
                 channel would have its audio broadcast in the clear, which would
-                quietly undo the thing that makes it private, so it has no mic
-                at all. Location channels are excluded too, since that would put
-                your voice on public relays.
+                undo its privacy, so it has no mic at all. Location channels are
+                excluded too, since that would put your voice on public relays.
               </p>
             </Section>
 
@@ -1648,9 +1641,9 @@ export default function ArchitecturePage() {
                 packet usually costs nothing. When a block cannot be rebuilt the
                 picture freezes instead of smearing, and picks up at the next
                 keyframe, which comes every 2 seconds. The stream's settings
-                ride ahead of every keyframe too, which is what lets someone who
-                walks into range halfway through start watching within a couple
-                of seconds.
+                ride ahead of every keyframe too, so someone who walks into
+                range halfway through can start watching within a couple of
+                seconds.
               </p>
 
               <Figure caption="One stream, two halves. The sender never waits on a viewer, and a viewer never asks for anything back.">
@@ -1661,11 +1654,12 @@ export default function ArchitecturePage() {
                 The sender paces itself to the route. Each neighbor gets one
                 copy, on its fastest link, so the stream is held to{" "}
                 <strong className="text-ink">24 packets a second</strong> only
-                while someone in range has nothing faster than Bluetooth; when
-                everyone also shares Wi-Fi Aware or a local network the limit
+                while someone in range has nothing faster than Bluetooth. When
+                everyone also shares Wi-Fi Aware or a local network, the limit
                 rises to 300 packets a second. If the queue grows or the radio
-                starts refusing writes, the bitrate backs off, and far enough
-                behind the video is dropped while the sound carries on.
+                starts refusing writes, the bitrate backs off. If the stream
+                falls far enough behind, the video is dropped and the sound
+                carries on.
               </p>
 
               <Table
@@ -1689,21 +1683,20 @@ export default function ArchitecturePage() {
                 <strong className="text-ink">
                   A stream that fits 100 KiB is resent as an ordinary file
                 </strong>{" "}
-                and replaces every copy; a longer one stays as each phone
-                rebuilt it. Live video is opt-in: until you turn it on in
-                settings, your phone neither shows nor records streams.
+                and replaces every copy. A longer one stays as each phone
+                rebuilt it. Until you turn live video on in settings, your phone
+                neither shows nor records streams.
               </Note>
 
               <p>
-                Watching costs only what you look at. A stream is decoded only
-                while its chat is open, it starts silent until you tap it, and
-                only one stream is heard at a time. Live voice keeps the floor:
-                someone talking takes the speaker, and the stream's sound comes
-                back when they stop. Live video is offered only in the public
-                mesh room and in direct messages, and a phone follows at most
-                four streams at once, one per sender. Each holds at most 2 MiB
-                of frames still being assembled, and a frame still unfinished
-                after about 2.7 seconds is let go.
+                A stream is decoded only while its chat is open. It starts
+                silent until you tap it, and only one stream is heard at a time.
+                Live voice comes first: someone talking takes the speaker, and
+                the stream's sound comes back when they stop. Live video is
+                offered only in the public mesh room and in direct messages, and
+                a phone follows at most 4 streams at once, one per sender. Each
+                holds at most 2 MiB of frames still being assembled, and a frame
+                still unfinished after about 2.7 seconds is let go.
               </p>
             </Section>
 
@@ -1711,7 +1704,7 @@ export default function ArchitecturePage() {
               id="bridge"
               eyebrow="Beyond the mesh · 13"
               title="The internet layer"
-              lede="When Bluetooth range runs out and there is a connection available, the same conversation continues over Nostr relays. No infrastructure anyone here controls. Two features ride this layer: the internet gateway and the mesh bridge."
+              lede="When Bluetooth range runs out and there is a connection available, the same conversation continues over Nostr relays that nobody here controls. Two features ride this layer: the internet gateway and the mesh bridge."
             >
               <p>
                 <TextLink href="https://nostr.org">Nostr</TextLink> relays are
@@ -1737,7 +1730,6 @@ export default function ArchitecturePage() {
                 including the mint requests that move ecash, because the
                 platform cannot scope that permission to one address.
               </p>
-
               <Figure
                 caption={
                   <>
@@ -1750,7 +1742,6 @@ export default function ArchitecturePage() {
               >
                 <GiftWrap />
               </Figure>
-
               <p>
                 The inner rumor carries no signature.{" "}
                 <strong className="text-ink">
@@ -1762,18 +1753,19 @@ export default function ArchitecturePage() {
                 deniable.
               </p>
               <p>
-                Relays keep what they are sent, so between two Airhop phones the
-                message inside the rumor is sealed once more, with Noise X, to a
-                one-time prekey the recipient handed over privately inside your
-                conversation, or to a weekly last-resort key deleted 15 days
-                after it was made, so a key stolen later cannot open a message
-                whose prekey is already gone. With no prekey under a week old,
-                as before the first one arrives, a message goes under the
-                long-term key, and a bitchat peer always gets bitchat's form.
-                Someone writing from another Nostr app is answered in the
-                published NIP-44 their app reads.
+                Relays keep what they are sent. So between two Airhop phones,
+                the message inside the rumor is sealed once more, with Noise X,
+                to a one-time prekey the recipient handed over privately inside
+                your conversation. When none is left, it is sealed to a weekly
+                last-resort key, deleted 15 days after it was made. A key stolen
+                later cannot open a message whose prekey is already gone.
               </p>
-
+              <p>
+                With no prekey under a week old, as before the first one
+                arrives, a message goes under the long-term key. A bitchat peer
+                always gets bitchat's form. Someone writing from another Nostr
+                app is answered in the published NIP-44 their app reads.
+              </p>
               <Table
                 head={["Nostr kind", "What it is"]}
                 rows={[
@@ -1825,7 +1817,6 @@ export default function ArchitecturePage() {
                   ],
                 ]}
               />
-
               <h3 className="pt-2 text-base font-bold text-ink">
                 Presence and its limits
               </h3>
@@ -1840,7 +1831,6 @@ export default function ArchitecturePage() {
                 in lockstep, and a key stays listed for 5 minutes after its last
                 event.
               </p>
-
               <h3 className="pt-2 text-base font-bold text-ink">
                 The internet gateway
               </h3>
@@ -1859,7 +1849,6 @@ export default function ArchitecturePage() {
                 turns it off. Off by default: it spends your data and battery on
                 a neighbor's behalf.
               </p>
-
               <h3 className="pt-2 text-base font-bold text-ink">
                 The mesh bridge
               </h3>
@@ -1874,19 +1863,18 @@ export default function ArchitecturePage() {
                 your ~1.2 km neighborhood, tagged with a distinct <C>r</C> so it
                 never mixes with the location channels. A bridging phone listens
                 to that cell and the 8 around it, so a crowd astride a cell edge
-                still meets, and every phone in range of it sees the other
-                crowd's messages, marked with a network glyph, even with its own
-                bridge switch off.
+                still meets. Every phone in range of it sees the other crowd's
+                messages, marked with a network glyph, even with its own bridge
+                switch off.
               </p>
               <p>
-                No phone becomes a server: every bridging device signs with a
+                No phone becomes a server. Every bridging device signs with a
                 per-cell key rather than its mesh key, though each copy still
                 carries its author&apos;s display name and peer ID. Duplicates
                 collapse on a content-derived ID whether they arrive by radio or
                 relay, and a per-message <C>nearby only</C> switch keeps any
                 single message off the internet. Publishing pauses while your
-                internet switch is off. Off by default, public channel only,
-                never DMs.
+                internet switch is off. The bridge is off by default.
               </p>
             </Section>
 
@@ -1894,15 +1882,15 @@ export default function ArchitecturePage() {
               id="tor"
               eyebrow="Beyond the mesh · 14"
               title="The onion router"
-              lede="Gift wrap hides who is talking to whom. It does not hide your IP address from the relay. Tor closes that gap. Both platforms run the same embedded client; what differs is how much of the app it covers and how it reaches the network."
+              lede="Gift wrap hides who is talking to whom. It does not hide your IP address from the relay. Tor closes that gap. Both platforms run the same embedded client, but it covers more of the app on Android."
             >
               <p>
                 <TextLink href="https://arti.torproject.org">Arti</TextLink>,
                 the Tor Project's Rust client, is compiled into the app binary
                 on both platforms. There is nothing to install and no separate
-                app to keep running. Where they part is reach: on Android the
-                proxy sits in the HTTP stack every web request is built from,
-                and on iOS it fronts the Nostr socket alone.
+                app to keep running. On Android the proxy sits in the HTTP stack
+                every web request is built from. On iOS it fronts the Nostr
+                socket alone.
               </p>
 
               <Table
@@ -1958,8 +1946,8 @@ export default function ArchitecturePage() {
                 app says so instead of falling back. If Tor ever crashes while
                 starting, it stays on at the next launch with the internet half
                 held, and the Tor screen offers Try again beside the switch that
-                turns it off. Turning it off leaves that state, and so does a
-                start the client accepts, from Try again or a bridge change.
+                turns it off. That state ends when you turn Tor off, or when the
+                client accepts a start from Try again or a bridge change.
               </p>
 
               <p>
@@ -2027,11 +2015,9 @@ export default function ArchitecturePage() {
                 obfs4, Snowflake and WebTunnel are ordinary programs upstream,
                 and Arti would normally run whichever one you chose as a child
                 process. iOS forbids an app spawning an executable, so Airhop
-                compiles all three in and reaches them over loopback instead:
-                each listens on a port the library picks, and Arti dials it as
-                an unmanaged transport. One design that holds on both platforms,
-                instead of a child process on Android and something else on the
-                phone that cannot have one.
+                compiles all three in and reaches them over loopback instead.
+                Each listens on a port the library picks, and Arti dials it as
+                an unmanaged transport. The same design works on both platforms.
               </p>
 
               <p>
@@ -2042,9 +2028,9 @@ export default function ArchitecturePage() {
                 <TextLink href="https://bridges.torproject.org">
                   bridges.torproject.org
                 </TextLink>{" "}
-                for when the built-in ones are blocked too. Bridges stay off by
-                default: one is slower than a direct connection, and only earns
-                that on a network which blocks or watches for Tor.
+                for when the built-in ones are blocked too. Bridges are off by
+                default, because one is slower than a direct connection and only
+                helps on a network that blocks or watches for Tor.
               </p>
 
               <p>
@@ -2114,11 +2100,11 @@ export default function ArchitecturePage() {
                 A valid proof shows the mint really signed that coin. It can
                 never show the sender did not already spend it, because only the
                 mint knows that. So a coin received offline is shown as
-                unconfirmed on its own line, not folded silently into your
-                balance, and a token is taken offline only when every coin in it
-                carries a proof that verifies; any other waits in the chat until
-                the mint can be asked. Once the mint is reachable, the wallet
-                swaps it by itself, which is what confirms it.
+                unconfirmed on its own line, separate from your balance. A token
+                is taken offline only when every coin in it carries a proof that
+                verifies. Any other waits in the chat until the mint can be
+                asked. Once the mint is reachable, the wallet swaps the coins by
+                itself, which confirms them.
                 <br />
                 <br />
                 <strong className="text-ink">
@@ -2399,7 +2385,7 @@ export default function ArchitecturePage() {
                   ],
                   [
                     "Claiming someone else's Nostr key",
-                    "A peer names its Nostr key only inside an encrypted session, and only to a contact or someone it has messaged, never in an announce. Even then it is a forwarding address and nothing more. It never folds a conversation keyed by that npub or redirects mail waiting for it; only a card scanned in person can, or that npub's own messages naming the same peer",
+                    "A peer names its Nostr key only inside an encrypted session, and only to a contact or someone it has messaged, never in an announce. Even then it is a forwarding address and nothing more. It never folds a conversation keyed by that npub or redirects mail waiting for it. Only a card scanned in person can, or that npub's own messages naming the same peer",
                   ],
                   [
                     "Message forgery",

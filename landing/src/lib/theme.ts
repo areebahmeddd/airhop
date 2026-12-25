@@ -26,7 +26,14 @@ function writeStored(theme: Theme) {
   }
 }
 
-let current: Theme = readStored() ?? "dark";
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function systemTheme(): Theme {
+  return systemDark.matches ? "dark" : "light";
+}
+
+let picked = readStored();
+let current: Theme = picked ?? systemTheme();
 
 function paint(theme: Theme) {
   document.documentElement.dataset.theme = theme;
@@ -44,7 +51,13 @@ function publish(theme: Theme) {
   listeners.forEach((notify) => notify());
 }
 
-paint(current);
+if (picked) paint(picked);
+
+systemDark.addEventListener("change", () => {
+  if (picked) return;
+  current = systemTheme();
+  listeners.forEach((notify) => notify());
+});
 
 export function getTheme(): Theme {
   return current;
@@ -60,6 +73,7 @@ export function subscribe(notify: () => void) {
 export function setTheme(theme: Theme) {
   if (current === theme) return;
 
+  picked = theme;
   writeStored(theme);
 
   const root = document.documentElement;

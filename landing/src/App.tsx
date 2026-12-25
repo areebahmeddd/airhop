@@ -20,6 +20,11 @@ const ROUTES = [
     path: "/architecture",
     Component: lazy(() => import("@/pages/ArchitecturePage")),
   },
+  { path: "/blog", Component: lazy(() => import("@/pages/BlogPage")) },
+  {
+    path: "/blog/:slug",
+    Component: lazy(() => import("@/pages/BlogPostPage")),
+  },
   { path: "/faq", Component: lazy(() => import("@/pages/FAQPage")) },
   { path: "/brand", Component: lazy(() => import("@/pages/BrandPage")) },
   {

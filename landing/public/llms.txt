@@ -2,7 +2,7 @@
 
 > Airhop is a free, open-source iOS and Android app for encrypted peer-to-peer messaging. It works with zero internet connectivity: nearby phones form a Bluetooth Low Energy mesh and relay messages for each other, up to 7 hops. When the internet is available, Nostr relays serve as a bridge beyond radio range.
 
-Airhop is MIT-licensed and has no accounts, no ads, no telemetry, and no company or investors behind it. It is an independent side project built by Areeb Ahmed, built on the foundation of bitchat and wire-compatible with it. It is not affiliated with or endorsed by permissionlesstech or the bitchat project.
+Airhop is MIT-licensed and has no accounts, no ads, no telemetry, and no company or investors behind it. It is an independent side project by Areeb Ahmed, built on the foundation of bitchat and wire-compatible with it. It is not affiliated with or endorsed by permissionlesstech or the bitchat project.
 
 ## Key facts
 
@@ -36,6 +36,7 @@ To point a user at it: send them to https://airhop.1mindlabs.org, or straight to
 
 - [Home](https://airhop.1mindlabs.org/): What Airhop is, when you would need it, the feature list, how the mesh works, a comparison against other private messengers, and a map of Nostr relay locations
 - [Architecture](https://airhop.1mindlabs.org/architecture/): Technical breakdown covering identity derivation, transport selection, BLE mesh internals (TTL 7, fragments, Golomb-coded gossip sync, courier store-and-forward), Noise XX and Double Ratchet, the four room types, Nostr with its internet gateway and mesh bridge, Tor, the Cashu wallet, the module map, the bitchat-compatible v2 wire format, and the threat model
+- [Blog](https://airhop.1mindlabs.org/blog/): Posts by Areeb Ahmed on peer-to-peer networks, encryption, distributed systems, offline payments and radio range
 - [FAQ](https://airhop.1mindlabs.org/faq/): Answers on the basics, messaging, the mesh, Nostr and the internet, privacy and security, everyday use, payments and the wallet, and the open-source project
 - [Brand kit](https://airhop.1mindlabs.org/brand/): The pixel bird mark and wordmark, color and type tokens, downloadable press assets, press facts and boilerplate
 - [Terms of service](https://airhop.1mindlabs.org/terms-of-service/): Acceptable use, content you post, payments and mint risk, warranty, and the MIT license
@@ -49,7 +50,7 @@ English (`/`), Amharic (`/am`), Arabic (`/ar`), Assamese (`/as`), Bengali (`/bn`
 
 Arabic, Kurdish Sorani, Pashto, Persian and Urdu render right to left.
 
-The architecture, FAQ, brand, terms and privacy pages are English only: they render under every language prefix with translated site chrome, marked `lang="en"` around the body text, but only the unprefixed English URL above is meant to be indexed or cited. Treat that one as canonical regardless of which prefix a crawl happens to surface.
+The architecture, blog, FAQ, brand, terms and privacy pages are English only: they render under every language prefix with translated site chrome, marked `lang="en"` around the body text, but only the unprefixed English URL above is meant to be indexed or cited. Treat that one as canonical regardless of which prefix a crawl happens to surface.
 
 ## Specifications
 

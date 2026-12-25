@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "ಮುಖ್ಯ ನ್ಯಾವಿಗೇಶನ್",
   "nav.home": "Airhop ಮುಖಪುಟ",
   "nav.skip": "ವಿಷಯಕ್ಕೆ ನೇರವಾಗಿ ಹೋಗಿ",
-  "nav.menu.open": "ಮೆನು ತೆರೆಯಿರಿ",
-  "nav.menu.close": "ಮೆನು ಮುಚ್ಚಿ",
-  "nav.how_it_works": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
   "nav.architecture": "ಆರ್ಕಿಟೆಕ್ಚರ್",
+  "nav.whitepaper": "ವೈಟ್‌ಪೇಪರ್",
   "nav.faq": "FAQ",
 
   "footer.aria": "ಅಡಿಟಿಪ್ಪಣಿ",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "ಆರ್ಕಿಟೆಕ್ಚರ್",
   "footer.link.brand": "ಬ್ರ್ಯಾಂಡ್ ಕಿಟ್",
-  "footer.link.faq": "FAQ",
+  "footer.link.blog": "ಬ್ಲಾಗ್",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "ಸೇವಾ ನಿಯಮಗಳು",
   "footer.link.privacy": "ಗೌಪ್ಯತಾ ನೀತಿ",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "ವೈರ್ ಪ್ರೋಟೋಕಾಲ್",
   "home.about.link.security_model": "ಭದ್ರತಾ ಮಾದರಿಯನ್ನು",
   "home.about.body.built":
-    "Airhop ಎಂಬುದು {mesh} ಮೂಲಕ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಪೀರ್-ಟು-ಪೀರ್ ಸಂದೇಶ ವಿನಿಮಯಕ್ಕಾಗಿ ಇರುವ ಓಪನ್ ಸೋರ್ಸ್ iOS ಮತ್ತು Android ಆ್ಯಪ್. ಇದನ್ನು {bitchat} ನ ಅಡಿಪಾಯದ ಮೇಲೆ ನಿರ್ಮಿಸಲಾಗಿದೆ ಮತ್ತು ಅದರ {wire_protocol} ಹಾಗೂ {security_model} ಮರುಬಳಕೆ ಮಾಡುತ್ತದೆ. ಇದು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವೇ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಮತ್ತು ಸಂದೇಶಗಳು ಸಮೀಪದ ಸಾಧನಗಳ ಮೂಲಕ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರವಾನೆಯಾಗುತ್ತವೆ (ಒಳಾಂಗಣದಲ್ಲಿ ಪ್ರತಿ ಹಾಪ್‌ಗೆ ಸುಮಾರು 30 ರಿಂದ 50 ಮೀಟರ್, ತೆರೆದ ಸ್ಥಳದಲ್ಲಿ ಇನ್ನೂ ಹೆಚ್ಚು), ಗರಿಷ್ಠ 7 ಹಾಪ್‌ವರೆಗೆ.",
+    "Airhop ಎಂಬುದು {mesh} ಮೂಲಕ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿದ ಪೀರ್-ಟು-ಪೀರ್ ಸಂದೇಶ ವಿನಿಮಯಕ್ಕಾಗಿ ಇರುವ ಓಪನ್ ಸೋರ್ಸ್, ಕ್ರಾಸ್-ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಆ್ಯಪ್. ಇದನ್ನು {bitchat} ನ ಅಡಿಪಾಯದ ಮೇಲೆ ನಿರ್ಮಿಸಲಾಗಿದೆ ಮತ್ತು ಅದರ {wire_protocol} ಹಾಗೂ {security_model} ಮರುಬಳಕೆ ಮಾಡುತ್ತದೆ. ಇದು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವೇ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಮತ್ತು ಸಂದೇಶಗಳು ಸಮೀಪದ ಸಾಧನಗಳ ಮೂಲಕ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರವಾನೆಯಾಗುತ್ತವೆ (ಒಳಾಂಗಣದಲ್ಲಿ ಪ್ರತಿ ಹಾಪ್‌ಗೆ ಸುಮಾರು 30 ರಿಂದ 50 ಮೀಟರ್, ತೆರೆದ ಸ್ಥಳದಲ್ಲಿ ಇನ್ನೂ ಹೆಚ್ಚು), ಗರಿಷ್ಠ 7 ಹಾಪ್‌ವರೆಗೆ.",
   "home.about.body.identity":
     "ನಿಮ್ಮ ಗುರುತು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ರಚಿಸಲಾದ {ed25519} ಕೀ ಜೋಡಿಯಾಗಿದ್ದು, ಅದನ್ನು {ios_keychain} ಅಥವಾ {android_keystore} ನಲ್ಲಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ. ಖಾತೆಗಳಿಲ್ಲ, ನೋಂದಣಿಗಳಿಲ್ಲ, ಯಾವುದೇ ಸರ್ವರ್ ಅನ್ನು ತಲುಪುವ ಏನೂ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಆ್ಯಪ್ ಅಳಿಸಿದರೆ ನಿಮ್ಮನ್ನು ಗುರುತಿಸುವ ಯಾವುದೇ ಕುರುಹು ಉಳಿಯುವುದಿಲ್ಲ.",
   "home.about.body.crypto":
@@ -132,8 +130,6 @@ const strings: Strings = {
   "home.how.title": "ಮೆಶ್ ತಾನಾಗಿಯೇ ರೂಪುಗೊಳ್ಳುತ್ತದೆ.",
   "home.how.sub":
     "ಸಮೀಪದ ಸಾಧನಗಳು Bluetooth ಮೂಲಕ ತಾನೇ ಸರಿಪಡಿಸಿಕೊಳ್ಳುವ ಮೆಶ್ ರಚಿಸುತ್ತವೆ. ಇಂಟರ್ನೆಟ್ ಇದ್ದಾಗ, Nostr ರಿಲೇಗಳು ಅದನ್ನು ವಿಸ್ತರಿಸುತ್ತವೆ, ಯಾರ ನಿಯಂತ್ರಣದಲ್ಲೂ ಇಲ್ಲದ ಮೂಲಸೌಕರ್ಯದೊಂದಿಗೆ.",
-  "home.how.cta": "ಆರ್ಕಿಟೆಕ್ಚರ್ ಓದಿ",
-  "home.how.paper": "ವೈಟ್‌ಪೇಪರ್ ಓದಿ",
   "home.how.discover.title": "ಪತ್ತೆಹಚ್ಚಿ",
   "home.how.discover.line":
     "Airhop ಅಥವಾ bitchat ಇರುವ ಫೋನ್‌ಗಳು Bluetooth ಮೂಲಕ ಪರಸ್ಪರರನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಂಡುಕೊಳ್ಳುತ್ತವೆ. ಪೇರಿಂಗ್ ಇಲ್ಲ, ಸೆಟಪ್ ಇಲ್ಲ.",
@@ -320,6 +316,10 @@ const strings: Strings = {
   "page.architecture.title": "ಆರ್ಕಿಟೆಕ್ಚರ್",
   "page.architecture.toc": "ಈ ಪುಟದಲ್ಲಿ",
 
+  "page.blog.title": "ಬ್ಲಾಗ್",
+  "page.blog.meta": "ನೆಟ್‌ವರ್ಕ್, ಎನ್‌ಕ್ರಿಪ್ಶನ್, ಆಫ್‌ಲೈನ್ ಪಾವತಿಗಳು ಮತ್ತು ರೇಡಿಯೊ ಕುರಿತ ಲೇಖನಗಳು.",
+  "page.blog.back": "ಬ್ಲಾಗ್‌ಗೆ ಹಿಂತಿರುಗಿ",
+
   "page.faq.eyebrow": "FAQ",
   "page.faq.title": "ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು",
   "page.faq.meta": "Airhop ಕುರಿತು ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು.",
@@ -354,6 +354,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop ನ ಸಂಪೂರ್ಣ ತಾಂತ್ರಿಕ ವಿವರಣೆ: ಗುರುತು, ಸಂವಹನ ಮಾರ್ಗಗಳು, Bluetooth ಮೆಶ್, ಎನ್‌ಕ್ರಿಪ್ಶನ್, Nostr ಇಂಟರ್ನೆಟ್ ಪದರ, Tor, Cashu ವಾಲೆಟ್ ಮತ್ತು ವೈರ್ ಫಾರ್ಮ್ಯಾಟ್.",
 
+  "seo.blog.title": "ಬ್ಲಾಗ್ — Airhop",
   "seo.faq.title": "ಪದೇ ಪದೇ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು — Airhop",
   "seo.faq.description":
     "Airhop ನ Bluetooth ಮೆಶ್ ಸಂದೇಶ ವಿನಿಮಯ, ಎನ್‌ಕ್ರಿಪ್ಶನ್, ಆಫ್‌ಲೈನ್ ಪಾವತಿಗಳು, Nostr ಇಂಟರ್ನೆಟ್ ಪದರ ಮತ್ತು bitchat ಹೊಂದಾಣಿಕೆ ಕುರಿತು ಉತ್ತರಗಳು.",

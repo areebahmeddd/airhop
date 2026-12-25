@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "ମୁଖ୍ୟ",
   "nav.home": "Airhop ହୋମ",
   "nav.skip": "ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ",
-  "nav.menu.open": "ମେନୁ ଖୋଲନ୍ତୁ",
-  "nav.menu.close": "ମେନୁ ବନ୍ଦ କରନ୍ତୁ",
-  "nav.how_it_works": "ଏହା କିପରି କାମ କରେ",
   "nav.architecture": "ଆର୍କିଟେକଚର",
+  "nav.whitepaper": "ହ୍ୱାଇଟପେପର",
   "nav.faq": "ସାଧାରଣ ପ୍ରଶ୍ନ",
 
   "footer.aria": "ଫୁଟର",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "ଆର୍କିଟେକଚର",
   "footer.link.brand": "ବ୍ରାଣ୍ଡ କିଟ",
-  "footer.link.faq": "ସାଧାରଣ ପ୍ରଶ୍ନ",
+  "footer.link.blog": "ବ୍ଲଗ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "ସେବା ସର୍ତ୍ତାବଳୀ",
   "footer.link.privacy": "ଗୋପନୀୟତା ନୀତି",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "ୱାୟାର ପ୍ରୋଟୋକଲ",
   "home.about.link.security_model": "ସୁରକ୍ଷା ମଡେଲ",
   "home.about.body.built":
-    "Airhop ହେଉଛି {mesh} ଦ୍ୱାରା ଏନକ୍ରିପ୍ଟେଡ ପିଅର-ଟୁ-ପିଅର ମେସେଜିଂ ପାଇଁ ଏକ ଓପନ ସୋର୍ସ iOS ଓ Android ଆପ। ଏହା {bitchat} ଆପର ମୂଳଦୁଆ ଉପରେ ତିଆରି, ଏବଂ ଏହାର {wire_protocol} ଓ {security_model} ପୁଣି ବ୍ୟବହାର କରେ। ଏହା ଆଦୌ ଇଣ୍ଟରନେଟ ବିନା କାମ କରେ, ଏବଂ ମେସେଜ ପାଖ ଡିଭାଇସଗୁଡ଼ିକ ଦେଇ ଆପେ ଆପେ ଆଗକୁ ଯାଏ (ଘର ଭିତରେ ପ୍ରତି ହପରେ ପ୍ରାୟ 30ରୁ 50 ମିଟର, ଖୋଲା ଜାଗାରେ ଆହୁରି ଦୂର), ସର୍ବାଧିକ 7 ହପ ପର୍ଯ୍ୟନ୍ତ।",
+    "Airhop ହେଉଛି {mesh} ଦ୍ୱାରା ଏନକ୍ରିପ୍ଟେଡ ପିଅର-ଟୁ-ପିଅର ମେସେଜିଂ ପାଇଁ ଏକ ଓପନ ସୋର୍ସ, କ୍ରସ-ପ୍ଲାଟଫର୍ମ ଆପ। ଏହା {bitchat} ଆପର ମୂଳଦୁଆ ଉପରେ ତିଆରି, ଏବଂ ଏହାର {wire_protocol} ଓ {security_model} ପୁଣି ବ୍ୟବହାର କରେ। ଏହା ଆଦୌ ଇଣ୍ଟରନେଟ ବିନା କାମ କରେ, ଏବଂ ମେସେଜ ପାଖ ଡିଭାଇସଗୁଡ଼ିକ ଦେଇ ଆପେ ଆପେ ଆଗକୁ ଯାଏ (ଘର ଭିତରେ ପ୍ରତି ହପରେ ପ୍ରାୟ 30ରୁ 50 ମିଟର, ଖୋଲା ଜାଗାରେ ଆହୁରି ଦୂର), ସର୍ବାଧିକ 7 ହପ ପର୍ଯ୍ୟନ୍ତ।",
   "home.about.body.identity":
     "ଆପଣଙ୍କ ପରିଚୟ ହେଉଛି ଆପଣଙ୍କ ଡିଭାଇସରେ ତିଆରି ଏକ {ed25519} କୀ ଯୋଡ଼ି, ଯାହା {ios_keychain} କିମ୍ବା {android_keystore} ସିଷ୍ଟମରେ ସଂରକ୍ଷିତ ରହେ। କୌଣସି ଆକାଉଣ୍ଟ ନାହିଁ, ପଞ୍ଜୀକରଣ ନାହିଁ, ଏବଂ କୌଣସି ସର୍ଭରକୁ ଛୁଇଁବା ଭଳି କିଛି ନାହିଁ, ତେଣୁ ଆପ ଡିଲିଟ କଲେ ଆପଣଙ୍କ ସହ ଯୋଡ଼ି ହେବା ଭଳି କିଛି ବାକି ରହେ ନାହିଁ।",
   "home.about.body.crypto":
@@ -131,8 +129,6 @@ const strings: Strings = {
   "home.how.title": "ମେସ ନିଜେ ଗଢ଼ିହୁଏ।",
   "home.how.sub":
     "ପାଖରେ ଥିବା ନୋଡଗୁଡ଼ିକ Bluetooth ଦ୍ୱାରା ନିଜେ ସୁଧୁରିଯାଉଥିବା ଏକ ମେସ ଗଢ଼ନ୍ତି। ଇଣ୍ଟରନେଟ ଥିଲେ Nostr ରିଲେଗୁଡ଼ିକ ଏହାକୁ ବିସ୍ତାର କରନ୍ତି, ଏବଂ ଏହି ବ୍ୟବସ୍ଥା କାହାରି ନିୟନ୍ତ୍ରଣରେ ନାହିଁ।",
-  "home.how.cta": "ଆର୍କିଟେକଚର ପଢ଼ନ୍ତୁ",
-  "home.how.paper": "ହ୍ୱାଇଟପେପର ପଢ଼ନ୍ତୁ",
   "home.how.discover.title": "ଖୋଜି ପାଇବା",
   "home.how.discover.line":
     "Airhop କିମ୍ବା bitchat ଚାଲୁଥିବା ଫୋନ Bluetooth ଦ୍ୱାରା ପରସ୍ପରକୁ ଆପେ ଆପେ ଖୋଜି ପାଆନ୍ତି। ପେୟାରିଂ ନାହିଁ, ସେଟଅପ ନାହିଁ।",
@@ -318,6 +314,10 @@ const strings: Strings = {
   "page.architecture.title": "ଆର୍କିଟେକଚର",
   "page.architecture.toc": "ଏହି ପୃଷ୍ଠାରେ",
 
+  "page.blog.title": "ବ୍ଲଗ",
+  "page.blog.meta": "ନେଟୱାର୍କ, ଏନକ୍ରିପସନ, ଅଫଲାଇନ ପେମେଣ୍ଟ ଓ ରେଡିଓ ବିଷୟରେ ଲେଖା।",
+  "page.blog.back": "ବ୍ଲଗକୁ ଫେରନ୍ତୁ",
+
   "page.faq.eyebrow": "ସାଧାରଣ ପ୍ରଶ୍ନ",
   "page.faq.title": "ବାରମ୍ବାର ପଚରାଯାଉଥିବା ପ୍ରଶ୍ନ",
   "page.faq.meta": "Airhop ବିଷୟରେ ସାଧାରଣ ପ୍ରଶ୍ନ।",
@@ -352,6 +352,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop ଆପର ସମ୍ପୂର୍ଣ୍ଣ ବୈଷୟିକ ବିବରଣୀ: ପରିଚୟ, ମାଧ୍ୟମ, Bluetooth ମେସ, ଏନକ୍ରିପସନ, Nostr ଇଣ୍ଟରନେଟ ସ୍ତର, Tor, Cashu ୱାଲେଟ ଓ ୱାୟାର ଫର୍ମାଟ।",
 
+  "seo.blog.title": "ବ୍ଲଗ — Airhop",
   "seo.faq.title": "ବାରମ୍ବାର ପଚରାଯାଉଥିବା ପ୍ରଶ୍ନ — Airhop",
   "seo.faq.description":
     "Airhop ଆପର Bluetooth ମେସ ମେସେଜିଂ, ଏନକ୍ରିପସନ, ଅଫଲାଇନ ପେମେଣ୍ଟ, Nostr ଇଣ୍ଟରନେଟ ସ୍ତର ଓ bitchat ସୁସଙ୍ଗତତା ବିଷୟରେ ଉତ୍ତର।",

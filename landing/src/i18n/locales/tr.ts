@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Ana gezinme",
   "nav.home": "Airhop ana sayfa",
   "nav.skip": "İçeriğe geç",
-  "nav.menu.open": "Menüyü aç",
-  "nav.menu.close": "Menüyü kapat",
-  "nav.how_it_works": "Nasıl çalışır",
   "nav.architecture": "Mimari",
+  "nav.whitepaper": "Teknik rapor",
   "nav.faq": "SSS",
 
   "footer.aria": "Alt bilgi",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Mimari",
   "footer.link.brand": "Marka Kiti",
-  "footer.link.faq": "SSS",
+  "footer.link.blog": "Blog",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Kullanım Koşulları",
   "footer.link.privacy": "Gizlilik Politikası",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "iletim protokolü",
   "home.about.link.security_model": "güvenlik modelini",
   "home.about.body.built":
-    "Airhop, {mesh} üzerinden özel eşler arası mesajlaşma için iOS ve Android'e yönelik açık kaynaklı bir uygulamadır. {bitchat} temeli üzerine kurulmuştur; onun {wire_protocol} ve {security_model} yeniden kullanır. Hiçbir internet bağlantısı olmadan çalışır ve mesajlar yakındaki cihazlar arasında otomatik olarak iletilir (iç mekânda sekme başına yaklaşık 30 ila 50 metre, açık alanda daha fazla), 7 sekmeye kadar.",
+    "Airhop, {mesh} üzerinden özel eşler arası mesajlaşma için açık kaynaklı, platformlar arası bir uygulamadır. {bitchat} temeli üzerine kurulmuştur; onun {wire_protocol} ve {security_model} yeniden kullanır. Hiçbir internet bağlantısı olmadan çalışır ve mesajlar yakındaki cihazlar arasında otomatik olarak iletilir (iç mekânda sekme başına yaklaşık 30 ila 50 metre, açık alanda daha fazla), 7 sekmeye kadar.",
   "home.about.body.identity":
     "Kimliğiniz, cihazınızda üretilen ve {ios_keychain} ya da {android_keystore} içinde saklanan bir {ed25519} anahtar çiftidir. Hesap yok, kayıt yok ve herhangi bir sunucuya dokunan hiçbir şey yok; yani uygulama silindikten sonra size geri götürecek hiçbir iz kalmaz.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "Mesh ağı kendiliğinden kurulur.",
   "home.how.sub":
     "Yakındaki düğümler Bluetooth üzerinden kendini onaran bir mesh ağı kurar. İnternet olduğunda Nostr röleleri bunu genişletir; kimsenin denetlediği bir altyapı olmadan.",
-  "home.how.cta": "Mimariyi okuyun",
-  "home.how.paper": "Teknik raporu okuyun",
   "home.how.discover.title": "Keşif",
   "home.how.discover.line":
     "Airhop ya da bitchat çalıştıran telefonlar Bluetooth üzerinden birbirini otomatik bulur. Eşleştirme yok, kurulum yok.",
@@ -327,6 +323,11 @@ const strings: Strings = {
   "page.architecture.title": "Mimari",
   "page.architecture.toc": "Bu sayfada",
 
+  "page.blog.title": "Blog",
+  "page.blog.meta":
+    "Ağlar, şifreleme, çevrimdışı ödemeler ve telsiz üzerine yazılar.",
+  "page.blog.back": "Bloga dön",
+
   "page.faq.eyebrow": "SSS",
   "page.faq.title": "Sıkça sorulan sorular",
   "page.faq.meta": "Airhop hakkında sık sorulanlar.",
@@ -361,6 +362,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop'un tam teknik dökümü: kimlik, taşımalar, Bluetooth mesh ağı, şifreleme, Nostr internet katmanı, Tor, Cashu cüzdanı ve iletim biçimi.",
 
+  "seo.blog.title": "Blog — Airhop",
   "seo.faq.title": "Sıkça Sorulan Sorular — Airhop",
   "seo.faq.description":
     "Airhop'un Bluetooth mesh mesajlaşması, şifreleme, çevrimdışı ödemeler, Nostr internet katmanı ve bitchat uyumluluğu hakkında yanıtlar.",

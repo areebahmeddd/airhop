@@ -12,6 +12,7 @@ React landing page for [airhop.1mindlabs.org](https://airhop.1mindlabs.org).
 | Animation             | Motion                     |
 | Map                   | d3-geo + topojson-client   |
 | Icons                 | Lucide                     |
+| Blog posts            | Markdown, parsed by marked |
 | Routing               | React Router v7            |
 | Linting               | ESLint + typescript-eslint |
 | Formatting            | Prettier                   |
@@ -20,7 +21,7 @@ React landing page for [airhop.1mindlabs.org](https://airhop.1mindlabs.org).
 
 ## Performance Metrics
 
-[Lighthouse](https://developer.chrome.com/docs/lighthouse) 13.7.0 against the deployed site (`https://airhop.1mindlabs.org/`), using headless Chrome with simulated throttling. Values are the **median of 3 mobile and 2 desktop runs**.
+[Lighthouse](https://developer.chrome.com/docs/lighthouse) 13.9.0 against the deployed site (`https://airhop.1mindlabs.org`), using headless Chrome with simulated throttling. Values are the **median of 3 mobile and 2 desktop runs**.
 
 | Category         | Mobile | Desktop |
 | ---------------- | ------ | ------- |
@@ -48,7 +49,7 @@ React landing page for [airhop.1mindlabs.org](https://airhop.1mindlabs.org).
 
 ## Internationalization
 
-The site ships in Amharic, Arabic, Assamese, Bengali, Burmese, Chinese (Simplified), Chinese (Traditional), Dutch, English, Filipino, French, Georgian, German, Greek, Gujarati, Haitian Creole, Hausa, Hindi, Indonesian, Italian, Japanese, Kannada, Khmer, Korean, Kurdish (Kurmanji), Kurdish (Sorani), Lao, Malagasy, Malay, Malayalam, Marathi, Nepali, Odia, Oromo, Pashto, Persian, Polish, Portuguese (Brazil), Portuguese (Portugal), Punjabi, Russian, Sinhala, Somali, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Tigrinya, Turkish, Ukrainian, Urdu and Vietnamese.
+The site ships in 54 languages: Amharic, Arabic, Assamese, Bengali, Burmese, Chinese (Simplified), Chinese (Traditional), Dutch, English, Filipino, French, Georgian, German, Greek, Gujarati, Haitian Creole, Hausa, Hindi, Indonesian, Italian, Japanese, Kannada, Khmer, Korean, Kurdish (Kurmanji), Kurdish (Sorani), Lao, Malagasy, Malay, Malayalam, Marathi, Nepali, Odia, Oromo, Pashto, Persian, Polish, Portuguese (Brazil), Portuguese (Portugal), Punjabi, Russian, Sinhala, Somali, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Tigrinya, Turkish, Ukrainian, Urdu and Vietnamese.
 
 There is no i18n library. Catalogs are TypeScript modules in `src/i18n/locales/`, with `en.ts` as the source of truth, following the same design as the app: [`.github/skills/i18n.md`](../.github/skills/i18n.md).
 
@@ -59,7 +60,7 @@ There is no i18n library. Catalogs are TypeScript modules in `src/i18n/locales/`
 - **Plurals go through `useTPlural`.** `Intl.PluralRules` selects the CLDR category, so Arabic gets six categories, Polish and Ukrainian four, and Japanese one. Languages whose default digits are not Latin pin `Intl` to Latin digits so counts read against neighboring version strings. Plurals, dates and language names each fall back to English where the browser has no data for the language, such as Haitian Creole.
 - **Logical properties only**: `ps-`, `pe-`, `ms-`, `me-`, `start-`, `end-`, `text-start`. Physical ones do not flip, and only a right-to-left page shows the mistake. Diagrams, the relay map and version strings are pinned `dir="ltr"`; they are data, not prose.
 - **Mono is Latin-only.** System monospace faces carry no Arabic, Devanagari or Han, and letter-spacing breaks Arabic joining, so translated labels take `.label` and translated mono text takes `.mono`, both falling back to sans for every script except Latin and Cyrillic. Written that way round, a new script needs no stylesheet change. Raw `font-mono` is for machine data.
-- **Deep pages stay English.** Architecture, FAQ, brand and legal bodies are wrapped in `EnglishContent`: legal text is authoritative in English and the specs track `docs/spec/`. Their chrome and metadata are still translated.
+- **Deep pages stay English.** Architecture, blog, FAQ, brand and legal bodies are wrapped in `EnglishContent`: legal text is authoritative in English and the specs track `docs/spec/`. Their chrome and metadata are still translated.
 
 ## SEO and Crawlers
 
@@ -73,6 +74,18 @@ When adding a route:
 1. Add its metadata to `SEO` in `src/lib/seo.ts`. It is emitted in every language, so its `titleKey` and `descriptionKey` must exist in every catalog, which `tsc` enforces.
 2. Add the route to `ROUTES` in `src/App.tsx`. If its body is English, wrap that body in `EnglishContent`.
 3. Update `public/llms.txt` if the route should be included there.
+
+## Blog
+
+Posts are Markdown files, and `plugins/markdown.ts` parses them at build time, so the browser never downloads a parser. Each post is its own chunk, loaded when it is opened.
+
+When adding a post:
+
+1. Create `src/content/blog/<slug>/post.md` without a title line, and put its PNG figures in `images/` beside it. A line in italics right under a figure becomes its caption.
+2. Add its title, description, date and up to 3 tags to the top of `BLOG_POSTS` in `src/lib/blog.ts`. Set `updated` when a post changes after its date.
+3. Link to other posts as `/blog/<slug>/`.
+
+The route, metadata and sitemap entry follow from that list. An unsupported Markdown feature, such as a table, fails the build.
 
 ## Getting Started
 

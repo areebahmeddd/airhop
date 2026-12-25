@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Navigasyon prensipal",
   "nav.home": "Paj dakèy Airhop",
   "nav.skip": "Ale dirèk nan kontni an",
-  "nav.menu.open": "Louvri meni",
-  "nav.menu.close": "Fèmen meni",
-  "nav.how_it_works": "Kijan li mache",
   "nav.architecture": "Achitekti",
+  "nav.whitepaper": "Dokiman teknik",
   "nav.faq": "Kesyon",
 
   "footer.aria": "Pye paj",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Achitekti",
   "footer.link.brand": "Twous mak",
-  "footer.link.faq": "Kesyon",
+  "footer.link.blog": "Blòg",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Kondisyon itilizasyon",
   "footer.link.privacy": "Politik vi prive",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "pwotokòl kominikasyon",
   "home.about.link.security_model": "modèl sekirite",
   "home.about.body.built":
-    "Airhop se yon aplikasyon sous louvri pou iOS ak Android pou mesaj chifre dirèkteman ant aparèy sou yon {mesh}. Li bati sou fondasyon {bitchat}, epi li reyitilize menm {wire_protocol} ak menm {security_model} a. Li mache san okenn koneksyon entènèt, epi mesaj yo pase otomatikman de aparèy an aparèy ki toupre (anviwon 30 a 50 mèt pou chak etap anndan kay, pi lwen deyò), jiska 7 etap.",
+    "Airhop se yon aplikasyon sous louvri ki mache sou plizyè platfòm, pou mesaj chifre dirèkteman ant aparèy sou yon {mesh}. Li bati sou fondasyon {bitchat}, epi li reyitilize menm {wire_protocol} ak menm {security_model} a. Li mache san okenn koneksyon entènèt, epi mesaj yo pase otomatikman de aparèy an aparèy ki toupre (anviwon 30 a 50 mèt pou chak etap anndan kay, pi lwen deyò), jiska 7 etap.",
   "home.about.body.identity":
     "Idantite ou se yon pè kle {ed25519} ki fèt sou aparèy ou epi ki estoke nan {ios_keychain} oswa {android_keystore}. Pa gen kont, pa gen enskripsyon, e anyen pa touche okenn sèvè, kidonk si ou efase aplikasyon an, pa gen anyen ki rete ki mennen sou ou.",
   "home.about.body.crypto":
@@ -131,8 +129,6 @@ const strings: Strings = {
   "home.how.title": "Mesh la fòme poukont li.",
   "home.how.sub":
     "Aparèy ki toupre yo fòme yon mesh sou Bluetooth ki repare tèt li. Lè gen entènèt, sèvè Nostr yo pwolonje l, san okenn enfrastrikti pèsonn kontwole.",
-  "home.how.cta": "Li achitekti a",
-  "home.how.paper": "Li dokiman teknik la",
   "home.how.discover.title": "Dekouvri",
   "home.how.discover.line":
     "Telefòn ki gen Airhop oswa bitchat jwenn youn lòt otomatikman sou Bluetooth. Pa gen asosyasyon, pa gen konfigirasyon.",
@@ -320,6 +316,10 @@ const strings: Strings = {
   "page.architecture.title": "Achitekti",
   "page.architecture.toc": "Sou paj sa a",
 
+  "page.blog.title": "Blòg",
+  "page.blog.meta": "Atik sou rezo, chifreman, peman san entènèt ak radyo.",
+  "page.blog.back": "Tounen nan blòg la",
+
   "page.faq.eyebrow": "Kesyon",
   "page.faq.title": "Kesyon yo poze souvan",
   "page.faq.meta": "Kesyon komen sou Airhop.",
@@ -354,6 +354,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Yon eksplikasyon teknik konplè sou Airhop: idantite, transpò, mesh Bluetooth, chifreman, kouch entènèt Nostr, Tor, bous Cashu ak fòma pakè yo.",
 
+  "seo.blog.title": "Blòg — Airhop",
   "seo.faq.title": "Kesyon yo poze souvan — Airhop",
   "seo.faq.description":
     "Repons sou mesaj Airhop sou mesh Bluetooth, chifreman, peman san entènèt, kouch entènèt Nostr ak konpatibilite ak bitchat.",

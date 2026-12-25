@@ -15,8 +15,9 @@ import {
   breadcrumbSchema,
   canonicalUrl,
   isIndexable,
-  LAST_UPDATED,
+  lastModified,
   NOT_FOUND_SEO,
+  pageText,
   PAGES,
   type PageSeo,
 } from "../src/lib/seo.ts";
@@ -39,11 +40,11 @@ function rootTag(language: LanguageCode): string {
 }
 
 function headBlock(page: PageSeo, language: LanguageCode): string {
-  const T = getT(language);
   const spec = LANGUAGES[language];
   const url = canonicalUrl(language, page.path);
-  const title = escapeAttr(T(page.titleKey));
-  const description = escapeAttr(T(page.descriptionKey));
+  const text = pageText(page, getT(language));
+  const title = escapeAttr(text.title);
+  const description = escapeAttr(text.description);
   const crumbs = breadcrumbSchema(page, language);
   const indexable = isIndexable(page, language);
 
@@ -110,7 +111,7 @@ function sitemap(pages: PageSeo[]): string {
             )
             .join("")
         : "";
-      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${LAST_UPDATED}</lastmod>\n${links}  </url>`;
+      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastModified(page)}</lastmod>\n${links}  </url>`;
     });
   });
 

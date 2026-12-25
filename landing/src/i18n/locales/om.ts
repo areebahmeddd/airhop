@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Baafata ijoo",
   "nav.home": "Fuula jalqabaa Airhop",
   "nav.skip": "Gara qabiyyeetti darbi",
-  "nav.menu.open": "Baafata bani",
-  "nav.menu.close": "Baafata cufi",
-  "nav.how_it_works": "Akkamitti hojjeta",
   "nav.architecture": "Caasaa",
+  "nav.whitepaper": "Waraqaa teeknikaa",
   "nav.faq": "Gaaffilee",
 
   "footer.aria": "Miila fuulaa",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Caasaa",
   "footer.link.brand": "Meeshaalee birandii",
-  "footer.link.faq": "Gaaffilee",
+  "footer.link.blog": "Biloogii",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Haalota tajaajilaa",
   "footer.link.privacy": "Imaammata iccitii",
@@ -68,7 +66,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "pirootokoolii walqunnamtii",
   "home.about.link.security_model": "akkaataa nageenya",
   "home.about.body.built":
-    "Airhop appii madda banaa iOS fi Android irratti {mesh} irra ergaa iccitiin eegame meeshaa irraa meeshaatti erguuf hojjetamedha. Bu'uura {bitchat} irratti ijaarame, {wire_protocol} isaa fi {security_model} isaa irra deebi'ee itti fayyadama. Interneetii tokkollee malee hojjeta, ergaawwanis meeshaalee dhihoo jiran keessa ofumaan dabarfamu (mana keessatti tarkaanfii tokkoon gara meetira 30 hanga 50, bakka banaatti caalaa), hanga tarkaanfii 7.",
+    "Airhop appii madda banaa pilaatfoormiiwwan hedduu irratti hojjetu kan {mesh} irra ergaa iccitiin eegame meeshaa irraa meeshaatti erguuf hojjetamedha. Bu'uura {bitchat} irratti ijaarame, {wire_protocol} isaa fi {security_model} isaa irra deebi'ee itti fayyadama. Interneetii tokkollee malee hojjeta, ergaawwanis meeshaalee dhihoo jiran keessa ofumaan dabarfamu (mana keessatti tarkaanfii tokkoon gara meetira 30 hanga 50, bakka banaatti caalaa), hanga tarkaanfii 7.",
   "home.about.body.identity":
     "Eenyummaan kee cimdii furtuu {ed25519} kan meeshaa kee irratti uumamee {ios_keychain} ykn {android_keystore} keessatti kuufamedha. Akkaawuntiin, galmeen, wanti sarvarii tuqu tokkollee hin jiru, kanaaf appii haquun wanta gara keetti deebi'u tokkollee hin hambisu.",
   "home.about.body.crypto":
@@ -134,8 +132,6 @@ const strings: Strings = {
   "home.how.title": "Mesh ofumaan uumama.",
   "home.how.sub":
     "Meeshaaleen dhihoo jiran karaa Bluetooth mesh ofumaan of fayyisu uumu. Yeroo interneetiin jiru, riileeyiiwwan Nostr ni bal'isu, bu'uura misoomaa namni tokko to'atu malee.",
-  "home.how.cta": "Caasaa dubbisi",
-  "home.how.paper": "Waraqaa teeknikaa dubbisi",
   "home.how.discover.title": "Walargachuu",
   "home.how.discover.line":
     "Bilbiloonni Airhop ykn bitchat qaban karaa Bluetooth ofumaan walargatu. Walqabsiisuun, qindeessuun hin barbaachisu.",
@@ -330,6 +326,11 @@ const strings: Strings = {
   "page.architecture.title": "Caasaa",
   "page.architecture.toc": "Fuula kana irratti",
 
+  "page.blog.title": "Biloogii",
+  "page.blog.meta":
+    "Barreeffamoota waa'ee neetworkii, iccitii eeguu, kaffaltii interneetii malee fi raadiyoo.",
+  "page.blog.back": "Gara biloogiitti deebi'i",
+
   "page.faq.eyebrow": "Gaaffilee",
   "page.faq.title": "Gaaffilee yeroo baay'ee gaafataman",
   "page.faq.meta": "Gaaffilee Airhop ilaalchisee yeroo baay'ee ka'an.",
@@ -365,6 +366,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Ibsa teeknikaa guutuu Airhop: eenyummaa, karaawwan erginsaa, mesh Bluetooth, iccitiin eeguu, sadarkaa interneetii Nostr, Tor, boorsaa Cashu fi bifa pirootokoolii.",
 
+  "seo.blog.title": "Biloogii — Airhop",
   "seo.faq.title": "Gaaffilee yeroo baay'ee gaafataman — Airhop",
   "seo.faq.description":
     "Deebiiwwan waa'ee ergaa mesh Bluetooth Airhop, iccitiin eeguu, kaffaltii interneetii malee, sadarkaa interneetii Nostr fi bitchat waliin walsimuu.",

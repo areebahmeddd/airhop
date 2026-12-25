@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Основная навигация",
   "nav.home": "Главная Airhop",
   "nav.skip": "Перейти к содержимому",
-  "nav.menu.open": "Открыть меню",
-  "nav.menu.close": "Закрыть меню",
-  "nav.how_it_works": "Как это работает",
   "nav.architecture": "Архитектура",
+  "nav.whitepaper": "Whitepaper",
   "nav.faq": "Вопросы и ответы",
 
   "footer.aria": "Подвал",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Архитектура",
   "footer.link.brand": "Брендбук",
-  "footer.link.faq": "Вопросы и ответы",
+  "footer.link.blog": "Блог",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Условия использования",
   "footer.link.privacy": "Политика конфиденциальности",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "проводной протокол",
   "home.about.link.security_model": "модель безопасности",
   "home.about.body.built":
-    "Airhop — это приложение с открытым кодом для iOS и Android для приватного однорангового обмена сообщениями через {mesh}. Оно построено на основе {bitchat}, повторно использует его {wire_protocol} и {security_model}. Оно работает вообще без интернета, а сообщения автоматически передаются между устройствами поблизости (примерно 30–50 метров за переход в помещении, дальше на открытой местности), до 7 переходов.",
+    "Airhop — это кроссплатформенное приложение с открытым кодом для приватного однорангового обмена сообщениями через {mesh}. Оно построено на основе {bitchat}, повторно использует его {wire_protocol} и {security_model}. Оно работает вообще без интернета, а сообщения автоматически передаются между устройствами поблизости (примерно 30–50 метров за переход в помещении, дальше на открытой местности), до 7 переходов.",
   "home.about.body.identity":
     "Ваша личность — это пара ключей {ed25519}, созданная на вашем устройстве и хранящаяся в {ios_keychain} или {android_keystore}. Нет ни аккаунтов, ни регистрации, ничего, что обращалось бы к серверу, то есть после удаления приложения не остаётся ничего, что вело бы к вам.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "Mesh собирается сама.",
   "home.how.sub":
     "Соседние узлы образуют самовосстанавливающуюся mesh по Bluetooth. Когда есть интернет, реле Nostr расширяют её, без инфраструктуры, которой кто-то владеет.",
-  "home.how.cta": "Читать об архитектуре",
-  "home.how.paper": "Читать whitepaper",
   "home.how.discover.title": "Обнаружение",
   "home.how.discover.line":
     "Телефоны с Airhop или bitchat находят друг друга автоматически по Bluetooth. Без сопряжения, без настройки.",
@@ -324,6 +320,10 @@ const strings: Strings = {
   "page.architecture.title": "Архитектура",
   "page.architecture.toc": "На этой странице",
 
+  "page.blog.title": "Блог",
+  "page.blog.meta": "Статьи о сетях, шифровании, офлайн-платежах и радио.",
+  "page.blog.back": "К блогу",
+
   "page.faq.eyebrow": "Вопросы и ответы",
   "page.faq.title": "Часто задаваемые вопросы",
   "page.faq.meta": "Частые вопросы об Airhop.",
@@ -359,6 +359,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Полный технический разбор Airhop: личность, транспорты, Bluetooth-mesh, шифрование, интернет-слой Nostr, Tor, кошелёк Cashu и формат передачи.",
 
+  "seo.blog.title": "Блог — Airhop",
   "seo.faq.title": "Часто задаваемые вопросы — Airhop",
   "seo.faq.description":
     "Ответы о сообщениях через Bluetooth-mesh в Airhop, шифровании, офлайн-платежах, интернет-слое Nostr и совместимости с bitchat.",

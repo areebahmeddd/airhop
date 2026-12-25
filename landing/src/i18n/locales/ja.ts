@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "メインナビゲーション",
   "nav.home": "Airhop ホーム",
   "nav.skip": "本文へスキップ",
-  "nav.menu.open": "メニューを開く",
-  "nav.menu.close": "メニューを閉じる",
-  "nav.how_it_works": "仕組み",
   "nav.architecture": "アーキテクチャ",
+  "nav.whitepaper": "ホワイトペーパー",
   "nav.faq": "よくある質問",
 
   "footer.aria": "フッター",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "アーキテクチャ",
   "footer.link.brand": "ブランドキット",
-  "footer.link.faq": "よくある質問",
+  "footer.link.blog": "ブログ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "利用規約",
   "footer.link.privacy": "プライバシーポリシー",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "ワイヤプロトコル",
   "home.about.link.security_model": "セキュリティモデル",
   "home.about.body.built":
-    "Airhop は、{mesh} 上でのプライベートなピアツーピア通信のための iOS・Android 向けオープンソースアプリです。{bitchat} を土台とし、その {wire_protocol} と{security_model}を再利用しています。インターネット接続がまったくなくても動作し、メッセージは近くの端末を経由して自動的に中継されます (屋内では 1 ホップあたりおよそ 30〜50 メートル、屋外ではさらに遠く)。最大 7 ホップです。",
+    "Airhop は、{mesh} 上でのプライベートなピアツーピア通信のための、オープンソースのクロスプラットフォームアプリです。{bitchat} を土台とし、その {wire_protocol} と{security_model}を再利用しています。インターネット接続がまったくなくても動作し、メッセージは近くの端末を経由して自動的に中継されます (屋内では 1 ホップあたりおよそ 30〜50 メートル、屋外ではさらに遠く)。最大 7 ホップです。",
   "home.about.body.identity":
     "あなたの識別情報は端末上で生成される {ed25519} の鍵ペアで、{ios_keychain} または {android_keystore} に保存されます。アカウントも登録もなく、サーバーに触れるものは何もありません。つまり、アプリを削除すれば、あなたにつながる痕跡は何も残りません。",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "メッシュはひとりでにできあがる。",
   "home.how.sub":
     "近くのノードが Bluetooth 上で自己修復するメッシュをつくります。インターネットがあれば Nostr リレーがそれを広げます。誰かが握る基盤はありません。",
-  "home.how.cta": "アーキテクチャを読む",
-  "home.how.paper": "ホワイトペーパーを読む",
   "home.how.discover.title": "発見",
   "home.how.discover.line":
     "Airhop や bitchat が動いている端末どうしは、Bluetooth で自動的に見つけ合います。ペアリングも設定も不要です。",
@@ -326,6 +322,11 @@ const strings: Strings = {
   "page.architecture.title": "アーキテクチャ",
   "page.architecture.toc": "このページの内容",
 
+  "page.blog.title": "ブログ",
+  "page.blog.meta":
+    "ネットワーク、暗号化、オフライン決済、無線についての記事。",
+  "page.blog.back": "ブログに戻る",
+
   "page.faq.eyebrow": "よくある質問",
   "page.faq.title": "よくある質問",
   "page.faq.meta": "Airhop についてよく寄せられる質問。",
@@ -361,6 +362,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop の完全な技術解説: 識別情報、通信手段、Bluetooth メッシュ、暗号化、Nostr のインターネット層、Tor、Cashu ウォレット、ワイヤ形式。",
 
+  "seo.blog.title": "ブログ — Airhop",
   "seo.faq.title": "よくある質問 — Airhop",
   "seo.faq.description":
     "Airhop の Bluetooth メッシュ通信、暗号化、オフライン決済、Nostr のインターネット層、bitchat との互換性についての回答。",

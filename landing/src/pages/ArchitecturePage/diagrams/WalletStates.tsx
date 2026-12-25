@@ -115,8 +115,8 @@ export function WalletStates() {
       </text>
 
       <text x={16} y={318} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        Sending a token never deletes a coin, it moves it to Reserved. A crash,
-        a closed app, or a message that never routes all leave the money
+        Sending a token moves its coins to Reserved and never deletes them. A
+        crash, a closed app or a message that never routes leaves the money
         recoverable.
       </text>
     </svg>

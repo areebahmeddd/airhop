@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Utama",
   "nav.home": "Beranda Airhop",
   "nav.skip": "Lompat ke konten",
-  "nav.menu.open": "Buka menu",
-  "nav.menu.close": "Tutup menu",
-  "nav.how_it_works": "Cara kerjanya",
   "nav.architecture": "Arsitektur",
+  "nav.whitepaper": "Whitepaper",
   "nav.faq": "Tanya jawab",
 
   "footer.aria": "Footer",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Arsitektur",
   "footer.link.brand": "Kit Merek",
-  "footer.link.faq": "Tanya jawab",
+  "footer.link.blog": "Blog",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Ketentuan Layanan",
   "footer.link.privacy": "Kebijakan Privasi",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "protokol transmisi",
   "home.about.link.security_model": "model keamanannya",
   "home.about.body.built":
-    "Airhop adalah aplikasi sumber terbuka untuk iOS dan Android untuk perpesanan privat antarperangkat lewat {mesh}. Aplikasi ini dibangun di atas fondasi {bitchat}, memakai ulang {wire_protocol} dan {security_model}. Aplikasi ini bekerja tanpa koneksi internet sama sekali, dan pesan diteruskan otomatis melalui perangkat di sekitar (sekitar 30 sampai 50 meter per lompatan di dalam ruangan, lebih jauh di ruang terbuka), hingga 7 lompatan.",
+    "Airhop adalah aplikasi sumber terbuka lintas platform untuk perpesanan privat antarperangkat lewat {mesh}. Aplikasi ini dibangun di atas fondasi {bitchat}, memakai ulang {wire_protocol} dan {security_model}. Aplikasi ini bekerja tanpa koneksi internet sama sekali, dan pesan diteruskan otomatis melalui perangkat di sekitar (sekitar 30 sampai 50 meter per lompatan di dalam ruangan, lebih jauh di ruang terbuka), hingga 7 lompatan.",
   "home.about.body.identity":
     "Identitas Anda adalah pasangan kunci {ed25519} yang dibuat di perangkat Anda dan disimpan di {ios_keychain} atau {android_keystore}. Tidak ada akun, tidak ada pendaftaran, dan tidak ada yang menyentuh server mana pun, artinya setelah aplikasi dihapus, tidak ada yang tersisa yang mengarah kembali ke Anda.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "Mesh terbentuk dengan sendirinya.",
   "home.how.sub":
     "Simpul di sekitar membentuk mesh yang memulihkan diri lewat Bluetooth. Ketika ada internet, relai Nostr memperluasnya, tanpa infrastruktur yang dikendalikan siapa pun.",
-  "home.how.cta": "Baca arsitekturnya",
-  "home.how.paper": "Baca whitepaper",
   "home.how.discover.title": "Menemukan",
   "home.how.discover.line":
     "Ponsel yang menjalankan Airhop atau bitchat saling menemukan otomatis lewat Bluetooth. Tanpa penyandingan, tanpa penyiapan.",
@@ -327,6 +323,11 @@ const strings: Strings = {
   "page.architecture.title": "Arsitektur",
   "page.architecture.toc": "Di halaman ini",
 
+  "page.blog.title": "Blog",
+  "page.blog.meta":
+    "Tulisan tentang jaringan, enkripsi, pembayaran luring, dan radio.",
+  "page.blog.back": "Kembali ke blog",
+
   "page.faq.eyebrow": "Tanya jawab",
   "page.faq.title": "Pertanyaan yang sering diajukan",
   "page.faq.meta": "Pertanyaan umum tentang Airhop.",
@@ -362,6 +363,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Uraian teknis lengkap Airhop: identitas, transport, mesh Bluetooth, enkripsi, lapisan internet Nostr, Tor, dompet Cashu, dan format transmisi.",
 
+  "seo.blog.title": "Blog — Airhop",
   "seo.faq.title": "Pertanyaan yang Sering Diajukan — Airhop",
   "seo.faq.description":
     "Jawaban seputar perpesanan mesh Bluetooth Airhop, enkripsi, pembayaran luring, lapisan internet Nostr, dan kompatibilitas dengan bitchat.",

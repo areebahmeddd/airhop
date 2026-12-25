@@ -79,19 +79,19 @@ export default function PrivacyPage() {
                 <strong>Message history.</strong> Conversations are stored
                 locally on your device and are never sent to us. They are
                 protected by the operating system's app sandbox and whole-device
-                encryption, not by a separate app-level cipher, so a person with
-                access to an unlocked device can read them. Delete a
-                conversation at any time, wipe everything with panic wipe, or
-                set Disappearing messages for a chat, or as the default for new
-                chats, to clear messages after 1, 7 or 30 days.
+                encryption, not by a separate app-level cipher. A person with
+                access to an unlocked device can read them. You can delete a
+                conversation at any time or wipe everything with panic wipe. You
+                can also set Disappearing messages, for one chat or as the
+                default for new ones, to clear messages after 1, 7 or 30 days.
               </li>
               <li>
                 <strong>Private group state.</strong> Group names, member lists,
                 and the current group key are stored locally so you can keep
                 reading the group. A change to the group that a member or a
                 relay has not yet accepted waits on your device, for up to 7
-                days, until it can be delivered. They are removed by panic wipe
-                or by removing the app.
+                days, until it can be delivered. All of this is removed by panic
+                wipe or by removing the app.
               </li>
               <li>
                 <strong>Bulletin-board notices.</strong> Signed public notices,
@@ -129,9 +129,9 @@ export default function PrivacyPage() {
                 AES-256 under a key held in your device's secure storage. The
                 same file holds the mints you added, their public keys, and your
                 transaction history (amounts, timestamps, and the mint
-                involved). The wallet's twelve-word recovery phrase is created
-                when the wallet is first set up and lives in secure storage
-                alongside your identity keys, never in the wallet file.{" "}
+                involved). The wallet's 12-word recovery phrase is created when
+                the wallet is first set up and lives in secure storage alongside
+                your identity keys, never in the wallet file.{" "}
                 <strong>
                   No payment backend is involved and none of this is transmitted
                   to us.
@@ -178,17 +178,17 @@ export default function PrivacyPage() {
                 mic then streams your voice to everyone in Bluetooth range as
                 you speak. A public burst is signed but not encrypted, the same
                 as a room attachment. In a direct message it stays inside that
-                peer's encrypted session, and in a private group it is sealed to
-                each member in range inside theirs. When you let go in the room
-                or a direct message, the same audio is also sent as an ordinary
-                voice note.
+                peer's encrypted session. In a private group it is sealed to
+                each member in range inside theirs. When you let go in the
+                public room or a direct message, the same audio is also sent as
+                an ordinary voice note.
               </li>
               <li>
                 <strong>Live video.</strong> Only if you turn it on, and only
                 while you choose to go live. Your camera, and your microphone
                 unless you mute it, stream to everyone in Bluetooth range. Like
-                live voice, a public stream is signed but not encrypted, and in
-                a direct message it stays inside that peer's encrypted session.
+                live voice, a public stream is signed but not encrypted. In a
+                direct message it stays inside that peer's encrypted session.
                 When it ends, a short stream is also sent as an ordinary video,
                 and everyone who received it keeps a recording.
               </li>
@@ -260,7 +260,7 @@ export default function PrivacyPage() {
               as far as the radio does and is not recorded by infrastructure.
             </p>
             <p className="text-[15px] leading-[1.75]">
-              What the announcement contains is deliberately empty of history:{" "}
+              The announcement identifies your phone only by{" "}
               <strong>
                 a random name, generated fresh each time the transport starts.
               </strong>{" "}
@@ -273,17 +273,16 @@ export default function PrivacyPage() {
             <p className="text-[15px] leading-[1.75]">
               With it on, your phone also hands the private address and port it
               listens on to Airhop phones it already has an encrypted session
-              with, inside that session, so the two can connect on a network
+              with, inside that session. That lets the two connect on a network
               that hides devices from each other. A phone connects only to an
               address on its own network, and keeps the connection only once the
               phone there proves who it is.
             </p>
             <p className="text-[15px] leading-[1.75]">
-              Message contents are unaffected: they stay end-to-end encrypted
-              exactly as over Bluetooth. What the network operator can observe
-              is that connections exist, when, and roughly how much data moves,
-              in the way any network operator can. Local network is off by
-              default and stays off until you turn it on.
+              Message contents stay end-to-end encrypted, exactly as over
+              Bluetooth. The network operator can still see that connections
+              exist, when, and roughly how much data moves. Local network is off
+              by default and stays off until you turn it on.
             </p>
           </section>
 
@@ -322,14 +321,14 @@ export default function PrivacyPage() {
                 <strong>Photos and voice notes over the internet.</strong> A
                 photo or voice note for someone out of Bluetooth range, or a
                 voice note to a group, is encrypted on your phone and uploaded
-                to a public Blossom media server, with the link and key sent
+                to a public Blossom media server. The link and key are sent
                 inside the private message or group post. One sent to you is
                 fetched when you tap it, or on its own from a verified contact
                 or in a group. The server sees the IP address of whoever uploads
-                or fetches the file and when, never the content, which the
-                recipient checks against the digests the message carries.
-                Nothing is uploaded or fetched with the internet switch off, or
-                on iOS while Tor is on; on Android, Tor covers both.
+                or fetches the file, and when, but never the content. The
+                recipient checks the file against the digests the message
+                carries. Nothing is uploaded or fetched with the internet switch
+                off, or on iOS while Tor is on. On Android, Tor covers both.
               </li>
               <li>
                 <strong>Third-party relays.</strong> Nostr relays are operated
@@ -356,7 +355,7 @@ export default function PrivacyPage() {
             <ul className="list-disc space-y-2 ps-5 text-[15px] leading-[1.75] marker:text-mute">
               <li>
                 <strong>Exact coordinates never leave your device</strong> and
-                are never stored. Your position is truncated to a grid cell: the
+                are never stored. Your position is truncated to a grid cell. The
                 smallest the app picks for you is roughly 150 meters across, and
                 anything finer is a cell you choose yourself. The one exception
                 is a location pin you choose to send in a direct message, which
@@ -367,9 +366,9 @@ export default function PrivacyPage() {
                 finer cell reveals a smaller area.
               </li>
               <li>
-                Each cell uses a separate key derived on your device, so by that
-                key the cells you only read cannot be linked to one another, or
-                to your main identity. A post is different: it carries your
+                Each cell uses a separate key derived on your device. By that
+                key, the cells you only read cannot be linked to one another or
+                to your main identity. A post is different. It carries your
                 display name, and one made from inside the cell also goes over
                 Bluetooth under your main identity, so posting links that cell
                 to you.
@@ -399,12 +398,13 @@ export default function PrivacyPage() {
               across, and the cells around it, so those relays learn that area.
               Each copy it publishes is signed with a key for that cell rather
               than your main identity, but carries your display name and mesh
-              peer ID, so those relays can see who posted and roughly where.
+              peer ID. Those relays can therefore see who posted and roughly
+              where.
             </p>
             <p className="text-[15px] leading-[1.75]">
               A per-message "nearby only" control keeps any single message off
-              the internet. Enabling it uses your own data connection and
-              battery. Mesh bridge is off by default.
+              the internet. Enabling the bridge uses your own data connection
+              and battery. Mesh bridge is off by default.
             </p>
           </section>
 
@@ -431,7 +431,7 @@ export default function PrivacyPage() {
               Airhop can route its internet traffic through Tor, using Arti
               built into the app. There is nothing separate to install. With Tor
               on, <strong>relay operators cannot see your IP address.</strong>{" "}
-              Coverage differs by platform: on Android, Tor covers every web
+              Coverage differs by platform. On Android, Tor covers every web
               request the app makes, including mints and downloads. On iOS, it
               covers only the Nostr connections. Tor is off by default.
             </p>
@@ -477,9 +477,10 @@ export default function PrivacyPage() {
             </p>
             <p className="text-[15px] leading-[1.75]">
               Talking to a mint is different. It happens when you deposit,
-              withdraw, refresh, or claim a token while online, and on its own
-              once you are online, to settle coins you received offline, redeem
-              a nutzap, or fetch a mint's keys to show a token in a chat.
+              withdraw, refresh, or claim a token while online. It also happens
+              on its own once you are online, to settle coins you received
+              offline, redeem a nutzap, or fetch a mint's keys to show a token
+              in a chat.
             </p>
             <ul className="list-disc space-y-2 ps-5 text-[15px] leading-[1.75] marker:text-mute">
               <li>
@@ -530,9 +531,9 @@ export default function PrivacyPage() {
               <li>
                 <strong>Forward secrecy.</strong> Provided by the Double Ratchet
                 for live conversations, and by single-use prekeys for messages
-                left for someone who is offline, so an undelivered message stays
-                protected even if a long-term key is compromised later. That
-                needs their prekeys from the last week; without them, the
+                left for someone who is offline. An undelivered message then
+                stays protected even if a long-term key is compromised later.
+                That needs their prekeys from the last week. Without them, the
                 message is sealed to their long-term key.
               </li>
               <li>
@@ -620,15 +621,15 @@ export default function PrivacyPage() {
                 <strong>Messages:</strong> until you delete them, or for 1, 7 or
                 30 days if you turn on Disappearing messages (off by default).
                 In a direct message with another Airhop phone the timer is
-                shared, so both phones delete their copy, counted from sending
-                on one and from first reading on the other; with a bitchat user,
-                in a chat started from a location channel, and in rooms,
-                channels and groups, and for media in any chat, it applies to
-                your phone only. Messages still being delivered, and payments
-                sent to you in a direct message that you have not claimed, stay
-                until they are done. Each chat keeps only its newest messages:
-                500 in a direct message, group or private channel, and 200 in a
-                public one.
+                shared, and both phones delete their copy. The sender's copy is
+                counted from sending, and the recipient's from first reading.
+                Everywhere else it applies to your phone only: with a bitchat
+                user, in a chat started from a location channel, in rooms,
+                channels and groups, and for media in any chat. Messages still
+                being delivered stay until they are done, and so do payments
+                sent to you in a direct message that you have not claimed. Each
+                chat keeps only its newest messages: 500 in a direct message,
+                group or private channel, and 200 in a public one.
               </li>
               <li>
                 <strong>Groups, contacts, and keys:</strong> until you delete
@@ -652,9 +653,9 @@ export default function PrivacyPage() {
                 <strong>Panic wipe.</strong> Erase all local keys, messages,
                 queued mail, cached media, Tor state, notifications, and app
                 data from the You tab. Photos you saved to your gallery belong
-                to your phone's photo library and stay there, and on iPhone a
-                Wi-Fi Aware pairing stays in the system's own list until you
-                remove it in the Settings app.
+                to your phone's photo library and stay there. On iPhone, a Wi-Fi
+                Aware pairing stays in the system's own list until you remove it
+                in the Settings app.
               </li>
               <li>
                 <strong>Feature controls.</strong> Tor routing, local network,

@@ -41,7 +41,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       },
       {
         q: "Which phones does it work on?",
-        a: "Android 12.0 or later, and iPhones on iOS 17.0 or later. A handful of older Android models ship Bluetooth chips that can receive but never advertise; those phones can still join a mesh and read everything, they just will not show up in anyone else's peer list. Everything else works the same on both platforms, because the protocol itself is shared code.",
+        a: "Android 12.0 or later, and iPhones on iOS 17.0 or later. A handful of older Android models ship Bluetooth chips that can receive but never advertise. Those phones can still join a mesh and read everything, but they will not show up in anyone else's peer list. Everything else works the same on both platforms, because the protocol is shared code.",
       },
       {
         q: "Can I run it on a computer?",
@@ -83,9 +83,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "What does Airhop deliberately not do?",
         a: (
           <>
-            Some things are missing because they are still being built, and some
-            because they cannot work without breaking something that matters
-            more. The second kind:
+            Some things are still being built. These are missing on purpose,
+            because adding them would break something that matters more:
             <ul className="my-2 list-disc space-y-1 ps-5 marker:text-mute">
               <li>
                 <strong>No two-way calls.</strong> A call needs a fast link
@@ -136,9 +135,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <ul className="my-2 list-disc space-y-1 ps-5 marker:text-mute">
               <li>
                 <strong>Public channels:</strong> #bluetooth, the one room for
-                everyone in Bluetooth range. Nothing is registered anywhere,
-                nobody owns it, and it stays on the local mesh unless someone
-                nearby turns on the mesh bridge.
+                everyone in Bluetooth range. Nobody registers or owns it, and it
+                stays on the local mesh unless someone nearby turns on the mesh
+                bridge.
               </li>
               <li>
                 <strong>Location channels:</strong> public as well, but scoped
@@ -176,26 +175,36 @@ export const FAQ_SECTIONS: FaqSection[] = [
             Yes. Hold the mic button and it records a voice note that sends when
             you let go. Turn on live voice in Settings and the same button works
             like a walkie-talkie: your voice leaves as you speak and arrives
-            about half a second later, and when you release it the audio also
-            lands in the chat as a voice note, so anyone out of range or late
-            still gets it.
+            about half a second later.
             <br />
             <br />
-            It is offered in the public Bluetooth channel and in direct
-            messages, where holding the mic records a voice note instead when
-            nobody is in range to hear you live. In a private group it goes to
-            each member in range, sealed inside their own encrypted session, and
-            no voice note follows.{" "}
-            <strong>Private channels are excluded on purpose</strong>: a live
-            burst in a room is broadcast unencrypted, so streaming one into a
-            room whose text is encrypted would quietly undo the thing that makes
-            it private. Location channels are excluded too, since that would put
-            your voice on public relays.
-            <br />
-            <br />
-            Live voice is off by default because it streams before you let go,
-            and incoming live audio only plays while that conversation is open
-            in front of you. The{" "}
+            Where you can use it:
+            <ul className="my-2 list-disc space-y-1 ps-5 marker:text-mute">
+              <li>
+                <strong>Public Bluetooth channel and direct messages:</strong>{" "}
+                anyone in range hears you live. When you let go, the audio also
+                lands in the chat as a voice note, so anyone out of range or
+                late still gets it. If nobody is in range, holding the mic just
+                records a voice note.
+              </li>
+              <li>
+                <strong>Private groups:</strong> each member in range hears you,
+                sealed inside their own encrypted session. No voice note
+                follows.
+              </li>
+              <li>
+                <strong>Private channels:</strong> excluded on purpose. A live
+                burst in a room is broadcast unencrypted, which would undo the
+                privacy of a room whose text is encrypted.
+              </li>
+              <li>
+                <strong>Location channels:</strong> excluded too, since that
+                would put your voice on public relays.
+              </li>
+            </ul>
+            Live voice is off by default because it streams before you let go.
+            Incoming live audio only plays while that conversation is open in
+            front of you. The{" "}
             <TextLink href="/architecture/">architecture page</TextLink>{" "}
             describes how the frames travel.
           </>
@@ -219,9 +228,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
               </li>
               <li>
                 <strong>Videos:</strong> shrunk on your phone before they go,
-                round video notes included, to 100 KiB for anyone who might be
-                on bitchat and up to 1 MiB between Airhop phones. They play
-                inline.
+                round video notes included. The target is 100 KiB for anyone who
+                might be on bitchat, and up to 1 MiB between Airhop phones. They
+                play inline.
               </li>
               <li>
                 <strong>Voice notes:</strong> up to 512 KiB.
@@ -232,10 +241,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
               </li>
             </ul>
             Bluetooth carries roughly 18 KiB/s, so a file near the 1 MiB limit
-            takes about 56 seconds, but it works with no internet at all. Over
-            Wi-Fi the gap between fragments is dropped, since it exists for the
-            Bluetooth radio rather than for the protocol, and the same file
-            moves in about a second.
+            takes about 56 seconds, but it works with no internet at all. Wi-Fi
+            does not need the pauses Bluetooth needs between fragments, so the
+            same file moves in about a second.
           </>
         ),
       },
@@ -246,19 +254,18 @@ export const FAQ_SECTIONS: FaqSection[] = [
             Because a video on a mesh has to stay small. Anything a bitchat
             phone might receive is fitted to 100 KiB, the size bitchat sends its
             own clips at, and that budget is shared across every second you
-            send. A few seconds stays sharp and keeps its sound; a full minute
-            is already a small, silent clip at a few frames a second, and longer
-            than that would leave nothing worth watching. bitchat keeps the same
+            send. A few seconds stays sharp and keeps its sound. A full minute
+            is already a small, silent clip at a few frames a second, and
+            anything longer would not be worth watching. bitchat keeps the same
             minute.
             <br />
             <br />
-            So rather than cutting your video off, Airhop lets you choose:
-            before you send, a trimmer under the preview picks any part up to a
-            minute, and the shorter the part, the better it looks. A video you
-            record in the app, round video notes included, stops at 15 seconds
-            for the same reason. Between two Airhop phones the budget is ten
-            times larger, and the minute keeps those sends quick for everyone
-            relaying them.
+            You choose which part to send. A trimmer under the preview picks any
+            part up to a minute, and the shorter the part, the better it looks.
+            A video you record in the app, round video notes included, stops at
+            15 seconds for the same reason. Between two Airhop phones the budget
+            is about 10 times larger, and the minute keeps those sends quick for
+            everyone relaying them.
           </>
         ),
       },
@@ -286,9 +293,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             What you get instead is live push-to-talk voice, which covers what a
-            call on a mesh is usually for, one-way live video to the room or a
-            direct message, and video notes and video files that play inline in
-            the chat.
+            call on a mesh is usually for. You also get one-way live video to
+            the room or a direct message, and video notes and files that play
+            inline in the chat.
           </>
         ),
       },
@@ -355,12 +362,12 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             It is off by default, because announcing yourself on a network is
             visible to every device on it and to whoever runs it. It also
-            depends on the network: many guest, hotel and airport networks block
-            devices from talking to each other, which cannot be detected in
-            advance, so Airhop reports that it found nobody. Where a network
-            only hides devices from discovery, two phones that have already
-            talked connect by address instead. Home, office and hotspot networks
-            generally work.
+            depends on the network. Home, office and hotspot networks generally
+            work. Many guest, hotel and airport networks block devices from
+            talking to each other. Airhop cannot detect that in advance, so it
+            reports that it found nobody. Where a network only hides devices
+            from discovery, two phones that have already talked connect by
+            address instead.
           </>
         ),
       },
@@ -402,17 +409,15 @@ export const FAQ_SECTIONS: FaqSection[] = [
             both a receiver and a relay. When a message arrives, your phone
             drops it if it has already seen it, and otherwise passes it on to
             every other device it is linked to with one hop used up, out of at
-            most 7. It waits a random fraction of a second first, somewhere
-            between 10 and 220 milliseconds, so that a room full of phones does
-            not all speak at once and drown each other out.
+            most 7. It first waits a random 10 to 220 milliseconds, so a room
+            full of phones does not all speak at once and drown each other out.
             <br />
             <br />
             The busier the room, the longer each phone waits and the fewer hops
-            it lets a public message travel, since a crowd has plenty of phones
-            close by to carry it and every extra hop there only multiplies
-            copies. Nothing is shown to you until it checks out: by its
-            signature, or for a direct message, by the encrypted session it
-            arrived in.
+            it lets a public message travel. A crowd has plenty of phones close
+            by to carry it, so extra hops there only multiply copies. Nothing is
+            shown to you until it checks out: by its signature, or for a direct
+            message, by the encrypted session it arrived in.
           </>
         ),
       },
@@ -475,11 +480,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <TextLink href="https://github.com/nostr-protocol/nips/blob/master/17.md">
               NIP-17
             </TextLink>{" "}
-            gift-wrapped direct messages, so relay operators cannot read them. A
-            message that left over the mesh goes this way too if no delivery
-            receipt comes back within 4 seconds, and so does one to a nearby
-            phone whose encrypted handshake never answers, after about 34
-            seconds.
+            gift-wrapped direct messages, so relay operators cannot read them.
+            Two other messages go this way too: one sent over the mesh that gets
+            no delivery receipt within 4 seconds, and one to a nearby phone
+            whose encrypted handshake has not answered after about 34 seconds.
           </>
         ),
       },
@@ -507,23 +511,22 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             Videos and other files travel only over Bluetooth, LAN or Wi-Fi,
             since bitchat renders only photos and voice notes this way.
-            Attachments are missing in location channels, in a cell you have
-            teleported into, and in a conversation with someone you only know
-            through a relay, where nobody is in range and a pseudonym should not
-            be tied to a file.
+            Attachments are not offered in location channels, in a cell you have
+            teleported into, or in a conversation with someone you only know
+            through a relay. Nobody is in range there, and a pseudonym should
+            not be tied to a file.
             <br />
             <br />
-            They are missing in private channels, and photos in groups, for a
-            different reason. A direct attachment can be sealed inside one
-            person's session, but a broadcast one has no single session to seal
-            to, so it goes out signed and readable for bitchat compatibility.
-            Putting that into a room whose text is encrypted would quietly undo
-            the privacy of that room.
+            Private channels have no attachments, and groups have no photos, for
+            a different reason. A direct attachment can be sealed inside one
+            person's session. A broadcast one has no single session to seal to,
+            so it goes out signed and readable for bitchat compatibility. In a
+            room whose text is encrypted, that would undo the privacy of the
+            room.
             <br />
             <br />
-            And unlike a text message, an attachment does not sit in a queue and
-            send itself later. The send fails while it has no route, and you
-            retry it when it does.
+            Unlike a text message, an attachment does not wait in a queue. The
+            send fails while it has no route, and you retry it when it does.
           </>
         ),
       },
@@ -546,8 +549,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <TextLink href="https://en.wikipedia.org/wiki/Decentralization">
               decentralized
             </TextLink>
-            : not a blockchain consensus mechanism, just nobody being able to
-            own the whole network.
+            : nobody can own the whole network.
           </>
         ),
       },
@@ -561,8 +563,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
             already carries a keypair for the mesh, so it reuses that with
             nothing extra to set up. Hundreds of public relays already run on
             independent hosts, so there is nothing for us to operate and no
-            single server to trust, and it is the same protocol bitchat uses, so
-            the two apps meet on the same relays and stay interoperable.
+            single server to trust. It is also the protocol bitchat uses, so the
+            two apps meet on the same relays.
             <br />
             <br />
             Every alternative pulled the design back toward a single point of
@@ -603,8 +605,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
                 opposite of an ephemeral messenger.
               </li>
             </ul>
-            Nostr is the smallest option that stays serverless in practice, asks
-            nothing of us, and already interoperates with bitchat.
+            Nostr is the smallest option that stays serverless in practice.
           </>
         ),
       },
@@ -662,7 +663,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             Settings, Network &amp; relays, Custom relays.
             <br />
             <br />
-            Custom relays carry location channels and the mesh bridge; DMs,
+            Custom relays carry location channels and the mesh bridge. DMs,
             private channels and private groups always use the built-in message
             relays.
           </>
@@ -730,7 +731,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
                   Noise XX
                 </TextLink>{" "}
                 with{" "}
-                <TextLink href="https://signal.org/docs/specifications/doubleratchet/">
+                <TextLink href="https://signal.org/docs/specifications/doubleratchet">
                   Double Ratchet
                 </TextLink>{" "}
                 forward secrecy on the mesh, and{" "}
@@ -766,10 +767,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
             compatibility, so nobody can forge or alter one, but any device
             relaying it can open it. In a direct message, attachments and live
             streams are sealed in the same Noise session as your text. A
-            broadcast has no single session to seal to, which is why media and
-            live video are not offered in a private channel or group, and live
-            voice in a group is sealed to each member in range one at a time
-            instead.
+            broadcast has no single session to seal to, which is why photos,
+            files and live video are not offered in a private channel or group.
+            Live voice in a group is sealed to each member in range, one at a
+            time.
             <br />
             <br />
             <strong>Anonymous: partially.</strong>
@@ -804,8 +805,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
             invented for it:
             <ul className="my-2 list-disc space-y-1 ps-5 marker:text-mute">
               <li>
-                <strong>Handshake:</strong> the Noise protocol (the XX
-                handshake) with X25519, as used by WhatsApp and WireGuard.
+                <strong>Handshake:</strong> the XX pattern of the Noise
+                protocol, with X25519. WhatsApp and WireGuard are built on Noise
+                too.
               </li>
               <li>
                 <strong>Messages:</strong> ChaCha20-Poly1305, which encrypts and
@@ -823,15 +825,15 @@ export const FAQ_SECTIONS: FaqSection[] = [
             </ul>
             None of these has a known practical attack. The open question for
             the whole industry is a future quantum computer, which could break
-            today's elliptic-curve keys, and the worry is traffic recorded now
-            and decrypted later. That is why Signal, Apple and Cloudflare are
-            adding post-quantum key exchange, and why Airhop plans to add the
+            today's elliptic-curve keys. The worry is traffic recorded now and
+            decrypted later. That is why Signal, Apple and Cloudflare are adding
+            post-quantum key exchange, and why Airhop plans to add the
             post-quantum{" "}
             <TextLink href="https://csrc.nist.gov/pubs/fips/203/final">
               ML-KEM
             </TextLink>{" "}
             to its direct messages, paired with X25519 the way{" "}
-            <TextLink href="https://signal.org/docs/specifications/pqxdh/">
+            <TextLink href="https://signal.org/docs/specifications/pqxdh">
               PQXDH
             </TextLink>{" "}
             does.
@@ -856,33 +858,33 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <strong>Message history is different.</strong> It sits in the app's
             own storage, protected by the operating system sandbox and
-            whole-device encryption rather than a separate app-level cipher, so
-            somebody holding your unlocked phone can read your chats the way
+            whole-device encryption rather than a separate app-level cipher.
+            Somebody holding your unlocked phone can read your chats the way
             they could read any other app&apos;s. Lock Airhop in Settings,
             Privacy &amp; security closes that gap by asking for your screen
             lock to open the app.
             <br />
             <br />
-            To clear history, delete a conversation at any time, empty
-            everything with panic wipe, or set Disappearing messages for a chat,
-            or as the default for new chats, to clear messages after 1, 7 or 30
-            days. Each chat also keeps only its newest messages: 500 in a
-            private chat, 200 in a public room.
+            To clear history, delete a conversation at any time or empty
+            everything with panic wipe. You can also set Disappearing messages,
+            for one chat or as the default for new ones, to clear messages after
+            1, 7 or 30 days. Each chat also keeps only its newest messages: 500
+            in a private chat, 200 in a public room.
             <br />
             <br />
-            The wallet is stricter still, because coins are bearer instruments:
-            its storage is a separate partition locked with its own{" "}
+            The wallet is stricter still, because coins are bearer instruments.
+            Its storage is a separate partition locked with its own{" "}
             <TextLink href="https://csrc.nist.gov/pubs/fips/197/final">
               AES-256
             </TextLink>{" "}
-            key, and that key is itself held in the Keychain or Keystore. If it
-            cannot be read, the wallet reports itself locked rather than falling
-            back to writing coins in the clear.
+            key, held in the Keychain or Keystore. If that key cannot be read,
+            the wallet reports itself locked rather than falling back to writing
+            coins in the clear.
             <br />
             <br />
             None of it goes into an iCloud or Google backup, because Airhop
-            excludes its data from both, and panic wipe destroys the lot in
-            under a second.
+            excludes its data from both. Panic wipe destroys all of it in under
+            a second.
           </>
         ),
       },
@@ -954,9 +956,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
             that session.
             <br />
             <br />
-            Airhop names come from your public key, so no Airhop user can take
-            yours. A bitchat user can pick any nickname, so public messages show
-            a short suffix from the sender&apos;s ID to tell look-alikes apart.
+            Airhop names come from your public key, so an Airhop user cannot
+            simply pick yours. A bitchat user can pick any nickname, so public
+            messages show a short suffix from the sender&apos;s ID to tell
+            look-alikes apart.
             <br />
             <br />
             For contacts you want to fully trust, scan their QR code in person,
@@ -1028,9 +1031,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
             hotspot. It works in either direction between iPhone and Android,
             and nothing passes through a server, because there is none to pass
             through. The old phone asks for Face ID, a fingerprint or its
-            passcode first, and both phones then show the same six words, so you
-            can confirm they are talking to each other and nobody else. Media
-            files stay behind.
+            passcode first. Both phones then show the same six words, so you can
+            confirm they are talking to each other and nobody else. Media files
+            stay behind.
             <br />
             <br />
             <strong>It is a move, not a copy.</strong> The moment the new phone
@@ -1042,11 +1045,11 @@ export const FAQ_SECTIONS: FaqSection[] = [
             Two phones cannot share one identity at the same time. Your identity
             is a single key pair with a single ID on the mesh, so two devices
             answering to it would leave peers with no way to tell which is
-            which. Direct messages make it stricter still: their encryption
-            ratchets forward one step per message, and two phones stepping the
-            same conversation fall out of sync immediately, after which messages
-            stop decrypting on one or both. Signal and every other messenger
-            with forward secrecy live with the same constraint.
+            which. Direct messages make it stricter still. Their encryption
+            ratchets forward one step per message, so two phones stepping the
+            same conversation fall out of sync immediately, and messages stop
+            decrypting on one or both. Signal and every other messenger with
+            forward secrecy live with the same constraint.
           </>
         ),
       },
@@ -1056,8 +1059,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
           <>
             The Panic wipe row on the You tab destroys every identity key, all
             message data, the wallet, cached media and Tor state, messages
-            first. One tap asks you to confirm; three quick taps skip the
-            question, for a situation where you need the app emptied right now.{" "}
+            first. One tap asks you to confirm. Three quick taps skip the
+            question, for when you need the app emptied right now.{" "}
             <strong>This cannot be undone.</strong>
             <br />
             <br />
@@ -1091,7 +1094,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             </ul>
             So a wipe makes you unlinkable <strong>from here on</strong>,
             because the new identity shares nothing with the old one. It cannot
-            retract the past. It is an escape hatch, not a time machine.
+            retract the past.
           </>
         ),
       },
@@ -1109,10 +1112,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
               swift-falcon-6925
             </code>
             , is worked out from your public key, so every phone that sees you
-            computes the same one and nobody else can claim it. Moving to a new
-            phone keeps it. The only way to get a new name is a new identity:
-            panic wipe, or delete and reinstall the app, which also starts your
-            contacts and chats over.
+            computes the same one. Moving to a new phone keeps it. The only way
+            to get a new name is a new identity: panic wipe, or delete and
+            reinstall the app, which also starts your contacts and chats over.
             <br />
             <br />
             <strong>Other people, yes.</strong> Open the contact info of someone
@@ -1138,13 +1140,12 @@ export const FAQ_SECTIONS: FaqSection[] = [
               It also works less hard when you are not watching:
             </strong>{" "}
             put your phone in your pocket and Airhop drops to a short look
-            around every half a minute instead of listening continuously, and it
+            around every half a minute instead of listening continuously. It
             turns down further as the battery gets low. Plugging it in brings
             back full speed only while the app is open. On an iPhone, iOS
             throttles background Bluetooth by itself as well. Most of a day's
-            saving comes from this background slowdown, and none of it changes
-            how the mesh works: messages still arrive, people are still found,
-            the radio just looks less often.
+            saving comes from this background slowdown. Messages still arrive
+            and people are still found, but the radio looks less often.
             <br />
             <br />
             <strong>
@@ -1162,11 +1163,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
           <>
             Because your battery is low or Android's Battery Saver is on, and
             Airhop has turned the Bluetooth scan down to short bursts rather
-            than draining what is left. Nothing is broken: people nearby will
-            still appear, they can just take up to half a minute to show up
-            instead of a few seconds. The note exists only so that slowness is
-            explainable, because a radar that takes a while to fill looks
-            identical to one that is not working.{" "}
+            than draining what is left. Nothing is broken. People nearby will
+            still appear, but it can take up to half a minute instead of a few
+            seconds. The note is there because a radar that fills slowly looks
+            the same as one that is not working.{" "}
             <strong>
               Charging the phone or turning Battery Saver off clears it,
             </strong>{" "}
@@ -1182,7 +1182,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
             leave the app. Without it the system would suspend Airhop within
             minutes and you would stop receiving anything. It has a Stop mesh
             button that shuts the radios down cleanly and takes the notification
-            with it; reopening the app then shows the mesh paused, with a Resume
+            with it. Reopening the app then shows the mesh paused, with a Resume
             button.
             <br />
             <br />
@@ -1436,9 +1436,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "What happens if I receive a payment while offline?",
         a: (
           <>
-            The money is really yours, but Airhop cannot yet confirm nobody
-            spent it first, so it shows up as unconfirmed on a separate line
-            rather than being folded silently into your balance.
+            Airhop cannot yet confirm that nobody spent it first, so it shows up
+            as unconfirmed on a line of its own, separate from your balance.
             <br />
             <br />
             Offline, Airhop still checks the mint's signature on every coin it
@@ -1446,8 +1445,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <TextLink href="https://github.com/cashubtc/nuts/blob/main/legacy/12.md">
               DLEQ proof
             </TextLink>
-            ), so a coin whose proof fails is rejected outright, and a token is
-            only taken when every coin in it checks out. That proves the mint
+            ). A token is only taken when every coin in it checks out, and a
+            coin whose proof fails is rejected outright. That proves the mint
             issued it.{" "}
             <strong>
               It can never prove it is unspent, because only the mint knows
@@ -1483,9 +1482,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
         q: "What happens if I send a payment and it never arrives?",
         a: (
           <>
-            Nothing is lost. Building a token does not delete your coins, it{" "}
-            <strong>reserves</strong> them: they leave your spendable balance so
-            you cannot spend them twice, and sit in Activity as pending until
+            Nothing is lost. Building a token does not delete your coins. It{" "}
+            <strong>reserves</strong> them: they leave your spendable balance,
+            so you cannot spend them twice, and sit in Activity as pending until
             you mark them as received or reclaim them. Closing the app, a crash,
             or a Bluetooth message that never routes all leave the money
             recoverable.
@@ -1587,8 +1586,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             It is a limited custodian, though. It cannot see who you are, who
             you pay, or link the coins you deposited to the ones you spend, so
-            it cannot single you out or freeze one person's funds. And balances
-            in Airhop are kept per mint and never pooled, so one mint failing
+            it cannot single you out or freeze one person's funds. Balances in
+            Airhop are kept per mint and never pooled, so one mint failing
             cannot take the rest. Keep small amounts, and run your own mint if
             the trade is not acceptable to you.
           </>
@@ -1604,19 +1603,24 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             <strong>The recovery phrase changes that.</strong> Airhop generates
-            twelve words when the wallet is first set up and derives your coins
-            from them instead of from random numbers, so a new phone can rebuild
-            the balance by asking your mints which coins they signed. The words
-            are shown only after Face ID, a fingerprint or your passcode. Write
-            them on paper, keep your mint list beside them, and never store them
-            on the phone they protect.
+            12 words when the wallet is first set up and derives your coins from
+            them. A new phone can then rebuild the balance by asking your mints
+            which coins they signed. The words are shown only after Face ID, a
+            fingerprint or your passcode. Write them on paper, keep your mint
+            list beside them, and never store them on the phone they protect.
             <br />
             <br />
-            Two things it does not cover: your identity, chats and contacts,
-            which have no backup at all; and coins somebody gave you that you
-            never refreshed, since those carry the sender's secrets until they
-            are swapped. The wallet shows exactly how much falls into that
-            second category.
+            Two things it does not cover:
+            <ul className="my-2 list-disc space-y-1 ps-5 marker:text-mute">
+              <li>
+                Your identity, chats and contacts, which have no backup at all.
+              </li>
+              <li>
+                Coins somebody gave you that you never refreshed, since those
+                carry the sender's secrets until they are swapped. The wallet
+                shows exactly how much that is.
+              </li>
+            </ul>
           </>
         ),
       },

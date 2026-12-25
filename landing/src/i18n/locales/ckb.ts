@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "مێنیوی سەرەکی",
   "nav.home": "پەڕەی سەرەکیی Airhop",
   "nav.skip": "پەڕینەوە بۆ ناوەڕۆک",
-  "nav.menu.open": "کردنەوەی مێنیو",
-  "nav.menu.close": "داخستنی مێنیو",
-  "nav.how_it_works": "چۆن کار دەکات",
   "nav.architecture": "پێکهاتە",
+  "nav.whitepaper": "وایتپەیپەر",
   "nav.faq": "پرسیارە باوەکان",
 
   "footer.aria": "بەشی خوارەوە",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "پێکهاتە",
   "footer.link.brand": "کیتی براند",
-  "footer.link.faq": "پرسیارە باوەکان",
+  "footer.link.blog": "بلۆگ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "مەرجەکانی خزمەتگوزاری",
   "footer.link.privacy": "سیاسەتی تایبەتێتی",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "پرۆتۆکۆلی گواستنەوە",
   "home.about.link.security_model": "مۆدێلی پاراستنی",
   "home.about.body.built":
-    "Airhop ئەپێکی سەرچاوەکراوەیە بۆ iOS و Android، بۆ پەیامناردنی شفرەکراوی ئامێر بۆ ئامێر لەسەر {mesh}. لەسەر بنەمای {bitchat} دروستکراوە و {wire_protocol} و {security_model} ئەو بەکاردەهێنێتەوە. بەبێ هیچ پەیوەستبوونێک بە ئینتەرنێت کار دەکات، و پەیامەکان خۆکارانە بە ئامێرە نزیکەکاندا تێدەپەڕن (نزیکەی 30 بۆ 50 مەتر بۆ هەر هەنگاوێک لە ناو بینا، زیاتر لە شوێنی کراوە)، تا 7 هەنگاو.",
+    "Airhop ئەپێکی سەرچاوەکراوەی فرەپلاتفۆرمە بۆ پەیامناردنی شفرەکراوی ئامێر بۆ ئامێر لەسەر {mesh}. لەسەر بنەمای {bitchat} دروستکراوە و {wire_protocol} و {security_model} ئەو بەکاردەهێنێتەوە. بەبێ هیچ پەیوەستبوونێک بە ئینتەرنێت کار دەکات، و پەیامەکان خۆکارانە بە ئامێرە نزیکەکاندا تێدەپەڕن (نزیکەی 30 بۆ 50 مەتر بۆ هەر هەنگاوێک لە ناو بینا، زیاتر لە شوێنی کراوە)، تا 7 هەنگاو.",
   "home.about.body.identity":
     "ناسنامەکەتان جووتە کلیلێکە لە جۆری {ed25519}، کە لەسەر ئامێرەکەتان دروست دەکرێت و لە {ios_keychain} یان {android_keystore} هەڵدەگیرێت. هیچ هەژمارێک، هیچ تۆمارکردنێک و هیچ شتێک نییە کە بگاتە سێرڤەرێک، بۆیە سڕینەوەی ئەپەکە هیچ شتێک بەجێ ناهێڵێت کە بە ئێوەوە ببەسترێتەوە.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "مەشەکە خۆی دروست دەکات.",
   "home.how.sub":
     "ئامێرە نزیکەکان بە Bluetooth مەشێکی خۆچاککەرەوە دروست دەکەن. کاتێک ئینتەرنێت هەبێت، سێرڤەرەکانی Nostr فراوانی دەکەن، بەبێ هیچ ژێرخانێک کە کەسێک کۆنترۆڵی بکات.",
-  "home.how.cta": "خوێندنەوەی پێکهاتە",
-  "home.how.paper": "خوێندنەوەی وایتپەیپەر",
   "home.how.discover.title": "دۆزینەوە",
   "home.how.discover.line":
     "ئەو مۆبایلانەی Airhop یان bitchat بەکاردەهێنن خۆکارانە بە Bluetooth یەکتر دەدۆزنەوە. بێ جووتکردن، بێ ڕێکخستن.",
@@ -327,6 +323,10 @@ const strings: Strings = {
   "page.architecture.title": "پێکهاتە",
   "page.architecture.toc": "لەم پەڕەیەدا",
 
+  "page.blog.title": "بلۆگ",
+  "page.blog.meta": "بابەت دەربارەی تۆڕ، شفرەکردن، پارەدانی ئۆفلاین و ڕادیۆ.",
+  "page.blog.back": "گەڕانەوە بۆ بلۆگ",
+
   "page.faq.eyebrow": "پرسیارە باوەکان",
   "page.faq.title": "ئەو پرسیارانەی زۆر دەکرێن",
   "page.faq.meta": "پرسیارە باوەکان دەربارەی Airhop.",
@@ -362,6 +362,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "شیکردنەوەی تەکنیکیی تەواوی Airhop: ناسنامە، ڕێگاکانی گواستنەوە، مەشی Bluetooth، شفرەکردن، چینی ئینتەرنێتی Nostr، Tor، جزدانی Cashu، و فۆرماتی گواستنەوە.",
 
+  "seo.blog.title": "بلۆگ — Airhop",
   "seo.faq.title": "پرسیارە باوەکان — Airhop",
   "seo.faq.description":
     "وەڵام دەربارەی پەیامناردنی مەشی Bluetooth لە Airhop، شفرەکردن، پارەدانی ئۆفلاین، چینی ئینتەرنێتی Nostr و گونجان لەگەڵ bitchat.",
