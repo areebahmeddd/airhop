@@ -8,10 +8,10 @@
 // public mailbag.
 //
 // This module owns the envelope and the bag it sits in: wire format, routing
-// tag, trust tiers, pool bounds, spray budget. Sealing and packet building stay
-// in mesh-service, which seals once per send pass and addresses the same bytes
-// to every courier in it. That is what lets `deposit` recognize the copies as
-// one envelope, so nothing here may re-seal.
+// tag, seal prologues, trust tiers, pool bounds, spray budget. Sealing and
+// packet building stay in mesh-service, which seals once per send pass and
+// addresses the same bytes to every courier in it. That is what lets `deposit`
+// recognize the copies as one envelope, so nothing here may re-seal.
 //
 // Envelope wire format (COURIER_ENV payload, and a kind 1401 drop's content):
 // TLVs of [type u8][length u16 BE][value].
@@ -24,7 +24,7 @@
 import { equalBytes } from "@noble/curves/utils.js";
 import { hmac } from "@noble/hashes/hmac.js";
 import { sha256 } from "@noble/hashes/sha2.js";
-import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
+import { bytesToHex, concatBytes, hexToBytes } from "@noble/hashes/utils.js";
 import { getStorage } from "@store/mmkv";
 import { base64ToBytes, bytesToBase64 } from "../../encoding/base64";
 
@@ -61,26 +61,31 @@ const REMOTE_HANDOVER_COOLDOWN_MS = 10 * 60 * 1000;
 
 // ---- Seal prologues ----
 
-// The Noise X prologues. A static seal (v1) and a one-time-prekey seal (v2)
-// differ, and the v2 one binds the prekey ID, so a ciphertext cannot be opened
-// against another prekey.
+// The Noise X prologues, one for a static seal and one for a prekey seal. The
+// prekey one binds the prekey ID, so a ciphertext cannot be opened against
+// another prekey. It also binds the recipient's static key: otherwise someone
+// could publish a copy of another person's prekey, and pass the mail they get
+// on to that person as if it had been written to them.
 export const COURIER_PROLOGUE = new TextEncoder().encode("bitchat-courier-v1");
-const PREKEY_PROLOGUE_PREFIX = new TextEncoder().encode("bitchat-prekey-v1");
+const PREKEY_PROLOGUE_PREFIX = new TextEncoder().encode("bitchat-prekey-v2");
 
-export function prekeyPrologue(prekeyID: number): Uint8Array {
-  const out = new Uint8Array(PREKEY_PROLOGUE_PREFIX.length + 4);
-  out.set(PREKEY_PROLOGUE_PREFIX, 0);
-  new DataView(out.buffer).setUint32(
-    PREKEY_PROLOGUE_PREFIX.length,
-    prekeyID >>> 0,
-    false,
-  );
-  return out;
+export function prekeyPrologue(
+  prekeyID: number,
+  recipientNoisePubKey: Uint8Array,
+): Uint8Array {
+  const id = new Uint8Array(4);
+  new DataView(id.buffer).setUint32(0, prekeyID >>> 0, false);
+  return concatBytes(PREKEY_PROLOGUE_PREFIX, id, recipientNoisePubKey);
 }
 
-// The prologue an envelope was sealed under, from its prekey ID TLV.
-export function sealPrologue(prekeyID: number | undefined): Uint8Array {
-  return prekeyID === undefined ? COURIER_PROLOGUE : prekeyPrologue(prekeyID);
+// The prologue an envelope is sealed under, from its prekey ID TLV.
+export function sealPrologue(
+  prekeyID: number | undefined,
+  recipientNoisePubKey: Uint8Array,
+): Uint8Array {
+  return prekeyID === undefined
+    ? COURIER_PROLOGUE
+    : prekeyPrologue(prekeyID, recipientNoisePubKey);
 }
 
 // ---- Recipient tag ----

@@ -30,11 +30,10 @@ import {
 } from "../../wire/packet-codec";
 import {
   computeRecipientTag,
-  COURIER_PROLOGUE,
   decodeEnvelopePayload,
   encodeEnvelopePayload,
   ENVELOPE_TTL_MS,
-  prekeyPrologue,
+  sealPrologue,
 } from "../courier-store";
 
 const hex = (bytes: Uint8Array): string =>
@@ -221,12 +220,10 @@ describe("bitchat's published vectors", () => {
 // ours, so they cannot agree with us by construction.
 describe("courier seals from a reference Noise implementation", () => {
   const recipientPriv = hexToBytes(seals.recipientStaticPriv);
+  const identityPub = hexToBytes(seals.recipientIdentityPub);
 
   it.each(seals.vectors)("opens the $name", (v) => {
-    const prologue =
-      "prekeyID" in v && typeof v.prekeyID === "number"
-        ? prekeyPrologue(v.prekeyID)
-        : COURIER_PROLOGUE;
+    const prologue = sealPrologue(v.prekeyID, identityPub);
     expect(hex(prologue)).toBe(v.prologue);
     const opened = noiseXOpen(
       recipientPriv,

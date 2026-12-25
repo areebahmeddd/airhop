@@ -6101,7 +6101,7 @@ export class MeshService {
         this.identity.noiseStaticPrivKey,
         prekey?.publicKey ?? noisePub,
         inner,
-        sealPrologue(prekey?.id),
+        sealPrologue(prekey?.id, noisePub),
       );
       const envelope: SealedEnvelope = {
         // Tag is derived from the recipient's STATIC key + today's epoch day, so
@@ -6318,7 +6318,7 @@ export class MeshService {
       const { plaintext, senderStaticPubKey } = noiseXOpen(
         openKey,
         env.ciphertext,
-        sealPrologue(env.prekeyID),
+        sealPrologue(env.prekeyID, this.identity.noiseStaticPubKey),
       );
       // Burn the one-time prekey the moment it has opened anything, before a
       // block, type or dedupe check can return: a later copy of a message

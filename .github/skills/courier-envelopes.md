@@ -78,12 +78,12 @@ With `0x05` absent the envelope is v1, sealed to the static key. A v1-only decod
 
 ## Seal and Open
 
-| Seal       | Prologue (`courier-store.ts`)                                      |
-| ---------- | ------------------------------------------------------------------ |
-| v1, static | `COURIER_PROLOGUE` = `"bitchat-courier-v1"`                        |
-| v2, prekey | `prekeyPrologue(id)` = `"bitchat-prekey-v1"` \|\| u32 BE prekey ID |
+| Seal       | Prologue (`courier-store.ts`)                                                                            |
+| ---------- | -------------------------------------------------------------------------------------------------------- |
+| v1, static | `COURIER_PROLOGUE` = `"bitchat-courier-v1"`                                                              |
+| v2, prekey | `prekeyPrologue(id, noisePub)` = `"bitchat-prekey-v2"` \|\| u32 BE prekey ID \|\| recipient's static key |
 
-`sealPrologue(prekeyID)` picks one from the envelope's `0x05` on both sides. The v2 prologue binds the ID, so a v2 ciphertext does not open against another prekey, and there is no trial-open without a prologue.
+`sealPrologue(prekeyID, recipientNoisePub)` picks one from the envelope's `0x05`. The v2 prologue binds the ID and the recipient, so a v2 ciphertext opens neither against another prekey nor for someone whose prekey was copied into another bundle. Never trial-open without a prologue.
 
 ```typescript
 // Sender (sendViaCourier). The static key comes from courierSealKey: the
@@ -94,7 +94,7 @@ const ciphertext = noiseXSeal(
   identity.noiseStaticPrivKey,
   prekey?.publicKey ?? noisePub,
   encodeNoisePrivateMessage(messageID, text),
-  sealPrologue(prekey?.id),
+  sealPrologue(prekey?.id, noisePub),
 );
 // recipientTag: computeRecipientTag(noisePub), always the STATIC key
 ```
@@ -109,7 +109,7 @@ if (openKey === null) return;
 const { plaintext, senderStaticPubKey } = noiseXOpen(
   openKey,
   env.ciphertext,
-  sealPrologue(env.prekeyID),
+  sealPrologue(env.prekeyID, identity.noiseStaticPubKey),
 );
 if (env.prekeyID !== undefined && localPrekeys.consume(env.prekeyID)) {
   emitPrekeyBundle(true); // before any check that can drop the message
