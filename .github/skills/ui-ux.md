@@ -133,9 +133,9 @@ On Android, a verb that answers a touch plays a system haptic constant, which ho
 
 ## Where to Read More
 
-- [Laws of UX](https://lawsofux.com/) for the named laws: Fitts, Hick, Jakob, Doherty, Prägnanz, Common Region, Similarity
-- [Nielsen's 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
-- [WCAG 2.2 quick reference](https://www.w3.org/WAI/WCAG22/quickref/) for 1.4.3, 1.4.11, 2.3.3 and 2.5.8
+- [Laws of UX](https://lawsofux.com) for the named laws: Fitts, Hick, Jakob, Doherty, Prägnanz, Common Region, Similarity
+- [Nielsen's 10 usability heuristics](https://nngroup.com/articles/ten-usability-heuristics)
+- [WCAG 2.2 quick reference](https://w3.org/WAI/WCAG22/quickref) for 1.4.3, 1.4.11, 2.3.3 and 2.5.8
 - Apple Human Interface Guidelines and Material Design 3, for the conventions the two agree on
 
 ## What Not to Do

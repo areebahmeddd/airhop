@@ -22,6 +22,7 @@ How bitchat works, for Airhop contributors who need to match or compare against 
 12. [Codebase Walkthrough](#12-codebase-walkthrough)
 13. [Technology Stack Summary](#13-technology-stack-summary)
 14. [Georelays Infrastructure](#14-georelays-infrastructure)
+15. [Appendix: Key Constants Reference](#appendix-key-constants-reference)
 
 ## 1. Project Vision and Core Philosophy
 

@@ -457,7 +457,7 @@ Four rules keep the two ends on the same session:
 
 The protocol detail an implementer needs is in [`.github/skills/noise-sessions.md`](../../.github/skills/noise-sessions.md).
 
-### Per-message keys: [Double Ratchet](https://signal.org/docs/specifications/doubleratchet/)
+### Per-message keys: [Double Ratchet](https://signal.org/docs/specifications/doubleratchet)
 
 Used for live DMs between two Airhop phones, on top of the Noise session it is seeded from and bound to: a ratchet from an earlier session is never used to send under a later one, and decrypts only for the minute a replaced session is held. A peer runs it when its `0x21` proves capability bit 26, which nothing public carries. The initiator seeds on the responder's proof, and the responder on the initiator's proof or the first ratchet message. Until both proofs have crossed, DMs ride plain Noise. bitchat peers, which do not implement it, get Noise alone, and courier mail does not use it.
 
@@ -476,7 +476,7 @@ The seed must not be the transcript hash: `mixHash` absorbs only bytes that went
 
 Courier mail gets its forward secrecy from one-time prekeys instead. They are signed and flooded over the mesh as `0x24` to each new link, never published to Nostr, and a sender seals a courier envelope to one with Noise X, the seal bitchat reads, so undelivered mail stays protected even if the recipient's long-lived key leaks later. A prekey that opened a message is retired, and every re-seal of one message targets the same prekey.
 
-### Packet signing: [Ed25519](https://ed25519.cr.yp.to/)
+### Packet signing: [Ed25519](https://ed25519.cr.yp.to)
 
 - Signed before transmission, verified before display or action
 - The signature covers every packet field except the TTL, the solicited-response flag and the signature itself ([PROTOCOLS.md section 2](PROTOCOLS.md#2-packet-frame-layout))
@@ -794,7 +794,7 @@ Invisible is about who can see this phone, so it is persisted and carried by a t
 
 ### Tor
 
-Both platforms embed [Arti](https://gitlab.torproject.org/tpo/core/arti), the Tor Project's Rust client, [built](#building-the-tor-client) from `native/arti/`: one crate, one SOCKS5 listener on `127.0.0.1:39050`, two thin FFI faces. There is no `tor` binary, no `torrc`, no control port and no third-party app. Off by default on both. Tor covers internet traffic only. BLE, Wi-Fi Aware and LAN are local radios and have nothing to route.
+Both platforms embed [Arti](https://gitlab.torproject.org/tpo/core/arti), the Tor Project's Rust client, [built](#building-the-tor-client) from `native/arti/`: one crate, one SOCKS5 listener on loopback, two thin FFI faces. There is no `tor` binary, no `torrc`, no control port and no third-party app. Off by default on both. Tor covers internet traffic only. BLE, Wi-Fi Aware and LAN are local radios and have nothing to route.
 
 #### Coverage
 
@@ -815,13 +815,15 @@ iOS has no equivalent hook, so nostr-tools is handed a WebSocket that speaks SOC
 
 That socket carries every iOS relay connection, Tor or not, because it also bounds what a relay can send: a message past 1 MiB fails the socket before more is buffered, where React Native's own WebSocket buffers any length a relay declares. It also sends a fixed User-Agent and language in place of the app build, Darwin version and device language CFNetwork would add. On Android, React Native's WebSocket is OkHttp's, which exposes no inbound limit, so a relay's message there has no size bound.
 
-Each destination (host and port) gets circuits of its own, so two relays, or a relay and a mint, are never tied together by a shared circuit. The listener accepts SOCKS credentials but ignores them: they authenticate nothing in Tor's model.
+Each destination (host and port) gets circuits of its own, so two relays, or a relay and a mint, are never tied together by a shared circuit.
+
+Any app on the phone can reach a loopback port, so the listener admits only Airhop. The kernel picks its port at each start, and every connection must give a random password made at launch and kept only in memory. Another app cannot hold the port first, find it at a known number, or send traffic through it, and Airhop and another app that embeds Tor run side by side.
 
 Tor hides the device IP from the relay and DM metadata from the relay operator. On a direct connection it does not conceal that Tor is in use, since the first hop goes to a publicly listed relay. A bridge closes that (below).
 
 #### Failing closed
 
-Both platforms fail closed at the socket, for the same reason: Arti has no clearnet path. A request made before a circuit exists fails rather than falling back, so protection starts when the user consents rather than when the circuit finishes forming. On Android, traffic is also held on a proxy nothing can listen on until Arti has bound `127.0.0.1:39050`, and again while it stops, so a failed start fails closed rather than routing to whatever else holds the port. A bridge change stops with the stack kept held (`stopTor(keepHeld)`) and starts again only once Arti and its transports are down, on both platforms, so nothing routes direct between the two and the new start never meets the old stop.
+Both platforms fail closed at the socket, for the same reason: Arti has no clearnet path. A request made before a circuit exists fails rather than falling back, so protection starts when the user consents rather than when the circuit finishes forming. On Android, traffic is also held on a proxy nothing can listen on until Arti is listening, and again while it stops, so a failed start fails closed. A bridge change stops with the stack kept held (`stopTor(keepHeld)`) and starts again only once Arti and its transports are down, on both platforms, so nothing routes direct between the two and the new start never meets the old stop.
 
 #### Failing safe: the held state
 
@@ -852,7 +854,7 @@ Bridges stay off by default: one is slower than a direct connection and only ear
 
 obfs4, Snowflake and WebTunnel are Go, and Arti would normally run them as the child processes iOS forbids, so they are compiled into the app (`native/iptproxy/`) and reached over loopback as unmanaged transports. Built-in lines are synced from the Tor Project weekly by CI, because a list frozen at release time goes stale between store updates and would fail exactly where a user needed it.
 
-The client refuses to start rather than fall back: a line that does not parse, a transport Airhop does not ship, or one whose local proxy is not running stops the start before anything binds. A user who asked for a bridge is likely somewhere a direct connection is unsafe, so the app follows suit and holds ([above](#failing-safe-the-held-state)). Only turning Tor off goes direct. A refused start says why (`tor_bridge_rejected`, `tor_transport_failed`, `tor_port_busy` when another client such as bitchat holds port 39050, or `tor_start_failed`), and the Tor screen names the bridge lines or the busy port rather than inviting a retry that cannot help.
+The client refuses to start rather than fall back: a line that does not parse, a transport Airhop does not ship, or one whose local proxy is not running stops the start before anything binds. A user who asked for a bridge is likely somewhere a direct connection is unsafe, so the app follows suit and holds ([above](#failing-safe-the-held-state)). Only turning Tor off goes direct. A refused start says why (`tor_bridge_rejected`, `tor_transport_failed` or `tor_start_failed`), and the Tor screen names the bridge lines rather than inviting a retry that cannot help.
 
 Reset settings keeps Tor, the bridge mode, custom bridge lines and the internet switch, so a tap meant to fix the theme never puts a Tor user on the clear net.
 
@@ -1362,20 +1364,20 @@ Every module's events are subscribed through that module (a `NativeEventEmitter`
 
 ### Nostr over Matrix, XMPP or Signal
 
-| Protocol        | Verdict      | Reason                                                                                                                                                         |
-| --------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Matrix          | Rejected     | Requires a homeserver, which is a single point of failure. Federated but not serverless                                                                        |
-| XMPP            | Rejected     | Also requires an always-on server, with a complex extension ecosystem and a limited offline story                                                              |
-| Signal Protocol | Rejected     | Signal owns the relay infrastructure and requires a phone number, so it is not permissionless                                                                  |
-| MLS (Marmot)    | Rejected     | Needs one ordered stream of group changes, which a mesh split while offline cannot give, so group state forks. Not bitchat-compatible either                   |
-| SimpleX         | Close second | No persistent identifiers and privacy-first, but no BLE mesh story, a smaller ecosystem and fewer relays                                                       |
-| Nostr           | Chosen       | Permissionless keypair identity, hundreds of independent relays, NIP-17 gift-wrap for DMs, NIP-61 for payments, and bitchat's internet half already runs on it |
+| Protocol     | Verdict      | Reason                                                                                                                                                         |
+| ------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Matrix       | Rejected     | Requires a homeserver, which is a single point of failure. Federated but not serverless                                                                        |
+| XMPP         | Rejected     | Also requires an always-on server, with a complex extension ecosystem and a limited offline story                                                              |
+| Signal       | Rejected     | Signal owns the relay infrastructure and requires a phone number, so it is not permissionless                                                                  |
+| MLS (Marmot) | Rejected     | Needs one ordered stream of group changes, which a mesh split while offline cannot give, so group state forks. Not bitchat-compatible either                   |
+| SimpleX      | Close second | No persistent identifiers and privacy-first, but no BLE mesh story, a smaller ecosystem and fewer relays                                                       |
+| Nostr        | Chosen       | Permissionless keypair identity, hundreds of independent relays, NIP-17 gift-wrap for DMs, NIP-61 for payments, and bitchat's internet half already runs on it |
 
 ### Noise XX over TLS or X3DH
 
 - TLS requires CAs and server certificates, which a serverless system cannot have
 - X3DH starts a session with a peer who is offline. Noise XX already authenticates both sides when they meet, and courier mail's one-time prekeys cover the offline case
-- Noise XX gives mutual authentication and forward secrecy with no CAs, is proven in WireGuard, and is what bitchat uses
+- Noise XX gives mutual authentication and forward secrecy with no CAs, comes from the Noise framework WireGuard is also built on, and is what bitchat uses
 
 ### Relay URLs stay strict
 

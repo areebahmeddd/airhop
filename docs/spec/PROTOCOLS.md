@@ -788,15 +788,15 @@ The message ID is what makes the rest work. Spray-and-wait puts several copies o
 
 ### 6.3 Recipient tag and seal
 
-| Constant                 | Value                                                                                   | Notes                                     |
-| ------------------------ | --------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Recipient tag derivation | HMAC-SHA256(key=noiseStaticKey, msg=`"bitchat-courier-tag-v1"` \|\| epochDay_BE4)[0:16] | epochDay = floor(unixSec/86400) as u32 BE |
-| Seal prologue, v1        | `"bitchat-courier-v1"`                                                                  | Sealed to the recipient's static key      |
-| Seal prologue, v2        | `"bitchat-prekey-v1"` \|\| prekeyID_BE4                                                 | Sealed to a one-time prekey; binds its ID |
+| Constant                 | Value                                                                                   | Notes                                                   |
+| ------------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Recipient tag derivation | HMAC-SHA256(key=noiseStaticKey, msg=`"bitchat-courier-tag-v1"` \|\| epochDay_BE4)[0:16] | epochDay = floor(unixSec/86400) as u32 BE               |
+| Seal prologue, v1        | `"bitchat-courier-v1"`                                                                  | Sealed to the recipient's static key                    |
+| Seal prologue, v2        | `"bitchat-prekey-v2"` \|\| prekeyID_BE4 \|\| recipientStaticKey                         | Sealed to a one-time prekey; binds its ID and its owner |
 
-The Noise X seal mixes its prologue into the transcript before the recipient's key. The two must match or nothing opens, so the prologue is chosen by the envelope's prekey ID TLV on both sides, and a v2 envelope opened against another prekey ID fails.
+The Noise X seal mixes its prologue into the transcript before the recipient's key. The two must match or nothing opens, so the prologue is chosen by the envelope's prekey ID TLV on both sides, and a v2 envelope opened against another prekey ID, or by anyone but the recipient it was sealed for, fails. Binding the recipient stops someone who lists another person's prekey as their own from passing on mail they were sent as if it had been written to that person.
 
-Every constant above is pinned in machine-readable form in [`courier-test-vectors.json`](courier-test-vectors.json), so a second implementation can be written against this section without reading Airhop's source. Airhop's tests read their expected values out of that file, so a drift between the two fails CI. The seal itself is pinned by [`courier-seal-vectors.json`](courier-seal-vectors.json): reference seals made with the Python `noiseprotocol` package (a spec implementation, not Airhop's) from fixed keys and bitchat's prologues, one v1 and two v2. The test opens each one and refuses each without its prologue.
+Every constant above is pinned in machine-readable form in [`courier-test-vectors.json`](courier-test-vectors.json), so a second implementation can be written against this section without reading Airhop's source. Airhop's tests read their expected values out of that file, so a drift between the two fails CI. The seal itself is pinned by [`courier-seal-vectors.json`](courier-seal-vectors.json): reference seals made with the Python `noiseprotocol` package (a spec implementation, not Airhop's) from fixed keys and bitchat's prologues, one to the static key and two to prekeys. The test opens each one and refuses each without its prologue.
 
 > [!WARNING]
 > **The courier tag is not unlinkable, and this is inherited from bitchat rather than chosen.** The HMAC key is the recipient's **public** Noise static key, which every announce broadcasts in the clear. Anyone who has heard one announce can compute that peer's tags for any day, past or future, and follow their mail across days. bitchat documents the same flaw in its own implementation, and notes that its whitepaper's claim that couriers cannot link mail across days does not hold.
@@ -843,7 +843,7 @@ An implementer who reads "NIP-44" and reaches for a standard library to send mov
 
 ### 7.2 Forward-secret internet DMs between Airhop phones
 
-A gift wrap is encrypted to the recipient's long-term key, and relays keep it. So between Airhop phones the `bitchat1:` envelope goes sealed to a key the recipient handed over and later deletes, inside the unchanged gift wrap. The scheme is Signal's prekeys ([X3DH](https://signal.org/docs/specifications/x3dh/)), adapted to a serverless app. Relays see the same kinds and tags, though a sealed message pads to its own sizes, so a relay that reads sizes can tell an Airhop pair's messages from bitchat's.
+A gift wrap is encrypted to the recipient's long-term key, and relays keep it. So between Airhop phones the `bitchat1:` envelope goes sealed to a key the recipient handed over and later deletes, inside the unchanged gift wrap. The scheme is Signal's prekeys ([X3DH](https://signal.org/docs/specifications/x3dh)), adapted to a serverless app. Relays see the same kinds and tags, though a sealed message pads to its own sizes, so a relay that reads sizes can tell an Airhop pair's messages from bitchat's.
 
 bitchat peers keep getting bitchat's form. The sealed form covers messages between phones that have proven Airhop to each other in a session. A contact known only from a card gets bitchat's form until they meet, and receipts, key batches and a message sent with no key under a week old always do.
 
