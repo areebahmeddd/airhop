@@ -38,7 +38,7 @@
 #define AIRHOP_TOR_ERR_CLIENT -4
 
 /**
- * The SOCKS port could not be bound. Usually something else holds it.
+ * The SOCKS listener could not be bound.
  */
 #define AIRHOP_TOR_ERR_BIND -5
 
@@ -66,6 +66,11 @@
 #define AIRHOP_TOR_ERR_PANIC -9
 
 /**
+ * The SOCKS secret was not a password RFC 1929 can carry: 1 to 255 bytes.
+ */
+#define AIRHOP_TOR_ERR_SOCKS_SECRET -10
+
+/**
  * Bit layout of the packed status word both FFI surfaces return.
  *
  * ```text
@@ -74,6 +79,7 @@
  *   bit  2      blocked
  *   bit  3      bridged
  *   bits 8..15  progress, 0 to 100
+ *   bits 16..31 SOCKS port, 0 while not running
  * ```
  *
  * One integer, not a struct, for two reasons. It is the only shape both
@@ -95,13 +101,18 @@
 
 #define AIRHOP_TOR_STATUS_PROGRESS_SHIFT 8
 
+#define AIRHOP_TOR_STATUS_PORT_SHIFT 16
+
 #ifdef __cplusplus
 extern "C" {
 #endif // __cplusplus
 
 /**
- * Start Tor and bind its SOCKS5 listener on `127.0.0.1:socks_port`,
- * reaching the network through `bridge_lines` when any are given.
+ * Start Tor and bind its SOCKS5 listener on a loopback port the kernel picks,
+ * reaching the network through `bridge_lines` when any are given. The port is
+ * in `airhop_tor_status`.
+ *
+ * `socks_secret` is the password every connection must give, 1 to 255 bytes.
  *
  * `bridge_lines` is a newline-separated list in standard Tor format; empty or
  * null is a direct connection to a public relay. `obfs4_port`,
@@ -115,10 +126,11 @@ extern "C" {
  *
  * # Safety
  *
- * `data_dir` must be a non-null, NUL-terminated C string, and `bridge_lines`
- * either null or the same. Both must stay valid for the duration of the call.
+ * `data_dir` and `socks_secret` must be non-null, NUL-terminated C strings, and
+ * `bridge_lines` either null or the same. All must stay valid for the duration
+ * of the call.
  */
-int airhop_tor_start(const char *data_dir, uint16_t socks_port, const char *bridge_lines, uint16_t obfs4_port, uint16_t snowflake_port, uint16_t webtunnel_port);
+int airhop_tor_start(const char *data_dir, const char *socks_secret, const char *bridge_lines, uint16_t obfs4_port, uint16_t snowflake_port, uint16_t webtunnel_port);
 
 /**
  * Stop Tor, drop its client and release the port. Returns `0`, or
@@ -141,6 +153,7 @@ int airhop_tor_set_dormant(bool dormant);
  *   bit  2      blocked
  *   bit  3      bridged
  *   bits 8..15  progress, 0 to 100
+ *   bits 16..31 SOCKS port, 0 while not running
  * ```
  *
  * Never fails, and is safe to call at any time including before a start and
