@@ -182,7 +182,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <ul className="my-2 list-disc space-y-1 ps-5 marker:text-mute">
               <li>
                 <strong>Public Bluetooth channel and direct messages:</strong>{" "}
-                anyone in range hears you live. When you let go, the audio also
+                in the channel, anyone in range hears you live. In a direct
+                message, only that person does. When you let go, the audio also
                 lands in the chat as a voice note, so anyone out of range or
                 late still gets it. If nobody is in range, holding the mic just
                 records a voice note.
