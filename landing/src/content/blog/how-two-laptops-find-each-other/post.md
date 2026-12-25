@@ -103,7 +103,7 @@ _Like a phone book: it gives you the number, but it isn't on the call._
 
 The tunnel itself is [**WireGuard**](https://www.wireguard.com), a small VPN protocol where every machine is known by its public key. WireGuard deliberately doesn't say how you get those keys. With 10 machines that is 90 entries to configure by hand, and to redo whenever something changes. (How the handshake works is in [How Two Strangers Agree on a Secret](/blog/how-two-strangers-agree-on-a-secret/).)
 
-Tailscale and NetBird fill that gap with a **control server**:
+When machines connect straight to each other like this, instead of all going through one central VPN server, it's called a **mesh VPN**. Tailscale and NetBird fill in the missing part with a **control server**:
 
 1. You log in with an account you already have, such as Google or Microsoft.
 2. Your laptop makes a key pair. The private half never leaves it.

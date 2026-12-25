@@ -41,11 +41,19 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     tags: ["Distributed systems", "Consensus", "CRDTs"],
   },
   {
+    slug: "who-knows-you-talked",
+    title: "Who Knows You Talked?",
+    description:
+      "What an encrypted message still gives away, and how VPNs, Tor and mixnets hide it.",
+    date: "2026-09-27",
+    tags: ["Privacy", "Metadata", "Tor"],
+  },
+  {
     slug: "why-group-chats-are-harder-to-encrypt",
     title: "Why Group Chats Are Harder to Encrypt",
     description:
       "Four ways to encrypt a group chat, from one copy per person to MLS.",
-    date: "2026-09-27",
+    date: "2026-09-21",
     tags: ["Encryption", "Group chats", "MLS"],
   },
   {
@@ -53,7 +61,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     title: "How Two Strangers Agree on a Secret",
     description:
       "How WireGuard and Signal agree on a key, and how a chat becomes safe again after one is stolen.",
-    date: "2026-09-21",
+    date: "2026-09-19",
     updated: "2026-12-25",
     tags: ["Encryption", "Handshakes", "Post-quantum"],
   },
@@ -62,7 +70,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     title: "The Five Tools Behind Every Encrypted App",
     description:
       "What encryption, key exchange, key derivation, signatures and hashing each do.",
-    date: "2026-09-19",
+    date: "2026-09-18",
     updated: "2026-12-25",
     tags: ["Encryption", "Signatures", "Post-quantum"],
   },
@@ -71,7 +79,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     title: "Finding Things Without a Directory",
     description:
       "How BitTorrent and IPFS find a file when nobody keeps a list of who has it.",
-    date: "2026-09-18",
+    date: "2026-09-11",
     tags: ["Peer-to-peer", "DHT", "Gossip"],
   },
   {
@@ -79,7 +87,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     title: "How Two Laptops Find Each Other",
     description:
       "How Tailscale and NetBird connect two machines that sit behind home routers.",
-    date: "2026-09-11",
+    date: "2026-09-05",
     tags: ["Networking", "NAT traversal", "Zero trust"],
   },
   {

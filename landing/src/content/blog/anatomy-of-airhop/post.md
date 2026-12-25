@@ -75,7 +75,7 @@ _Cheapest and most private first._
 
 **The mesh comes first**, even when there's internet. If Bob is 10 meters away, I see no reason to tell a server on another continent that you two are talking.
 
-**If Alice has a connection**, and her phone knows Bob's Nostr key, the message goes out through public relays on [Nostr](https://nostr.how/en/what-is-nostr), an open network of simple servers run by many different people. The message is wrapped so that a relay can see who it's for, but not who sent it or what it says. [Tor](https://www.torproject.org) can hide her address from the relay as well, if she turns it on.
+**If Alice has a connection**, and her phone knows Bob's Nostr key, the message goes out through public relays on [Nostr](https://nostr.how/en/what-is-nostr), an open network of simple servers run by many different people. The message is wrapped so that a relay can see who it's for, but not who sent it or what it says. [Tor](https://www.torproject.org) can hide her address from the relay as well, if she turns it on. (More on this in [Who Knows You Talked?](/blog/who-knows-you-talked/).)
 
 **If there's no internet**, her phone seals the message, to one of Bob's one-time keys if it holds one, and gives copies to up to 4 phones nearby. They become **couriers**. They carry it for up to 24 hours, and may pass some of their copies on to others they meet. If any of them comes across Bob, and his phone proves it holds his key, they hand it over.
 

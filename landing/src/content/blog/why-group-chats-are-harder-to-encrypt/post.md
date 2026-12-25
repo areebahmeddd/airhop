@@ -80,7 +80,7 @@ There's another side to the same question. In 2017, [researchers studied group c
 
 It can also happen by accident. In March 2025, senior US officials were planning a military strike in a Signal group, and [a journalist had been added by mistake](https://www.cnn.com/interactive/2025/03/politics/yemen-war-plans-signal-chat-annotated-dg/). He could read everything, and the encryption worked perfectly the whole time.
 
-So when you look at an encrypted group, ask who controls the list of members, and whether you would see it change. I believe that matters at least as much as the cipher.
+So when you look at an encrypted group, ask who controls the list of members, and whether you would see it change. I believe that matters at least as much as the cipher. (What an outsider can still see is a separate question, covered in [Who Knows You Talked?](/blog/who-knows-you-talked/).)
 
 ## So which one should you pick?
 
