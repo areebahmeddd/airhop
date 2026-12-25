@@ -320,7 +320,7 @@ const CATALOG: {
         name: "Natural Earth",
         version: "1:110m and 1:50m",
         license: "Public domain",
-        repo: "https://www.naturalearthdata.com",
+        repo: "https://naturalearthdata.com",
       },
     ],
   },
