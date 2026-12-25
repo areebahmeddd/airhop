@@ -2283,8 +2283,6 @@ export const strings: Strings = {
     "Hindi masimulan ang Tor. Subukan ulit maya-maya.",
   "settings.conn.tor_bad_bridges":
     "Hindi magamit ng Tor ang mga bridge line na ito. Suriin ang mga ito, o pumili ng ibang koneksyon.",
-  "settings.conn.tor_port_busy":
-    "May ibang app na gumagamit ng port na kailangan ng Tor, kadalasan ay ibang app na nagpapatakbo ng Tor. Isara ito, saka subukan ulit.",
   "settings.tor.status": "Katayuan ng Tor",
   "settings.tor.connection": "Koneksyon",
   "settings.tor.mode_off": "Direkta",

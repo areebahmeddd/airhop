@@ -49,27 +49,18 @@ export interface TorRoutingResult {
   //   timeout      Arti did not bootstrap in time
   //   no-bridges   the chosen mode needs bridge lines and has none
   //   bad-bridges  the bridge lines were refused, or their transport failed
-  //   port-busy    another Tor client holds the SOCKS port
   //   error        Arti failed to start
-  reason?:
-    | "unavailable"
-    | "timeout"
-    | "no-bridges"
-    | "bad-bridges"
-    | "port-busy"
-    | "error";
+  reason?: "unavailable" | "timeout" | "no-bridges" | "bad-bridges" | "error";
 }
 
 // A refused start, by the code native rejects with. Matched on `code`, never on
-// message text. Retrying cannot fix either named case, so each gets a message
-// that says what will.
+// message text. Retrying cannot fix refused bridges, so they get a message that
+// says what will.
 function startFailureReason(error: unknown): TorRoutingResult["reason"] {
   switch ((error as { code?: string } | undefined)?.code) {
     case "tor_bridge_rejected":
     case "tor_transport_failed":
       return "bad-bridges";
-    case "tor_port_busy":
-      return "port-busy";
     default:
       return "error";
   }

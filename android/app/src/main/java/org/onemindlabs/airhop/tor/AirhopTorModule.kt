@@ -30,11 +30,6 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
         // The single JS event, matching the iOS module.
         private const val EVT_STATUS = "TorStatusChanged"
 
-        // The same port iOS uses. Not 9050, the standard Tor port: a Tor client
-        // the user runs for something else must not be captured by us, or ours
-        // by it.
-        private const val SOCKS_PORT = 39050
-
         // Where Arti keeps its cached consensus, chosen guards and state.
         private const val DATA_DIR = "arti"
 
@@ -92,8 +87,7 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
     // Traffic is held before the client is built and routed to the port only
     // once Arti has bound it. A request in between fails, which is the point:
     // the alternative is traffic going out in the clear after the user asked
-    // for Tor. Routing before the bind would hand that window, or a whole
-    // session after a failed start, to whatever else holds the port.
+    // for Tor.
     @ReactMethod
     fun startTor(bridgeLines: String, promise: Promise) {
         AirhopTorProxy.hold()
@@ -120,7 +114,7 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
             val rc =
                 ArtiNative.start(
                     dir.absolutePath,
-                    SOCKS_PORT,
+                    AirhopTorProxy.SECRET,
                     bridgeLines,
                     ports[AirhopTransport.OBFS4] ?: 0,
                     ports[AirhopTransport.SNOWFLAKE] ?: 0,
@@ -137,12 +131,11 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
                 // already knows.
                 //
                 // Traffic stays held: a toggle unwinds through stopTor, and a
-                // start at launch stays failed closed, even when another app
-                // holds the port.
+                // start at launch stays failed closed.
                 promise.reject(TorStartFailure.codeFor(rc), "arti start failed (rc=$rc)")
                 return@execute
             }
-            AirhopTorProxy.route(SOCKS_PORT)
+            AirhopTorProxy.route(ArtiNative.status().port)
             startPolling(epoch)
             promise.resolve(null)
         }
@@ -272,10 +265,6 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
             // Running, not yet carrying traffic, and not stuck. Blocked is not
             // "starting": the banner has to be able to say the network refused.
             putBoolean("isStarting", status.running && !status.ready && !status.blocked)
-            // Matches iOS: the port is reported only once it is usable, so a
-            // caller cannot read a port out of a status and dial into a circuit
-            // that does not exist.
-            putInt("port", if (status.ready) SOCKS_PORT else 0)
             putInt("progress", status.progress)
             putString("bootstrapSummary", ArtiNative.summary())
         }

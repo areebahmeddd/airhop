@@ -21,6 +21,8 @@ data class ArtiStatus(
     // Circuits run through a bridge rather than a public relay. Decoded so the
     // class mirrors the whole status word; the app does not read it.
     val bridged: Boolean,
+    // The loopback port the SOCKS listener is on, 0 while nothing is running.
+    val port: Int,
 ) {
     companion object {
         // Mirrors AIRHOP_TOR_STATUS_* in native/arti/src/lib.rs.
@@ -29,6 +31,7 @@ data class ArtiStatus(
         private const val BIT_BLOCKED = 1 shl 2
         private const val BIT_BRIDGED = 1 shl 3
         private const val PROGRESS_SHIFT = 8
+        private const val PORT_SHIFT = 16
 
         fun decode(packed: Int): ArtiStatus =
             ArtiStatus(
@@ -37,6 +40,7 @@ data class ArtiStatus(
                 blocked = packed and BIT_BLOCKED != 0,
                 progress = (packed shr PROGRESS_SHIFT) and 0xFF,
                 bridged = packed and BIT_BRIDGED != 0,
+                port = (packed shr PORT_SHIFT) and 0xFFFF,
             )
 
         val STOPPED =
@@ -46,6 +50,7 @@ data class ArtiStatus(
                 blocked = false,
                 progress = 0,
                 bridged = false,
+                port = 0,
             )
     }
 }
@@ -59,15 +64,12 @@ internal object TorStartFailure {
     // Arti refused the bridge lines: unparsable, or naming a transport it
     // cannot reach. Retrying the same lines cannot help.
     const val BRIDGE_LINES = "tor_bridge_rejected"
-    // Something else holds the SOCKS port, usually another Tor client.
-    const val PORT_BUSY = "tor_port_busy"
     const val OTHER = "tor_start_failed"
 
     fun codeFor(rc: Int): String =
         when (rc) {
             ArtiNative.ERR_BRIDGE_LINE,
             ArtiNative.ERR_BRIDGE_TRANSPORT -> BRIDGE_LINES
-            ArtiNative.ERR_BIND -> PORT_BUSY
             else -> OTHER
         }
 }
@@ -87,6 +89,7 @@ object ArtiNative {
     // Caught at the FFI boundary rather than aborting the process. The reason is
     // in summary(); the app treats it as any other start failure.
     const val ERR_PANIC = -9
+    const val ERR_SOCKS_SECRET = -10
 
     // An ABI the library was not packaged for must degrade to "Tor unavailable"
     // rather than taking the process down the first time somebody opens Settings.
@@ -103,7 +106,9 @@ object ArtiNative {
 
     // Returns once the SOCKS listener is accepting, which is before the first
     // circuit exists. Blocks while the client is built and the port bound, so
-    // callers keep it off the main thread.
+    // callers keep it off the main thread. status() then has the port.
+    //
+    // `socksSecret` is the password every connection to the listener must give.
     //
     // Bridges are passed here rather than set separately; see start in
     // native/arti/src/lib.rs for why. A transport port of 0 says that transport
@@ -112,14 +117,14 @@ object ArtiNative {
     @JvmStatic
     fun start(
         dataDir: String,
-        socksPort: Int,
+        socksSecret: String,
         bridgeLines: String,
         obfs4Port: Int,
         snowflakePort: Int,
         webtunnelPort: Int,
     ): Int =
         if (isAvailable) {
-            nativeStart(dataDir, socksPort, bridgeLines, obfs4Port, snowflakePort, webtunnelPort)
+            nativeStart(dataDir, socksSecret, bridgeLines, obfs4Port, snowflakePort, webtunnelPort)
         } else {
             ERR_CLIENT
         }
@@ -143,7 +148,7 @@ object ArtiNative {
 
     private external fun nativeStart(
         dataDir: String,
-        socksPort: Int,
+        socksSecret: String,
         bridgeLines: String,
         obfs4Port: Int,
         snowflakePort: Int,

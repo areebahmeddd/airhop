@@ -2276,8 +2276,6 @@ export const strings: Strings = {
     "Tor jalqabsiisuun hin danda'amne. Yeroo muraasa booda irra deebi'ii yaali.",
   "settings.conn.tor_bad_bridges":
     "Tor sararoota riqichaa kana fayyadamuu hin dandeenye. Isaan ilaali, ykn hidhata biraa filadhu.",
-  "settings.conn.tor_port_busy":
-    "Appiin biraa poortii Tor barbaadu fayyadamaa jira, yeroo baay'ee appii biraa Tor hojjechiisu. Isa cufi, achiis irra deebi'ii yaali.",
   "settings.tor.status": "Haala Tor",
   "settings.tor.connection": "Hidhata",
   "settings.tor.mode_off": "Kallattii",

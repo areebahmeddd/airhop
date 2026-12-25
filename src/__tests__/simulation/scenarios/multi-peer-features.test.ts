@@ -31,7 +31,6 @@ jest.mock("@bridge/NativeAirhopTor", () => {
   const stalled = {
     isReady: false,
     isStarting: true,
-    port: 0,
     progress: 5,
     bootstrapSummary: "connecting to a relay",
   };

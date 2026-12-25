@@ -92,6 +92,7 @@ dependencies = [
  "futures",
  "jni",
  "rustls",
+ "subtle",
  "tokio",
  "tor-rtcompat",
 ]

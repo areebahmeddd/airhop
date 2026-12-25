@@ -2224,8 +2224,6 @@ export const strings: Strings = {
     "Tor nehat destpêkirin. Piştî demekê dîsa biceribîne.",
   "settings.conn.tor_bad_bridges":
     "Tor nikaribû van rêzên pirê bi kar bîne. Wan kontrol bike, an girêdaneke din hilbijêre.",
-  "settings.conn.tor_port_busy":
-    "Sepaneke din porta ku Tor hewce dike bi kar tîne, pir caran sepaneke din a ku Torê dixebitîne. Wê bigire, paşê dîsa biceribîne.",
   "settings.tor.status": "Rewşa Torê",
   "settings.tor.connection": "Girêdan",
   "settings.tor.mode_off": "Rasterast",

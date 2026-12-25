@@ -2310,8 +2310,6 @@ export const strings: Strings = {
     "Δεν ήταν δυνατή η έναρξη του Tor. Δοκιμάστε ξανά σε λίγο.",
   "settings.conn.tor_bad_bridges":
     "Το Tor δεν μπόρεσε να χρησιμοποιήσει αυτές τις γραμμές γέφυρας. Ελέγξτε τις ή επιλέξτε άλλη σύνδεση.",
-  "settings.conn.tor_port_busy":
-    "Μια άλλη εφαρμογή χρησιμοποιεί τη θύρα που χρειάζεται το Tor, συχνά μια άλλη εφαρμογή που εκτελεί Tor. Κλείστε την και δοκιμάστε ξανά.",
   "settings.tor.status": "Κατάσταση Tor",
   "settings.tor.connection": "Σύνδεση",
   "settings.tor.mode_off": "Άμεση",

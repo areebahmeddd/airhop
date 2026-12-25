@@ -2036,8 +2036,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "ບໍ່ສາມາດເລີ່ມ Tor ໄດ້ ລອງໃໝ່ໃນອີກຈັກໜ່ອຍ",
   "settings.conn.tor_bad_bridges":
     "Tor ບໍ່ສາມາດໃຊ້ແຖວຂົວ Tor ເຫຼົ່ານີ້ໄດ້ ກວດເບິ່ງພວກມັນ ຫຼື ເລືອກການເຊື່ອມຕໍ່ອື່ນ",
-  "settings.conn.tor_port_busy":
-    "ມີແອັບອື່ນກຳລັງໃຊ້ພອດທີ່ Tor ຕ້ອງການ ເຊິ່ງມັກແມ່ນແອັບອື່ນທີ່ກຳລັງໃຊ້ Tor ປິດມັນ ແລ້ວລອງໃໝ່",
   "settings.tor.status": "ສະຖານະ Tor",
   "settings.tor.connection": "ການເຊື່ອມຕໍ່",
   "settings.tor.mode_off": "ໂດຍກົງ",

@@ -124,7 +124,7 @@ requestEnableBluetooth(): Promise<boolean>
 
 ## Tor Contract
 
-`startTor` rejects with a code the Tor screen names: `tor_bridge_rejected` (Arti refused the bridge lines), `tor_transport_failed` (the pluggable transports did not start), `tor_port_busy` (127.0.0.1:39050 already held, by bitchat for one) or `tor_start_failed`. `stopTor(keepHeld)` resolves only once Arti and its transports are down, on both platforms, so a start that follows cannot overlap it; `keepHeld` leaves Android's HTTP stack held rather than routed direct, for a bridge change that starts again straight after, and iOS, holding nothing natively, ignores it.
+`startTor` rejects with a code the Tor screen names: `tor_bridge_rejected` (Arti refused the bridge lines), `tor_transport_failed` (the pluggable transports did not start) or `tor_start_failed`. Arti's SOCKS port is new at every start and comes in the packed status word, and its listener refuses a connection without the password native made at launch; neither reaches JS. `stopTor(keepHeld)` resolves only once Arti and its transports are down, on both platforms, so a start that follows cannot overlap it; `keepHeld` leaves Android's HTTP stack held rather than routed direct, for a bridge change that starts again straight after, and iOS, holding nothing natively, ignores it.
 
 ## BLE UUIDs
 

@@ -2185,8 +2185,6 @@ export const strings: Strings = {
     "Tor pa t ka demare. Eseye ankò nan yon ti moman.",
   "settings.conn.tor_bad_bridges":
     "Tor pa t ka itilize liy pon sa yo. Tcheke yo, oswa chwazi yon lòt koneksyon.",
-  "settings.conn.tor_port_busy":
-    "Yon lòt aplikasyon ap itilize pò Tor bezwen an, souvan yon lòt aplikasyon k ap fè Tor mache. Fèmen l, apre sa eseye ankò.",
   "settings.tor.status": "Eta Tor",
   "settings.tor.connection": "Koneksyon",
   "settings.tor.mode_off": "Dirèk",

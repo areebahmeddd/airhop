@@ -2208,8 +2208,6 @@ export const strings: Strings = {
     "Không thể khởi động Tor. Hãy thử lại sau giây lát.",
   "settings.conn.tor_bad_bridges":
     "Tor không dùng được các dòng cầu nối này. Hãy kiểm tra lại, hoặc chọn kiểu kết nối khác.",
-  "settings.conn.tor_port_busy":
-    "Một ứng dụng khác đang dùng cổng mà Tor cần, thường là một ứng dụng khác đang chạy Tor. Hãy đóng ứng dụng đó rồi thử lại.",
   "settings.tor.status": "Trạng thái Tor",
   "settings.tor.connection": "Kết nối",
   "settings.tor.mode_off": "Trực tiếp",

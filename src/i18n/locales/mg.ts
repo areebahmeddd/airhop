@@ -2294,8 +2294,6 @@ export const strings: Strings = {
     "Tsy afaka nanomboka ny Tor. Andramo indray afaka kelikely.",
   "settings.conn.tor_bad_bridges":
     "Tsy afaka nampiasa ireo tsipika tetezana ireo ny Tor. Hamarino izy ireo, na misafidiana fifandraisana hafa.",
-  "settings.conn.tor_port_busy":
-    "Misy rindranasa hafa mampiasa ny seranana ilain'ny Tor, matetika rindranasa hafa mampandeha Tor. Akatony izy, dia andramo indray.",
   "settings.tor.status": "Toetran'ny Tor",
   "settings.tor.connection": "Fifandraisana",
   "settings.tor.mode_off": "Mivantana",

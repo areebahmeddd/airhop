@@ -2247,8 +2247,6 @@ export const strings: Strings = {
     "Imeshindwa kuanzisha Tor. Jaribu tena baada ya muda mfupi.",
   "settings.conn.tor_bad_bridges":
     "Tor haikuweza kutumia mistari hii ya daraja. Ikague, au chagua muunganisho mwingine.",
-  "settings.conn.tor_port_busy":
-    "Programu nyingine inatumia mlango unaohitajika na Tor, mara nyingi programu nyingine inayoendesha Tor. Ifunge, kisha ujaribu tena.",
   "settings.tor.status": "Hali ya Tor",
   "settings.tor.connection": "Muunganisho",
   "settings.tor.mode_off": "Moja kwa moja",

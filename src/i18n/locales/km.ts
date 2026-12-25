@@ -2112,8 +2112,6 @@ export const strings: Strings = {
     "មិនអាចចាប់ផ្ដើម Tor បានទេ។ សូមរង់ចាំបន្តិច រួចព្យាយាមម្ដងទៀត។",
   "settings.conn.tor_bad_bridges":
     "Tor មិនអាចប្រើជួរស្ពាន Tor ទាំងនេះបានទេ។ សូមពិនិត្យវា ឬជ្រើសការតភ្ជាប់ផ្សេង។",
-  "settings.conn.tor_port_busy":
-    "កម្មវិធីផ្សេងកំពុងប្រើលេខច្រកដែល Tor ត្រូវការ ជាញឹកញាប់គឺកម្មវិធីផ្សេងដែលដំណើរការ Tor។ សូមបិទវា រួចព្យាយាមម្ដងទៀត។",
   "settings.tor.status": "ស្ថានភាព Tor",
   "settings.tor.connection": "ការតភ្ជាប់",
   "settings.tor.mode_off": "ផ្ទាល់",

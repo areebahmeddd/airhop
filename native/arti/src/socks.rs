@@ -15,12 +15,18 @@
 //! the host the user is trying to reach privately, which is the classic proxy
 //! leak. Both platform HTTP stacks cooperate: Foundation and OkHttp both pass an
 //! unresolved host to a SOCKS5 proxy.
+//!
+//! **Every connection must know the app's secret.** On Android any app with
+//! internet access can reach a loopback port, so the port alone is no
+//! protection. The secret is the RFC 1929 password, and a client that does not
+//! offer username/password authentication is refused.
 
 use std::io;
 use std::sync::Arc;
 use std::time::Duration;
 
 use arti_client::{ErrorKind, HasKind, StreamPrefs, TorClient};
+use subtle::ConstantTimeEq;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::oneshot;
@@ -28,7 +34,6 @@ use tokio::task::JoinSet;
 use tor_rtcompat::PreferredRuntime;
 
 const VERSION_5: u8 = 0x05;
-const AUTH_NONE: u8 = 0x00;
 const AUTH_USERPASS: u8 = 0x02;
 const AUTH_UNACCEPTABLE: u8 = 0xFF;
 const CMD_CONNECT: u8 = 0x01;
@@ -51,9 +56,9 @@ const REPLY_ATYP_UNSUPPORTED: u8 = 0x08;
 /// in milliseconds, so this is still generous.
 const HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(10);
 
-/// Connections served at once. Any local process can reach the port (on
-/// Android, any app), so it is bounded; past it a connection waits in the
-/// listen backlog.
+/// Connections served at once. Any local process can open one (on Android, any
+/// app) and hold it until the handshake times out, so it is bounded; past it a
+/// connection waits in the listen backlog.
 const MAX_CONNECTIONS: usize = 128;
 
 /// The pause after a failed accept, so a descriptor limit cannot spin the loop.
@@ -64,8 +69,10 @@ const ACCEPT_ERROR_BACKOFF: Duration = Duration::from_millis(50);
 pub async fn serve(
     listener: TcpListener,
     client: Arc<TorClient<PreferredRuntime>>,
+    secret: String,
     mut shutdown: oneshot::Receiver<()>,
 ) {
+    let secret: Arc<str> = secret.into();
     let mut connections = JoinSet::new();
     loop {
         tokio::select! {
@@ -82,8 +89,9 @@ pub async fn serve(
                     continue;
                 };
                 let client = client.clone();
+                let secret = secret.clone();
                 connections.spawn(async move {
-                    let _ = handle(stream, client).await;
+                    let _ = handle(stream, client, &secret).await;
                 });
             }
             Some(_) = connections.join_next(), if !connections.is_empty() => {}
@@ -93,12 +101,17 @@ pub async fn serve(
 }
 
 /// One SOCKS conversation, from greeting to teardown.
-async fn handle(mut stream: TcpStream, client: Arc<TorClient<PreferredRuntime>>) -> io::Result<()> {
+async fn handle(
+    mut stream: TcpStream,
+    client: Arc<TorClient<PreferredRuntime>>,
+    secret: &str,
+) -> io::Result<()> {
     // Nagle off. Every reply here is a handful of bytes that the peer is
     // blocking on, so a coalescing delay is pure latency on connection setup.
     let _ = stream.set_nodelay(true);
 
-    let request = match tokio::time::timeout(HANDSHAKE_TIMEOUT, negotiate(&mut stream)).await {
+    let handshake = negotiate(&mut stream, secret);
+    let request = match tokio::time::timeout(HANDSHAKE_TIMEOUT, handshake).await {
         Ok(Ok(request)) => request,
         // A refusal has already been written by `negotiate` where one was owed.
         Ok(Err(e)) => return Err(e),
@@ -136,9 +149,9 @@ async fn handle(mut stream: TcpStream, client: Arc<TorClient<PreferredRuntime>>)
 }
 
 /// The circuit grouping for a stream: where it goes, never who asked. SOCKS
-/// credentials are Tor's usual isolation label, but Android's SOCKS client offers
-/// the same `user.name` on every socket, so keying on them would put every
-/// relay and mint on one circuit.
+/// credentials are Tor's usual isolation label, but the app sends the same ones
+/// on every socket, so keying on them would put every relay and mint on one
+/// circuit.
 fn isolation_key(host: &str, port: u16) -> String {
     format!("h\u{0}{host}\u{0}{port}")
 }
@@ -149,7 +162,7 @@ struct Request {
     port: u16,
 }
 
-async fn negotiate(stream: &mut TcpStream) -> io::Result<Request> {
+async fn negotiate(stream: &mut TcpStream, secret: &str) -> io::Result<Request> {
     // Greeting: VER, NMETHODS, METHODS...
     let mut head = [0u8; 2];
     stream.read_exact(&mut head).await?;
@@ -159,21 +172,17 @@ async fn negotiate(stream: &mut TcpStream) -> io::Result<Request> {
     let mut methods = vec![0u8; head[1] as usize];
     stream.read_exact(&mut methods).await?;
 
-    // No auth whenever it is offered. Username/password is still accepted from
-    // a client that offers nothing else, but its fields are read and dropped:
-    // nothing on loopback is authenticated, and isolation never follows them.
-    if methods.contains(&AUTH_NONE) {
-        stream.write_all(&[VERSION_5, AUTH_NONE]).await?;
-    } else if methods.contains(&AUTH_USERPASS) {
-        stream.write_all(&[VERSION_5, AUTH_USERPASS]).await?;
-        skip_credentials(stream).await?;
-    } else {
+    // Chosen even when the client also offers no authentication, as Android's
+    // does on every socket.
+    if !methods.contains(&AUTH_USERPASS) {
         stream.write_all(&[VERSION_5, AUTH_UNACCEPTABLE]).await?;
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
             "no acceptable SOCKS auth method",
         ));
     }
+    stream.write_all(&[VERSION_5, AUTH_USERPASS]).await?;
+    authenticate(stream, secret).await?;
 
     // Request: VER, CMD, RSV, ATYP
     let mut head = [0u8; 4];
@@ -201,10 +210,7 @@ async fn negotiate(stream: &mut TcpStream) -> io::Result<Request> {
             std::net::Ipv6Addr::from(octets).to_string()
         }
         ATYP_DOMAIN => {
-            let mut len = [0u8; 1];
-            stream.read_exact(&mut len).await?;
-            let mut name = vec![0u8; len[0] as usize];
-            stream.read_exact(&mut name).await?;
+            let name = read_field(stream).await?;
             // Hostnames are ASCII on the wire, so bytes that are not even
             // UTF-8 are a malformed request rather than something to guess at.
             String::from_utf8(name)
@@ -228,30 +234,35 @@ async fn negotiate(stream: &mut TcpStream) -> io::Result<Request> {
     })
 }
 
-/// RFC 1929 username/password subnegotiation, answered with success whatever
-/// the fields hold.
-async fn skip_credentials(stream: &mut TcpStream) -> io::Result<()> {
+/// RFC 1929 username/password subnegotiation. The password is the secret; the
+/// username carries nothing and is dropped.
+async fn authenticate(stream: &mut TcpStream, secret: &str) -> io::Result<()> {
     let mut version = [0u8; 1];
     stream.read_exact(&mut version).await?;
-    if version[0] != 0x01 {
-        // Refuse before returning, so the client sees a failure rather than a
-        // silent close it has to time out on.
-        stream.write_all(&[0x01, 0x01]).await?;
+    let accepted = version[0] == 0x01 && {
+        read_field(stream).await?;
+        let password = read_field(stream).await?;
+        password.ct_eq(secret.as_bytes()).into()
+    };
+    // Answered either way, so a refused client sees a failure rather than a
+    // silent close it has to time out on.
+    stream.write_all(&[0x01, u8::from(!accepted)]).await?;
+    if !accepted {
         return Err(io::Error::new(
-            io::ErrorKind::InvalidData,
-            "unsupported SOCKS auth subnegotiation version",
+            io::ErrorKind::PermissionDenied,
+            "SOCKS authentication failed",
         ));
     }
+    Ok(())
+}
 
-    // Username, then password, each a length byte and that many bytes.
-    let mut field = [0u8; 255];
-    for _ in 0..2 {
-        let mut len = [0u8; 1];
-        stream.read_exact(&mut len).await?;
-        stream.read_exact(&mut field[..len[0] as usize]).await?;
-    }
-
-    stream.write_all(&[0x01, 0x00]).await
+/// A length byte and that many bytes.
+async fn read_field(stream: &mut TcpStream) -> io::Result<Vec<u8>> {
+    let mut len = [0u8; 1];
+    stream.read_exact(&mut len).await?;
+    let mut field = vec![0u8; len[0] as usize];
+    stream.read_exact(&mut field).await?;
+    Ok(field)
 }
 
 /// Write a reply with an all-zero bound address.
@@ -285,8 +296,7 @@ mod test {
     use std::net::TcpStream;
     use std::time::Duration;
 
-    /// Not 39050, which a developer's running Airhop would hold.
-    const TEST_PORT: u16 = 39150;
+    const SECRET: &str = "test-secret";
 
     /// Runs even when a test panics, so one failure cannot leave a client
     /// running for the next.
@@ -309,7 +319,7 @@ mod test {
         assert_eq!(
             crate::start(
                 dir.to_str().expect("temp dir is not UTF-8"),
-                TEST_PORT,
+                SECRET,
                 "",
                 crate::TransportPorts::default(),
             ),
@@ -319,18 +329,31 @@ mod test {
         );
         let _cleanup = Cleanup(dir);
 
-        let mut stream = TcpStream::connect(("127.0.0.1", TEST_PORT)).expect("port is accepting");
+        let mut stream =
+            TcpStream::connect(("127.0.0.1", crate::status().port)).expect("port is accepting");
         stream
             .set_read_timeout(Some(Duration::from_secs(10)))
             .expect("read timeout");
         f(&mut stream);
     }
 
-    fn greet_no_auth(stream: &mut TcpStream) {
-        stream.write_all(&[0x05, 0x01, 0x00]).expect("greeting");
+    fn choose_method(stream: &mut TcpStream, greeting: &[u8]) -> [u8; 2] {
+        stream.write_all(greeting).expect("greeting");
         let mut chosen = [0u8; 2];
         stream.read_exact(&mut chosen).expect("method reply");
-        assert_eq!(chosen, [0x05, 0x00]);
+        chosen
+    }
+
+    fn authenticate(stream: &mut TcpStream, password: &str) -> [u8; 2] {
+        assert_eq!(choose_method(stream, &[0x05, 0x01, 0x02]), [0x05, 0x02]);
+        let mut credentials = vec![0x01, 0x04];
+        credentials.extend(b"user");
+        credentials.push(password.len() as u8);
+        credentials.extend(password.as_bytes());
+        stream.write_all(&credentials).expect("credentials");
+        let mut status = [0u8; 2];
+        stream.read_exact(&mut status).expect("auth status");
+        status
     }
 
     fn read_reply(stream: &mut TcpStream) -> [u8; 10] {
@@ -342,38 +365,24 @@ mod test {
 
     /// Android offers both methods on every socket.
     #[test]
-    fn no_auth_is_chosen_when_credentials_are_also_offered() {
+    fn authentication_is_chosen_when_no_auth_is_also_offered() {
         with_client(|stream| {
-            stream
-                .write_all(&[0x05, 0x02, 0x00, 0x02])
-                .expect("greeting");
-            let mut chosen = [0u8; 2];
-            stream.read_exact(&mut chosen).expect("method reply");
-            assert_eq!(chosen, [0x05, 0x00]);
+            assert_eq!(
+                choose_method(stream, &[0x05, 0x02, 0x00, 0x02]),
+                [0x05, 0x02]
+            );
         });
     }
 
     #[test]
-    fn credentials_alone_are_accepted_and_ignored() {
-        with_client(|stream| {
-            stream.write_all(&[0x05, 0x01, 0x02]).expect("greeting");
-            let mut chosen = [0u8; 2];
-            stream.read_exact(&mut chosen).expect("method reply");
-            assert_eq!(chosen, [0x05, 0x02]);
-
-            stream
-                .write_all(&[0x01, 0x04, b'u', b's', b'e', b'r', 0x00])
-                .expect("credentials");
-            let mut status = [0u8; 2];
-            stream.read_exact(&mut status).expect("auth status");
-            assert_eq!(status, [0x01, 0x00]);
-
-            // The conversation carries on to the request stage.
-            stream
-                .write_all(&[0x05, 0x02, 0x00, 0x01])
-                .expect("bind request");
-            assert_eq!(read_reply(stream)[1], super::REPLY_CMD_UNSUPPORTED);
-        });
+    fn a_client_without_the_secret_is_refused() {
+        for password in ["", "test-secre", "test-secret2", "TEST-SECRET"] {
+            with_client(|stream| {
+                assert_eq!(authenticate(stream, password), [0x01, 0x01]);
+                let mut any = [0u8; 1];
+                assert_eq!(stream.read(&mut any).expect("closed"), 0);
+            });
+        }
     }
 
     /// Two sockets naming the same caller but different relays must not share
@@ -395,11 +404,11 @@ mod test {
     #[test]
     fn a_greeting_with_no_usable_method_is_refused() {
         with_client(|stream| {
-            // GSSAPI alone, which this server does not implement.
-            stream.write_all(&[0x05, 0x01, 0x01]).expect("greeting");
-            let mut chosen = [0u8; 2];
-            stream.read_exact(&mut chosen).expect("method reply");
-            assert_eq!(chosen, [0x05, 0xFF]);
+            // No authentication and GSSAPI, but not username/password.
+            assert_eq!(
+                choose_method(stream, &[0x05, 0x02, 0x00, 0x01]),
+                [0x05, 0xFF]
+            );
         });
     }
 
@@ -407,7 +416,7 @@ mod test {
     #[test]
     fn only_connect_is_offered() {
         with_client(|stream| {
-            greet_no_auth(stream);
+            assert_eq!(authenticate(stream, SECRET), [0x01, 0x00]);
             stream
                 .write_all(&[0x05, 0x02, 0x00, 0x01])
                 .expect("bind request");
@@ -418,7 +427,7 @@ mod test {
     #[test]
     fn an_unknown_address_type_is_refused() {
         with_client(|stream| {
-            greet_no_auth(stream);
+            assert_eq!(authenticate(stream, SECRET), [0x01, 0x00]);
             stream
                 .write_all(&[0x05, 0x01, 0x00, 0x09])
                 .expect("request");

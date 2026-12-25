@@ -2125,8 +2125,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "settings.conn.tor_bad_bridges":
     "Tor ਇਹਨਾਂ ਬ੍ਰਿਜ ਲਾਈਨਾਂ ਨੂੰ ਵਰਤ ਨਹੀਂ ਸਕਿਆ। ਇਹਨਾਂ ਦੀ ਜਾਂਚ ਕਰੋ, ਜਾਂ ਕੋਈ ਹੋਰ ਕਨੈਕਸ਼ਨ ਚੁਣੋ।",
-  "settings.conn.tor_port_busy":
-    "Tor ਨੂੰ ਜਿਸ ਪੋਰਟ ਦੀ ਲੋੜ ਹੈ ਉਸ ਨੂੰ ਕੋਈ ਹੋਰ ਐਪ ਵਰਤ ਰਹੀ ਹੈ, ਅਕਸਰ Tor ਚਲਾਉਣ ਵਾਲੀ ਕੋਈ ਹੋਰ ਐਪ। ਉਸ ਨੂੰ ਬੰਦ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "settings.tor.status": "Tor ਸਥਿਤੀ",
   "settings.tor.connection": "ਕਨੈਕਸ਼ਨ",
   "settings.tor.mode_off": "ਸਿੱਧਾ",

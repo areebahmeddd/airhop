@@ -16,8 +16,9 @@ class ArtiStatusTest {
                 blocked = false,
                 progress = 100,
                 bridged = false,
+                port = 51820,
             ),
-            ArtiStatus.decode(0x6403),
+            ArtiStatus.decode(0xCA6C6403.toInt()),
         )
     }
 
@@ -30,8 +31,9 @@ class ArtiStatusTest {
                 blocked = true,
                 progress = 30,
                 bridged = true,
+                port = 1025,
             ),
-            ArtiStatus.decode(0x1E0D),
+            ArtiStatus.decode(0x04011E0D),
         )
     }
 }

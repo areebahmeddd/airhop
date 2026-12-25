@@ -2113,8 +2113,6 @@ export const strings: Strings = {
     "Tor ప్రారంభించడం సాధ్యం కాలేదు. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
   "settings.conn.tor_bad_bridges":
     "Tor ఈ బ్రిడ్జ్ లైన్‌లను ఉపయోగించలేకపోయింది. వాటిని తనిఖీ చేయండి, లేదా వేరే కనెక్షన్ ఎంచుకోండి.",
-  "settings.conn.tor_port_busy":
-    "Tor కు అవసరమైన పోర్ట్‌ను వేరే యాప్ ఉపయోగిస్తోంది, తరచుగా Tor నడుపుతున్న మరో యాప్. దాన్ని మూసివేసి, మళ్లీ ప్రయత్నించండి.",
   "settings.tor.status": "Tor స్థితి",
   "settings.tor.connection": "కనెక్షన్",
   "settings.tor.mode_off": "నేరుగా",

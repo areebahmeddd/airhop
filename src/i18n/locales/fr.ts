@@ -2273,8 +2273,6 @@ export const strings: Strings = {
     "Impossible de démarrer Tor. Réessaie dans un instant.",
   "settings.conn.tor_bad_bridges":
     "Tor n’a pas pu utiliser ces lignes de pont. Vérifie-les, ou choisis une autre connexion.",
-  "settings.conn.tor_port_busy":
-    "Une autre application utilise le port dont Tor a besoin, souvent une autre application qui fait tourner Tor. Ferme-la, puis réessaie.",
   "settings.tor.status": "État de Tor",
   "settings.tor.connection": "Connexion",
   "settings.tor.mode_off": "Directe",

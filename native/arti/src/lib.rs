@@ -8,7 +8,8 @@
 //!
 //! What the app gets is a SOCKS5 listener on loopback and nothing else. No
 //! control port, no torrc, no configuration surface. The app points its sockets
-//! at the port and reads a status snapshot to draw a banner.
+//! at the port, gives the secret it started the client with, and reads a status
+//! snapshot to draw a banner.
 //!
 //! Three properties are load-bearing, and each is a decision, not an
 //! accident.
@@ -35,7 +36,7 @@
 //! app's optional internet half, and a bug in it must not take the mesh down.
 
 use std::collections::HashMap;
-use std::net::SocketAddr;
+use std::net::Ipv4Addr;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock, RwLock};
 
@@ -72,7 +73,7 @@ pub const AIRHOP_TOR_ERR_RUNTIME: i32 = -3;
 /// The Tor client could not be constructed. Usually a locked or unwritable
 /// state directory.
 pub const AIRHOP_TOR_ERR_CLIENT: i32 = -4;
-/// The SOCKS port could not be bound. Usually something else holds it.
+/// The SOCKS listener could not be bound.
 pub const AIRHOP_TOR_ERR_BIND: i32 = -5;
 /// Nothing is running, so there was nothing to do.
 pub const AIRHOP_TOR_ERR_NOT_RUNNING: i32 = -6;
@@ -85,6 +86,8 @@ pub const AIRHOP_TOR_ERR_BRIDGE_TRANSPORT: i32 = -8;
 /// A panic was caught at the FFI boundary. The call did nothing; the reason is
 /// in the status summary.
 pub const AIRHOP_TOR_ERR_PANIC: i32 = -9;
+/// The SOCKS secret was not a password RFC 1929 can carry: 1 to 255 bytes.
+pub const AIRHOP_TOR_ERR_SOCKS_SECRET: i32 = -10;
 
 /// Run an FFI entry point, returning `fallback` if it panics.
 ///
@@ -147,6 +150,8 @@ pub struct Status {
     /// Reported so the app can say which of the two it has, since they differ in
     /// what an observer on this network can see.
     pub bridged: bool,
+    /// The loopback port the listener is on, 0 while nothing is running.
+    pub port: u16,
 }
 
 /// Bit layout of the packed status word both FFI surfaces return.
@@ -157,6 +162,7 @@ pub struct Status {
 ///   bit  2      blocked
 ///   bit  3      bridged
 ///   bits 8..15  progress, 0 to 100
+///   bits 16..31 SOCKS port, 0 while not running
 /// ```
 ///
 /// One integer, not a struct, for two reasons. It is the only shape both
@@ -172,6 +178,7 @@ pub const AIRHOP_TOR_STATUS_READY: i32 = 1 << 1;
 pub const AIRHOP_TOR_STATUS_BLOCKED: i32 = 1 << 2;
 pub const AIRHOP_TOR_STATUS_BRIDGED: i32 = 1 << 3;
 pub const AIRHOP_TOR_STATUS_PROGRESS_SHIFT: i32 = 8;
+pub const AIRHOP_TOR_STATUS_PORT_SHIFT: i32 = 16;
 
 /// The current status, packed for the FFI. See [`AIRHOP_TOR_STATUS_RUNNING`].
 pub fn packed_status() -> i32 {
@@ -189,7 +196,10 @@ pub fn packed_status() -> i32 {
     if status.bridged {
         packed |= AIRHOP_TOR_STATUS_BRIDGED;
     }
-    packed | ((status.progress as i32) << AIRHOP_TOR_STATUS_PROGRESS_SHIFT)
+    // A port past 32767 sets the sign bit, so a decoder masks after shifting.
+    packed
+        | ((status.progress as i32) << AIRHOP_TOR_STATUS_PROGRESS_SHIFT)
+        | ((status.port as i32) << AIRHOP_TOR_STATUS_PORT_SHIFT)
 }
 
 fn status_cell() -> &'static RwLock<Status> {
@@ -268,12 +278,15 @@ fn create_private_dir(path: &Path) -> std::io::Result<()> {
     }
 }
 
-/// Start Tor and bind a SOCKS5 listener on `127.0.0.1:socks_port`, reaching the
-/// network through `bridge_lines` when any are given, and a public relay
-/// directly when there are none.
+/// Start Tor and bind a SOCKS5 listener on loopback, reaching the network
+/// through `bridge_lines` when any are given, and a public relay directly when
+/// there are none.
+///
+/// The kernel picks the port, so no other app can hold it first or find it at a
+/// known number. `socks_secret` is the password a connection must give.
 ///
 /// Returns once the listener is accepting, which is before bootstrap completes.
-/// Poll [`status`] for the rest.
+/// Poll [`status`] for the port and the rest.
 ///
 /// Bridges are fixed when the client is constructed, so they are an argument
 /// rather than a setter beside it: a setter could be called afterwards and
@@ -285,7 +298,7 @@ fn create_private_dir(path: &Path) -> std::io::Result<()> {
 /// anything binds or bootstraps.
 pub fn start(
     data_dir: &str,
-    socks_port: u16,
+    socks_secret: &str,
     bridge_lines: &str,
     transport_ports: TransportPorts,
 ) -> i32 {
@@ -301,6 +314,9 @@ pub fn start(
     };
     if guard.is_some() {
         return AIRHOP_TOR_ERR_ALREADY_RUNNING;
+    }
+    if !(1..=255).contains(&socks_secret.len()) {
+        return AIRHOP_TOR_ERR_SOCKS_SECRET;
     }
 
     let data_dir = PathBuf::from(data_dir);
@@ -335,8 +351,6 @@ pub fn start(
         Err(_) => return AIRHOP_TOR_ERR_CLIENT,
     };
 
-    let addr = SocketAddr::from(([127, 0, 0, 1], socks_port));
-
     // Build the client and bind the port together, on the runtime, before
     // anything is reported as running. Either both succeed or nothing is left
     // behind for `stop` to find.
@@ -348,13 +362,17 @@ pub fn start(
             .create_unbootstrapped_async()
             .await
             .map_err(|_| AIRHOP_TOR_ERR_CLIENT)?;
-        let listener = TcpListener::bind(addr)
+        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))
             .await
             .map_err(|_| AIRHOP_TOR_ERR_BIND)?;
-        Ok::<_, i32>((client, listener))
+        let port = listener
+            .local_addr()
+            .map_err(|_| AIRHOP_TOR_ERR_BIND)?
+            .port();
+        Ok::<_, i32>((client, listener, port))
     });
-    let (client, listener) = match built {
-        Ok(pair) => pair,
+    let (client, listener, port) = match built {
+        Ok(built) => built,
         Err(code) => return code,
     };
 
@@ -368,13 +386,19 @@ pub fn start(
             blocked: false,
             summary: "Starting".to_owned(),
             bridged,
+            port,
         };
     });
 
     // Serving before the first circuit exists is the point: a caller may dial
     // the moment `start` returns, and arti holds that stream until a circuit can
     // carry it.
-    runtime.spawn(socks::serve(listener, client.clone(), shutdown_rx));
+    runtime.spawn(socks::serve(
+        listener,
+        client.clone(),
+        socks_secret.to_owned(),
+        shutdown_rx,
+    ));
 
     // The bootstrap, and the reporting of it, as two tasks over one client.
     //
@@ -450,11 +474,11 @@ pub fn stop() -> i32 {
     // The guard is held for the whole function.
     //
     // Taking the value and releasing the lock first would let a start racing
-    // this one find an empty slot and bind the SOCKS port while the runtime
-    // being torn down still holds it, which fails with "address already in use"
-    // for no reason a user could act on. Toggling Tor off and straight back on
-    // is all it takes. Holding the lock makes that start wait for the teardown
-    // instead, bounded by the timeout below.
+    // this one find an empty slot and build a client while the one being torn
+    // down still holds the state directory's lock, which fails the start for no
+    // reason a user could act on. Toggling Tor off and straight back on is all
+    // it takes. Holding the lock makes that start wait for the teardown instead,
+    // bounded by the timeout below.
     //
     // Android serializes these calls on one thread anyway; iOS does not, which
     // is why the lock is held here rather than in either app.
@@ -525,11 +549,10 @@ fn isolation_map() -> &'static Mutex<HashMap<String, IsolationToken>> {
     MAP.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
-/// Destinations remembered before the map starts over. Any local process can
-/// reach the listener and name a new host per connection, so the map is
-/// bounded. The app itself dials a few dozen hosts at most, so this is far
-/// above real use, and a clear only over-isolates: a destination seen again
-/// gets a fresh circuit.
+/// Destinations remembered before the map starts over. Peers name relays and
+/// mints for the app to dial, so the map is bounded. The app dials a few dozen
+/// hosts at most, so this is far above real use, and a clear only
+/// over-isolates: a destination seen again gets a fresh circuit.
 const MAX_ISOLATION_KEYS: usize = 4096;
 
 pub(crate) fn isolation_for(key: &str) -> IsolationToken {
@@ -561,9 +584,6 @@ mod test {
     /// The lifecycle the app drives. The build's other gates read the finished
     /// library; this one calls it, which is where a missing crypto provider or
     /// an unusable state directory surfaces. No network needed.
-    ///
-    /// Port 0 so the kernel picks a free one. Only callers above the FFI must
-    /// name a real port.
     #[test]
     fn the_client_starts_and_stops() {
         let _serial = test_lock();
@@ -579,7 +599,7 @@ mod test {
         assert_eq!(stop(), AIRHOP_TOR_ERR_NOT_RUNNING);
 
         assert_eq!(
-            start(path, 0, "", TransportPorts::default()),
+            start(path, "secret", "", TransportPorts::default()),
             AIRHOP_TOR_OK,
             "start failed; if this is a panic, the summary says why: {}",
             status().summary
@@ -589,9 +609,10 @@ mod test {
         assert!(running.running);
         assert!(!running.ready, "ready must not be claimed before a circuit");
         assert!(!running.bridged, "no bridge lines were given");
+        assert_ne!(running.port, 0, "the port must be known once start returns");
 
         assert_eq!(
-            start(path, 0, "", TransportPorts::default()),
+            start(path, "secret", "", TransportPorts::default()),
             AIRHOP_TOR_ERR_ALREADY_RUNNING
         );
 
@@ -600,9 +621,25 @@ mod test {
 
         assert_eq!(stop(), AIRHOP_TOR_OK);
         assert!(!status().running);
+        assert_eq!(status().port, 0, "a stopped client has no port");
         assert_eq!(set_dormant(false), AIRHOP_TOR_ERR_NOT_RUNNING);
 
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Without a secret, any app on the phone could use the listener.
+    #[test]
+    fn a_secret_socks_cannot_carry_refuses_to_start() {
+        let _serial = test_lock();
+        let dir = std::env::temp_dir();
+        let path = dir.to_str().expect("temp dir is not UTF-8");
+        for secret in ["", &"x".repeat(256)] {
+            assert_eq!(
+                start(path, secret, "", TransportPorts::default()),
+                AIRHOP_TOR_ERR_SOCKS_SECRET
+            );
+            assert!(!status().running);
+        }
     }
 
     /// An empty guards file, as an interrupted write leaves it. Arti reads
@@ -625,7 +662,10 @@ mod test {
         let guards = files.join("guards.json");
         std::fs::write(&guards, "").expect("guards file");
 
-        assert_eq!(start(path, 0, "", TransportPorts::default()), AIRHOP_TOR_OK);
+        assert_eq!(
+            start(path, "secret", "", TransportPorts::default()),
+            AIRHOP_TOR_OK
+        );
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
         while guards.exists() && std::time::Instant::now() < deadline {
             std::thread::sleep(std::time::Duration::from_millis(20));
@@ -652,7 +692,7 @@ mod test {
         let line = "obfs4 192.0.2.1:443 0123456789ABCDEF0123456789ABCDEF01234567 \
             cert=abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ012345 iat-mode=0";
         assert_eq!(
-            start(path, 0, line, TransportPorts::default()),
+            start(path, "secret", line, TransportPorts::default()),
             AIRHOP_TOR_ERR_BRIDGE_TRANSPORT
         );
         assert!(!status().running, "a refused start leaves nothing behind");
@@ -672,10 +712,11 @@ mod test {
                 running: true,
                 ready: true,
                 progress: 100,
+                port: 51820,
                 ..Status::default()
             };
         });
-        assert_eq!(packed_status(), 0x6403);
+        assert_eq!(packed_status() as u32, 0xCA6C_6403);
 
         update_status(|s| {
             *s = Status {
@@ -683,10 +724,11 @@ mod test {
                 blocked: true,
                 bridged: true,
                 progress: 30,
+                port: 1025,
                 ..Status::default()
             };
         });
-        assert_eq!(packed_status(), 0x1E0D);
+        assert_eq!(packed_status(), 0x0401_1E0D);
 
         update_status(|s| *s = Status::default());
         assert_eq!(
@@ -705,8 +747,7 @@ mod test {
         assert_ne!(first, isolation_for("other.example"));
     }
 
-    /// Anything on the device can name a new host per connection, so the map
-    /// must not grow with it.
+    /// Peers can name new hosts without end, so the map must not grow with them.
     #[test]
     fn isolation_map_starts_over_at_its_cap() {
         let _serial = test_lock();

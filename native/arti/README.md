@@ -2,7 +2,7 @@
 
 One Rust crate, compiled twice: a static library linked into the iOS app and a shared object loaded by the Android app. Both expose the same operations, so "Tor is on" means the same thing on either phone.
 
-The app gets a SOCKS5 listener on `127.0.0.1:39050` and a status word. There is no `tor` binary, no `torrc`, no control port, and no third-party app to install.
+The app gets a SOCKS5 listener on a loopback port the kernel picks, open only to connections that give the secret it started the client with, and a status word. There is no `tor` binary, no `torrc`, no control port, and no third-party app to install.
 
 ## Layout
 
@@ -97,5 +97,5 @@ Run the container build twice from clean and confirm `SHA256SUMS.android` does n
 
 - [Arti](https://gitlab.torproject.org/tpo/core/arti)
 - [`arti-client` docs](https://docs.rs/arti-client)
-- [Compiling Arti for iOS](https://arti.torproject.org/integrating-arti/custom-wrappers/iOS/)
+- [Compiling Arti for iOS](https://arti.torproject.org/integrating-arti/custom-wrappers/iOS)
 - [Android 16 KB page sizes](https://developer.android.com/guide/practices/page-sizes)

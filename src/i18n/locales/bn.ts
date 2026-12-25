@@ -2153,8 +2153,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor চালু করা যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
   "settings.conn.tor_bad_bridges":
     "Tor এই ব্রিজ লাইনগুলো ব্যবহার করতে পারেনি। সেগুলো যাচাই করুন, বা অন্য একটি সংযোগ বাছুন।",
-  "settings.conn.tor_port_busy":
-    "Tor-এর যে পোর্ট দরকার সেটি অন্য একটি অ্যাপ ব্যবহার করছে, প্রায়ই Tor চালানো অন্য কোনো অ্যাপ। সেটি বন্ধ করে আবার চেষ্টা করুন।",
   "settings.tor.status": "Tor স্ট্যাটাস",
   "settings.tor.connection": "সংযোগ",
   "settings.tor.mode_off": "সরাসরি",

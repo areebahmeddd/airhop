@@ -2166,8 +2166,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor আৰম্ভ কৰিব পৰা নগ'ল। অলপ পিছত পুনৰ চেষ্টা কৰক।",
   "settings.conn.tor_bad_bridges":
     "Tor নেটৱৰ্কে এই ব্ৰিজ লাইনবোৰ ব্যৱহাৰ কৰিব নোৱাৰিলে। সেইবোৰ পৰীক্ষা কৰক, বা আন এটা সংযোগ বাছনি কৰক।",
-  "settings.conn.tor_port_busy":
-    "Tor নেটৱৰ্কৰ বাবে লগা প'ৰ্টটো আন এটা এপে ব্যৱহাৰ কৰি আছে, প্ৰায়ে Tor চলোৱা আন এটা এপ। সেইটো বন্ধ কৰক, তাৰ পিছত পুনৰ চেষ্টা কৰক।",
   "settings.tor.status": "Tor স্থিতি",
   "settings.tor.connection": "সংযোগ",
   "settings.tor.mode_off": "সৰাসৰি",

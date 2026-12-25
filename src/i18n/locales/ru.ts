@@ -2228,8 +2228,6 @@ export const strings: Strings = {
     "Не удалось запустить Tor. Повторите попытку через мгновение.",
   "settings.conn.tor_bad_bridges":
     "Tor не смог использовать эти строки мостов. Проверьте их или выберите другое подключение.",
-  "settings.conn.tor_port_busy":
-    "Порт, нужный Tor, занят другим приложением, часто другим приложением с Tor. Закройте его и повторите попытку.",
   "settings.tor.status": "Состояние Tor",
   "settings.tor.connection": "Подключение",
   "settings.tor.mode_off": "Напрямую",
