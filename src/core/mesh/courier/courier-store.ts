@@ -69,7 +69,7 @@ const REMOTE_HANDOVER_COOLDOWN_MS = 10 * 60 * 1000;
 export const COURIER_PROLOGUE = new TextEncoder().encode("bitchat-courier-v1");
 const PREKEY_PROLOGUE_PREFIX = new TextEncoder().encode("bitchat-prekey-v2");
 
-export function prekeyPrologue(
+function prekeyPrologue(
   prekeyID: number,
   recipientNoisePubKey: Uint8Array,
 ): Uint8Array {

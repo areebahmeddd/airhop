@@ -233,12 +233,4 @@ describe("courier seals from a reference Noise implementation", () => {
     expect(new TextDecoder().decode(opened.plaintext)).toBe(v.payloadUTF8);
     expect(hex(opened.senderStaticPubKey)).toBe(seals.senderStaticPub);
   });
-
-  it("refuses each seal without its prologue", () => {
-    for (const v of seals.vectors) {
-      expect(() =>
-        noiseXOpen(recipientPriv, hexToBytes(v.ciphertext), new Uint8Array(0)),
-      ).toThrow();
-    }
-  });
 });

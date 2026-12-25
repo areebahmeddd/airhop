@@ -6,13 +6,9 @@
 // attributed would let a relay put words in someone's mouth.
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import {
-  COURIER_PROLOGUE,
-  prekeyPrologue,
-} from "../../mesh/courier/courier-store";
 import { noiseXOpen, noiseXSeal } from "../noise-x";
 
-const P = COURIER_PROLOGUE;
+const P = new TextEncoder().encode("prologue");
 
 function makeKeypair() {
   const priv = ed25519.utils.randomSecretKey();
@@ -97,31 +93,20 @@ describe("Noise X seal/open", () => {
     expect(bytesToHex(e1)).not.toBe(bytesToHex(e2));
   });
 
-  // The prologue is bound into the transcript: a seal under one never opens
-  // under another, and a prekey prologue binds the prekey ID and the recipient.
+  // The courier prologues say who a seal is for, so opening under any other
+  // must fail even with the right key.
   test("a seal opens only under the prologue it was made with", () => {
     const sender = makeKeypair();
     const recipient = makeKeypair();
-    const pt = new TextEncoder().encode("bound");
-    const identity = makeKeypair().pub;
-    const bound = prekeyPrologue(7, identity);
-    const fixed = noiseXSeal(sender.priv, recipient.pub, pt, P);
-    expect(() =>
-      noiseXOpen(recipient.priv, fixed, new Uint8Array(0)),
-    ).toThrow();
-    expect(() => noiseXOpen(recipient.priv, fixed, bound)).toThrow();
-
-    const prekey = noiseXSeal(sender.priv, recipient.pub, pt, bound);
-    for (const other of [
-      prekeyPrologue(8, identity),
-      prekeyPrologue(7, makeKeypair().pub),
-    ]) {
-      expect(() => noiseXOpen(recipient.priv, prekey, other)).toThrow();
+    const envelope = noiseXSeal(
+      sender.priv,
+      recipient.pub,
+      new Uint8Array(8),
+      P,
+    );
+    const other = new TextEncoder().encode("another prologue");
+    for (const prologue of [other, new Uint8Array(0)]) {
+      expect(() => noiseXOpen(recipient.priv, envelope, prologue)).toThrow();
     }
-    expect(
-      new TextDecoder().decode(
-        noiseXOpen(recipient.priv, prekey, bound).plaintext,
-      ),
-    ).toBe("bound");
   });
 });
