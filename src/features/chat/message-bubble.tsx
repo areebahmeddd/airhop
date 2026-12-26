@@ -51,6 +51,7 @@ import {
   StyleSheet,
   Text,
   View,
+  type GestureResponderEvent,
   type StyleProp,
   type TextStyle,
 } from "react-native";
@@ -133,6 +134,8 @@ interface Props {
   renderState: string;
   formatTime: (ms: number) => string;
   onLongPress: (item: ChatMessage) => void;
+  // A tap outside the row's links, photos and other controls.
+  onTap?: (item: ChatMessage, event: GestureResponderEvent) => void;
   // Tapping the failed tick on one of your own messages resends it.
   onRetry?: (item: ChatMessage) => void;
   // Tapping the avatar or name opens that sender's profile; in a DM, the same
@@ -182,6 +185,7 @@ function MessageBubble({
   renderAttachment,
   formatTime,
   onLongPress,
+  onTap,
   onRetry,
   onPressSender,
   highlighted,
@@ -213,6 +217,11 @@ function MessageBubble({
 
   function handleToggle(): void {
     onToggleSelect?.(item);
+  }
+
+  function handlePress(event: GestureResponderEvent): void {
+    if (selecting === true) handleToggle();
+    else onTap?.(item, event);
   }
 
   function openLink(link: string): void {
@@ -359,9 +368,10 @@ function MessageBubble({
         styles.messageRow,
         item.isMine ? styles.messageRowMine : styles.messageRowTheirs,
       ]}
-      onPress={selecting === true ? handleToggle : undefined}
-      // The whole row holds, not just the bubble, which on a one-word message
-      // is a 40pt target in a full-width row.
+      // The whole row is the target: a one-word bubble alone is only 40pt.
+      onPress={handlePress}
+      // A single tap does nothing outside selection, so it must not click.
+      android_disableSound={selecting !== true}
       onLongPress={handleLongPress}
       delayLongPress={LONG_PRESS_MS}
       // Only an accessibility element while it is a checkbox: a Pressable is
@@ -448,7 +458,8 @@ function MessageBubble({
         )}
 
         <Pressable
-          onPress={selecting === true ? handleToggle : undefined}
+          onPress={handlePress}
+          android_disableSound={selecting !== true}
           onLongPress={handleLongPress}
           delayLongPress={LONG_PRESS_MS}
           // A live stream's two controls, the picture and its sound, are their
