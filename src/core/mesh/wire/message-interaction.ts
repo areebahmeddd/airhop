@@ -852,7 +852,7 @@ const MAX_REPLY_HEADER_CODE_POINTS =
 
 // A reply whose header is no longer than a real one could be: the name fits a
 // nickname, the snippet fits makeReplySnippet, and the header holds at most
-// two characters of padding beyond them. Anything else is judged as plain
+// 2 characters of padding beyond them. Anything else is judged as plain
 // text, so a forged header cannot carry a payload past a content check.
 export function parseBoundedReply(content: string): ParsedReply | null {
   if (!content.startsWith(REPLY_PREFIX)) return null;

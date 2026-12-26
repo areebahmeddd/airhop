@@ -164,7 +164,7 @@ export const BORDERS: PackedRings = {
 // Thousandths of a degree, Int32 little-endian, latitude then longitude.
 export const CITY_POINTS = ${base64(cityPoints, 0)};
 
-// One byte per city: Natural Earth's label rank in the low four bits (0 is the
+// One byte per city: Natural Earth's label rank in the low 4 bits (0 is the
 // most prominent), then a capital bit (0x10) and a megacity bit (0x20).
 export const CITY_FLAGS = ${base64(new DataView(cityFlags.buffer), 0)};
 

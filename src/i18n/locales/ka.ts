@@ -2219,8 +2219,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor ვერ გაეშვა. სცადე ხელახლა ცოტა ხანში.",
   "settings.conn.tor_bad_bridges":
     "Tor-მა ვერ გამოიყენა ეს ხიდის ხაზები. შეამოწმე ისინი ან აირჩიე სხვა კავშირი.",
-  "settings.conn.tor_port_busy":
-    "პორტს, რომელიც Tor-ს სჭირდება, სხვა აპლიკაცია იყენებს, ხშირად სხვა აპლიკაცია, რომელშიც Tor მუშაობს. დახურე ის და შემდეგ სცადე ხელახლა.",
   "settings.tor.status": "Tor-ის სტატუსი",
   "settings.tor.connection": "კავშირი",
   "settings.tor.mode_off": "პირდაპირი",

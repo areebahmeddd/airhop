@@ -6,7 +6,7 @@ PODS:
     - ReactNativeDependencies
   - EXConstants (58.0.16):
     - ExpoModulesCore
-  - Expo (58.1.4):
+  - Expo (58.1.5):
     - ExpoModulesCore
     - ExpoModulesJSI
     - hermes-engine
@@ -75,7 +75,7 @@ PODS:
   - ExpoMediaLibraryImageLoader (58.0.15):
     - React-Core
     - React-RCTImage
-  - ExpoModulesCore (58.2.3):
+  - ExpoModulesCore (58.2.4):
     - ExpoModulesJSI
     - hermes-engine
     - RCTRequired
@@ -103,10 +103,10 @@ PODS:
   - ExpoModulesJSI (58.0.24):
     - React-Core
     - ReactCommon
-  - ExpoModulesWorklets (58.2.3):
+  - ExpoModulesWorklets (58.2.4):
     - ExpoModulesCore
     - ExpoModulesJSI
-  - ExpoModulesWorkletsAdapter (58.2.3):
+  - ExpoModulesWorkletsAdapter (58.2.4):
     - ExpoModulesCore
     - ExpoModulesJSI
     - ExpoModulesWorklets
@@ -119,7 +119,7 @@ PODS:
     - ExpoModulesCore
   - ExpoSecureStore (58.0.4):
     - ExpoModulesCore
-  - ExpoSharing (58.0.24):
+  - ExpoSharing (58.0.25):
     - ExpoModulesCore
   - ExpoStatusBar (58.0.6):
     - ExpoModulesCore
@@ -1620,7 +1620,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-skia (3.15.0):
+  - react-native-skia (3.15.1):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2707,7 +2707,7 @@ SPEC CHECKSUMS:
   boost: 8502bfdc46e2804408af2e163049ece181009af4
   DoubleConversion: 501a575c40c0b50c89685762dd3e415e6bb26fb0
   EXConstants: aeda76f4be923fc719522ae162dd0b8c6483f9cc
-  Expo: 54c4c24f61d55890a2d309c0e613ce807608673e
+  Expo: 8b6c379a3830a5f0c5351470d7561f6a67ecf3a0
   ExpoApplication: c83355b2f69f996b5d26b64fef39228e7f1e1208
   ExpoAsset: eda9e4844b55b78d4e71a0e2de767a038f3a0806
   ExpoAudio: 04b22b00783fe443c15121138f827b808fdf8c71
@@ -2728,15 +2728,15 @@ SPEC CHECKSUMS:
   ExpoLogBox: c7e2e4bca00b75284c188d39c6c3b951ea3430c0
   ExpoMediaLibrary: 7ca4fc8a95641e10f2716ad8684f8286aa1f2ced
   ExpoMediaLibraryImageLoader: 2fcfd9e78482b7c2ad789a177c2e68c5edb99af5
-  ExpoModulesCore: 46390068c51512a7491d3b73005fde136129c885
+  ExpoModulesCore: 19fc34b42cdd4bad7375511477b9a58392e5739e
   ExpoModulesJSI: e773ce22fa7cc9fb677dc70a6d31833e8c7f11c6
-  ExpoModulesWorklets: cbf1f681d196eeda8b23f1f3285645433cebfb2f
-  ExpoModulesWorkletsAdapter: c360d4e5d20d1b611b1da241d84d5d827db4627c
+  ExpoModulesWorklets: b642e3cb4ceb059c0b86af5856445b25d0e289df
+  ExpoModulesWorkletsAdapter: a5d7f1b6e9229ac54bbe481c41e93e0cdfb65cbf
   ExpoNetwork: cfb7231304e44a4962719a17cc1fbc1f6bf31b56
   ExpoNotifications: 893ced405549d508c8682ce6175c5d9eaee18e66
   ExpoScreenCapture: 9d9d0f0ea42a137396791b9a91d5c5ff3bb3b7eb
   ExpoSecureStore: d2b79661c39643665b44a2fb1369031badb9fccd
-  ExpoSharing: 6a075312411fc3beaeb9a829b29f2656fd764411
+  ExpoSharing: dfafadcb74c9a6e640c1ade1633cdd54d4d188c4
   ExpoStatusBar: 2c483956629695fe37c84629ba590c7e5025a8b0
   ExpoSystemUI: bfbae2409cccd81019ac00a8f57a8724f0534cfd
   ExpoVideo: c5e2fee14f8121f42077e3bf24ce7739ab3b8d9a
@@ -2791,7 +2791,7 @@ SPEC CHECKSUMS:
   React-mutationobservernativemodule: 99d454b54ece6ce25325cd5b14fcf5c5fbc43ab4
   react-native-get-random-values: 625b34d7f8a66d85c594071603f748d756bd90da
   react-native-safe-area-context: 56700b839169ce88ffcec68c40447916fe512462
-  react-native-skia: a70dc28acc899b2cf0707603b63a10099da2e1b3
+  react-native-skia: 6cff6b4254106dacf33b9e0c5e4676b3e504af04
   react-native-vector-icons-feather: b7803717bd0da65cc6f229f3165d997a3a9ecb97
   react-native-vector-icons-material-design-icons: 2feb568484fd30aa33dbff7fc440eab8fa92346c
   React-NativeModulesApple: 7e06f2afe67d07bb332be671993683e3265b67dc

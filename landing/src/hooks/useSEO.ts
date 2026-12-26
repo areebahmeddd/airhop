@@ -1,5 +1,11 @@
 import { LANGUAGES, useLanguage, useT } from "@/i18n";
-import { alternates, canonicalUrl, isIndexable, type PageSeo } from "@/lib/seo";
+import {
+  alternates,
+  canonicalUrl,
+  isIndexable,
+  pageText,
+  type PageSeo,
+} from "@/lib/seo";
 import { useEffect } from "react";
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
@@ -59,8 +65,7 @@ function setOgLocales(active: string, withAlternates: boolean) {
 export function useSEO(page: PageSeo) {
   const T = useT();
   const language = useLanguage();
-  const title = T(page.titleKey);
-  const description = T(page.descriptionKey);
+  const { title, description } = pageText(page, T);
   const { path, type, noIndex, translated } = page;
 
   useEffect(() => {

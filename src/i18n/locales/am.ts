@@ -2065,8 +2065,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor ማስጀመር አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ሞክር።",
   "settings.conn.tor_bad_bridges":
     "Tor እነዚህን የድልድይ መስመሮች መጠቀም አልቻለም። አረጋግጣቸው፣ ወይም ሌላ ግንኙነት ምረጥ።",
-  "settings.conn.tor_port_busy":
-    "Tor የሚፈልገውን ፖርት ሌላ መተግበሪያ እየተጠቀመበት ነው፤ ብዙ ጊዜ Tor የሚያሄድ ሌላ መተግበሪያ ነው። ዝጋው፣ ከዚያ እንደገና ሞክር።",
   "settings.tor.status": "የTor ሁኔታ",
   "settings.tor.connection": "ግንኙነት",
   "settings.tor.mode_off": "ቀጥታ",

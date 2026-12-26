@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "მთავარი",
   "nav.home": "Airhop-ის მთავარი",
   "nav.skip": "შიგთავსზე გადასვლა",
-  "nav.menu.open": "მენიუს გახსნა",
-  "nav.menu.close": "მენიუს დახურვა",
-  "nav.how_it_works": "როგორ მუშაობს",
   "nav.architecture": "არქიტექტურა",
+  "nav.whitepaper": "თეთრი წიგნი",
   "nav.faq": "ხშირი კითხვები",
 
   "footer.aria": "ქვედა ნაწილი",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "არქიტექტურა",
   "footer.link.brand": "ბრენდის ნაკრები",
-  "footer.link.faq": "ხშირი კითხვები",
+  "footer.link.blog": "ბლოგი",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "მომსახურების პირობები",
   "footer.link.privacy": "კონფიდენციალურობის პოლიტიკა",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "გადაცემის პროტოკოლი",
   "home.about.link.security_model": "უსაფრთხოების მოდელს",
   "home.about.body.built":
-    "Airhop არის ღია კოდის აპლიკაცია iOS-სა და Android-ისთვის, პირადი კვანძიდან კვანძამდე მიმოწერისთვის {mesh}-ზე. ის {bitchat}-ის საფუძველზეა აგებული, იყენებს მის {wire_protocol}-სა და {security_model}. ის მუშაობს ინტერნეტის სრული არარსებობისასაც, შეტყობინებები კი ავტომატურად გადაეცემა ახლომდებარე მოწყობილობებს (შენობაში დაახლოებით 30-დან 50 მეტრამდე თითო ბიჯზე, ღია სივრცეში მეტიც), 7 ბიჯამდე.",
+    "Airhop არის ღია კოდის მრავალპლატფორმული აპლიკაცია პირადი კვანძიდან კვანძამდე მიმოწერისთვის {mesh}-ზე. ის {bitchat}-ის საფუძველზეა აგებული, იყენებს მის {wire_protocol}-სა და {security_model}. ის მუშაობს ინტერნეტის სრული არარსებობისასაც, შეტყობინებები კი ავტომატურად გადაეცემა ახლომდებარე მოწყობილობებს (შენობაში დაახლოებით 30-დან 50 მეტრამდე თითო ბიჯზე, ღია სივრცეში მეტიც), 7 ბიჯამდე.",
   "home.about.body.identity":
     "თქვენი ვინაობა არის {ed25519} გასაღებების წყვილი, რომელიც თქვენს მოწყობილობაზე იქმნება და ინახება {ios_keychain}-ში ან {android_keystore}-ში. არც ანგარიშებია, არც რეგისტრაცია და არაფერი, რაც სერვერს შეეხება, ამიტომ აპლიკაციის წაშლის შემდეგ არაფერი რჩება, რაც თქვენამდე მიიყვანს.",
   "home.about.body.crypto":
@@ -132,8 +130,6 @@ const strings: Strings = {
   "home.how.title": "მეში თავად იქმნება.",
   "home.how.sub":
     "ახლომდებარე კვანძები ბლუთუზით თვითაღმდგენ მეშს ქმნიან. როცა ინტერნეტია, Nostr-ის რელეები მას აგრძელებენ, ისე რომ არავის კონტროლირებადი ინფრასტრუქტურა არ ერევა.",
-  "home.how.cta": "არქიტექტურის წაკითხვა",
-  "home.how.paper": "თეთრი წიგნის წაკითხვა",
   "home.how.discover.title": "აღმოჩენა",
   "home.how.discover.line":
     "Airhop-ის ან bitchat-ის მქონე ტელეფონები ერთმანეთს ბლუთუზით ავტომატურად პოულობენ. არც დაწყვილება, არც კონფიგურაცია.",
@@ -325,6 +321,11 @@ const strings: Strings = {
   "page.architecture.title": "არქიტექტურა",
   "page.architecture.toc": "ამ გვერდზე",
 
+  "page.blog.title": "ბლოგი",
+  "page.blog.meta":
+    "სტატიები ქსელების, დაშიფვრის, ოფლაინ გადახდებისა და რადიოს შესახებ.",
+  "page.blog.back": "ბლოგზე დაბრუნება",
+
   "page.faq.eyebrow": "ხშირი კითხვები",
   "page.faq.title": "ხშირად დასმული კითხვები",
   "page.faq.meta": "გავრცელებული კითხვები Airhop-ის შესახებ.",
@@ -359,6 +360,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop-ის სრული ტექნიკური ანალიზი: ვინაობა, ტრანსპორტები, ბლუთუზ-მეში, დაშიფვრა, Nostr-ის ინტერნეტ-ფენა, Tor, Cashu-ს საფულე და გადაცემის ფორმატი.",
 
+  "seo.blog.title": "ბლოგი — Airhop",
   "seo.faq.title": "ხშირად დასმული კითხვები — Airhop",
   "seo.faq.description":
     "პასუხები Airhop-ის ბლუთუზ-მეშით მიმოწერაზე, დაშიფვრაზე, ოფლაინ გადახდებზე, Nostr-ის ინტერნეტ-ფენასა და bitchat-თან თავსებადობაზე.",

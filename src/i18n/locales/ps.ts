@@ -2198,8 +2198,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor پیل نه شو. یوه شېبه وروسته بیا هڅه وکړئ.",
   "settings.conn.tor_bad_bridges":
     "Tor دا د پل کرښې نه شي کارولای. وې ګورئ، یا بله نښلېدنه وټاکئ.",
-  "settings.conn.tor_port_busy":
-    "بل اپ هغه پورټ کاروي چې Tor ورته اړتیا لري، ډېری وخت بل اپ چې Tor چلوي. هغه بند کړئ، بیا بیا هڅه وکړئ.",
   "settings.tor.status": "د Tor حالت",
   "settings.tor.connection": "نښلېدنه",
   "settings.tor.mode_off": "مستقیم",

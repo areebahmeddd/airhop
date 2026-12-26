@@ -1,9 +1,10 @@
 // AirhopVideoMedia: the VideoToolbox and AVFoundation pieces behind
-// AirhopVideoModule. An H.264 encoder, an MP4 writer and the Annex B to AVCC
-// plumbing between the wire's bytes and CoreMedia's.
+// AirhopVideoModule. An H.264 encoder, an MP4 writer, Opus sound into AAC, and
+// the Annex B to AVCC plumbing between the wire's bytes and CoreMedia's.
 //
-// The wire carries Annex B with 4-byte start codes and SPS + PPS in-band on
-// every IDR, so a stream encoded here decodes in bitchat. CoreMedia wants
+// The wire carries Annex B with 4-byte start codes and the parameter sets
+// in-band on every keyframe, so a stream encoded here decodes in bitchat. H.264
+// is what this phone sends; HEVC may also arrive. CoreMedia wants
 // length-prefixed NAL units and a format description built from those
 // parameter sets.
 import AVFoundation
@@ -14,20 +15,28 @@ import VideoToolbox
 
 // MARK: - Annex B and AVCC
 
-enum VideoNAL {
-  static let typeSPS: UInt8 = 7
-  static let typePPS: UInt8 = 8
-  static let typeAUD: UInt8 = 9
-  static let typeFiller: UInt8 = 12
+/// Raw values are the bridge's names (src/bridge/NativeAirhopVideo.ts).
+enum VideoCodec: String {
+  case h264
+  case hevc
 
+  /// The NAL types a decoder needs before a keyframe, in the order it wants
+  /// them.
+  var parameterSets: [UInt8] { self == .h264 ? [7, 8] : [32, 33, 34] }
+
+  /// Marks a unit's start, or pads the bitrate. Neither shows anything.
+  var ignored: [UInt8] { self == .h264 ? [9, 12] : [35, 38] }
+
+  func nalType(_ nal: Data) -> UInt8 {
+    guard let first = nal.first else { return 0 }
+    return self == .h264 ? first & 0x1F : (first >> 1) & 0x3F
+  }
+}
+
+enum VideoNAL {
   // The length prefix every sample built here uses.
   static let lengthSize = 4
   static let startCode = Data([0, 0, 0, 1])
-
-  static func type(_ nal: Data) -> UInt8 {
-    guard let first = nal.first else { return 0 }
-    return first & 0x1F
-  }
 
   /// NAL units of an Annex B access unit (3- or 4-byte start codes), without
   /// their start codes. Empty when the buffer does not open with one.
@@ -105,28 +114,44 @@ enum VideoNAL {
     return units
   }
 
-  static func parameterSets(in units: [Data]) -> (sps: Data, pps: Data)? {
-    guard let sps = units.first(where: { type($0) == typeSPS }),
-      let pps = units.first(where: { type($0) == typePPS })
-    else { return nil }
-    return (sps, pps)
+  /// A keyframe's parameter sets, or nil when one is missing.
+  static func parameterSets(in units: [Data], codec: VideoCodec) -> [Data]? {
+    let sets = codec.parameterSets.compactMap { type in
+      units.first { codec.nalType($0) == type }
+    }
+    return sets.count == codec.parameterSets.count ? sets : nil
   }
 
-  static func formatDescription(sps: Data, pps: Data) -> CMVideoFormatDescription? {
+  static func formatDescription(
+    sets: [Data], codec: VideoCodec
+  ) -> CMVideoFormatDescription? {
+    let sizes = sets.map(\.count)
     var description: CMVideoFormatDescription?
-    let status = sps.withUnsafeBytes { spsRaw -> OSStatus in
-      pps.withUnsafeBytes { ppsRaw -> OSStatus in
-        guard let spsBase = spsRaw.bindMemory(to: UInt8.self).baseAddress,
-          let ppsBase = ppsRaw.bindMemory(to: UInt8.self).baseAddress
-        else { return -1 }
-        let pointers: [UnsafePointer<UInt8>] = [spsBase, ppsBase]
-        let sizes = [sps.count, pps.count]
+    let status = [UInt8](sets.joined()).withUnsafeBufferPointer { buffer -> OSStatus in
+      guard let base = buffer.baseAddress else { return -1 }
+      var offset = 0
+      let pointers = sizes.map { size -> UnsafePointer<UInt8> in
+        defer { offset += size }
+        return base + offset
+      }
+      switch codec {
+      case .h264:
         return CMVideoFormatDescriptionCreateFromH264ParameterSets(
           allocator: kCFAllocatorDefault,
-          parameterSetCount: 2,
+          parameterSetCount: sizes.count,
           parameterSetPointers: pointers,
           parameterSetSizes: sizes,
           nalUnitHeaderLength: Int32(lengthSize),
+          formatDescriptionOut: &description
+        )
+      case .hevc:
+        return CMVideoFormatDescriptionCreateFromHEVCParameterSets(
+          allocator: kCFAllocatorDefault,
+          parameterSetCount: sizes.count,
+          parameterSetPointers: pointers,
+          parameterSetSizes: sizes,
+          nalUnitHeaderLength: Int32(lengthSize),
+          extensions: nil,
           formatDescriptionOut: &description
         )
       }
@@ -134,7 +159,7 @@ enum VideoNAL {
     return status == noErr ? description : nil
   }
 
-  /// SPS then PPS of a format description, and its length-prefix size.
+  /// SPS then PPS of an H.264 format description, and its length-prefix size.
   static func parameterSets(
     of description: CMFormatDescription
   ) -> (sets: [Data], lengthSize: Int)? {
@@ -312,8 +337,33 @@ enum VideoAAC {
     return Data([0x14, 0x08])
   }()
 
+  /// The frames `converter` completes with `pcm`. An encoder holds some sound
+  /// back, so the first calls may give none. Nil when it failed.
+  static func encode(_ pcm: AVAudioPCMBuffer, with converter: AVAudioConverter) -> [Data]? {
+    let compressed = AVAudioCompressedBuffer(
+      format: converter.outputFormat, packetCapacity: 4, maximumPacketSize: 1024)
+    var supplied = false
+    var error: NSError?
+    converter.convert(to: compressed, error: &error) { _, status in
+      if supplied {
+        status.pointee = .noDataNow
+        return nil
+      }
+      supplied = true
+      status.pointee = .haveData
+      return pcm
+    }
+    guard error == nil else { return nil }
+    guard compressed.byteLength > 0, let packets = compressed.packetDescriptions else { return [] }
+    return (0..<Int(compressed.packetCount)).map { index in
+      Data(
+        bytes: compressed.data + Int(packets[index].mStartOffset),
+        count: Int(packets[index].mDataByteSize))
+    }
+  }
+
   /// One steady-state frame of digital silence, to hold the audio timeline
-  /// across frames the mesh lost.
+  /// across sound that never came.
   static let silentFrame: Data? = {
     guard let pcmFormat, let aacFormat,
       let converter = AVAudioConverter(from: pcmFormat, to: aacFormat)
@@ -328,28 +378,7 @@ enum VideoAAC {
       if let channel = pcm.floatChannelData?[0] {
         channel.update(repeating: 0, count: Int(samplesPerFrame))
       }
-      let compressed = AVAudioCompressedBuffer(
-        format: aacFormat, packetCapacity: 4, maximumPacketSize: 1024)
-      var supplied = false
-      var error: NSError?
-      converter.convert(to: compressed, error: &error) { _, status in
-        if supplied {
-          status.pointee = .noDataNow
-          return nil
-        }
-        supplied = true
-        status.pointee = .haveData
-        return pcm
-      }
-      if error == nil, compressed.byteLength > 0 {
-        if let descriptions = compressed.packetDescriptions, compressed.packetCount > 0 {
-          let d = descriptions[Int(compressed.packetCount) - 1]
-          let base = compressed.data.assumingMemoryBound(to: UInt8.self)
-          last = Data(bytes: base.advanced(by: Int(d.mStartOffset)), count: Int(d.mDataByteSize))
-        } else {
-          last = Data(bytes: compressed.data, count: Int(compressed.byteLength))
-        }
-      }
+      last = encode(pcm, with: converter)?.last ?? last
     }
     return last
   }()
@@ -399,6 +428,113 @@ enum VideoAAC {
       sampleBufferOut: &sample
     )
     return status == noErr ? sample : nil
+  }
+}
+
+// MARK: - Opus
+
+/// One stream's Opus sound as the raw AAC frames the speaker and the MP4 writer
+/// take: decoded to 48 kHz, averaged down to 16 kHz, encoded again.
+///
+/// One unbroken run of sound. Every packet handed in counts as exactly 20 ms,
+/// and TypeScript works out which moment a frame belongs to from that alone.
+/// Call from one serial queue.
+final class OpusToAAC {
+  private static let decodedRate: Double = 48_000
+  private static let samplesPerPacket: AVAudioFrameCount = 960
+  // 48 kHz samples averaged into each 16 kHz one.
+  private static let group = 3
+  private static let bitrate = 24_000
+
+  private let decoder: AVAudioConverter
+  private let encoder: AVAudioConverter
+  private var frame: AVAudioPCMBuffer
+
+  init?() {
+    var opus = AudioStreamBasicDescription(
+      mSampleRate: Self.decodedRate,
+      mFormatID: kAudioFormatOpus,
+      mFormatFlags: 0,
+      mBytesPerPacket: 0,
+      mFramesPerPacket: Self.samplesPerPacket,
+      mBytesPerFrame: 0,
+      mChannelsPerFrame: 1,
+      mBitsPerChannel: 0,
+      mReserved: 0
+    )
+    guard let opusFormat = AVAudioFormat(streamDescription: &opus),
+      let decoded = AVAudioFormat(
+        commonFormat: .pcmFormatFloat32, sampleRate: Self.decodedRate, channels: 1,
+        interleaved: false),
+      let pcm = VideoAAC.pcmFormat, let aac = VideoAAC.aacFormat,
+      let decoder = AVAudioConverter(from: opusFormat, to: decoded),
+      let encoder = AVAudioConverter(from: pcm, to: aac),
+      let frame = Self.emptyFrame()
+    else { return nil }
+    // A viewer may join anywhere, so no packet's sound is priming to skip.
+    decoder.primeMethod = .none
+    encoder.bitRate = Self.bitrate
+    self.decoder = decoder
+    self.encoder = encoder
+    self.frame = frame
+  }
+
+  /// Nil when the encoder failed, and with it the count of frames.
+  func transcode(_ packets: [Data]) -> [Data]? {
+    var out: [Data] = []
+    for packet in packets {
+      let sound = decode(packet)
+      for index in 0..<Int(Self.samplesPerPacket) / Self.group {
+        // Silence for what would not decode.
+        var sum: Float = 0
+        for source in (index * Self.group)..<((index + 1) * Self.group)
+        where source < sound.count {
+          sum += sound[source]
+        }
+        frame.floatChannelData?[0][Int(frame.frameLength)] = sum / Float(Self.group)
+        frame.frameLength += 1
+        guard frame.frameLength == VideoAAC.samplesPerFrame else { continue }
+        guard let frames = VideoAAC.encode(frame, with: encoder), let next = Self.emptyFrame()
+        else { return nil }
+        out += frames
+        // A new one: the converter may hold on to the last.
+        frame = next
+      }
+    }
+    return out
+  }
+
+  private func decode(_ packet: Data) -> [Float] {
+    guard !packet.isEmpty,
+      let pcm = AVAudioPCMBuffer(
+        pcmFormat: decoder.outputFormat, frameCapacity: Self.samplesPerPacket)
+    else { return [] }
+    let opus = AVAudioCompressedBuffer(
+      format: decoder.inputFormat, packetCapacity: 1, maximumPacketSize: packet.count)
+    packet.copyBytes(
+      to: opus.data.assumingMemoryBound(to: UInt8.self), count: packet.count)
+    opus.byteLength = UInt32(packet.count)
+    opus.packetCount = 1
+    opus.packetDescriptions?.pointee = AudioStreamPacketDescription(
+      mStartOffset: 0, mVariableFramesInPacket: 0, mDataByteSize: UInt32(packet.count))
+    var supplied = false
+    var error: NSError?
+    decoder.convert(to: pcm, error: &error) { _, status in
+      if supplied {
+        status.pointee = .noDataNow
+        return nil
+      }
+      supplied = true
+      status.pointee = .haveData
+      return opus
+    }
+    guard error == nil, let samples = pcm.floatChannelData?[0] else { return [] }
+    return Array(UnsafeBufferPointer(start: samples, count: Int(pcm.frameLength)))
+  }
+
+  private static func emptyFrame() -> AVAudioPCMBuffer? {
+    guard let format = VideoAAC.pcmFormat else { return nil }
+    return AVAudioPCMBuffer(pcmFormat: format, frameCapacity: VideoAAC.samplesPerFrame)
   }
 }
 
@@ -621,11 +757,13 @@ final class VideoH264Encoder {
     else { return nil }
     let keyframe = VideoNAL.isSync(sample)
     var units = VideoNAL.units(inAVCC: data, lengthSize: parameters.lengthSize)
-      .filter { VideoNAL.type($0) != VideoNAL.typeFiller }
+      .filter { !VideoCodec.h264.ignored.contains(VideoCodec.h264.nalType($0)) }
     guard !units.isEmpty else { return nil }
     if keyframe {
       // In-band SPS and PPS let a viewer start at any keyframe.
-      units.removeAll { [VideoNAL.typeSPS, VideoNAL.typePPS].contains(VideoNAL.type($0)) }
+      units.removeAll {
+        VideoCodec.h264.parameterSets.contains(VideoCodec.h264.nalType($0))
+      }
       units.insert(contentsOf: parameters.sets, at: 0)
     }
     let pts = CMSampleBufferGetPresentationTimeStamp(sample)
@@ -664,45 +802,55 @@ final class VideoH264Encoder {
 
 // MARK: - MP4 writer
 
-/// Muxes encoded H.264 and raw AAC into an MP4 without re-encoding. Built for
+/// Muxes encoded video and raw AAC into an MP4 without re-encoding. Built for
 /// what a lossy mesh delivers:
 ///
-/// - nothing is written before a keyframe with SPS and PPS, which sets the
-///   track format and starts the session at its pts;
-/// - a sample at or before its track's last pts is dropped;
+/// - nothing is written before a keyframe with its parameter sets, which sets
+///   the track format and starts the session at its pts;
+/// - a picture at or before the last is dropped, and so is sound over sound
+///   already there;
 /// - a video sample lasts until the next, so lost frames play back as a held
-///   picture, and lost audio is filled with encoded silence (AVAssetWriter
-///   would otherwise close the gap and pull the sound ahead of the picture).
+///   picture, and sound that never came is filled with encoded silence
+///   (AVAssetWriter would otherwise close the gap and pull what follows ahead
+///   of the picture);
+/// - stamps are the sender's word, and a false one must not cost storage, so no
+///   sound is written further ahead than the recording has run, plus 30 s.
 ///
 /// Lock-protected; call from one serial queue.
 final class VideoMp4Writer {
   private static let readyTimeout: TimeInterval = 0.25
   // The last video sample has no successor to take its length from.
   private static let fallbackFrameDurationUs: Int64 = 66_666
-  // About 2 minutes; a longer dropout ends the stream anyway.
-  private static let maxSilenceFrames = 2_000
+  private static let maxAheadUs: Int64 = 30_000_000
+  // Sound this far behind the picture is not coming any more. Silence follows at
+  // this distance, so a long quiet stretch is not filled all at once.
+  private static let soundWaitUs: Int64 = 10_000_000
 
   let url: URL
+  private let codec: VideoCodec
   private let hasAudio: Bool
   private let lock = NSLock()
   private var writer: AVAssetWriter?
   private var videoInput: AVAssetWriterInput?
   private var audioInput: AVAssetWriterInput?
   private var videoFormat: CMVideoFormatDescription?
-  private var videoParameters: (sps: Data, pps: Data)?
+  private var videoParameters: [Data] = []
   private var audioFormat: CMAudioFormatDescription?
   private var failed = false
   private var finished = false
   private var pendingVideo: (avcc: Data, ptsUs: Int64, keyframe: Bool)?
   private var lastVideoPtsUs: Int64 = .min
-  private var lastAudioPtsUs: Int64 = .min
   private var lastVideoDurationUs: Int64 = fallbackFrameDurationUs
   private var startPtsUs: Int64 = 0
+  // When the recording started, and where its sound has got to.
+  private var startedAt: UInt64 = 0
+  private var soundEndUs: Int64 = 0
   private var endPtsUs: Int64 = 0
   private var videoSamples = 0
 
-  init(url: URL, hasAudio: Bool) {
+  init(url: URL, codec: VideoCodec, hasAudio: Bool) {
     self.url = url
+    self.codec = codec
     self.hasAudio = hasAudio
   }
 
@@ -718,23 +866,17 @@ final class VideoMp4Writer {
     guard !failed, !finished, ptsUs > lastVideoPtsUs else { return }
     let units = VideoNAL.units(inAnnexB: annexB)
     guard !units.isEmpty else { return }
+    let sets = VideoNAL.parameterSets(in: units, codec: codec)
     if writer == nil {
-      guard keyframe, let sets = VideoNAL.parameterSets(in: units),
-        start(sps: sets.sps, pps: sets.pps, ptsUs: ptsUs)
-      else { return }
+      guard keyframe, let sets, start(sets: sets, ptsUs: ptsUs) else { return }
     }
     // Parameter sets live in the track format; kept in-band only if the
     // encoder changed them mid-stream.
-    let setsMatch =
-      VideoNAL.parameterSets(in: units).map {
-        $0.sps == videoParameters?.sps && $0.pps == videoParameters?.pps
-      } ?? true
+    let setsMatch = sets == nil || sets == videoParameters
     let kept = units.filter { nal in
-      switch VideoNAL.type(nal) {
-      case VideoNAL.typeAUD, VideoNAL.typeFiller: return false
-      case VideoNAL.typeSPS, VideoNAL.typePPS: return !setsMatch
-      default: return true
-      }
+      let type = codec.nalType(nal)
+      if codec.ignored.contains(type) { return false }
+      return !setsMatch || !codec.parameterSets.contains(type)
     }
     guard !kept.isEmpty else { return }
     if let previous = pendingVideo {
@@ -744,6 +886,7 @@ final class VideoMp4Writer {
     }
     pendingVideo = (VideoNAL.avcc(from: kept), ptsUs, keyframe)
     lastVideoPtsUs = ptsUs
+    _ = fillSound(to: ptsUs - Self.soundWaitUs)
   }
 
   func writeAudio(aac: Data, ptsUs: Int64) {
@@ -751,26 +894,11 @@ final class VideoMp4Writer {
     defer { lock.unlock() }
     guard hasAudio, !failed, !finished, !aac.isEmpty,
       let writer, writer.status == .writing,
-      let audioInput, let audioFormat,
-      ptsUs >= startPtsUs, ptsUs > lastAudioPtsUs
+      fillSound(to: ptsUs),
+      // From before the first picture, or over sound already there.
+      ptsUs >= soundEndUs - VideoAAC.frameDurationUs / 2
     else { return }
-    let frameUs = VideoAAC.frameDurationUs
-    if lastAudioPtsUs != .min, let silence = VideoAAC.silentFrame {
-      var expected = lastAudioPtsUs + frameUs
-      var inserted = 0
-      while ptsUs - expected >= frameUs / 2, inserted < Self.maxSilenceFrames {
-        guard let filler = VideoAAC.sample(silence, ptsUs: expected, format: audioFormat),
-          append(filler, to: audioInput)
-        else { break }
-        expected += frameUs
-        inserted += 1
-      }
-    }
-    guard let sample = VideoAAC.sample(aac, ptsUs: ptsUs, format: audioFormat),
-      append(sample, to: audioInput)
-    else { return }
-    lastAudioPtsUs = ptsUs
-    endPtsUs = max(endPtsUs, ptsUs + frameUs)
+    appendSound(aac, ptsUs: ptsUs)
   }
 
   /// Finalizes synchronously. False, and no file left, when no picture was
@@ -784,6 +912,7 @@ final class VideoMp4Writer {
     if let last = pendingVideo {
       appendVideo(last, durationUs: lastVideoDurationUs)
       pendingVideo = nil
+      _ = fillSound(to: last.ptsUs)
     }
     guard !failed, writer.status == .writing, videoSamples > 0 else {
       writer.cancelWriting()
@@ -812,8 +941,35 @@ final class VideoMp4Writer {
     try? FileManager.default.removeItem(at: url)
   }
 
-  private func start(sps: Data, pps: Data, ptsUs: Int64) -> Bool {
-    guard let format = VideoNAL.formatDescription(sps: sps, pps: pps) else { return false }
+  /// Nanoseconds, counting time asleep: a stream can pause while the phone
+  /// sleeps and carry on after.
+  private static func clock() -> UInt64 { clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) }
+
+  /// Silence up to `ptsUs`, to the nearest frame. False when `ptsUs` is too far
+  /// ahead to be true.
+  private func fillSound(to ptsUs: Int64) -> Bool {
+    let ranUs = Int64((Self.clock() - startedAt) / 1_000)
+    guard ptsUs - startPtsUs <= ranUs + Self.maxAheadUs else { return false }
+    guard audioInput != nil, let silence = VideoAAC.silentFrame else { return true }
+    while ptsUs - soundEndUs >= VideoAAC.frameDurationUs / 2 {
+      guard appendSound(silence, ptsUs: soundEndUs) else { break }
+    }
+    return true
+  }
+
+  @discardableResult
+  private func appendSound(_ aac: Data, ptsUs: Int64) -> Bool {
+    guard let audioInput, let audioFormat,
+      let sample = VideoAAC.sample(aac, ptsUs: ptsUs, format: audioFormat),
+      append(sample, to: audioInput)
+    else { return false }
+    soundEndUs = ptsUs + VideoAAC.frameDurationUs
+    endPtsUs = max(endPtsUs, soundEndUs)
+    return true
+  }
+
+  private func start(sets: [Data], ptsUs: Int64) -> Bool {
+    guard let format = VideoNAL.formatDescription(sets: sets, codec: codec) else { return false }
     do {
       try? FileManager.default.createDirectory(
         at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -845,8 +1001,10 @@ final class VideoMp4Writer {
       self.writer = writer
       self.videoInput = video
       self.videoFormat = format
-      self.videoParameters = (sps, pps)
+      self.videoParameters = sets
       self.startPtsUs = ptsUs
+      self.startedAt = Self.clock()
+      self.soundEndUs = ptsUs
       self.endPtsUs = ptsUs
       return true
     } catch {

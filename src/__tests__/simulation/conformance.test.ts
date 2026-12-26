@@ -291,7 +291,7 @@ test("X02 Airhop's private extensions cost a bitchat node nothing", async () => 
 test("X03 gossip sync crosses both ways with bitchat right after first contact", async () => {
   // Both sides only answer a signed, link-local request from the peer bound
   // to that link, and only take a reply to a request of their own. bitchat
-  // serves six hours of public history and a board post for its whole life,
+  // serves 6 hours of public history and a board post for its whole life,
   // cutting a long one into fragments that carry its original timestamp and
   // IS_RSR. Each of those has to arrive, from the first round.
   const s = (scenario = new Scenario({
@@ -317,7 +317,7 @@ test("X03 gossip sync crosses both ways with bitchat right after first contact",
   airhop.joinChannel(channel);
 
   // Airhop speaks while nobody is in range, and bitchat carries history of
-  // its own: a message from three hours ago and a board post from yesterday.
+  // its own: a message from 3 hours ago and a board post from yesterday.
   airhop.send(channel, "said before bitchat arrived");
   await s.world.advance(10 * 60_000);
   const hourMs = 60 * 60_000;

@@ -22,7 +22,7 @@ import type { WifiFastPath } from "@store/mesh-state-store";
 const BACKOFF_MS = [500, 1500, 4000, 10_000, 30_000] as const;
 
 // Retries of a permission refusal before the ladder stops: every rung short of
-// the 30 s cap, about sixteen seconds in all.
+// the 30 s cap, about 16 seconds in all.
 const PERMISSION_RETRIES = BACKOFF_MS.length - 1;
 
 // A run shorter than this that ends reads as flapping, and the ladder keeps
@@ -32,7 +32,7 @@ const STABLE_RUN_MS = 60_000;
 // The breaker. Some chips reset when an Aware data path is opened, which drops
 // the router connection and Aware with it; Aware comes back seconds later and a
 // plain retry resets the chip again, once a minute, for as long as the app
-// runs. Three runs ended by the framework within three minutes of attaching,
+// runs. Three runs ended by the framework within 3 minutes of attaching,
 // inside a quarter of an hour, is that loop. Longer than STABLE_RUN_MS on
 // purpose: the first path attempt waits on discovery, which can take over a
 // minute on its own.

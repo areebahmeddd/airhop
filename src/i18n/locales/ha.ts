@@ -2234,8 +2234,6 @@ export const strings: Strings = {
     "An kasa fara Tor. Sake gwadawa nan ba da jimawa ba.",
   "settings.conn.tor_bad_bridges":
     "Tor ya kasa amfani da waɗannan layukan gadar Tor. Duba su, ko zaɓi wani haɗi.",
-  "settings.conn.tor_port_busy":
-    "Wata manhaja na amfani da port ɗin da Tor ke buƙata, galibi wata manhaja mai gudanar da Tor. Rufe ta, sannan sake gwadawa.",
   "settings.tor.status": "Matsayin Tor",
   "settings.tor.connection": "Haɗi",
   "settings.tor.mode_off": "Kai tsaye",

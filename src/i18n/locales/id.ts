@@ -2236,8 +2236,6 @@ export const strings: Strings = {
     "Tor tidak dapat dimulai. Coba lagi sebentar lagi.",
   "settings.conn.tor_bad_bridges":
     "Tor tidak bisa memakai baris bridge ini. Periksa lagi, atau pilih koneksi lain.",
-  "settings.conn.tor_port_busy":
-    "Aplikasi lain sedang memakai port yang dibutuhkan Tor, biasanya aplikasi lain yang menjalankan Tor. Tutup aplikasi itu, lalu coba lagi.",
   "settings.tor.status": "Status Tor",
   "settings.tor.connection": "Koneksi",
   "settings.tor.mode_off": "Langsung",

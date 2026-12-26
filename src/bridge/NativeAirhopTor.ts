@@ -20,11 +20,9 @@ import {
 } from "react-native";
 
 export interface TorStatus {
-  // True once Arti is bootstrapped and its SOCKS5 port is reachable.
+  // True once Arti is bootstrapped and carrying traffic.
   isReady: boolean;
   isStarting: boolean;
-  // The SOCKS5 port (39050) when ready, 0 otherwise.
-  port: number;
   // Bootstrap progress, 0 to 100.
   progress: number;
   // Arti's own summary of the current bootstrap stage.
@@ -43,8 +41,7 @@ export interface Spec extends TurboModule {
   //
   // A refused start rejects with a code saying why: `tor_bridge_rejected` (Arti
   // refused the bridge lines), `tor_transport_failed` (the pluggable transports
-  // did not come up), `tor_port_busy` (another client holds the SOCKS port) or
-  // `tor_start_failed` (anything else).
+  // did not come up) or `tor_start_failed` (anything else).
   startTor(bridgeLines: string): Promise<void>;
 
   // Resolves once the client and its transports are down, so a start that

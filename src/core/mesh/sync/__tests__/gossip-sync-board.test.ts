@@ -58,7 +58,7 @@ function emptyFilterRequest(types: number): Packet {
 }
 
 describe("board gossip sync", () => {
-  it("encodes the board bit as a two-byte little-endian type field", () => {
+  it("encodes the board bit as a 2-byte little-endian type field", () => {
     const types =
       (1 << TYPE_BIT_ANNOUNCE) |
       (1 << TYPE_BIT_MESSAGE) |

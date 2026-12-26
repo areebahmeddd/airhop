@@ -85,5 +85,5 @@ Run the container build twice from clean and confirm `SHA256SUMS.android` does n
 - [IPtProxy](https://github.com/tladesignz/IPtProxy)
 - [Snowflake](https://snowflake.torproject.org)
 - [WebTunnel](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/webtunnel)
-- [Pluggable transport specification](https://spec.torproject.org/pt-spec/)
+- [Pluggable transport specification](https://spec.torproject.org/pt-spec)
 - [Arti bridge configuration](https://tpo.pages.torproject.net/core/doc/rust/arti_client/config/struct.BridgeConfigBuilder.html)

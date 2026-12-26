@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "ਮੁੱਖ",
   "nav.home": "Airhop ਮੁੱਖ ਪੰਨਾ",
   "nav.skip": "ਸਮੱਗਰੀ ’ਤੇ ਜਾਓ",
-  "nav.menu.open": "ਮੇਨੂ ਖੋਲ੍ਹੋ",
-  "nav.menu.close": "ਮੇਨੂ ਬੰਦ ਕਰੋ",
-  "nav.how_it_works": "ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",
   "nav.architecture": "ਬਣਤਰ",
+  "nav.whitepaper": "ਵ੍ਹਾਈਟਪੇਪਰ",
   "nav.faq": "ਅਕਸਰ ਪੁੱਛੇ ਸਵਾਲ",
 
   "footer.aria": "ਪੈਰ",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "ਬਣਤਰ",
   "footer.link.brand": "ਬ੍ਰਾਂਡ ਕਿੱਟ",
-  "footer.link.faq": "ਅਕਸਰ ਪੁੱਛੇ ਸਵਾਲ",
+  "footer.link.blog": "ਬਲੌਗ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ",
   "footer.link.privacy": "ਨਿੱਜਤਾ ਨੀਤੀ",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "ਵਾਇਰ ਪ੍ਰੋਟੋਕੋਲ",
   "home.about.link.security_model": "ਸੁਰੱਖਿਆ ਢਾਂਚਾ",
   "home.about.body.built":
-    "Airhop iOS ਅਤੇ Android ਲਈ ਖੁੱਲ੍ਹੇ ਸਰੋਤ ਵਾਲੀ ਐਪ ਹੈ, ਜੋ {mesh} ’ਤੇ ਨਿੱਜੀ ਪੀਅਰ-ਤੋਂ-ਪੀਅਰ ਸੁਨੇਹਿਆਂ ਲਈ ਬਣੀ ਹੈ। ਇਹ {bitchat} ਦੀ ਨੀਂਹ ’ਤੇ ਬਣਾਈ ਗਈ ਹੈ, ਉਸ ਦਾ {wire_protocol} ਅਤੇ {security_model} ਦੁਬਾਰਾ ਵਰਤਦੀ ਹੈ। ਇਹ ਬਿਲਕੁਲ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੇ ਚੱਲਦੀ ਹੈ, ਅਤੇ ਸੁਨੇਹੇ ਨੇੜਲੇ ਡੀਵਾਈਸਾਂ ਵਿੱਚੋਂ ਆਪੇ ਅੱਗੇ ਲੰਘਦੇ ਹਨ (ਅੰਦਰ ਹਰ ਹੌਪ ’ਤੇ ਲਗਭਗ 30 ਤੋਂ 50 ਮੀਟਰ, ਖੁੱਲ੍ਹੇ ਵਿੱਚ ਹੋਰ ਵੀ ਵੱਧ), 7 ਹੌਪ ਤੱਕ।",
+    "Airhop ਖੁੱਲ੍ਹੇ ਸਰੋਤ ਵਾਲੀ ਕ੍ਰਾਸ-ਪਲੇਟਫਾਰਮ ਐਪ ਹੈ, ਜੋ {mesh} ’ਤੇ ਨਿੱਜੀ ਪੀਅਰ-ਤੋਂ-ਪੀਅਰ ਸੁਨੇਹਿਆਂ ਲਈ ਬਣੀ ਹੈ। ਇਹ {bitchat} ਦੀ ਨੀਂਹ ’ਤੇ ਬਣਾਈ ਗਈ ਹੈ, ਉਸ ਦਾ {wire_protocol} ਅਤੇ {security_model} ਦੁਬਾਰਾ ਵਰਤਦੀ ਹੈ। ਇਹ ਬਿਲਕੁਲ ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੇ ਚੱਲਦੀ ਹੈ, ਅਤੇ ਸੁਨੇਹੇ ਨੇੜਲੇ ਡੀਵਾਈਸਾਂ ਵਿੱਚੋਂ ਆਪੇ ਅੱਗੇ ਲੰਘਦੇ ਹਨ (ਅੰਦਰ ਹਰ ਹੌਪ ’ਤੇ ਲਗਭਗ 30 ਤੋਂ 50 ਮੀਟਰ, ਖੁੱਲ੍ਹੇ ਵਿੱਚ ਹੋਰ ਵੀ ਵੱਧ), 7 ਹੌਪ ਤੱਕ।",
   "home.about.body.identity":
     "ਤੁਹਾਡੀ ਪਛਾਣ ਇੱਕ {ed25519} ਕੁੰਜੀ ਜੋੜਾ ਹੈ, ਜੋ ਤੁਹਾਡੇ ਡੀਵਾਈਸ ’ਤੇ ਹੀ ਬਣਦਾ ਹੈ ਅਤੇ {ios_keychain} ਜਾਂ {android_keystore} ਵਿੱਚ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ। ਨਾ ਕੋਈ ਖਾਤਾ ਹੈ, ਨਾ ਕੋਈ ਰਜਿਸਟਰੇਸ਼ਨ, ਅਤੇ ਨਾ ਹੀ ਕੁਝ ਅਜਿਹਾ ਜੋ ਕਿਸੇ ਸਰਵਰ ਨੂੰ ਛੂਹੇ, ਇਸ ਲਈ ਐਪ ਮਿਟਾਉਣ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜਦਾ ਕੁਝ ਵੀ ਪਿੱਛੇ ਨਹੀਂ ਰਹਿੰਦਾ।",
   "home.about.body.crypto":
@@ -132,8 +130,6 @@ const strings: Strings = {
   "home.how.title": "ਮੈਸ਼ ਆਪੇ ਬਣ ਜਾਂਦਾ ਹੈ।",
   "home.how.sub":
     "ਨੇੜਲੇ ਨੋਡ ਬਲੂਟੁੱਥ ’ਤੇ ਆਪਣੇ ਆਪ ਨੂੰ ਸੰਭਾਲਣ ਵਾਲਾ ਮੈਸ਼ ਬਣਾ ਲੈਂਦੇ ਹਨ। ਜਦੋਂ ਇੰਟਰਨੈੱਟ ਹੋਵੇ ਤਾਂ Nostr ਰਿਲੇ ਇਸ ਨੂੰ ਹੋਰ ਅੱਗੇ ਵਧਾ ਦਿੰਦੇ ਹਨ, ਬਿਨਾਂ ਕਿਸੇ ਅਜਿਹੇ ਢਾਂਚੇ ਦੇ ਜੋ ਕਿਸੇ ਦੇ ਕਾਬੂ ਹੇਠ ਹੋਵੇ।",
-  "home.how.cta": "ਬਣਤਰ ਪੜ੍ਹੋ",
-  "home.how.paper": "ਵ੍ਹਾਈਟਪੇਪਰ ਪੜ੍ਹੋ",
   "home.how.discover.title": "ਲੱਭਣਾ",
   "home.how.discover.line":
     "Airhop ਜਾਂ bitchat ਚਲਾਉਂਦੇ ਫ਼ੋਨ ਬਲੂਟੁੱਥ ’ਤੇ ਇੱਕ ਦੂਜੇ ਨੂੰ ਆਪੇ ਲੱਭ ਲੈਂਦੇ ਹਨ। ਨਾ ਪੇਅਰਿੰਗ, ਨਾ ਸੈਟਅੱਪ।",
@@ -314,6 +310,10 @@ const strings: Strings = {
   "page.architecture.title": "ਬਣਤਰ",
   "page.architecture.toc": "ਇਸ ਪੰਨੇ ’ਤੇ",
 
+  "page.blog.title": "ਬਲੌਗ",
+  "page.blog.meta": "ਨੈੱਟਵਰਕ, ਇਨਕ੍ਰਿਪਸ਼ਨ, ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਭੁਗਤਾਨ ਅਤੇ ਰੇਡੀਓ ਬਾਰੇ ਲੇਖ।",
+  "page.blog.back": "ਬਲੌਗ ’ਤੇ ਵਾਪਸ",
+
   "page.faq.eyebrow": "ਅਕਸਰ ਪੁੱਛੇ ਸਵਾਲ",
   "page.faq.title": "ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ",
   "page.faq.meta": "Airhop ਬਾਰੇ ਆਮ ਸਵਾਲ।",
@@ -348,6 +348,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop ਦਾ ਪੂਰਾ ਤਕਨੀਕੀ ਵੇਰਵਾ: ਪਛਾਣ, ਢੋਆ-ਢੁਆਈ, ਬਲੂਟੁੱਥ ਮੈਸ਼, ਇਨਕ੍ਰਿਪਸ਼ਨ, Nostr ਇੰਟਰਨੈੱਟ ਪਰਤ, Tor, Cashu ਵਾਲਿਟ, ਅਤੇ ਵਾਇਰ ਰੂਪ।",
 
+  "seo.blog.title": "ਬਲੌਗ — Airhop",
   "seo.faq.title": "ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ — Airhop",
   "seo.faq.description":
     "Airhop ਦੇ ਬਲੂਟੁੱਥ ਮੈਸ਼ ਸੁਨੇਹਿਆਂ, ਇਨਕ੍ਰਿਪਸ਼ਨ, ਬਿਨਾਂ ਇੰਟਰਨੈੱਟ ਭੁਗਤਾਨਾਂ, Nostr ਇੰਟਰਨੈੱਟ ਪਰਤ ਅਤੇ bitchat ਮੇਲ ਬਾਰੇ ਜਵਾਬ।",

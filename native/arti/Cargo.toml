@@ -66,6 +66,8 @@ tokio = { version = "1", default-features = false, features = [
     "macros",
 ] }
 futures = "0.3"
+# Compares the SOCKS secret in constant time.
+subtle = "2"
 
 [target.'cfg(target_os = "android")'.dependencies]
 jni = "0.22"

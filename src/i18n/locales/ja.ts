@@ -2207,8 +2207,6 @@ export const strings: Strings = {
     "Torを開始できませんでした。しばらくしてからもう一度お試しください。",
   "settings.conn.tor_bad_bridges":
     "Torはこれらのブリッジ行を使えませんでした。内容を確認するか、別の接続方法を選んでください。",
-  "settings.conn.tor_port_busy":
-    "Torが必要とするポートを別のアプリが使っています。多くはTorを動かしている別のアプリです。そのアプリを閉じてから、もう一度お試しください。",
   "settings.tor.status": "Torの状態",
   "settings.tor.connection": "接続方法",
   "settings.tor.mode_off": "直接",

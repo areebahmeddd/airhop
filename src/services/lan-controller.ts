@@ -28,7 +28,7 @@ import { dialTargets } from "./lan-dial-policy";
 // free.
 const BACKOFF_MS = [500, 1500, 4000, 10_000, 30_000] as const;
 
-// Rungs a permission refusal climbs before the ladder stops, about two seconds
+// Rungs a permission refusal climbs before the ladder stops, about 2 seconds
 // of asking. Fewer than wifi-controller allows: an iOS refusal costs a whole
 // publish-and-browse cycle per ask (the listener comes up, then browsing is
 // refused), and a grant happens only in Settings, whose return is a resume that

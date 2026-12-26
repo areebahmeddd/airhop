@@ -109,7 +109,7 @@ openssl pkcs12 -export -inkey distribution.key -in distribution.pem -out airhop-
 
 The export password becomes `IOS_CERTIFICATE_PASSWORD`.
 
-The app embeds a widget extension and a watch app, which embeds its own. Each app shares an App Group with its widget, where it leaves what the widget draws. Each target needs its own App ID and profile:
+The app embeds a widget extension and a watch app, and the watch app embeds a widget extension of its own. Each app shares an App Group with its widget, where it leaves what the widget draws. Each target needs its own App ID and profile:
 
 1. Under Identifiers, App Groups, register `group.org.onemindlabs.airhop`.
 2. On the App ID `org.onemindlabs.airhop`, enable App Groups and select that group, beside the capabilities it already has.

@@ -172,6 +172,7 @@ import {
 } from "@utils/channel-key";
 import { channelInviteLink } from "@utils/deep-link";
 import { unconfirmedSince } from "@utils/delivery-silence";
+import { isDoubleTap } from "@utils/double-tap";
 import { emoteLine, expandEmote, screenshotNotice } from "@utils/emote";
 import {
   amountParts,
@@ -204,6 +205,7 @@ import { messageBody, messageText, systemRow } from "@utils/message-text";
 import { quotedSenderName, resolveDisplayName } from "@utils/peer-display-name";
 import {
   canReactTo,
+  doubleTapReactions,
   findQuotedMessage,
   quotePreviewText,
   replyQuote,
@@ -479,9 +481,9 @@ const SHEET_HANDOFF_MS = 250;
 const COMPOSER_SCRIM = "rgba(0,0,0,0.85)";
 
 // A voice note is speech on a ~18 KiB/s radio, so it is recorded as speech:
-// mono, 16 kHz (the band a voice occupies), 16 kbps. A two-minute note is then
+// mono, 16 kHz (the band a voice occupies), 16 kbps. A 2-minute note is then
 // about 235 KiB, some 15 s of airtime in a room. The stock HIGH_QUALITY preset
-// is 44.1 kHz stereo at 128 kbps, eight times the bytes for no audible gain on
+// is 44.1 kHz stereo at 128 kbps, 8 times the bytes for no audible gain on
 // a phone speaker, which would put a one-minute note over the 512 KiB wire cap.
 // Still AAC in an .m4a container, so bitchat and any ordinary player read it
 // unchanged.
@@ -496,7 +498,7 @@ const VOICE_RECORDING = {
 };
 
 // How often the voice-note meter reads the recorder. The live path reports
-// about fifteen times a second on its own clock; this is deliberately slower,
+// about 15 times a second on its own clock. This is deliberately slower,
 // because every read is a call across the bridge and ten a second is enough for
 // a twelve-bar meter.
 const VOICE_METER_POLL_MS = 100;
@@ -3413,12 +3415,38 @@ export default function MessageThread({
     );
   }
 
+  function reactByDoubleTap(target: ChatMessage): void {
+    if (!reactable(target)) return;
+    acknowledged();
+    for (const emoji of doubleTapReactions(ownReactionsOn(target))) {
+      sendReaction(target, emoji);
+    }
+  }
+
   // A memoized bubble keeps the callbacks of the render it last drew, so these
   // go through a ref to the latest rather than capture a stale thread.
-  const interactionRef = useRef({ sendReaction, jumpToQuoted });
-  useEffect(() => {
-    interactionRef.current = { sendReaction, jumpToQuoted };
+  const interactionRef = useRef({
+    sendReaction,
+    reactByDoubleTap,
+    jumpToQuoted,
   });
+  useEffect(() => {
+    interactionRef.current = { sendReaction, reactByDoubleTap, jumpToQuoted };
+  });
+  const lastTapRef = useRef<{ id: string; atMs: number } | null>(null);
+  const handleTapMessage = useCallback(
+    (item: ChatMessage, event: GestureResponderEvent) => {
+      const last = lastTapRef.current;
+      const atMs = event.nativeEvent.timestamp;
+      if (last?.id === item.id && isDoubleTap(last.atMs, atMs)) {
+        lastTapRef.current = null;
+        interactionRef.current.reactByDoubleTap(item);
+      } else {
+        lastTapRef.current = { id: item.id, atMs };
+      }
+    },
+    [],
+  );
   const handleReact = useCallback(
     (item: ChatMessage, emoji: string) =>
       interactionRef.current.sendReaction(item, emoji),
@@ -3849,6 +3877,43 @@ export default function MessageThread({
     });
   }
 
+  // A press that opened no microphone. One already let go changes nothing here:
+  // the button may be a newer press's by now.
+  function abandonPress(hold: number): void {
+    if (hold === holdSeqRef.current) setIsPTTActive(false);
+  }
+
+  // A press let go before it said anything, which sends nothing: say what the
+  // button is for. Not after a swipe, which meant to send nothing, nor over a
+  // newer press.
+  function explainShortPress(hold: number): void {
+    const outcome = holdOutcomeRef.current;
+    if (outcome?.hold !== hold || outcome.canceled) return;
+    if (holdSeqRef.current !== hold + 1) return;
+    setToast({
+      message: t(
+        liveAvailable ? "chat.voice.hold_live" : "chat.voice.hold_record",
+      ),
+      icon: "mic",
+    });
+  }
+
+  // The microphone went, or never opened, under a live hold (a call took it).
+  // Drop the live state so the HUD does not claim to still be transmitting, and
+  // stop the clock, or its ceiling fires a "sent at limit" toast for a burst
+  // long gone.
+  function dropLiveHold(): void {
+    liveHoldRef.current = false;
+    setIsTalkingLive(false);
+    setIsPTTActive(false);
+    stopRecordingTimer();
+    // Not awaited, unlike every other path that closes the microphone: the
+    // native event this mostly answers returns void. A press landing inside the
+    // round trip fails the same way, with the same toast.
+    void releaseAudioSession();
+    setToast({ message: t("chat.perm.recording_stopped"), icon: "mic-off" });
+  }
+
   // Hold the mic. One gesture, and the app picks the delivery the mesh can
   // manage right now:
   //
@@ -3880,7 +3945,7 @@ export default function MessageThread({
     // range and no relay route say why nothing went out. The mic is offered on
     // a poll, and either can go between two.
     if (!canGoLive && isGroup && !sendsMediaRemotely(channel, "voice")) {
-      setIsPTTActive(false);
+      abandonPress(hold);
       explainMicBlocked();
       return false;
     }
@@ -3889,7 +3954,7 @@ export default function MessageThread({
       // until the finger lifts. ensurePermission has already explained the
       // permission itself.
       const started = await startRecording(hold);
-      if (!started) setIsPTTActive(false);
+      if (!started) abandonPress(hold);
       return started;
     }
     const granted = await ensurePermission(
@@ -3900,25 +3965,17 @@ export default function MessageThread({
         purpose: t("chat.perm.mic_live_purpose"),
       },
     );
-    if (hold !== holdSeqRef.current) return false; // let go while prompted
     if (!granted) {
-      setIsPTTActive(false);
+      abandonPress(hold);
+      return false;
+    }
+    if (hold !== holdSeqRef.current) {
+      explainShortPress(hold);
       return false;
     }
     lockAvailableShared.value = false;
     const outcome = await service.startVoiceBurst(channel, (finished) => {
-      // Capture died under us (a call took the mic). Drop the live state so the
-      // HUD does not claim to still be transmitting, and stop the clock, or its
-      // ceiling fires a "sent at limit" toast for a burst long gone.
-      liveHoldRef.current = false;
-      setIsTalkingLive(false);
-      setIsPTTActive(false);
-      stopRecordingTimer();
-      // Not awaited, unlike every other path that closes the microphone: this
-      // arrives on a native event listener and returns void. A press landing
-      // inside the round trip fails the same way, with the same toast.
-      void releaseAudioSession();
-      setToast({ message: t("chat.perm.recording_stopped"), icon: "mic-off" });
+      dropLiveHold();
       // What was said before the mic went was heard live, so it gets its note
       // exactly as a release would give it.
       if (finished) {
@@ -3956,12 +4013,19 @@ export default function MessageThread({
               finalized.durationMs,
               finalized.burstIDHex,
             );
+          } else {
+            explainShortPress(hold);
           }
         }
         await releaseAudioSession();
+      } else if (!live && liveHoldRef.current) {
+        // A newer press took this burst over while it was opening, and it never
+        // opened.
+        dropLiveHold();
       } else if (!live && holdSeqRef.current === hold + 1) {
         // The mic never opened, and no newer press is opening it. A failed
         // start still left iOS in record mode.
+        explainShortPress(hold);
         await releaseAudioSession();
       }
       return false;
@@ -3980,8 +4044,8 @@ export default function MessageThread({
     // A call or a dead input route holds the microphone, so a voice note would
     // record nothing either. The failed start still left iOS in record mode.
     if (outcome === "busy") {
+      abandonPress(hold);
       await releaseAudioSession();
-      setIsPTTActive(false);
       setToast({ message: t("chat.perm.recording_stopped"), icon: "mic-off" });
       return false;
     }
@@ -3989,12 +4053,12 @@ export default function MessageThread({
     // dropping the press, except in a group, which takes no note.
     if (isGroup) {
       await releaseAudioSession();
-      setIsPTTActive(false);
+      abandonPress(hold);
       if (holdSeqRef.current === hold) explainMicBlocked();
       return false;
     }
     const started = await startRecording(hold);
-    if (!started) setIsPTTActive(false);
+    if (!started) abandonPress(hold);
     return started;
   }
 
@@ -4002,7 +4066,8 @@ export default function MessageThread({
     // Invalidate any start still in flight, so a burst that opens after this
     // point closes itself instead of running on, and leave it the verdict to
     // close with. See holdOutcomeRef.
-    holdOutcomeRef.current = { hold: holdSeqRef.current, canceled: false };
+    const hold = holdSeqRef.current;
+    holdOutcomeRef.current = { hold, canceled: false };
     holdSeqRef.current += 1;
     setIsPTTActive(false);
     // The ref, not the state: this handler can be a render behind, and a stale
@@ -4028,6 +4093,8 @@ export default function MessageThread({
         finalized.durationMs,
         finalized.burstIDHex,
       );
+    } else {
+      explainShortPress(hold);
     }
   }
 
@@ -4126,7 +4193,7 @@ export default function MessageThread({
   // stops a live microphone outliving the touch that opened it.
   //
   // The callbacks are worklets, so the button tracks the finger on the UI thread
-  // and crosses to JS three times per hold. During a live burst the JS thread is
+  // and crosses to JS 3 times per hold. During a live burst the JS thread is
   // packetizing and signing audio frames several times a second, and a drag
   // paced by it would stutter in exactly the case this serves. A memoized
   // config is not workletized automatically, hence the directives.
@@ -4595,13 +4662,18 @@ export default function MessageThread({
         purpose: t("chat.perm.mic_note_purpose"),
       },
     );
-    if (!granted || !stillHeld()) return false;
+    if (!granted) return false;
+    if (!stillHeld()) {
+      if (hold !== undefined) explainShortPress(hold);
+      return false;
+    }
     await setAudioForRecording();
     try {
       await audioRecorder.prepareToRecordAsync();
       // Re-checked before the call that opens the mic: preparing is the slow
       // half on both platforms.
       if (!stillHeld()) {
+        if (hold !== undefined) explainShortPress(hold);
         await releaseAudioSession();
         return false;
       }
@@ -5526,14 +5598,18 @@ export default function MessageThread({
                       <View style={styles.dateLine} />
                     </View>
                   )}
-                  {/* A message like any other: held for its menu, so it can be
-                      reacted to, replied to, or its sender blocked. */}
+                  {/* An emote takes the same gestures as any message. */}
                   <Pressable
                     style={[
                       styles.systemRow,
                       selecting && styles.emoteRowSelecting,
                     ]}
-                    onPress={selecting ? () => toggleSelected(item) : undefined}
+                    onPress={
+                      selecting
+                        ? () => toggleSelected(item)
+                        : (event) => handleTapMessage(item, event)
+                    }
+                    android_disableSound={!selecting}
                     onLongPress={() => {
                       held();
                       if (selecting) toggleSelected(item);
@@ -5646,6 +5722,7 @@ export default function MessageThread({
                   renderState={renderState}
                   formatTime={formatClockTime}
                   onLongPress={handleLongPressMessage}
+                  onTap={handleTapMessage}
                   selecting={selecting}
                   selected={selectedIds.has(item.id)}
                   onToggleSelect={toggleSelected}

@@ -2241,8 +2241,6 @@ export const strings: Strings = {
     "Tor kon niet worden gestart. Probeer het zo opnieuw.",
   "settings.conn.tor_bad_bridges":
     "Tor kon deze bridge-regels niet gebruiken. Controleer ze of kies een andere verbinding.",
-  "settings.conn.tor_port_busy":
-    "Een andere app gebruikt de poort die Tor nodig heeft, vaak een andere app die Tor draait. Sluit die en probeer het dan opnieuw.",
   "settings.tor.status": "Tor-status",
   "settings.tor.connection": "Verbinding",
   "settings.tor.mode_off": "Direct",

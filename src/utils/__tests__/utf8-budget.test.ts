@@ -17,9 +17,9 @@ import {
 describe("utf8ByteLength", () => {
   it("counts bytes, not characters", () => {
     expect(utf8ByteLength("hello")).toBe(5);
-    // A single character that costs two bytes.
+    // A single character that costs 2 bytes.
     expect(utf8ByteLength("é")).toBe(2);
-    // One grapheme, one code point, four bytes, and two UTF-16 units, which
+    // One grapheme, one code point, 4 bytes, and two UTF-16 units, which
     // is what `String.length` and TextInput's maxLength would have counted.
     expect(utf8ByteLength("😀")).toBe(4);
     expect("😀".length).toBe(2);
@@ -87,7 +87,7 @@ describe("the budget matches what the wire actually accepts", () => {
 // Devanagari syllable is a consonant plus a mark, and the emoji version is a
 // joiner with nothing left to join.
 describe("truncateToUtf8Bytes cuts on a boundary a script can survive", () => {
-  // The consonant HA and the vowel sign II that hangs off it, three bytes each.
+  // The consonant HA and the vowel sign II that hangs off it, 3 bytes each.
   // The sign is meaningless without the consonant.
   const HA = "ह";
   const II = "ी";
@@ -99,7 +99,7 @@ describe("truncateToUtf8Bytes cuts on a boundary a script can survive", () => {
     // Six bytes fits "a" and the consonant; the vowel sign is what goes. A bare
     // consonant is ordinary text in every Indic script.
     expect(truncateToUtf8Bytes(text, 6)).toBe("a" + HA);
-    // Three fits "a" alone, the consonant being three bytes on its own.
+    // Three fits "a" alone, the consonant being 3 bytes on its own.
     expect(truncateToUtf8Bytes(text, 3)).toBe("a");
   });
 

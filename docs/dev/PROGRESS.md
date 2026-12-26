@@ -62,7 +62,7 @@ Each simulated phone is a fully isolated copy of the app driven through a modele
 
 ## What Exists
 
-What exists, grouped by the milestone that opened each area; later work in an area is filed under it. The plan each one answered is in [ROADMAP.md](../design/ROADMAP.md#2-version-targets).
+What exists, grouped by the milestone that opened each area; later work in an area is filed under it. The plan for each milestone is in [ROADMAP.md](../design/ROADMAP.md#2-version-targets).
 
 ### v0.5.0: Foundation
 
@@ -96,7 +96,7 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 - [x] Geo-relays: Haversine nearest relays from the bundled CSV; the channel info sheet lists the relays carrying a cell and marks the ones the user added
 - [x] Geohash presence: kind 20001 heartbeats every 40 to 80 s, never finer than precision 5
 - [x] Nostr courier drops (kind 1401, NIP-40 expiry)
-- [x] Arti embedded on both platforms from one Rust crate behind `AirhopTorModule`: lifecycle, real bootstrap progress, dormancy, per-destination circuit isolation, and a SOCKS5 listener on 39050. Android installs the proxy into React Native's OkHttp client so `fetch` is covered too. iOS routes only WebSockets through Arti, so with Tor on it refuses Blossom media, and mint calls unless the clear-net setting allows them, rather than send them in the clear
+- [x] Arti embedded on both platforms from one Rust crate behind `AirhopTorModule`: lifecycle, real bootstrap progress, dormancy, per-destination circuit isolation, and a password-protected SOCKS5 listener on a port the kernel picks. Android installs the proxy into React Native's OkHttp client so `fetch` is covered too. iOS routes only WebSockets through Arti. With Tor on, it refuses Blossom media rather than send it in the clear, and refuses mint calls too unless the clear-net setting allows them
 - [x] Bridges and pluggable transports: obfs4, Snowflake and WebTunnel compiled in, reached over loopback because iOS forbids the child processes Arti would otherwise manage. Built-in bridge lines are synced from the Tor Project; off by default
 - [x] Reproducible native builds: the Android container build pins Rust, the NDK and a Debian snapshot, and the Apple build produces the xcframework; both verify exported symbols, and Android also verifies 16 KiB page alignment and that no build-machine path survived ([native/README.md](../../native/README.md))
 - [x] Tor routing: the single toggle and startup choke point. Every relay connection is dialed through the proxy, so Tor fails closed
@@ -105,7 +105,7 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 
 ### v0.8.0: Identity and Forward Secrecy
 
-- [x] Deniable DMs over the mesh: Noise transport goes unsigned, the Double Ratchet rides inside the session (`0x55`), and the time a message shows travels under it (`0x52`)
+- [x] Deniable DMs over the mesh: Noise transport goes unsigned, the Double Ratchet rides inside the session (`0x55`), and the send time shown on each message is encrypted under the ratchet too (`0x52`)
 - [x] Signal Double Ratchet, per-message forward secrecy. The root key comes from the Noise XX **exporter secret**, so it cannot be rebuilt from long-lived keys or from the public handshake bytes
 - [x] One-time prekey bundles flooded as `0x24`, never published to Nostr. **X3DH is not used**: the handshake already seeds the ratchet ([ARCHITECTURE.md section 5](../spec/ARCHITECTURE.md#5-encryption))
 - [x] Contact cards: binary card over the `airhop:v1/<base64url>` QR scheme, signed by the card's own signing key, peer ID checked against the keys it carries; a card arriving by link is recorded unverified

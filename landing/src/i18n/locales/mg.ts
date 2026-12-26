@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Fototra",
   "nav.home": "Tokonan'ny Airhop",
   "nav.skip": "Mankany amin'ny votoaty",
-  "nav.menu.open": "Sokafy ny lisitra",
-  "nav.menu.close": "Akatony ny lisitra",
-  "nav.how_it_works": "Ny fomba fiasany",
   "nav.architecture": "Rafitra",
+  "nav.whitepaper": "Taratasy fotsy",
   "nav.faq": "Fanontaniana matetika",
 
   "footer.aria": "Faran'ny pejy",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Rafitra",
   "footer.link.brand": "Fitaovan'ny marika",
-  "footer.link.faq": "Fanontaniana matetika",
+  "footer.link.blog": "Bilaogy",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Fepetra fampiasana",
   "footer.link.privacy": "Politikan'ny fiainana manokana",
@@ -68,7 +66,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "fitsipiky ny fampitana",
   "home.about.link.security_model": "lamina fiarovany",
   "home.about.body.built":
-    "Rindranasa misokatra ho an'ny iOS sy Android ny Airhop, natao ho an'ny hafatra manokana teboka mankamin'ny teboka amin'ny {mesh}. Naorina ambonin'ny fototry ny {bitchat} izy, mampiasa indray ny {wire_protocol} sy ny {security_model}. Mandeha tsy misy Internet mihitsy izy, ary mifampita ho azy amin'ny fitaovana akaiky ny hafatra (30 ka hatramin'ny 50 metatra eo ho eo isaky ny dingana ao anaty trano, lavitra kokoa any ivelany), hatramin'ny dingana 7.",
+    "Rindranasa misokatra mandeha amin'ny sehatra maro ny Airhop, natao ho an'ny hafatra manokana teboka mankamin'ny teboka amin'ny {mesh}. Naorina ambonin'ny fototry ny {bitchat} izy, mampiasa indray ny {wire_protocol} sy ny {security_model}. Mandeha tsy misy Internet mihitsy izy, ary mifampita ho azy amin'ny fitaovana akaiky ny hafatra (30 ka hatramin'ny 50 metatra eo ho eo isaky ny dingana ao anaty trano, lavitra kokoa any ivelany), hatramin'ny dingana 7.",
   "home.about.body.identity":
     "Mpiara-dakile {ed25519} noforonina teo amin'ny fitaovanao ary tehirizina ao amin'ny {ios_keychain} na {android_keystore} no maha-ianao anao. Tsy misy kaonty, tsy misy fisoratana anarana, ary tsy misy mikasika mpizara na dia iray aza, ka rehefa voafafa ny rindranasa dia tsy misy na inona na inona mitondra any aminao.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "Miforona ho azy ny harato.",
   "home.how.sub":
     "Ny teboka akaiky dia mamorona harato mamboatra ny tenany amin'ny Bluetooth. Rehefa misy Internet, dia manitatra azy ny mpanelanelana Nostr, tsy misy fotodrafitrasa fehezin'olona.",
-  "home.how.cta": "Vakio ny rafitra",
-  "home.how.paper": "Vakio ny taratasy fotsy",
   "home.how.discover.title": "Mahita",
   "home.how.discover.line":
     "Mifankahita ho azy amin'ny Bluetooth ny findy mampandeha Airhop na bitchat. Tsy misy fampifandraisana, tsy misy fandrindrana.",
@@ -332,6 +328,11 @@ const strings: Strings = {
   "page.architecture.title": "Rafitra",
   "page.architecture.toc": "Amin'ity pejy ity",
 
+  "page.blog.title": "Bilaogy",
+  "page.blog.meta":
+    "Lahatsoratra momba ny tambajotra, fonosana, fandoavam-bola tsy misy Internet ary radiô.",
+  "page.blog.back": "Hiverina any amin'ny bilaogy",
+
   "page.faq.eyebrow": "Fanontaniana matetika",
   "page.faq.title": "Fanontaniana apetraka matetika",
   "page.faq.meta": "Fanontaniana mahazatra momba ny Airhop.",
@@ -366,6 +367,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Fanazavana ara-teknika feno momba ny Airhop: maha-izy azy, fitaterana, ny harato Bluetooth, ny fonosana, ny sosona Internet Nostr, ny Tor, ny kitapom-bola Cashu, ary ny endrika fampitana.",
 
+  "seo.blog.title": "Bilaogy — Airhop",
   "seo.faq.title": "Fanontaniana apetraka matetika — Airhop",
   "seo.faq.description":
     "Valiny momba ny hafatra amin'ny harato Bluetooth-n'ny Airhop, ny fonosana, ny fandoavam-bola tsy mila Internet, ny sosona Internet Nostr, ary ny fifanarahana amin'ny bitchat.",

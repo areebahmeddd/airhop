@@ -2125,7 +2125,7 @@ test("N23 a gateway with the internet switched off refuses deposits", async () =
 
 test("N24 a relay-pool rebuild does not make a bridge carry the backlog again", async () => {
   // A network handoff or a Tor toggle rebuilds the pool, and the new
-  // subscription replays fifteen minutes of the rendezvous. Everything in it
+  // subscription replays 15 minutes of the rendezvous. Everything in it
   // was already handled, and the island already heard it.
   const s = (scenario = new Scenario({
     id: "N24",
@@ -2202,7 +2202,7 @@ test("N24 a relay-pool rebuild does not make a bridge carry the backlog again", 
 });
 
 test("N25 a deposit held past the freshness window is dropped, not published", async () => {
-  // Every receiver refuses a carried event older than fifteen minutes, so
+  // Every receiver refuses a carried event older than 15 minutes, so
   // publishing one after a long outage reaches nobody and only spends the
   // gateway's connection.
   const s = (scenario = new Scenario({

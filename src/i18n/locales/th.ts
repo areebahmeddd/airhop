@@ -2064,8 +2064,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "เริ่ม Tor ไม่สำเร็จ ลองอีกครั้งในอีกสักครู่",
   "settings.conn.tor_bad_bridges":
     "Tor ใช้บรรทัดบริดจ์เหล่านี้ไม่ได้ ตรวจสอบบรรทัดเหล่านั้น หรือเลือกการเชื่อมต่อแบบอื่น",
-  "settings.conn.tor_port_busy":
-    "แอปอื่นกำลังใช้พอร์ตที่ Tor ต้องการ ซึ่งมักเป็นแอปอื่นที่รัน Tor อยู่ ปิดแอปนั้นแล้วลองอีกครั้ง",
   "settings.tor.status": "สถานะ Tor",
   "settings.tor.connection": "การเชื่อมต่อ",
   "settings.tor.mode_off": "ตรง",

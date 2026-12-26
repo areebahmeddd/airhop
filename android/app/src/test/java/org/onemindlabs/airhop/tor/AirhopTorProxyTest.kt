@@ -1,7 +1,10 @@
 package org.onemindlabs.airhop.tor
 
 import java.io.IOException
+import java.net.Authenticator as SocksAuthenticator
+import java.net.InetAddress
 import java.net.InetSocketAddress
+import java.net.PasswordAuthentication
 import java.net.Proxy
 import java.net.ProxySelector
 import java.net.Socket
@@ -59,6 +62,7 @@ class AirhopTorProxyTest {
     @After
     fun tearDown() {
         AirhopTorProxy.route(null)
+        SocksAuthenticator.setDefault(null)
         ProxySelector.setDefault(original)
     }
 
@@ -74,10 +78,10 @@ class AirhopTorProxyTest {
 
     @Test
     fun webTrafficGoesToSocksWhileRouted() {
-        AirhopTorProxy.route(39050)
-        assertEquals(socks(39050), select("https://mint.example/v1/info"))
-        assertEquals(socks(39050), select("http://example.com/"))
-        assertEquals(socks(39050), select("wss://relay.example"))
+        AirhopTorProxy.route(51820)
+        assertEquals(socks(51820), select("https://mint.example/v1/info"))
+        assertEquals(socks(51820), select("http://example.com/"))
+        assertEquals(socks(51820), select("wss://relay.example"))
     }
 
     // Plain java.net.Socket connects ask the default selector with socket://.
@@ -85,7 +89,7 @@ class AirhopTorProxyTest {
     // local addresses, so they must never be routed.
     @Test
     fun plainSocketsStayDirectWhileRouted() {
-        AirhopTorProxy.route(39050)
+        AirhopTorProxy.route(51820)
         assertEquals(listOf(Proxy.NO_PROXY), select("socket://192.168.1.20:4000"))
         assertEquals(listOf(Proxy.NO_PROXY), select("socket://[fe80::1]:4000"))
         AirhopTorProxy.hold()
@@ -100,7 +104,7 @@ class AirhopTorProxyTest {
 
     @Test
     fun devServerStaysDirectWhileRouted() {
-        AirhopTorProxy.route(39050)
+        AirhopTorProxy.route(51820)
         assertEquals(listOf(Proxy.NO_PROXY), select("http://10.0.2.2:8081/index.bundle"))
         AirhopTorProxy.hold()
         assertEquals(listOf(Proxy.NO_PROXY), select("ws://10.0.2.2:8081/message"))
@@ -110,9 +114,36 @@ class AirhopTorProxyTest {
     // is ordinary web traffic.
     @Test
     fun otherPortsOnTheDevHostAreRouted() {
-        AirhopTorProxy.route(39050)
-        assertEquals(socks(39050), select("http://10.0.2.2:9000/"))
-        assertEquals(socks(39050), select("http://10.0.2.2/"))
+        AirhopTorProxy.route(51820)
+        assertEquals(socks(51820), select("http://10.0.2.2:9000/"))
+        assertEquals(socks(51820), select("http://10.0.2.2/"))
+    }
+
+    private fun credentials(
+        protocol: String,
+        port: Int,
+        site: InetAddress = AirhopTorProxy.LOOPBACK,
+    ): PasswordAuthentication? =
+        SocksAuthenticator.requestPasswordAuthentication(site, port, protocol, "", null)
+
+    @Test
+    fun artiGetsTheSecret() {
+        AirhopTorProxy.route(51820)
+        assertEquals(
+            AirhopTorProxy.SECRET,
+            credentials("SOCKS5", 51820)?.password?.concatToString(),
+        )
+    }
+
+    @Test
+    fun nothingElseGetsTheSecret() {
+        AirhopTorProxy.route(51820)
+        assertNull(credentials("SOCKS5", 1080))
+        assertNull(credentials("http", 51820))
+        val elsewhere = InetAddress.getByAddress(byteArrayOf(10, 0, 0, 1))
+        assertNull(credentials("SOCKS5", 51820, elsewhere))
+        AirhopTorProxy.route(null)
+        assertNull(credentials("SOCKS5", 51820))
     }
 
     // Held traffic goes to a proxy nothing can listen on, so it fails rather
@@ -220,7 +251,7 @@ class AirhopTorProxyTest {
     // clear net; the next request on it is refused and the socket closed.
     @Test
     fun guardRefusesAndClosesAConnectionFromAnotherRoute() {
-        AirhopTorProxy.route(39050)
+        AirhopTorProxy.route(51820)
         val connection = connectionVia(Proxy.NO_PROXY)
         val chain = FakeChain(request("https://mint.example/v1/info"), connection)
         try {
@@ -233,15 +264,15 @@ class AirhopTorProxyTest {
 
     @Test
     fun guardPassesTheCurrentRoute() {
-        AirhopTorProxy.route(39050)
-        val chain = FakeChain(request("https://mint.example/"), connectionVia(socks(39050)[0]))
+        AirhopTorProxy.route(51820)
+        val chain = FakeChain(request("https://mint.example/"), connectionVia(socks(51820)[0]))
         AirhopTorProxy.routeGuard.intercept(chain)
         assertTrue(chain.proceeded)
     }
 
     @Test
     fun guardPassesTheDevServer() {
-        AirhopTorProxy.route(39050)
+        AirhopTorProxy.route(51820)
         val dev = connectionVia(Proxy.NO_PROXY, "10.0.2.2", 8081)
         val chain = FakeChain(request("http://10.0.2.2:8081/status"), dev)
         AirhopTorProxy.routeGuard.intercept(chain)

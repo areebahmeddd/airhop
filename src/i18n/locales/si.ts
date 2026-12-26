@@ -2161,8 +2161,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor ආරම්භ කළ නොහැකි විය. මොහොතකින් නැවත උත්සාහ කරන්න.",
   "settings.conn.tor_bad_bridges":
     "Tor හට මෙම සේතු පේළි භාවිත කළ නොහැකි විය. ඒවා පරීක්ෂා කරන්න, නැතහොත් වෙනත් සම්බන්ධයක් තෝරන්න.",
-  "settings.conn.tor_port_busy":
-    "Tor හට අවශ්‍ය පෝට් අංකය වෙනත් යෙදුමක් භාවිත කරයි, බොහෝ විට Tor ධාවනය කරන වෙනත් යෙදුමක්. එය වසා, පසුව නැවත උත්සාහ කරන්න.",
   "settings.tor.status": "Tor තත්ත්වය",
   "settings.tor.connection": "සම්බන්ධය",
   "settings.tor.mode_off": "සෘජු",

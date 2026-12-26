@@ -2,7 +2,7 @@
 
 One Rust crate, compiled twice: a static library linked into the iOS app and a shared object loaded by the Android app. Both expose the same operations, so "Tor is on" means the same thing on either phone.
 
-The app gets a SOCKS5 listener on `127.0.0.1:39050` and a status word. There is no `tor` binary, no `torrc`, no control port, and no third-party app to install.
+The app gets a SOCKS5 listener on a loopback port the kernel picks, open only to connections that give the secret it started the client with, and a status word. There is no `tor` binary, no `torrc`, no control port, and no third-party app to install.
 
 ## Layout
 
@@ -83,7 +83,7 @@ Run the container build twice from clean and confirm `SHA256SUMS.android` does n
 
 **Bridges are an argument to `start`, not a setter beside it.** They are fixed when the client is constructed, so a setter called afterwards would silently do nothing, and clearing it would let a later start go direct for a user who asked for a bridge. The transports themselves live in [`native/iptproxy`](../iptproxy); this crate only receives the loopback ports they landed on.
 
-**A cryptographic provider is chosen here.** rustls needs one and arti does not pick. `tor-rtcompat` takes rustls with no provider feature and requires the application to install one. Without it, rustls panics inside `TorClient::builder`. `ring` rather than the `aws-lc-rs` upstream prefers, because aws-lc-rs needs cmake and libclang inside the container for three Android ABIs and two Apple slices, while ring builds with the NDK clang and is already in the graph under `rustls-webpki`. The cost is the hybrid post-quantum handshake aws-lc-rs would add. Both the cargo feature and an explicit `install_default` are set, because feature unification is something a later dependency change can undo silently.
+**A cryptographic provider is chosen here.** rustls needs one and arti does not pick. `tor-rtcompat` takes rustls with no provider feature and requires the application to install one. Without it, rustls panics inside `TorClient::builder`. `ring` is used rather than the `aws-lc-rs` that upstream prefers, because aws-lc-rs needs cmake and libclang inside the container for three Android ABIs and two Apple slices, while ring builds with the NDK clang and is already in the graph under `rustls-webpki`. The cost is the hybrid post-quantum handshake aws-lc-rs would add. Both the cargo feature and an explicit `install_default` are set, because feature unification is something a later dependency change can undo silently.
 
 **`libc` is held at 0.2.189 in `Cargo.lock`, and `mio` at 1.2.4, the last release that accepts it.** `tor-memquota` needs `sysinfo` 0.38, whose Apple process code calls `proc_pidinfo`, which `libc` 0.2.190 and later declare for macOS only, so the iOS slices fail to compile. A `cargo update` that raises either has to wait for a `sysinfo` that builds for iOS against the newer `libc`.
 
@@ -97,5 +97,5 @@ Run the container build twice from clean and confirm `SHA256SUMS.android` does n
 
 - [Arti](https://gitlab.torproject.org/tpo/core/arti)
 - [`arti-client` docs](https://docs.rs/arti-client)
-- [Compiling Arti for iOS](https://arti.torproject.org/integrating-arti/custom-wrappers/iOS/)
+- [Compiling Arti for iOS](https://arti.torproject.org/integrating-arti/custom-wrappers/iOS)
 - [Android 16 KB page sizes](https://developer.android.com/guide/practices/page-sizes)

@@ -29,7 +29,7 @@
 // A new address is first dialed at the first review past MDNS_FIRST_MS after
 // it arrives (20 to 35 s): endpoints are traded the moment the listener comes
 // up, when mDNS has not yet found anyone, and on a network that lets mDNS
-// through its link would land beside this one and take a second of the eight
+// through its link would land beside this one and take a second of the 8
 // slots for the same pair. An mDNS link that lands anyway, after a slow
 // resolve, replaces the dialed one: the dialer closes its own, so only one
 // side acts.

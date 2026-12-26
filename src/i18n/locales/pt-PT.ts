@@ -2255,8 +2255,6 @@ export const strings: Strings = {
     "Não foi possível iniciar o Tor. Tenta de novo daqui a pouco.",
   "settings.conn.tor_bad_bridges":
     "O Tor não conseguiu usar estas linhas de ponte. Verifica-as ou escolhe outra ligação.",
-  "settings.conn.tor_port_busy":
-    "Outra aplicação está a usar a porta de que o Tor precisa, muitas vezes outra aplicação que corre o Tor. Fecha-a e tenta de novo.",
   "settings.tor.status": "Estado do Tor",
   "settings.tor.connection": "Ligação",
   "settings.tor.mode_off": "Direta",

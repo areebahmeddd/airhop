@@ -16,7 +16,7 @@ The design system's values and the interaction rules behind them, for anyone add
 | ----------------- | -------------------------------------------------------------------------------------------- |
 | Spacing           | 4pt grid: 4, 8, 12, 16, 20, 24, 32, 48, 64; between: 2, 6, 10, 14                            |
 | Type              | 10, 11, 13, 15, 17, 20, 24, 30, 38; 10 is glyph-only                                         |
-| Line height       | One per size: 15, 16, 20, 22, 40; tight 12, 17 for a pill glyph                              |
+| Line height       | 15, 16, 20, 22, 40 for sizes 10, 11, 13, 15, 38; tight 12, 17 for a pill glyph               |
 | Radius            | 2, 6, 10, 14, 20, 28, `full`                                                                 |
 | Motion            | `Duration.base` 180 ms, `Duration.slow` 220 ms                                               |
 | Touch floor       | `MIN_TOUCH` 44                                                                               |
@@ -95,7 +95,7 @@ The scales are built to compose. `Radius.lg` minus `Spacing.xs`, `sm` or `md` la
 
 Common Region, Proximity, Similarity.
 
-A group's hairline insets to where the **label** starts, never to the row's padding. Inset to the padding it slices the icon column; inset to the label the column reads as a clean channel. UIKit's `separatorInset` and Material's divider keyline agree.
+A group's hairline insets to where the **label** starts, never to the row's padding. Inset to the padding, it slices the icon column. Inset to the label, it leaves the column as a clean channel. UIKit's `separatorInset` and Material's divider keyline agree.
 
 ```ts
 const ROW_LABEL_INSET = SETTING_ICON_WIDTH + Spacing.base + Spacing.sm; // derived, not typed
@@ -133,9 +133,9 @@ On Android, a verb that answers a touch plays a system haptic constant, which ho
 
 ## Where to Read More
 
-- [Laws of UX](https://lawsofux.com/) for the named laws: Fitts, Hick, Jakob, Doherty, Prägnanz, Common Region, Similarity
-- [Nielsen's 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
-- [WCAG 2.2 quick reference](https://www.w3.org/WAI/WCAG22/quickref/) for 1.4.3, 1.4.11, 2.3.3 and 2.5.8
+- [Laws of UX](https://lawsofux.com) for the named laws: Fitts, Hick, Jakob, Doherty, Prägnanz, Common Region, Similarity
+- [Nielsen's 10 usability heuristics](https://nngroup.com/articles/ten-usability-heuristics)
+- [WCAG 2.2 quick reference](https://w3.org/WAI/WCAG22/quickref) for 1.4.3, 1.4.11, 2.3.3 and 2.5.8
 - Apple Human Interface Guidelines and Material Design 3, for the conventions the two agree on
 
 ## What Not to Do

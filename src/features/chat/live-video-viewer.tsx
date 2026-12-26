@@ -53,7 +53,7 @@ import Animated, {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 import LiveBadge from "./live-badge";
-import { useLiveVideoSound } from "./live-video-bubble";
+import { useLiveVideoSound, useLiveVideoSurface } from "./live-video-bubble";
 import {
   liveVideoViewerState,
   type LiveVideoViewerTarget,
@@ -103,6 +103,9 @@ export default function LiveVideoViewer({
   const { withSound, toggleSound } = useLiveVideoSound(
     state.kind === "live" ? state.rowID : target.rowID,
   );
+
+  const surfaceKey = `${target.senderID}:${target.streamID}`;
+  useLiveVideoSurface(live === null ? null : surfaceKey);
 
   const [now, setNow] = useState(() => Date.now());
   const ticking = live !== null;
@@ -222,8 +225,7 @@ export default function LiveVideoViewer({
                   {state.kind === "live" ? (
                     <>
                       {/* Under the surface, which stays clear until a
-                          keyframe paints over it, up to two seconds after
-                          opening. */}
+                          keyframe paints over it, about 2 s after opening. */}
                       {state.live.state === "live" && (
                         <View style={styles.cover}>
                           <ActivityIndicator color={Colors.textMuted} />
@@ -231,7 +233,7 @@ export default function LiveVideoViewer({
                       )}
                       <AirhopVideoSurface
                         style={styles.fill}
-                        surfaceKey={`${target.senderID}:${target.streamID}`}
+                        surfaceKey={surfaceKey}
                       />
                       {state.live.state === "reconnecting" && (
                         <View style={[styles.cover, styles.scrim]}>

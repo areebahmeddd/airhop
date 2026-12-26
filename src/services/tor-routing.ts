@@ -49,27 +49,16 @@ export interface TorRoutingResult {
   //   timeout      Arti did not bootstrap in time
   //   no-bridges   the chosen mode needs bridge lines and has none
   //   bad-bridges  the bridge lines were refused, or their transport failed
-  //   port-busy    another Tor client holds the SOCKS port
   //   error        Arti failed to start
-  reason?:
-    | "unavailable"
-    | "timeout"
-    | "no-bridges"
-    | "bad-bridges"
-    | "port-busy"
-    | "error";
+  reason?: "unavailable" | "timeout" | "no-bridges" | "bad-bridges" | "error";
 }
 
-// A refused start, by the code native rejects with. Matched on `code`, never on
-// message text. Retrying cannot fix either named case, so each gets a message
-// that says what will.
+// Matched on `code`, never on message text.
 function startFailureReason(error: unknown): TorRoutingResult["reason"] {
   switch ((error as { code?: string } | undefined)?.code) {
     case "tor_bridge_rejected":
     case "tor_transport_failed":
       return "bad-bridges";
-    case "tor_port_busy":
-      return "port-busy";
     default:
       return "error";
   }
@@ -353,7 +342,7 @@ async function enableTorRouting(restarting = false): Promise<TorRoutingResult> {
       // the socket would put the user back on the clear net they just left.
       return { ok: false, reason: "timeout" };
     }
-    // Re-check consent before claiming it. A bootstrap may run up to three
+    // Re-check consent before claiming it. A bootstrap may run up to 3
     // minutes (TOR_READY_TIMEOUT_S), long enough for the user to toggle Tor
     // back off, or for a panic wipe to tear the whole thing down, and an enable
     // that resolves afterwards would assert onion routing over a socket that is

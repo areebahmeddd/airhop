@@ -83,7 +83,6 @@ const FAILURE_MESSAGES: Record<
   timeout: "settings.conn.tor_timeout",
   "no-bridges": "settings.tor.custom_empty",
   "bad-bridges": "settings.conn.tor_bad_bridges",
-  "port-busy": "settings.conn.tor_port_busy",
   error: "settings.conn.tor_failed",
 };
 

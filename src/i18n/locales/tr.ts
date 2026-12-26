@@ -2215,8 +2215,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor başlatılamadı. Birazdan yeniden dene.",
   "settings.conn.tor_bad_bridges":
     "Tor bu köprü satırlarını kullanamadı. Satırları kontrol et ya da başka bir bağlantı seç.",
-  "settings.conn.tor_port_busy":
-    "Tor'un ihtiyaç duyduğu bağlantı noktasını başka bir uygulama kullanıyor, çoğu zaman Tor çalıştıran başka bir uygulama. Onu kapat, sonra yeniden dene.",
   "settings.tor.status": "Tor durumu",
   "settings.tor.connection": "Bağlantı",
   "settings.tor.mode_off": "Doğrudan",

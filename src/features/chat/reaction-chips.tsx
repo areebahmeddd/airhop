@@ -1,6 +1,6 @@
-// The reactions a message carries, as chips under its bubble. Tapping one
-// sends the same reaction again, which every client reads as a toggle: it adds
-// yours, or takes it back when it is already there.
+// The reaction chips under a bubble. Tapping one sends the same reaction again,
+// which every client reads as a toggle. A double tap counts once: its second tap
+// would undo the first, or hit the chip that slid into its place.
 
 import type { AggregatedReaction } from "@core/mesh/wire/message-interaction";
 import { useT } from "@i18n";
@@ -18,9 +18,16 @@ import {
   useThemeColors,
   withAlpha,
 } from "@ui/theme";
+import { isDoubleTap } from "@utils/double-tap";
 import { formatNumber } from "@utils/format";
-import React, { useMemo } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import React, { useMemo, useRef } from "react";
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type GestureResponderEvent,
+} from "react-native";
 
 interface Props {
   reactions: readonly AggregatedReaction[];
@@ -37,6 +44,14 @@ export default function ReactionChips({
   const T = useT();
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
+  const lastTapMs = useRef<number | undefined>(undefined);
+
+  function handlePress(emoji: string, event: GestureResponderEvent): void {
+    const tapMs = event.nativeEvent.timestamp;
+    const repeated = isDoubleTap(lastTapMs.current, tapMs);
+    lastTapMs.current = tapMs;
+    if (!repeated) onToggle?.(emoji);
+  }
 
   return (
     <View style={[styles.row, isMine && styles.rowMine]}>
@@ -48,9 +63,7 @@ export default function ReactionChips({
             reaction.includesCurrentUser && styles.chipOwn,
             pressed && styles.chipPressed,
           ]}
-          onPress={
-            onToggle === undefined ? undefined : () => onToggle(reaction.emoji)
-          }
+          onPress={(event) => handlePress(reaction.emoji, event)}
           disabled={onToggle === undefined}
           hitSlop={CHIP_HIT_SLOP}
           accessibilityRole="button"

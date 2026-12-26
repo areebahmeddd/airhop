@@ -13,7 +13,7 @@
 // property read at call time, so every phone reads whatever was installed last.
 //
 // The failure is silent. Every phone registers links it is not party to and
-// receives every packet delivered to anyone, so a four-hop relay chain
+// receives every packet delivered to anyone, so a 4-hop relay chain
 // "succeeds" with nothing having relayed anything.
 //
 // So one router replaces the shared emitter and is told which phone is

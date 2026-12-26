@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Principal",
   "nav.home": "Accueil Airhop",
   "nav.skip": "Aller au contenu",
-  "nav.menu.open": "Ouvrir le menu",
-  "nav.menu.close": "Fermer le menu",
-  "nav.how_it_works": "Comment ça marche",
   "nav.architecture": "Architecture",
+  "nav.whitepaper": "Livre blanc",
   "nav.faq": "FAQ",
 
   "footer.aria": "Pied de page",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Architecture",
   "footer.link.brand": "Kit de marque",
-  "footer.link.faq": "FAQ",
+  "footer.link.blog": "Blog",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Conditions d'utilisation",
   "footer.link.privacy": "Politique de confidentialité",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "protocole de transmission",
   "home.about.link.security_model": "modèle de sécurité",
   "home.about.body.built":
-    "Airhop est une application open source pour iOS et Android dédiée à la messagerie privée de pair à pair sur {mesh}. Elle repose sur les fondations de {bitchat}, en réutilisant son {wire_protocol} et son {security_model}. Elle fonctionne sans aucune connexion internet, et les messages sont relayés automatiquement entre les appareils proches (environ 30 à 50 mètres par saut à l'intérieur, davantage en plein air), jusqu'à 7 sauts.",
+    "Airhop est une application open source et multiplateforme dédiée à la messagerie privée de pair à pair sur {mesh}. Elle repose sur les fondations de {bitchat}, en réutilisant son {wire_protocol} et son {security_model}. Elle fonctionne sans aucune connexion internet, et les messages sont relayés automatiquement entre les appareils proches (environ 30 à 50 mètres par saut à l'intérieur, davantage en plein air), jusqu'à 7 sauts.",
   "home.about.body.identity":
     "Votre identité est une paire de clés {ed25519} générée sur votre appareil et conservée dans {ios_keychain} ou {android_keystore}. Il n'y a ni compte, ni inscription, ni rien qui touche un serveur, autrement dit, une fois l'application supprimée, aucune trace ne remonte jusqu'à vous.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "Le mesh se forme tout seul.",
   "home.how.sub":
     "Les nœuds proches forment un mesh auto-réparant par Bluetooth. Quand il y a internet, les relais Nostr l'étendent, sans infrastructure contrôlée par qui que ce soit.",
-  "home.how.cta": "Lire l'architecture",
-  "home.how.paper": "Lire le livre blanc",
   "home.how.discover.title": "Découvrir",
   "home.how.discover.line":
     "Les téléphones sous Airhop ou bitchat se trouvent automatiquement par Bluetooth. Pas d'appairage, pas de configuration.",
@@ -327,6 +323,11 @@ const strings: Strings = {
   "page.architecture.title": "Architecture",
   "page.architecture.toc": "Sur cette page",
 
+  "page.blog.title": "Blog",
+  "page.blog.meta":
+    "Articles sur les réseaux, le chiffrement, les paiements hors ligne et la radio.",
+  "page.blog.back": "Retour au blog",
+
   "page.faq.eyebrow": "FAQ",
   "page.faq.title": "Questions fréquentes",
   "page.faq.meta": "Questions courantes sur Airhop.",
@@ -362,6 +363,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Un détail technique complet d'Airhop : identité, transports, mesh Bluetooth, chiffrement, couche internet Nostr, Tor, portefeuille Cashu et format de transmission.",
 
+  "seo.blog.title": "Blog — Airhop",
   "seo.faq.title": "Questions fréquentes — Airhop",
   "seo.faq.description":
     "Des réponses sur la messagerie mesh Bluetooth d'Airhop, le chiffrement, les paiements hors ligne, la couche internet Nostr et la compatibilité bitchat.",

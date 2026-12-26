@@ -44,7 +44,7 @@ enum LANConst {
   // network, this is mDNS over an ordinary one.
   static let serviceType = "_airhop-lan-v1._tcp"
   static let domain = "local."
-  // mDNS names held, matching `MAX_DISCOVERED` in AirhopLANModule.kt: eight
+  // mDNS names held, matching `MAX_DISCOVERED` in AirhopLANModule.kt: 8
   // times the ring's link count, so a bigger room still gets full ring
   // coverage from the first 64, and one host publishing many names cannot
   // flood JS with discoveries.

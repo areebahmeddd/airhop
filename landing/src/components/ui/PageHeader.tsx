@@ -1,6 +1,5 @@
-import { useDirection, useT } from "@/i18n";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import BackLink from "@/components/ui/BackLink";
+import { useT } from "@/i18n";
 
 export default function PageHeader({
   eyebrow,
@@ -12,20 +11,10 @@ export default function PageHeader({
   meta?: string;
 }) {
   const T = useT();
-  const BackArrow = useDirection() === "rtl" ? ArrowRight : ArrowLeft;
 
   return (
     <header className="max-w-3xl">
-      <Link
-        to="/"
-        className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-secondary transition-colors duration-150 hover:text-ink"
-      >
-        <BackArrow
-          className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5"
-          aria-hidden="true"
-        />
-        {T("common.back_to_home")}
-      </Link>
+      <BackLink to="/" label={T("common.back_to_home")} />
 
       <p className="label mt-6 text-[11px] font-semibold tracking-[0.2em] text-secondary">
         {eyebrow}

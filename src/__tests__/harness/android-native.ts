@@ -274,7 +274,7 @@ export class AndroidBleModule implements BleNativeModule {
   }
 
   // How many times JS has asked. A device that can never advertise must be
-  // asked once, not on a five-second loop for the life of the process.
+  // asked once, not on a 5-second loop for the life of the process.
   advertiseAttempts = 0;
   // While set, the stack takes startAdvertising and then refuses it through
   // AdvertiseCallback.onStartFailure with this code: 2 while another app holds

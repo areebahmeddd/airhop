@@ -94,7 +94,7 @@ describe("public message payloads", () => {
   });
 
   test("returns null when the cell length overruns the payload", () => {
-    // chLen=1 "#", idLen=0, cellLen=9 with two bytes following.
+    // chLen=1 "#", idLen=0, cellLen=9 with 2 bytes following.
     expect(
       decodeAirhopChannelPayload(new Uint8Array([1, 35, 0, 9, 57, 113])),
     ).toBeNull();

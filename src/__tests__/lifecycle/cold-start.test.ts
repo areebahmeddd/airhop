@@ -28,7 +28,6 @@ jest.mock("@bridge/NativeAirhopTor", () => ({
       Promise.resolve({
         isReady: false,
         isStarting: false,
-        port: 0,
         progress: 0,
         bootstrapSummary: "",
       }),

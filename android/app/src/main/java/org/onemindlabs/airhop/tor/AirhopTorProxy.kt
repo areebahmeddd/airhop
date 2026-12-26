@@ -1,18 +1,19 @@
 // Points the app's outbound web traffic at Arti's SOCKS5 proxy, or direct, and
 // keeps its User-Agent generic.
 //
-// Two hooks, because not every HTTP client is built from React Native's
-// provider. The factory installed into OkHttpClientProvider covers `fetch`
-// and WebSocket; the process-wide default ProxySelector covers every other
-// OkHttp client built without a selector of its own (expo-file-system's
-// downloads among them) and every HttpURLConnection. iOS has no equivalent
-// hook and wraps the Nostr WebSocket by hand, which is why a Cashu mint call is
-// refused there and needs no refusal here.
+// Not every HTTP client is built from React Native's provider, so routing takes
+// two hooks. The factory in OkHttpClientProvider covers `fetch` and WebSocket;
+// the default ProxySelector covers every other OkHttp client built without a
+// selector of its own (expo-file-system's downloads among them) and every
+// HttpURLConnection. iOS has no equivalent, which is why a Cashu mint call is
+// refused there and not here.
 //
-// Only http, https, ws and wss are ever routed. A plain java.net.Socket asks
-// the default selector too, with a socket:// URI, and the LAN, Wi-Fi Aware and
-// transfer sockets are exactly that: sent to Arti, which refuses local
-// addresses, all three would break whenever Tor is on.
+// Only http, https, ws and wss are routed. The LAN, Wi-Fi Aware and transfer
+// sockets ask the default selector too, with a socket:// URI, and Arti would
+// refuse their local addresses.
+//
+// Any app on the phone can reach a loopback port, so Arti's listener wants a
+// password. Java's SOCKS client asks the default Authenticator for it.
 //
 // System services (the geocoder) do their networking in another process and
 // are outside any of this.
@@ -22,12 +23,15 @@ import android.content.Context
 import com.facebook.react.modules.network.OkHttpClientProvider
 import com.facebook.react.modules.systeminfo.AndroidInfoHelpers
 import java.io.IOException
+import java.net.Authenticator
 import java.net.InetAddress
 import java.net.InetSocketAddress
+import java.net.PasswordAuthentication
 import java.net.Proxy
 import java.net.ProxySelector
 import java.net.SocketAddress
 import java.net.URI
+import java.security.SecureRandom
 import okhttp3.ConnectionPool
 import okhttp3.HttpUrl
 import okhttp3.Interceptor
@@ -42,6 +46,11 @@ object AirhopTorProxy {
     // on Android, where nothing listens, so the address is spelled out; raw
     // bytes need no lookup.
     internal val LOOPBACK: InetAddress = InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
+
+    // New with every process and never stored. Hex, because the SOCKS client
+    // encodes it as ISO-8859-1.
+    internal val SECRET: String =
+        ByteArray(16).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
 
     // Where traffic goes while Tor is wanted but not yet listening. Nothing can
     // listen on port 0, so every connection fails at once; an empty answer
@@ -86,6 +95,20 @@ object AirhopTorProxy {
             // There is one route and no fallback. While Tor is on, a failure has to
             // stay a failure.
             override fun connectFailed(uri: URI?, sa: SocketAddress?, ioe: IOException?) = Unit
+        }
+
+    // Answers only for the port traffic is routed to, so the secret never goes
+    // to a proxy or a website that asks for a login.
+    private val authenticator =
+        object : Authenticator() {
+            override fun getPasswordAuthentication(): PasswordAuthentication? {
+                val address = proxy?.address() as? InetSocketAddress ?: return null
+                val isArti =
+                    requestingProtocol == "SOCKS5" &&
+                        requestingSite == address.address &&
+                        requestingPort == address.port
+                return if (isArti) PasswordAuthentication("airhop", SECRET.toCharArray()) else null
+            }
         }
 
     // Eviction closes only idle connections. One busy at the moment the route
@@ -162,6 +185,7 @@ object AirhopTorProxy {
     // The part of install that needs no Context.
     internal fun installSelector(devServer: String?) {
         devServerAuthority = devServer
+        Authenticator.setDefault(authenticator)
         val current = ProxySelector.getDefault()
         if (current !== selector) {
             system = current
@@ -177,7 +201,7 @@ object AirhopTorProxy {
             .addNetworkInterceptor(routeGuard)
             .build()
 
-    // Tor is wanted but its port is not yet ours, or no longer is: traffic
+    // Tor is wanted but Arti is not listening yet, or no longer is: traffic
     // fails rather than going anywhere.
     fun hold() {
         proxy = HELD

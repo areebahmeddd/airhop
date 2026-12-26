@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Κύρια",
   "nav.home": "Αρχική σελίδα του Airhop",
   "nav.skip": "Μετάβαση στο περιεχόμενο",
-  "nav.menu.open": "Άνοιγμα μενού",
-  "nav.menu.close": "Κλείσιμο μενού",
-  "nav.how_it_works": "Πώς λειτουργεί",
   "nav.architecture": "Αρχιτεκτονική",
+  "nav.whitepaper": "Λευκή βίβλος",
   "nav.faq": "Συχνές ερωτήσεις",
 
   "footer.aria": "Υποσέλιδο",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Αρχιτεκτονική",
   "footer.link.brand": "Υλικό μάρκας",
-  "footer.link.faq": "Συχνές ερωτήσεις",
+  "footer.link.blog": "Ιστολόγιο",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Όροι χρήσης",
   "footer.link.privacy": "Πολιτική απορρήτου",
@@ -68,7 +66,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "πρωτόκολλο μετάδοσης",
   "home.about.link.security_model": "μοντέλο ασφάλειάς",
   "home.about.body.built":
-    "Το Airhop είναι μια εφαρμογή ανοιχτού κώδικα για iOS και Android για κρυπτογραφημένα μηνύματα από συσκευή σε συσκευή μέσω {mesh}. Είναι χτισμένο πάνω στα θεμέλια του {bitchat} και επαναχρησιμοποιεί το {wire_protocol} και το {security_model} του. Λειτουργεί χωρίς καμία σύνδεση στο διαδίκτυο, και τα μηνύματα αναμεταδίδονται αυτόματα μέσω κοντινών συσκευών (περίπου 30 έως 50 μέτρα ανά άλμα σε εσωτερικό χώρο, περισσότερο σε ανοιχτό χώρο), έως 7 άλματα.",
+    "Το Airhop είναι μια πολυπλατφορμική εφαρμογή ανοιχτού κώδικα για κρυπτογραφημένα μηνύματα από συσκευή σε συσκευή μέσω {mesh}. Είναι χτισμένο πάνω στα θεμέλια του {bitchat} και επαναχρησιμοποιεί το {wire_protocol} και το {security_model} του. Λειτουργεί χωρίς καμία σύνδεση στο διαδίκτυο, και τα μηνύματα αναμεταδίδονται αυτόματα μέσω κοντινών συσκευών (περίπου 30 έως 50 μέτρα ανά άλμα σε εσωτερικό χώρο, περισσότερο σε ανοιχτό χώρο), έως 7 άλματα.",
   "home.about.body.identity":
     "Η ταυτότητά σας είναι ένα ζεύγος κλειδιών {ed25519} που δημιουργείται στη συσκευή σας και αποθηκεύεται στο {ios_keychain} ή στο {android_keystore}. Δεν υπάρχουν λογαριασμοί, ούτε εγγραφές, ούτε τίποτα που να αγγίζει κάποιον διακομιστή, οπότε αν διαγράψετε την εφαρμογή δεν μένει τίποτα που να οδηγεί σε εσάς.",
   "home.about.body.crypto":
@@ -134,8 +132,6 @@ const strings: Strings = {
   "home.how.title": "Το mesh σχηματίζεται μόνο του.",
   "home.how.sub":
     "Οι κοντινοί κόμβοι σχηματίζουν μέσω Bluetooth ένα mesh που επιδιορθώνεται μόνο του. Όταν υπάρχει διαδίκτυο, οι διακομιστές Nostr το επεκτείνουν, χωρίς υποδομή που να ελέγχει κανείς.",
-  "home.how.cta": "Ανάγνωση της αρχιτεκτονικής",
-  "home.how.paper": "Ανάγνωση της λευκής βίβλου",
   "home.how.discover.title": "Εντοπισμός",
   "home.how.discover.line":
     "Τα τηλέφωνα με Airhop ή bitchat βρίσκουν αυτόματα το ένα το άλλο μέσω Bluetooth. Χωρίς σύζευξη, χωρίς ρυθμίσεις.",
@@ -328,6 +324,11 @@ const strings: Strings = {
   "page.architecture.title": "Αρχιτεκτονική",
   "page.architecture.toc": "Σε αυτή τη σελίδα",
 
+  "page.blog.title": "Ιστολόγιο",
+  "page.blog.meta":
+    "Άρθρα για δίκτυα, κρυπτογράφηση, πληρωμές εκτός σύνδεσης και ραδιοεπικοινωνία.",
+  "page.blog.back": "Επιστροφή στο ιστολόγιο",
+
   "page.faq.eyebrow": "Συχνές ερωτήσεις",
   "page.faq.title": "Συχνές ερωτήσεις",
   "page.faq.meta": "Συνήθεις ερωτήσεις για το Airhop.",
@@ -364,6 +365,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Πλήρης τεχνική ανάλυση του Airhop: ταυτότητα, μέσα μετάδοσης, το mesh Bluetooth, κρυπτογράφηση, το επίπεδο διαδικτύου Nostr, Tor, το πορτοφόλι Cashu και η μορφή μετάδοσης.",
 
+  "seo.blog.title": "Ιστολόγιο — Airhop",
   "seo.faq.title": "Συχνές ερωτήσεις — Airhop",
   "seo.faq.description":
     "Απαντήσεις για τα μηνύματα μέσω mesh Bluetooth του Airhop, την κρυπτογράφηση, τις πληρωμές εκτός σύνδεσης, το επίπεδο διαδικτύου Nostr και τη συμβατότητα με το bitchat.",

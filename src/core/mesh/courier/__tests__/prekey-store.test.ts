@@ -13,7 +13,7 @@ import {
   computeRecipientTag,
   decodeEnvelopePayload,
   encodeEnvelopePayload,
-  prekeyPrologue,
+  sealPrologue,
 } from "../courier-store";
 import {
   LocalPrekeyStore,
@@ -501,7 +501,7 @@ describe("PeerPrekeyStore", () => {
 
   // "Newer" is judged by the bundle's own date, and bundles are persisted, so
   // one dated ahead would shut out every genuine bundle after it.
-  it("refuses a bundle dated more than five minutes ahead", () => {
+  it("refuses a bundle dated more than 5 minutes ahead", () => {
     const o = owner();
     const peers = new PeerPrekeyStore(freshId("peers"));
     const b = o.local.buildBundle(o.noise.pub, o.signPriv)!;
@@ -577,7 +577,7 @@ describe("forward-secret courier seal/open via prekey", () => {
         sender.priv,
         prekey.publicKey,
         new TextEncoder().encode("secret handshake"),
-        prekeyPrologue(prekey.id),
+        sealPrologue(prekey.id, recipNoise.pub),
       ),
       prekeyID: prekey.id,
     });
@@ -590,7 +590,7 @@ describe("forward-secret courier seal/open via prekey", () => {
     const { plaintext, senderStaticPubKey } = noiseXOpen(
       openKey,
       env.ciphertext,
-      prekeyPrologue(env.prekeyID!),
+      sealPrologue(env.prekeyID, recipNoise.pub),
     );
     expect(new TextDecoder().decode(plaintext)).toBe("secret handshake");
     expect([...senderStaticPubKey]).toEqual([...sender.pub]);
@@ -599,7 +599,28 @@ describe("forward-secret courier seal/open via prekey", () => {
     const otherId = bundle.prekeys.find((p) => p.id !== env.prekeyID)!.id;
     const wrongKey = recipLocal.privForId(otherId)!;
     expect(() =>
-      noiseXOpen(wrongKey, env.ciphertext, prekeyPrologue(otherId)),
+      noiseXOpen(
+        wrongKey,
+        env.ciphertext,
+        sealPrologue(otherId, recipNoise.pub),
+      ),
+    ).toThrow();
+  });
+
+  // A bundle signs its owner's claim to a prekey, not possession of it, so
+  // Mallory can list Bob's prekey as her own and forward what is sealed to it.
+  it("does not open mail sealed to someone else under a copied prekey", () => {
+    const [alice, bob, mallory, prekey] = Array.from({ length: 4 }, () =>
+      x25519Keypair(),
+    );
+    const ciphertext = noiseXSeal(
+      alice.priv,
+      prekey.pub,
+      new TextEncoder().encode("for Mallory"),
+      sealPrologue(7, mallory.pub),
+    );
+    expect(() =>
+      noiseXOpen(prekey.priv, ciphertext, sealPrologue(7, bob.pub)),
     ).toThrow();
   });
 });

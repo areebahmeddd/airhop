@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "ප්‍රධාන",
   "nav.home": "Airhop මුල් පිටුව",
   "nav.skip": "අන්තර්ගතයට යන්න",
-  "nav.menu.open": "මෙනුව විවෘත කරන්න",
-  "nav.menu.close": "මෙනුව වසන්න",
-  "nav.how_it_works": "ක්‍රියා කරන ආකාරය",
   "nav.architecture": "ව්‍යුහය",
+  "nav.whitepaper": "ශ්වේත පත්‍රිකාව",
   "nav.faq": "නිති අසන පැන",
 
   "footer.aria": "පාදකය",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "ව්‍යුහය",
   "footer.link.brand": "සන්නාම කට්ටලය",
-  "footer.link.faq": "නිති අසන පැන",
+  "footer.link.blog": "බ්ලොග්",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "සේවා නියමයන්",
   "footer.link.privacy": "රහස්‍යතා ප්‍රතිපත්තිය",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "සන්නිවේදන ප්‍රොටෝකෝලය",
   "home.about.link.security_model": "ආරක්ෂක ආකෘතිය",
   "home.about.body.built":
-    "Airhop යනු {mesh} හරහා සංකේතනය කළ, උපාංගයෙන් උපාංගයට පණිවිඩ යැවීම සඳහා වූ විවෘත මූලාශ්‍ර iOS සහ Android යෙදුමකි. එය {bitchat} හි පදනම මත ගොඩනගා ඇති අතර, එහි {wire_protocol} සහ {security_model} නැවත භාවිත කරයි. එය කිසිදු අන්තර්ජාල සම්බන්ධයක් නොමැතිව ක්‍රියා කරන අතර, පණිවිඩ අසල ඇති උපාංග හරහා ස්වයංක්‍රීයව යොමු වේ (ගෘහස්ථව එක් පියවරකට දළ වශයෙන් මීටර් 30 සිට 50 දක්වා, එළිමහනේ ඊටත් වඩා දුරට), පියවර 7ක් දක්වා.",
+    "Airhop යනු {mesh} හරහා සංකේතනය කළ, උපාංගයෙන් උපාංගයට පණිවිඩ යැවීම සඳහා වූ විවෘත මූලාශ්‍ර, බහු-වේදිකා යෙදුමකි. එය {bitchat} හි පදනම මත ගොඩනගා ඇති අතර, එහි {wire_protocol} සහ {security_model} නැවත භාවිත කරයි. එය කිසිදු අන්තර්ජාල සම්බන්ධයක් නොමැතිව ක්‍රියා කරන අතර, පණිවිඩ අසල ඇති උපාංග හරහා ස්වයංක්‍රීයව යොමු වේ (ගෘහස්ථව එක් පියවරකට දළ වශයෙන් මීටර් 30 සිට 50 දක්වා, එළිමහනේ ඊටත් වඩා දුරට), පියවර 7ක් දක්වා.",
   "home.about.body.identity":
     "ඔබේ අනන්‍යතාව ඔබේ උපාංගයේම ජනනය කර {ios_keychain} හෝ {android_keystore} තුළ ගබඩා කරන {ed25519} යතුරු යුගලයකි. ගිණුම් නැත, ලියාපදිංචි කිරීම් නැත, කිසිදු සේවාදායකයක් ස්පර්ශ කරන කිසිවක් ද නැත, එබැවින් යෙදුම මැකූ විට ඔබ වෙත ආපසු සම්බන්ධ වන කිසිවක් ඉතිරි නොවේ.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "මෙෂ් ජාලය තනිවම සැකසේ.",
   "home.how.sub":
     "අසල ඇති උපාංග Bluetooth හරහා තමන්ම සුවවන මෙෂ් ජාලයක් සාදයි. අන්තර්ජාලය ඇති විට Nostr රිලේ එය විහිදුවයි, කිසිවෙකුගේ පාලනයේ ඇති යටිතල පහසුකම් නොමැතිව.",
-  "home.how.cta": "ව්‍යුහය කියවන්න",
-  "home.how.paper": "ශ්වේත පත්‍රිකාව කියවන්න",
   "home.how.discover.title": "සොයාගන්න",
   "home.how.discover.line":
     "Airhop හෝ bitchat ධාවනය වන දුරකථන Bluetooth හරහා ස්වයංක්‍රීයව එකිනෙකා සොයා ගනී. යුගල කිරීමක් නැත, සැකසීමක් නැත.",
@@ -323,6 +319,10 @@ const strings: Strings = {
   "page.architecture.title": "ව්‍යුහය",
   "page.architecture.toc": "මෙම පිටුවේ",
 
+  "page.blog.title": "බ්ලොග්",
+  "page.blog.meta": "ජාල, සංකේතනය, අන්තර්ජාලය නොමැතිව ගෙවීම් සහ රේඩියෝ පිළිබඳ ලිපි.",
+  "page.blog.back": "බ්ලොග් වෙත ආපසු",
+
   "page.faq.eyebrow": "නිති අසන පැන",
   "page.faq.title": "නිතර අසන ප්‍රශ්න",
   "page.faq.meta": "Airhop පිළිබඳ පොදු ප්‍රශ්න.",
@@ -357,6 +357,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop හි සම්පූර්ණ තාක්ෂණික විස්තරය: අනන්‍යතාව, සම්ප්‍රේෂණ ක්‍රම, Bluetooth මෙෂ් ජාලය, සංකේතනය, Nostr අන්තර්ජාල ස්තරය, Tor, Cashu පසුම්බිය සහ සන්නිවේදන ආකෘතිය.",
 
+  "seo.blog.title": "බ්ලොග් — Airhop",
   "seo.faq.title": "නිතර අසන ප්‍රශ්න — Airhop",
   "seo.faq.description":
     "Airhop හි Bluetooth මෙෂ් පණිවිඩ යැවීම, සංකේතනය, අන්තර්ජාලය නොමැතිව ගෙවීම්, Nostr අන්තර්ජාල ස්තරය සහ bitchat ගැළපුම පිළිබඳ පිළිතුරු.",

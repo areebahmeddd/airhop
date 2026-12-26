@@ -71,7 +71,7 @@ describe("announce nickname round-trip", () => {
 
   it("truncates to the 32-byte budget by bytes, not characters", () => {
     // 32 emoji is 128 UTF-8 bytes. Slicing to 32 characters would emit all of
-    // them and blow four times past the documented budget.
+    // them and blow 4 times past the documented budget.
     const payload = encodeAnnouncePayload(
       identity as never,
       "\u{1f600}".repeat(32),

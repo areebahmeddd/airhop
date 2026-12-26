@@ -7,7 +7,7 @@
 //
 // It is INFORMATIONAL, never a status. Marking these failed would be wrong:
 // gift wraps sit on relays and the inbox asks for them with no lower time
-// bound, so a peer who returns after three weeks still receives everything.
+// bound, so a peer who returns after 3 weeks still receives everything.
 //
 // It keys on DELIVERY, never on replies. Someone reading and choosing not to
 // answer is a normal conversation.

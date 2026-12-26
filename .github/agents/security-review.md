@@ -82,7 +82,7 @@ Check for:
 
 - A length field trusted before it is checked against the bytes actually received (`decodePacket` returns `null` on any overrun): **FAIL**
 - A version byte other than `1` or `2` not refused: **FAIL**
-- Timestamp outside the ±2 minute ingress window (±15 minutes for announces) not rejected (replay attack vector): **FAIL**
+- Timestamp outside the ±2-minute ingress window not rejected, announces included (replay attack vector): **FAIL**
 - A packet let past that window on its `IS_RSR` flag without TTL 0, an open request to the bound link peer, and the type's sync age: **FAIL**
 - Sender's signing key resolved through anything but the durable order (session-proven, then saved contact, then announce pin), or an announce contradicting a held key accepted: **FAIL**
 - Large payload not size-checked before zlib decompression (zip-bomb vector): **FAIL**

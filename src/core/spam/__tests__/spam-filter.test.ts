@@ -54,7 +54,7 @@ describe("rate buckets", () => {
     expect(h.send()).toBe("message-rate");
   });
 
-  test("the message budget refills one every ten seconds", () => {
+  test("the message budget refills one every 10 seconds", () => {
     const h = harness();
     for (let i = 0; i < 6; i++) h.send();
     h.advance(9);
@@ -138,7 +138,7 @@ describe("rate buckets", () => {
 });
 
 describe("repetition", () => {
-  test("the third copy within ten minutes is hidden", () => {
+  test("the third copy within 10 minutes is hidden", () => {
     const h = harness();
     const text = "anyone near the north gate tonight?";
     expect(h.send(text)).toBe("allowed");
@@ -429,7 +429,7 @@ describe("senders, duplicates and time", () => {
     expect(judge(new SpamFilter(() => now + 5_000))).toEqual(before);
   });
 
-  // Gossip sync serves the mesh room's last six hours, spread over them.
+  // Gossip sync serves the mesh room's last 6 hours, spread over them.
   test("the mesh filter judges synced history on its own timestamps", () => {
     const now = 1_000_000_000;
     const h = harness();
@@ -454,7 +454,7 @@ describe("senders, duplicates and time", () => {
     let now = 1_000_000_000;
     const h = harness();
     const filter = new SpamFilter(() => now);
-    // A minute apart five hours back: each fits the message rate on its own.
+    // A minute apart 5 hours back: each fits the message rate on its own.
     const backdated = (i: number) =>
       filter.check("mesh:alice", `m${i}`, h.prose(), now - (300 - i) * 60_000);
     const first = Array.from({ length: 60 }, (_, i) => backdated(i));

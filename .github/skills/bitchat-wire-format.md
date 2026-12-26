@@ -8,7 +8,7 @@ description: >
 
 # bitchat Wire Format
 
-The packet frame, the type registry and the payloads every other subsystem rides on. The full specification, with every payload layout, is [PROTOCOLS.md](../../docs/spec/PROTOCOLS.md) sections 1 to 3; this card is the working summary.
+The packet frame, the type registry and the payloads every other subsystem rides on. The full specification, with every payload layout, is [PROTOCOLS.md](../../docs/spec/PROTOCOLS.md) sections 1 to 3. This card is the working summary.
 
 ## Key Files
 
@@ -27,7 +27,7 @@ The packet frame, the type registry and the payloads every other subsystem rides
 
 ## Frame
 
-Two header versions exist and both are **decoded**; read the version byte, never assume. v1 is 14 bytes with a `u16` payload length and no route section, and bitchat still emits it for its core broadcasts (announce, message, leave). v2 is 16 bytes with a `u32` length. Airhop **emits v2 for everything**, which bitchat decodes for every type.
+Two header versions exist and both are **decoded**. Read the version byte rather than assume it. v1 is 14 bytes with a `u16` payload length and no route section, and bitchat still emits it for its core broadcasts (announce, message, leave). v2 is 16 bytes with a `u32` length. Airhop **emits v2 for everything**, which bitchat decodes for every type.
 
 | Offset | Size | Type   | Field         | Notes                                       |
 | ------ | ---- | ------ | ------------- | ------------------------------------------- |
@@ -80,7 +80,7 @@ No nonce field; deduplication is content-addressed (`computePacketId`, bitchat's
 
 ## Packet Type Registry
 
-Everything below `0x50` is bitchat's. bitchat allocates forward, with `0x2A` and `0x2B` reserved for courier spray-ack. `0x2D` is live video under bitchat's LIVE_VIDEO_V1 spec. Airhop's extensions start at `0x50`, and bitchat's frontier must stay more than 16 below them; the upstream sync checks it on each bitchat release.
+Everything below `0x50` is bitchat's. bitchat allocates forward, with `0x2A` and `0x2B` reserved for courier spray-ack. `0x2D` is live video under bitchat's LIVE_VIDEO_V1 spec. Airhop's extensions start at `0x50`, and bitchat's frontier must stay more than 16 below them. The upstream sync checks it on each bitchat release.
 
 A bitchat node never interprets a type it does not know, but it relays it as an ordinary broadcast, so an Airhop-only type crosses a mesh of bitchat phones, invisible to their users.
 
@@ -101,7 +101,7 @@ A bitchat node never interprets a type it does not know, but it relays it as an 
 | `PING` / `PONG`      | `0x26` / `0x27` | Unicast           | Directed echo (nonce + origin TTL)                        |
 | `NOSTR_CARRIER`      | `0x28`          | Broadcast/Unicast | Gateway-ferried signed Nostr event                        |
 | `VOICE_FRAME`        | `0x29`          | Broadcast         | Live push-to-talk burst, signed                           |
-| `VIDEO_FRAME`        | `0x2D`          | Broadcast         | Live video packet (LIVE_VIDEO_V1), signed                 |
+| `VIDEO_FRAME`        | `0x2D`          | Broadcast/Unicast | Live video packet (LIVE_VIDEO_V1), signed                 |
 | `CHANNEL_ENC`        | `0x50`          | Broadcast         | Private channel, XChaCha20-Poly1305 (Airhop only)         |
 | `CHANNEL_MSG_AIRHOP` | `0x51`          | Broadcast         | Named public channel, a location cell (Airhop only)       |
 
@@ -118,7 +118,7 @@ The packet type decides the payload, so neither form carries a marker byte.
 | `#bluetooth` | `0x02` | The message text as UTF-8, nothing else                        |
 | Any other    | `0x51` | `[chLen u8][channel][idLen u8][msgId][cellLen u8][cell][text]` |
 
-bitchat's mesh has one public room, and `BLEPublicMessageHandler` renders the whole payload as the body, so `#bluetooth` sends and accepts the bare form. It needs no message ID: bitchat derives one from sender, timestamp and content (`MeshMessageIdentity.stableID`), and Airhop's `bridgeStableID` matches it. The payload is decoded strictly; invalid UTF-8 is dropped, not rendered as replacement characters.
+bitchat's mesh has one public room, and `BLEPublicMessageHandler` renders the whole payload as the body, so `#bluetooth` sends and accepts the bare form. It needs no message ID: bitchat derives one from sender, timestamp and content (`MeshMessageIdentity.stableID`), and Airhop's `bridgeStableID` matches it. The payload is decoded strictly. Invalid UTF-8 is dropped, not rendered as replacement characters.
 
 Location cells travel under `0x51`, which bitchat relays without interpreting. `cell` is the geohash a location level was written in (empty otherwise, or with no fix), and a receiver drops a level message only when both cells are known and differ ([PROTOCOLS section 3.7](../../docs/spec/PROTOCOLS.md#37-public-channel-messages)). Catch-up comes from its own gossip-sync bit, 24, which bitchat masks off ([PROTOCOLS section 5.2](../../docs/spec/PROTOCOLS.md#52-sync-type-bits)).
 
@@ -137,7 +137,7 @@ Location cells travel under `0x51`, which bitchat relays without interpreting. `
 | `0xB0` | firmware version | 4 bytes        | Read, never written. Big-endian `(major << 16) + (minor << 8) + patch`; skipped at any other length |
 | `0xB1` | relay role       | 1 byte         | Read, never written. Bit 0 marks a dedicated relay; presentation only, since self-signed            |
 
-No announce carries a Nostr key; it goes inside the session as `0x54`. Receive rules: signature mandatory, and `senderID` must derive from the `0x02` key. Freshness is the ingress rule every packet meets (within 2 minutes of our clock, unless a solicited sync reply; see [`mesh-routing.md`](mesh-routing.md)), and the announce handler also refuses one more than 15 minutes off (`isAnnounceFresh`). An older announce arriving after a newer one still counts as presence, but the newest held (`GossipSync.newestAnnounce`) keeps the name and capabilities.
+No announce carries a Nostr key. It goes inside the session as `0x54`. Receive rules: signature mandatory, and `senderID` must derive from the `0x02` key. Freshness is the ingress rule every packet meets (within 2 minutes of our clock, unless a solicited sync reply; see [`mesh-routing.md`](mesh-routing.md)), and the announce handler also refuses one more than 15 minutes off (`isAnnounceFresh`). An older announce arriving after a newer one still counts as presence, but the newest held (`GossipSync.newestAnnounce`) keeps the name and capabilities.
 
 ## Noise Inner Payload
 
@@ -146,12 +146,11 @@ The plaintext of `NOISE_ENCRYPTED` is `[type u8][body]` (`NoisePayloadType`). bi
 | Type          | Name                                | Type             | Name                                                          |
 | ------------- | ----------------------------------- | ---------------- | ------------------------------------------------------------- |
 | `0x01`        | `PRIVATE_MESSAGE`                   | `0x20`           | `PRIVATE_FILE`                                                |
-| `0x02`        | `READ_RECEIPT`                      | `0x09`           | alias of `0x20`, accepted, never sent                         |
-| `0x03`        | `DELIVERED`                         | `0x21`           | `AUTHENTICATED_PEER_STATE`                                    |
-| `0x06`/`0x07` | `GROUP_INVITE` / `GROUP_KEY_UPDATE` | `0x22`           | `NOSTR_ROUTE_EXCHANGE`, a signed npub binding (bitchat)       |
-| `0x08`        | `VOICE_FRAME`                       | `0x50` to `0x53` | `LOCATION_PIN`, `RING`, `RING_ACK`, `RING_REFUSED` (Airhop)   |
-| `0x0A`        | `VIDEO_FRAME`                       | `0x54`           | `NOSTR_KEY` (Airhop), 32-byte x-only key                      |
-|               |                                     | `0x55`           | `RATCHET_MESSAGE` (Airhop), one Double Ratchet message        |
+| `0x02`        | `READ_RECEIPT`                      | `0x21`           | `AUTHENTICATED_PEER_STATE`                                    |
+| `0x03`        | `DELIVERED`                         | `0x22`           | `NOSTR_ROUTE_EXCHANGE`, a signed npub binding (bitchat)       |
+| `0x06`/`0x07` | `GROUP_INVITE` / `GROUP_KEY_UPDATE` | `0x50` to `0x53` | `LOCATION_PIN`, `RING`, `RING_ACK`, `RING_REFUSED` (Airhop)   |
+| `0x08`        | `VOICE_FRAME`                       | `0x54`           | `NOSTR_KEY` (Airhop), 32-byte x-only key                      |
+| `0x0A`        | `VIDEO_FRAME`                       | `0x55`           | `RATCHET_MESSAGE` (Airhop), one Double Ratchet message        |
 |               |                                     | `0x56`           | `LAN_ENDPOINT` (Airhop), where the LAN transport listens      |
 |               |                                     | `0x57`           | `DM_PREKEYS` (Airhop), a signed internet DM key batch         |
 |               |                                     | `0x58`           | `CONTACT_CARD` (Airhop), location-DM contact card, Nostr only |
@@ -162,7 +161,7 @@ The plaintext of `NOISE_ENCRYPTED` is `[type u8][body]` (`NoisePayloadType`). bi
 - A DM attachment goes only sealed as `0x20`, and only to a peer that proved capability bit 8 inside its `0x21`. The cleartext directed `FILE_TRANSFER` is still received, never sent.
 - A sealed photo or voice note is keyed by `privateMediaStableID` (`media-<32 hex>`, from sender, recipient and an `img_<UUID>.jpg` or `voice_<UUID>.m4a` name), and the receiver answers with a `DELIVERED` naming it.
 - A sealed Airhop video note or clip (`note_<UUID>.mp4`, `clip_<UUID>.mp4`) is keyed by `privateVideoStableID` instead: the same shape under Airhop's own domain, `airhop-private-video-message-v1`. bitchat has no video ID and ignores the `DELIVERED`. Never widen it to bitchat's `clip_<8 hex>` names.
-- Capabilities in `0x21` are authoritative; announced bits are a hint that chooses wording, never how to send.
+- Capabilities in `0x21` are authoritative. Announced bits are a hint that chooses wording, never how to send.
 - Bits 24 to 26 (`ring`, `locationPin`, `doubleRatchet`) travel in `0x21` only, never in an announce. Bit 26 marks an Airhop peer: it gates every Airhop-only session payload (`0x54` to `0x57`) and the timer TLVs `0x50`/`0x51`, so bitchat never receives a type it does not know.
 - Airhop's own Noise payload types start at `0x50`.
 
@@ -189,7 +188,7 @@ The peer ID derives from the Noise static key, never the Ed25519 key. A scanner 
 
 - Change a byte of the frame layout without bumping the protocol version.
 - Sign over an unpadded preimage, or re-compress a received payload before verifying or relaying it.
-- Treat only `HAS_RECIPIENT` clear as broadcast; an all-`0xFF` recipient with the flag set is a broadcast too.
+- Treat only `HAS_RECIPIENT` clear as broadcast. An all-`0xFF` recipient with the flag set is a broadcast too.
 - Claim a type byte below `0x50`, or put a Nostr key in an announce.
 - Put a marker byte, channel field or message ID into a `#bluetooth` payload.
 - Emit the `0x04` neighbor TLV or originate a source route.

@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "主导航",
   "nav.home": "Airhop 首页",
   "nav.skip": "跳到正文",
-  "nav.menu.open": "打开菜单",
-  "nav.menu.close": "关闭菜单",
-  "nav.how_it_works": "工作原理",
   "nav.architecture": "架构",
+  "nav.whitepaper": "白皮书",
   "nav.faq": "常见问题",
 
   "footer.aria": "页脚",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "架构",
   "footer.link.brand": "品牌资源",
-  "footer.link.faq": "常见问题",
+  "footer.link.blog": "博客",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "服务条款",
   "footer.link.privacy": "隐私政策",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "传输协议",
   "home.about.link.security_model": "安全模型",
   "home.about.body.built":
-    "Airhop 是一款面向 iOS 和 Android 的开源应用，基于 {mesh} 提供私密的点对点通讯。它建立在 {bitchat} 的基础之上，沿用其 {wire_protocol} 和{security_model}。它在完全没有网络的情况下也能工作，消息会在附近设备之间自动转发（室内每跳约 30 到 50 米，空旷处更远），最多 7 跳。",
+    "Airhop 是一款开源的跨平台应用，基于 {mesh} 提供私密的点对点通讯。它建立在 {bitchat} 的基础之上，沿用其 {wire_protocol} 和{security_model}。它在完全没有网络的情况下也能工作，消息会在附近设备之间自动转发（室内每跳约 30 到 50 米，空旷处更远），最多 7 跳。",
   "home.about.body.identity":
     "你的身份是一对在本机生成的 {ed25519} 密钥，保存在 {ios_keychain} 或 {android_keystore} 中。没有账号，没有注册，也没有任何东西会接触服务器，也就是说删除应用后，不会留下任何指向你的线索。",
   "home.about.body.crypto":
@@ -129,8 +127,6 @@ const strings: Strings = {
   "home.how.title": "网状网络会自己形成。",
   "home.how.sub":
     "附近的节点通过 Bluetooth 组成可自愈的网状网络。有网络时，Nostr 中继会把它延伸出去，而这些基础设施不受任何人控制。",
-  "home.how.cta": "阅读架构",
-  "home.how.paper": "阅读白皮书",
   "home.how.discover.title": "发现",
   "home.how.discover.line":
     "运行 Airhop 或 bitchat 的手机通过 Bluetooth 自动找到彼此。无需配对，无需设置。",
@@ -306,6 +302,10 @@ const strings: Strings = {
   "page.architecture.title": "架构",
   "page.architecture.toc": "本页目录",
 
+  "page.blog.title": "博客",
+  "page.blog.meta": "关于网络、加密、离线支付和无线电的文章。",
+  "page.blog.back": "返回博客",
+
   "page.faq.eyebrow": "常见问题",
   "page.faq.title": "常见问题",
   "page.faq.meta": "关于 Airhop 的常见疑问。",
@@ -340,6 +340,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop 的完整技术拆解：身份、传输方式、Bluetooth 网状网络、加密、Nostr 互联网层、Tor、Cashu 钱包，以及传输格式。",
 
+  "seo.blog.title": "博客 — Airhop",
   "seo.faq.title": "常见问题 — Airhop",
   "seo.faq.description":
     "关于 Airhop 的 Bluetooth 网状通讯、加密、离线支付、Nostr 互联网层以及 bitchat 兼容性的解答。",

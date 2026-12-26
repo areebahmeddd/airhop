@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "ការរុករកចម្បង",
   "nav.home": "ទំព័រដើម Airhop",
   "nav.skip": "រំលងទៅខ្លឹមសារ",
-  "nav.menu.open": "បើកម៉ឺនុយ",
-  "nav.menu.close": "បិទម៉ឺនុយ",
-  "nav.how_it_works": "របៀបដំណើរការ",
   "nav.architecture": "ស្ថាបត្យកម្ម",
+  "nav.whitepaper": "ឯកសារស",
   "nav.faq": "សំណួរញឹកញាប់",
 
   "footer.aria": "បាតទំព័រ",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "ស្ថាបត្យកម្ម",
   "footer.link.brand": "កញ្ចប់ម៉ាក",
-  "footer.link.faq": "សំណួរញឹកញាប់",
+  "footer.link.blog": "ប្លុក",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "លក្ខខណ្ឌប្រើប្រាស់",
   "footer.link.privacy": "គោលការណ៍ឯកជនភាព",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "ពិធីការទំនាក់ទំនង",
   "home.about.link.security_model": "គំរូសុវត្ថិភាព",
   "home.about.body.built":
-    "Airhop ជាកម្មវិធីប្រភពបើកចំហសម្រាប់ iOS និង Android សម្រាប់ផ្ញើសារអ៊ិនគ្រីបពីឧបករណ៍ទៅឧបករណ៍តាម {mesh}។ វាសាងសង់លើមូលដ្ឋានរបស់ {bitchat} ដោយប្រើ {wire_protocol} និង{security_model}របស់វាឡើងវិញ។ វាដំណើរការដោយគ្មានអ៊ីនធឺណិតសោះ ហើយឧបករណ៍នៅក្បែរបញ្ជូនបន្តសារដោយស្វ័យប្រវត្តិ (ប្រហែល 30 ទៅ 50 ម៉ែត្រក្នុងមួយជំហាននៅក្នុងអគារ និងឆ្ងាយជាងនេះនៅទីវាល) រហូតដល់ 7 ជំហាន។",
+    "Airhop ជាកម្មវិធីប្រភពបើកចំហដែលដំណើរការលើវេទិកាច្រើន សម្រាប់ផ្ញើសារអ៊ិនគ្រីបពីឧបករណ៍ទៅឧបករណ៍តាម {mesh}។ វាសាងសង់លើមូលដ្ឋានរបស់ {bitchat} ដោយប្រើ {wire_protocol} និង{security_model}របស់វាឡើងវិញ។ វាដំណើរការដោយគ្មានអ៊ីនធឺណិតសោះ ហើយឧបករណ៍នៅក្បែរបញ្ជូនបន្តសារដោយស្វ័យប្រវត្តិ (ប្រហែល 30 ទៅ 50 ម៉ែត្រក្នុងមួយជំហាននៅក្នុងអគារ និងឆ្ងាយជាងនេះនៅទីវាល) រហូតដល់ 7 ជំហាន។",
   "home.about.body.identity":
     "អត្តសញ្ញាណរបស់អ្នកគឺជាគូកូនសោ {ed25519} ដែលបង្កើតនៅលើឧបករណ៍របស់អ្នក ហើយរក្សាទុកក្នុង {ios_keychain} ឬ {android_keystore}។ គ្មានគណនី គ្មានការចុះឈ្មោះ និងគ្មានអ្វីប៉ះពាល់ម៉ាស៊ីនមេណាមួយឡើយ ដូច្នេះការលុបកម្មវិធីមិនទុកអ្វីដែលអាចភ្ជាប់មករកអ្នកវិញទេ។",
   "home.about.body.crypto":
@@ -130,8 +128,6 @@ const strings: Strings = {
   "home.how.title": "បណ្ដាញសំណាញ់បង្កើតខ្លួនឯង។",
   "home.how.sub":
     "ឧបករណ៍នៅក្បែរគ្នាបង្កើតបណ្ដាញសំណាញ់ដែលជួសជុលខ្លួនឯងតាម Bluetooth។ ពេលមានអ៊ីនធឺណិត ម៉ាស៊ីនមេ Nostr ពង្រីកវា ដោយគ្មានហេដ្ឋារចនាសម្ព័ន្ធដែលនរណាម្នាក់គ្រប់គ្រង។",
-  "home.how.cta": "អានអំពីស្ថាបត្យកម្ម",
-  "home.how.paper": "អានឯកសារស",
   "home.how.discover.title": "រកឃើញ",
   "home.how.discover.line":
     "ទូរស័ព្ទដែលប្រើ Airhop ឬ bitchat រកឃើញគ្នាដោយស្វ័យប្រវត្តិតាម Bluetooth។ មិនបាច់ផ្គូផ្គង មិនបាច់កំណត់។",
@@ -314,6 +310,10 @@ const strings: Strings = {
   "page.architecture.title": "ស្ថាបត្យកម្ម",
   "page.architecture.toc": "នៅលើទំព័រនេះ",
 
+  "page.blog.title": "ប្លុក",
+  "page.blog.meta": "អត្ថបទអំពីបណ្ដាញ ការអ៊ិនគ្រីប ការទូទាត់គ្មានអ៊ីនធឺណិត និងវិទ្យុ។",
+  "page.blog.back": "ត្រឡប់ទៅប្លុក",
+
   "page.faq.eyebrow": "សំណួរញឹកញាប់",
   "page.faq.title": "សំណួរដែលសួរញឹកញាប់",
   "page.faq.meta": "សំណួរទូទៅអំពី Airhop។",
@@ -348,6 +348,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "ការពន្យល់បច្ចេកទេសពេញលេញអំពី Airhop៖ អត្តសញ្ញាណ មធ្យោបាយបញ្ជូន បណ្ដាញសំណាញ់ Bluetooth ការអ៊ិនគ្រីប ស្រទាប់អ៊ីនធឺណិត Nostr Tor កាបូប Cashu និងទម្រង់ទិន្នន័យ។",
 
+  "seo.blog.title": "ប្លុក — Airhop",
   "seo.faq.title": "សំណួរដែលសួរញឹកញាប់ — Airhop",
   "seo.faq.description":
     "ចម្លើយអំពីការផ្ញើសារតាមបណ្ដាញសំណាញ់ Bluetooth ការអ៊ិនគ្រីប ការទូទាត់គ្មានអ៊ីនធឺណិត ស្រទាប់អ៊ីនធឺណិត Nostr និងភាពត្រូវគ្នាជាមួយ bitchat របស់ Airhop។",

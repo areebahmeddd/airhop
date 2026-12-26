@@ -2130,8 +2130,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "تعذّر بدء Tor. أعد المحاولة بعد قليل.",
   "settings.conn.tor_bad_bridges":
     "تعذّر على Tor استخدام أسطر الجسور هذه. تحقق منها، أو اختر اتصالًا آخر.",
-  "settings.conn.tor_port_busy":
-    "تطبيق آخر يستخدم المنفذ الذي يحتاجه Tor، وغالبًا ما يكون تطبيقًا آخر يشغّل Tor. أغلقه، ثم حاول مرة أخرى.",
   "settings.tor.status": "حالة Tor",
   "settings.tor.connection": "الاتصال",
   "settings.tor.mode_off": "مباشر",

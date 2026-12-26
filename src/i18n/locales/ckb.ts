@@ -2243,8 +2243,6 @@ export const strings: Strings = {
     "نەتوانرا Tor دەست پێ بکات. کەمێکی تر هەوڵ بدەنەوە.",
   "settings.conn.tor_bad_bridges":
     "Tor نەیتوانی ئەم هێڵانەی پرد بەکاربهێنێت. بیانپشکنن، یان پەیوەستبوونێکی تر هەڵبژێرن.",
-  "settings.conn.tor_port_busy":
-    "ئەپێکی تر ئەو پۆرتە بەکاردەهێنێت کە Tor پێویستی پێیەتی، زۆرجار ئەپێکی ترە کە Tor کار پێ دەکات. دایبخەن، پاشان هەوڵ بدەنەوە.",
   "settings.tor.status": "دۆخی Tor",
   "settings.tor.connection": "پەیوەستبوون",
   "settings.tor.mode_off": "ڕاستەوخۆ",

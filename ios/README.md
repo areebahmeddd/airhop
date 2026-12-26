@@ -61,7 +61,7 @@ The pure pieces (`Transport/`, `VideoSurfaces/`, `VideoTranscode/` and both `Sta
 swift test --package-path ios
 ```
 
-Keep new logic of that kind in a pure enum in one of those package directories, so it can be tested the same way.
+Keep new logic that needs no radio in a pure enum in one of those package directories, so it can be tested the same way.
 
 ## Formatting
 

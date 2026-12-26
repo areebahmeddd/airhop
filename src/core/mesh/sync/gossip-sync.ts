@@ -83,7 +83,7 @@ const MAX_AGE_ANNOUNCE_MS = 60_000;
 // refused to a peer backfilling it.
 const MAX_FUTURE_SKEW_MS = 2 * 60 * 1000;
 // Carrying the room's recent history across a partition is the point of gossip.
-// bitchat serves and accepts six hours of it. A shorter window here would
+// bitchat serves and accepts 6 hours of it. A shorter window here would
 // refuse the backfill it sends.
 export const MAX_AGE_MESSAGE_MS = 6 * 60 * 60 * 1000;
 // Board posts carry their own author-chosen expiry (max 7 days, PROTOCOLS.md
@@ -167,7 +167,7 @@ export interface SyncRound {
 // One request per round rather than one filter over everything. Each round
 // gets the whole 400-byte filter and its own since-cursor. In one filter a busy
 // room's messages push board posts behind the cursor, where nobody offers them
-// again, and with six hours of messages held that takes minutes rather than
+// again, and with 6 hours of messages held that takes minutes rather than
 // days.
 //
 // Announces, public and group messages go together every 15 s, with Airhop's

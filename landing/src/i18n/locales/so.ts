@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Hagaha guud",
   "nav.home": "Bogga hore ee Airhop",
   "nav.skip": "U bood nuxurka",
-  "nav.menu.open": "Fur liiska",
-  "nav.menu.close": "Xir liiska",
-  "nav.how_it_works": "Sida uu u shaqeeyo",
   "nav.architecture": "Naqshadda",
+  "nav.whitepaper": "Warqadda cad",
   "nav.faq": "Su'aalaha",
 
   "footer.aria": "Cagta bogga",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Naqshadda",
   "footer.link.brand": "Xirmada astaanta",
-  "footer.link.faq": "Su'aalaha",
+  "footer.link.blog": "Bloog",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Shuruudaha adeegga",
   "footer.link.privacy": "Siyaasadda arrimaha gaarka ah",
@@ -68,7 +66,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "borotokoolka isgaarsiinta",
   "home.about.link.security_model": "qaabka amnigiisa",
   "home.about.body.built":
-    "Airhop waa app isha furan oo iOS iyo Android ah, oo loogu talagalay fariimo la sireeyay oo qof ilaa qof ah, kuna socda {mesh}. Waxaa lagu dhisay aasaaska {bitchat}, isagoo dib u adeegsanaya {wire_protocol} iyo {security_model}. Wuxuu shaqeeyaa internet la'aan buuxda, fariimuhuna si iskood ah ayay ugu gudbaan qalabka u dhow (qiyaastii 30 ilaa 50 mitir tallaabo kasta gudaha, in ka badan meel bannaan), ilaa 7 tallaabo.",
+    "Airhop waa app isha furan oo ku shaqeeya nidaamyo kala duwan, oo loogu talagalay fariimo la sireeyay oo qof ilaa qof ah, kuna socda {mesh}. Waxaa lagu dhisay aasaaska {bitchat}, isagoo dib u adeegsanaya {wire_protocol} iyo {security_model}. Wuxuu shaqeeyaa internet la'aan buuxda, fariimuhuna si iskood ah ayay ugu gudbaan qalabka u dhow (qiyaastii 30 ilaa 50 mitir tallaabo kasta gudaha, in ka badan meel bannaan), ilaa 7 tallaabo.",
   "home.about.body.identity":
     "Aqoonsigaagu waa lammaane fure {ed25519} ah oo lagu sameeyay qalabkaaga laguna kaydiyay {ios_keychain} ama {android_keystore}. Ma jiraan akoon, diiwaangelin, ama wax taabta server, markaa tirtiridda app-ka kama tagto wax adiga kugu xira.",
   "home.about.body.crypto":
@@ -134,8 +132,6 @@ const strings: Strings = {
   "home.how.title": "Shabaggu isagaa is sameeya.",
   "home.how.sub":
     "Qalabka u dhow waxay sameeyaan shabag isdaweeya oo Bluetooth ku socda. Marka internet jiro, xarumaha Nostr ayaa ballaariya, iyadoo aan jirin kaabayaal cid gacanta ku hayso.",
-  "home.how.cta": "Akhri naqshadda",
-  "home.how.paper": "Akhri warqadda cad",
   "home.how.discover.title": "Helid",
   "home.how.discover.line":
     "Taleefannada wada Airhop ama bitchat si iskood ah ayay isu helaan Bluetooth. Lammaanayn la'aan, dejin la'aan.",
@@ -329,6 +325,11 @@ const strings: Strings = {
   "page.architecture.title": "Naqshadda",
   "page.architecture.toc": "Boggan",
 
+  "page.blog.title": "Bloog",
+  "page.blog.meta":
+    "Qoraallo ku saabsan shabakadaha, sireynta, lacag bixinta internet la'aan iyo raadiyaha.",
+  "page.blog.back": "Ku noqo bloogga",
+
   "page.faq.eyebrow": "Su'aalaha",
   "page.faq.title": "Su'aalaha inta badan la is weydiiyo",
   "page.faq.meta": "Su'aalaha caadiga ah ee ku saabsan Airhop.",
@@ -364,6 +365,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Faahfaahin farsamo oo buuxda oo Airhop ah: aqoonsi, gaarsiinta, shabagga Bluetooth, sireynta, lakabka internetka ee Nostr, Tor, boorsada Cashu, iyo qaabka isgaarsiinta.",
 
+  "seo.blog.title": "Bloog — Airhop",
   "seo.faq.title": "Su'aalaha inta badan la is weydiiyo — Airhop",
   "seo.faq.description":
     "Jawaabo ku saabsan fariimaha shabagga Bluetooth ee Airhop, sireynta, lacag bixinta internet la'aan, lakabka internetka ee Nostr, iyo la jaanqaadka bitchat.",

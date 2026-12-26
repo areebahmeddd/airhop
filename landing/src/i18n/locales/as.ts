@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "মুখ্য",
   "nav.home": "Airhop মূল পৃষ্ঠা",
   "nav.skip": "বিষয়বস্তুলৈ যাওক",
-  "nav.menu.open": "মেনু খোলক",
-  "nav.menu.close": "মেনু বন্ধ কৰক",
-  "nav.how_it_works": "ই কেনেকৈ কাম কৰে",
   "nav.architecture": "গাঁথনি",
+  "nav.whitepaper": "শ্বেতপত্ৰ",
   "nav.faq": "প্ৰশ্নোত্তৰ",
 
   "footer.aria": "ফুটাৰ",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "গাঁথনি",
   "footer.link.brand": "ব্ৰেণ্ড কিট",
-  "footer.link.faq": "প্ৰশ্নোত্তৰ",
+  "footer.link.blog": "ব্লগ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "সেৱাৰ চৰ্তাৱলী",
   "footer.link.privacy": "গোপনীয়তা নীতি",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "যোগাযোগ প্ৰট'কল",
   "home.about.link.security_model": "সুৰক্ষা মডেল",
   "home.about.body.built":
-    "Airhop হৈছে {mesh} ব্যৱহাৰ কৰি ডিভাইচৰ পৰা ডিভাইচলৈ এনক্ৰিপ্ট কৰা বাৰ্তা আদান-প্ৰদানৰ বাবে এটা মুক্ত উৎসৰ iOS আৰু Android এপ। ই {bitchat} এপৰ ভেটিত নিৰ্মিত, আৰু ইয়াৰ {wire_protocol} আৰু {security_model} পুনৰ ব্যৱহাৰ কৰে। ই ইণ্টাৰনেট সংযোগ অবিহনেই কাম কৰে, আৰু বাৰ্তাবোৰ ওচৰৰ ডিভাইচৰ মাজেৰে স্বয়ংক্ৰিয়ভাৱে আগবঢ়াই দিয়া হয় (ঘৰৰ ভিতৰত প্ৰতিটো ধাপত প্ৰায় 30ৰ পৰা 50 মিটাৰ, মুকলি ঠাইত তাতোকৈ বেছি), সৰ্বাধিক 7টা ধাপলৈকে।",
+    "Airhop হৈছে {mesh} ব্যৱহাৰ কৰি ডিভাইচৰ পৰা ডিভাইচলৈ এনক্ৰিপ্ট কৰা বাৰ্তা আদান-প্ৰদানৰ বাবে এটা মুক্ত উৎসৰ ক্ৰছ-প্লেটফৰ্ম এপ। ই {bitchat} এপৰ ভেটিত নিৰ্মিত, আৰু ইয়াৰ {wire_protocol} আৰু {security_model} পুনৰ ব্যৱহাৰ কৰে। ই ইণ্টাৰনেট সংযোগ অবিহনেই কাম কৰে, আৰু বাৰ্তাবোৰ ওচৰৰ ডিভাইচৰ মাজেৰে স্বয়ংক্ৰিয়ভাৱে আগবঢ়াই দিয়া হয় (ঘৰৰ ভিতৰত প্ৰতিটো ধাপত প্ৰায় 30ৰ পৰা 50 মিটাৰ, মুকলি ঠাইত তাতোকৈ বেছি), সৰ্বাধিক 7টা ধাপলৈকে।",
   "home.about.body.identity":
     "আপোনাৰ পৰিচয় হৈছে আপোনাৰ ডিভাইচতে সৃষ্টি কৰা এটা {ed25519} কী-যোৰ, যিটো {ios_keychain} বা {android_keystore} ব্যৱস্থাত সংৰক্ষিত হয়। কোনো একাউণ্ট নাই, কোনো পঞ্জীয়ন নাই, আৰু কোনো ছাৰ্ভাৰ স্পৰ্শ কৰা একো নাই, সেয়ে এপটো মচি পেলালে আপোনাৰ লগত সংযোগ থকা একোৱেই নাথাকে।",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "মেশ্ব নিজে নিজে গঢ় লৈ উঠে।",
   "home.how.sub":
     "ওচৰৰ ন'ডবোৰে Bluetoothৰ জৰিয়তে নিজে নিজে মেৰামতি হোৱা এটা মেশ্ব গঢ়ে। ইণ্টাৰনেট থাকিলে Nostr ৰিলেসমূহে ইয়াক বিস্তাৰ কৰে, কাৰো নিয়ন্ত্ৰণত থকা আন্তঃগাঁথনি নোহোৱাকৈ।",
-  "home.how.cta": "গাঁথনিৰ বিষয়ে পঢ়ক",
-  "home.how.paper": "শ্বেতপত্ৰ পঢ়ক",
   "home.how.discover.title": "বিচাৰি পোৱা",
   "home.how.discover.line":
     "Airhop বা bitchat চলা ফ'নবোৰে Bluetoothৰ জৰিয়তে স্বয়ংক্ৰিয়ভাৱে ইটোৱে সিটোক বিচাৰি পায়। পেয়াৰিং নাই, ছেটআপ নাই।",
@@ -322,6 +318,10 @@ const strings: Strings = {
   "page.architecture.title": "গাঁথনি",
   "page.architecture.toc": "এই পৃষ্ঠাত",
 
+  "page.blog.title": "ব্লগ",
+  "page.blog.meta": "নেটৱৰ্ক, এনক্ৰিপশ্বন, অফলাইন পৰিশোধ আৰু ৰেডিঅ'ৰ বিষয়ে লেখা।",
+  "page.blog.back": "ব্লগলৈ উভতি যাওক",
+
   "page.faq.eyebrow": "প্ৰশ্নোত্তৰ",
   "page.faq.title": "সঘনাই সোধা প্ৰশ্ন",
   "page.faq.meta": "Airhop এপৰ বিষয়ে সাধাৰণ প্ৰশ্ন।",
@@ -356,6 +356,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop এপৰ সম্পূৰ্ণ কাৰিকৰী বিৱৰণ: পৰিচয়, সংযোগ মাধ্যম, Bluetooth মেশ্ব, এনক্ৰিপশ্বন, Nostr ইণ্টাৰনেট স্তৰ, Tor, Cashu ৱালেট আৰু ডাটা ফৰ্মেট।",
 
+  "seo.blog.title": "ব্লগ — Airhop",
   "seo.faq.title": "সঘনাই সোধা প্ৰশ্ন — Airhop",
   "seo.faq.description":
     "Airhop এপৰ Bluetooth মেশ্ব বাৰ্তা, এনক্ৰিপশ্বন, অফলাইন পৰিশোধ, Nostr ইণ্টাৰনেট স্তৰ আৰু bitchat সুসংগতিৰ বিষয়ে উত্তৰ।",

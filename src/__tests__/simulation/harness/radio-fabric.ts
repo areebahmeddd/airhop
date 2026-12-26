@@ -108,7 +108,7 @@ interface Link {
 }
 
 // Exact decoded length of a base64 string. `ceil(len * 3 / 4)` over-reports by
-// up to two bytes, because it ignores the "=" padding, and would drop a frame
+// up to 2 bytes, because it ignores the "=" padding, and would drop a frame
 // sitting exactly on the 512-byte limit as 513.
 function base64ByteLength(b64: string): number {
   const pad = b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0;
@@ -616,7 +616,7 @@ export class RadioFabric {
   }
 
   // Byte [1] of a frame is the packet type. Base64 encodes 3 bytes per 4
-  // characters, so the first four characters carry bytes 0-2 and byte [1] is
+  // characters, so the first 4 characters carry bytes 0-2 and byte [1] is
   // bits 6-13 of that group.
   private countType(dataBase64: string): void {
     if (dataBase64.length < 4) return;

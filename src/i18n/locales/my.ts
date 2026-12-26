@@ -2124,8 +2124,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor ကို စတင်၍မရပါ။ ခဏနေ ထပ်စမ်းပါ။",
   "settings.conn.tor_bad_bridges":
     "Tor သည် ဤတံတားလိုင်းများကို အသုံးမပြုနိုင်ခဲ့ပါ။ ၎င်းတို့ကို စစ်ဆေးပါ၊ သို့မဟုတ် အခြားချိတ်ဆက်မှုကို ရွေးပါ။",
-  "settings.conn.tor_port_busy":
-    "Tor လိုအပ်သော ပို့တ်ကို အခြားအက်ပ်တစ်ခုက သုံးနေသည်၊ များသောအားဖြင့် Tor ကို လည်ပတ်နေသော အခြားအက်ပ်ဖြစ်သည်။ ၎င်းကို ပိတ်ပြီးမှ ထပ်စမ်းပါ။",
   "settings.tor.status": "Tor အခြေအနေ",
   "settings.tor.connection": "ချိတ်ဆက်မှု",
   "settings.tor.mode_off": "တိုက်ရိုက်",

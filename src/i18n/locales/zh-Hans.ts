@@ -2062,8 +2062,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "无法启动 Tor。请稍后重试。",
   "settings.conn.tor_bad_bridges":
     "Tor 无法使用这些网桥。请检查一下，或者选择其他连接方式。",
-  "settings.conn.tor_port_busy":
-    "另一个应用正在占用 Tor 需要的端口，通常是另一个运行 Tor 的应用。请关闭它，然后重试。",
   "settings.tor.status": "Tor 状态",
   "settings.tor.connection": "连接方式",
   "settings.tor.mode_off": "直连",

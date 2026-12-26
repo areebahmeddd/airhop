@@ -172,7 +172,7 @@ function liveVideoLines(state: DiagnosticsSnapshot["liveVideo"]): string[] {
       : "keeping up";
   return [
     `  Sending: ${QUALITY_LABEL[send.quality]} for ${String(Math.floor(send.elapsedMs / 1000))} s, microphone ${send.withSound ? "on" : "off"}`,
-    `  Video bitrate: ${String(Math.round(send.videoBitrate / 1000))} kbps, paced to ${String(send.packetBudget)} packets a second`,
+    `  Video bitrate: ${String(Math.round(send.videoBitrate / 1000))} kbps, paced to ${String(send.packetRate)} packets a second`,
     `  Signal: ${signal}`,
     `  Receiving: ${receiving}`,
   ];

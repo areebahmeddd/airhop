@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "প্রধান",
   "nav.home": "Airhop হোম",
   "nav.skip": "কনটেন্টে যান",
-  "nav.menu.open": "মেনু খুলুন",
-  "nav.menu.close": "মেনু বন্ধ করুন",
-  "nav.how_it_works": "কীভাবে কাজ করে",
   "nav.architecture": "আর্কিটেকচার",
+  "nav.whitepaper": "হোয়াইটপেপার",
   "nav.faq": "সাধারণ প্রশ্ন",
 
   "footer.aria": "ফুটার",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "আর্কিটেকচার",
   "footer.link.brand": "ব্র্যান্ড কিট",
-  "footer.link.faq": "সাধারণ প্রশ্ন",
+  "footer.link.blog": "ব্লগ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "পরিষেবার শর্তাবলি",
   "footer.link.privacy": "গোপনীয়তা নীতি",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "ওয়্যার প্রোটোকল",
   "home.about.link.security_model": "নিরাপত্তা মডেল",
   "home.about.body.built":
-    "Airhop হলো iOS ও Android-এর জন্য একটি ওপেন সোর্স অ্যাপ, যা {mesh}-এ ব্যক্তিগত পিয়ার-টু-পিয়ার বার্তার জন্য তৈরি। এটি {bitchat}-এর ভিত্তির উপর গড়া, তার {wire_protocol} ও {security_model} পুনর্ব্যবহার করে। শূন্য ইন্টারনেট সংযোগেও এটি চলে, আর বার্তা কাছের ডিভাইসগুলোর মধ্য দিয়ে নিজে থেকেই এগিয়ে যায় (ঘরের ভিতরে প্রতি হপে মোটামুটি 30 থেকে 50 মিটার, খোলা জায়গায় আরও বেশি), সর্বোচ্চ 7 হপ পর্যন্ত।",
+    "Airhop হলো একটি ওপেন সোর্স, ক্রস-প্ল্যাটফর্ম অ্যাপ, যা {mesh}-এ ব্যক্তিগত পিয়ার-টু-পিয়ার বার্তার জন্য তৈরি। এটি {bitchat}-এর ভিত্তির উপর গড়া, তার {wire_protocol} ও {security_model} পুনর্ব্যবহার করে। শূন্য ইন্টারনেট সংযোগেও এটি চলে, আর বার্তা কাছের ডিভাইসগুলোর মধ্য দিয়ে নিজে থেকেই এগিয়ে যায় (ঘরের ভিতরে প্রতি হপে মোটামুটি 30 থেকে 50 মিটার, খোলা জায়গায় আরও বেশি), সর্বোচ্চ 7 হপ পর্যন্ত।",
   "home.about.body.identity":
     "আপনার পরিচয় হলো একটি {ed25519} কী জোড়া, যা আপনার ডিভাইসেই তৈরি হয় এবং {ios_keychain} বা {android_keystore}-এ রাখা থাকে। কোনো অ্যাকাউন্ট নেই, কোনো নিবন্ধন নেই, আর কোনো সার্ভারে কিছু পৌঁছায় না, তাই অ্যাপ মুছে ফেললে আপনার সাথে যুক্ত কিছুই থাকে না।",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "মেশ নিজেই গড়ে ওঠে।",
   "home.how.sub":
     "কাছের নোডগুলো ব্লুটুথে নিজে থেকেই সেরে ওঠা একটি মেশ তৈরি করে। ইন্টারনেট থাকলে Nostr রিলে সেটি আরও বাড়িয়ে দেয়, এমন কোনো পরিকাঠামো ছাড়াই যা কারও নিয়ন্ত্রণে।",
-  "home.how.cta": "আর্কিটেকচার পড়ুন",
-  "home.how.paper": "হোয়াইটপেপার পড়ুন",
   "home.how.discover.title": "খুঁজে নেওয়া",
   "home.how.discover.line":
     "Airhop বা bitchat চালানো ফোনগুলো ব্লুটুথে নিজে থেকেই একে অপরকে পেয়ে যায়। কোনো পেয়ারিং নেই, কোনো সেটআপ নেই।",
@@ -322,6 +318,10 @@ const strings: Strings = {
   "page.architecture.title": "আর্কিটেকচার",
   "page.architecture.toc": "এই পাতায়",
 
+  "page.blog.title": "ব্লগ",
+  "page.blog.meta": "নেটওয়ার্ক, এনক্রিপশন, অফলাইন পেমেন্ট ও রেডিও নিয়ে লেখা।",
+  "page.blog.back": "ব্লগে ফিরুন",
+
   "page.faq.eyebrow": "সাধারণ প্রশ্ন",
   "page.faq.title": "প্রায়ই জিজ্ঞাসা করা প্রশ্ন",
   "page.faq.meta": "Airhop নিয়ে সাধারণ প্রশ্ন।",
@@ -356,6 +356,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop-এর পুরো কারিগরি বিশ্লেষণ: পরিচয়, পরিবহন, ব্লুটুথ মেশ, এনক্রিপশন, Nostr ইন্টারনেট স্তর, Tor, Cashu ওয়ালেট, আর ওয়্যার ফরম্যাট।",
 
+  "seo.blog.title": "ব্লগ — Airhop",
   "seo.faq.title": "প্রায়ই জিজ্ঞাসা করা প্রশ্ন — Airhop",
   "seo.faq.description":
     "Airhop-এর ব্লুটুথ মেশ বার্তা, এনক্রিপশন, অফলাইন পেমেন্ট, Nostr ইন্টারনেট স্তর আর bitchat সঙ্গতি নিয়ে উত্তর।",

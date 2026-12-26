@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "主導覽",
   "nav.home": "Airhop 首頁",
   "nav.skip": "跳至內容",
-  "nav.menu.open": "開啟選單",
-  "nav.menu.close": "關閉選單",
-  "nav.how_it_works": "運作方式",
   "nav.architecture": "架構",
+  "nav.whitepaper": "白皮書",
   "nav.faq": "常見問題",
 
   "footer.aria": "頁尾",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "架構",
   "footer.link.brand": "品牌資源",
-  "footer.link.faq": "常見問題",
+  "footer.link.blog": "部落格",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "服務條款",
   "footer.link.privacy": "隱私權政策",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "傳輸協定",
   "home.about.link.security_model": "安全模型",
   "home.about.body.built":
-    "Airhop 是一款給 iOS 與 Android 的開源應用程式，透過 {mesh} 提供私密的點對點通訊。它建立在 {bitchat} 的基礎之上，沿用其 {wire_protocol} 與{security_model}。它在完全沒有網路的情況下也能運作，訊息會在附近的裝置之間自動轉送（室內每跳約 30 到 50 公尺，空曠處更遠），最多 7 跳。",
+    "Airhop 是一款開源的跨平台應用程式，透過 {mesh} 提供私密的點對點通訊。它建立在 {bitchat} 的基礎之上，沿用其 {wire_protocol} 與{security_model}。它在完全沒有網路的情況下也能運作，訊息會在附近的裝置之間自動轉送（室內每跳約 30 到 50 公尺，空曠處更遠），最多 7 跳。",
   "home.about.body.identity":
     "你的身分是一組在本機產生的 {ed25519} 金鑰，保存在 {ios_keychain} 或 {android_keystore} 之中。沒有帳號，沒有註冊，也沒有任何東西會接觸伺服器，也就是說刪除應用程式後，不會留下任何指向你的線索。",
   "home.about.body.crypto":
@@ -129,8 +127,6 @@ const strings: Strings = {
   "home.how.title": "網狀網路會自己形成。",
   "home.how.sub":
     "附近的節點透過 Bluetooth 組成可自我修復的網狀網路。有網路時，Nostr 中繼會把它延伸出去，而這些基礎設施不受任何人控制。",
-  "home.how.cta": "閱讀架構",
-  "home.how.paper": "閱讀白皮書",
   "home.how.discover.title": "發現",
   "home.how.discover.line":
     "執行 Airhop 或 bitchat 的手機會透過 Bluetooth 自動找到彼此。無需配對，無需設定。",
@@ -307,6 +303,10 @@ const strings: Strings = {
   "page.architecture.title": "架構",
   "page.architecture.toc": "本頁目錄",
 
+  "page.blog.title": "部落格",
+  "page.blog.meta": "關於網路、加密、離線支付和無線電的文章。",
+  "page.blog.back": "返回部落格",
+
   "page.faq.eyebrow": "常見問題",
   "page.faq.title": "常見問題",
   "page.faq.meta": "關於 Airhop 的常見疑問。",
@@ -341,6 +341,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop 的完整技術拆解：身分、傳輸方式、Bluetooth 網狀網路、加密、Nostr 網際網路層、Tor、Cashu 錢包，以及傳輸格式。",
 
+  "seo.blog.title": "部落格 — Airhop",
   "seo.faq.title": "常見問題 — Airhop",
   "seo.faq.description":
     "關於 Airhop 的 Bluetooth 網狀通訊、加密、離線支付、Nostr 網際網路層以及 bitchat 相容性的解答。",

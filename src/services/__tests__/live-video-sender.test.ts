@@ -8,6 +8,7 @@ import {
   LIVE_VIDEO_QUALITIES,
   WIFI_PACKET_BUDGET,
 } from "@core/mesh/video/live-video-quality";
+import type { LiveVideoReport } from "@core/mesh/video/live-video-report";
 import { decodeVideoBurstPacket } from "@core/mesh/video/video-burst-packet";
 import { DeviceEventEmitter } from "react-native";
 import { LiveVideoSendSession } from "../live-video-sender";
@@ -225,9 +226,56 @@ describe("LiveVideoSendSession", () => {
     const starts = sent
       .map((p) => decodeVideoBurstPacket(p))
       .filter((p) => p?.kind === "start")
-      .map((p) => (p?.kind === "start" ? p.config.hasAudio : null));
-    expect(starts[0]).toBe(true);
-    expect(starts[starts.length - 1]).toBe(false);
+      .map((p) => (p?.kind === "start" ? p.config.audioCodec : null));
+    expect(starts[0]).toBe("aac");
+    expect(starts[starts.length - 1]).toBe("none");
+    const stopping = s.stop(true);
+    await advance(200);
+    await stopping;
+  });
+
+  const report = (over: Partial<LiveVideoReport> = {}): LiveVideoReport => ({
+    kind: "feedback",
+    needsKeyframe: false,
+    queueDelayMs: 0,
+    received: 20,
+    expected: 20,
+    ...over,
+  });
+
+  test("a viewer asking for a keyframe gets one, however many ask", async () => {
+    const { s } = session();
+    await s.start();
+    encoded(0, true);
+    await advance(200);
+    for (let i = 0; i < 5; i++) {
+      s.onReport(`viewer-${i}`, s.streamID, report({ needsKeyframe: true }));
+    }
+    // Not within 1.5 s of the last.
+    await advance(1_200);
+    expect(native.requestKeyframe).not.toHaveBeenCalled();
+    await advance(200);
+    expect(native.requestKeyframe).toHaveBeenCalledTimes(1);
+    encoded(1_600, true);
+    await advance(3_000);
+    expect(native.requestKeyframe).toHaveBeenCalledTimes(1);
+    const stopping = s.stop(true);
+    await advance(200);
+    await stopping;
+  });
+
+  test("a queue only a viewer can see brings the pace down", async () => {
+    const { s } = session();
+    await s.start();
+    encoded(0, true);
+    s.onReport("viewer", "ffffffffffffffff", report({ queueDelayMs: 900 }));
+    await advance(300);
+    expect(s.stats().congested).toBe(false);
+    expect(s.summary().packetRate).toBe(BLE_PACKET_BUDGET);
+    s.onReport("viewer", s.streamID, report({ queueDelayMs: 900 }));
+    await advance(300);
+    expect(s.stats().congested).toBe(true);
+    expect(s.summary().packetRate).toBeLessThan(BLE_PACKET_BUDGET);
     const stopping = s.stop(true);
     await advance(200);
     await stopping;
@@ -327,10 +375,10 @@ describe("LiveVideoSendSession", () => {
     routeBudget = BLE_PACKET_BUDGET;
     await run(1_000);
     expect(s.stats().congested).toBe(true);
-    expect(s.summary().packetBudget).toBe(BLE_PACKET_BUDGET);
+    expect(s.summary().packetRate).toBe(BLE_PACKET_BUDGET);
     routeBudget = WIFI_PACKET_BUDGET;
     await run(1_000);
-    expect(s.summary().packetBudget).toBe(BLE_PACKET_BUDGET);
+    expect(s.summary().packetRate).toBe(BLE_PACKET_BUDGET);
     const stopping = s.stop(true);
     await advance(200);
     await stopping;
@@ -364,9 +412,9 @@ describe("LiveVideoSendSession", () => {
     const starts = sent
       .map((p) => decodeVideoBurstPacket(p))
       .filter((p) => p?.kind === "start")
-      .map((p) => (p?.kind === "start" ? p.config.hasAudio : null));
-    expect(starts[0]).toBe(true);
-    expect(starts[starts.length - 1]).toBe(false);
+      .map((p) => (p?.kind === "start" ? p.config.audioCodec : null));
+    expect(starts[0]).toBe("aac");
+    expect(starts[starts.length - 1]).toBe("none");
     const stopping = s.stop(true);
     await advance(200);
     await stopping;

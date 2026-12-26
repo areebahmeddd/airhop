@@ -544,7 +544,7 @@ const KEY_REFUSED_ROW_PREFIX = "key-refused-";
 // or act on it.
 //
 // This is the general replay bound. The deduplicator cannot be it: its window is
-// five minutes and its state is per device, so it says nothing about a phone
+// 5 minutes and its state is per device, so it says nothing about a phone
 // that never heard the original.
 //
 // Two minutes is generous. Phones are NTP-synced and an offline RTC drifts by
@@ -557,7 +557,7 @@ const PACKET_MAX_SKEW_MS = 2 * 60 * 1000;
 // How long after a Bluetooth link's disconnect a frame on it counts as late
 // rather than as proof the link is up. Android delivers GATT callbacks on
 // binder threads, so a frame and the disconnect after it can reach JS in either
-// order. The race is milliseconds wide; five seconds covers it and keeps the
+// order. The race is milliseconds wide; 5 seconds covers it and keeps the
 // record of closed links short.
 const LATE_FRAME_MS = 5_000;
 
@@ -2378,12 +2378,16 @@ export class MeshService {
       case PacketType.FILE_TRANSFER:
         return this.senderIsAuthentic(packet, bytesToHex(packet.senderID));
       case PacketType.VOICE_FRAME:
-        return this.liveFrameIsAuthentic(packet);
-      case PacketType.VIDEO_FRAME:
+        return isBroadcast(packet) && this.liveFrameIsAuthentic(packet);
+      case PacketType.VIDEO_FRAME: {
+        // A viewer's report goes to the streamer alone, the rest to everyone.
+        const frame = decodeVideoBurstPacket(packet.payload);
         return (
-          decodeVideoBurstPacket(packet.payload) !== null &&
+          frame !== null &&
+          (frame.kind === "feedback") !== isBroadcast(packet) &&
           this.liveFrameIsAuthentic(packet)
         );
+      }
       case PacketType.BOARD_POST:
         return this.validBoardWire(packet) !== null;
       case PacketType.NOSTR_CARRIER:
@@ -2852,19 +2856,18 @@ export class MeshService {
   // one room and play her voice out of strangers' phones later, attributed to
   // her and presented as live.
   //
-  // Live voice and video share one admission: broadcast, not our own, no more
-  // than 30 s old, then the signature. 30 s is generous next to the couple of
+  // Live voice and video share one admission: not our own, no more than 30 s
+  // old, then the signature. 30 s is generous next to the couple of
   // seconds a frame needs to cross the mesh, and tight enough that a stream
   // cannot outlive the moment it was sent.
   //
   // Only the past is bounded here. A frame dated ahead is left to the
-  // two-minute guard every packet and every reassembled one already passed
+  // 2-minute guard every packet and every reassembled one already passed
   // (PACKET_MAX_SKEW_MS), so a talker whose clock runs fast is heard and
   // relayed rather than cut off.
   private liveFrameIsAuthentic(packet: Packet): boolean {
     const senderID = bytesToHex(packet.senderID);
     if (senderID === this.identity.peerID) return false;
-    if (!isBroadcast(packet)) return false;
     if (Date.now() - packet.timestamp > PTT_FRAME_MAX_AGE_MS) return false;
     return this.senderIsAuthentic(packet, senderID);
   }
@@ -3326,6 +3329,8 @@ export class MeshService {
         );
       },
       stopAudio: (streamKey) => this.pttPlayback?.finishSession(streamKey),
+      sendReport: (streamer, channel, payload) =>
+        this.sendLiveVideoReport(streamer, channel, payload),
       onStreamsChanged: () => this.syncLiveMedia(),
     });
     receiver.dropStaleRows();
@@ -3345,12 +3350,73 @@ export class MeshService {
   // Shown only in the Bluetooth room, and only to someone still in it, as a
   // public file is.
   private onVideoFrame(packet: Packet): void {
+    const senderID = bytesToHex(packet.senderID);
+    if (!isBroadcast(packet)) {
+      if (bytesToHex(packet.recipientID) !== this.identity.peerID) return;
+      this.onLiveVideoReport(senderID, packet.payload);
+      return;
+    }
     if (!useChatStore.getState().channels.includes(BRIDGE_CHANNEL)) return;
     this.liveVideo?.onPacket(
-      bytesToHex(packet.senderID),
+      senderID,
       BRIDGE_CHANNEL,
       packet.payload,
+      packet.timestamp,
     );
+  }
+
+  // A viewer's report on our own stream. Anything else is ignored. Only
+  // someone who received the stream knows its random ID, so a report naming it
+  // needs no other proof of watching.
+  private onLiveVideoReport(viewer: string, payload: Uint8Array): void {
+    if (this.liveVideoSend === null) return;
+    const report = decodeVideoBurstPacket(payload);
+    if (report?.kind !== "feedback") return;
+    this.liveVideoSend.onReport(viewer, bytesToHex(report.streamID), report);
+  }
+
+  // Our report on a stream we are receiving: sealed for a DM, signed for the
+  // room. One that cannot go is not kept, since the next replaces it.
+  private sendLiveVideoReport(
+    streamer: string,
+    channel: string,
+    payload: Uint8Array,
+  ): void {
+    const link = this.links.linkFor(streamer);
+    let packet: Packet | null;
+    if (isDmChannel(channel)) {
+      packet = this.router.buildNoisePayloadPacket(
+        streamer,
+        NoisePayloadType.VIDEO_FRAME,
+        payload,
+      );
+      // A bitchat sender's DM stream may come through a relay.
+      if (packet !== null && link === undefined) {
+        this.unicastFn(streamer, packet);
+        return;
+      }
+    } else {
+      packet = {
+        type: PacketType.VIDEO_FRAME,
+        ttl: originTtl(PacketType.VIDEO_FRAME, this.links.degree()),
+        flags: Flags.HAS_RECIPIENT | Flags.SIGNED,
+        senderID: hexToBytes(this.identity.peerID),
+        recipientID: hexToBytes(streamer),
+        timestamp: Date.now(),
+        signature: new Uint8Array(64),
+        payload,
+      };
+      packet.signature = signPacket(packet, this.identity.signingPrivKey);
+    }
+    if (packet === null) return;
+    if (link !== undefined) {
+      void this.sendLiveOnLink(link, packet).catch(() => undefined);
+      return;
+    }
+    this.floodRouter.originate(packet);
+    void this.links.broadcastFastest(bytesToBase64(encodePacket(packet)), {
+      ttlMs: LIVE_WRITE_TTL_MS,
+    });
   }
 
   get liveVideoReceiver(): LiveVideoReceiver | null {
@@ -5300,12 +5366,8 @@ export class MeshService {
       return;
     }
 
-    // A whole file, sealed to us. 0x20 is the value we emit; 0x09 is an alias
-    // some bitchat builds send, accepted and never emitted.
-    if (
-      payload.type === NoisePayloadType.PRIVATE_FILE ||
-      payload.type === NoisePayloadType.PRIVATE_FILE_LEGACY_ALIAS
-    ) {
+    // A whole file, sealed to us.
+    if (payload.type === NoisePayloadType.PRIVATE_FILE) {
       this.fileXfer.onSealedFile(senderID, payload.body);
       return;
     }
@@ -5313,7 +5375,13 @@ export class MeshService {
     // Live video or voice. The Noise session proves the sender, so unlike a
     // public frame there is no separate signature to check.
     if (payload.type === NoisePayloadType.VIDEO_FRAME) {
-      this.liveVideo?.onPacket(senderID, channel, payload.body);
+      this.onLiveVideoReport(senderID, payload.body);
+      this.liveVideo?.onPacket(
+        senderID,
+        channel,
+        payload.body,
+        packet.timestamp,
+      );
       return;
     }
     if (payload.type === NoisePayloadType.VOICE_FRAME) {
@@ -6006,7 +6074,7 @@ export class MeshService {
 
   // Message IDs parked as a kind-1401 drop, with that drop's expiry, so the
   // outbox sweep republishes only once the parked copy has lapsed: the outbox
-  // outlives a drop by six days. Cleared on a failed publish so the next pass
+  // outlives a drop by 6 days. Cleared on a failed publish so the next pass
   // retries. A duplicate after a relaunch collapses on message id like any
   // courier copy.
   private readonly droppedToRelay = new Map<string, number>();
@@ -6101,7 +6169,7 @@ export class MeshService {
         this.identity.noiseStaticPrivKey,
         prekey?.publicKey ?? noisePub,
         inner,
-        sealPrologue(prekey?.id),
+        sealPrologue(prekey?.id, noisePub),
       );
       const envelope: SealedEnvelope = {
         // Tag is derived from the recipient's STATIC key + today's epoch day, so
@@ -6262,7 +6330,7 @@ export class MeshService {
     // than to the couriers it picked.
     if (bytesToHex(packet.recipientID) !== this.identity.peerID) return;
 
-    // Is it ours? Any of the three days' tags, or mail sealed across a UTC day
+    // Is it ours? Any of the 3 days' tags, or mail sealed across a UTC day
     // boundary is carried around instead of opened.
     const tags = candidateTags(
       x25519.getPublicKey(this.identity.noiseStaticPrivKey),
@@ -6318,7 +6386,7 @@ export class MeshService {
       const { plaintext, senderStaticPubKey } = noiseXOpen(
         openKey,
         env.ciphertext,
-        sealPrologue(env.prekeyID),
+        sealPrologue(env.prekeyID, this.identity.noiseStaticPubKey),
       );
       // Burn the one-time prekey the moment it has opened anything, before a
       // block, type or dedupe check can return: a later copy of a message
@@ -6413,7 +6481,7 @@ export class MeshService {
   // direct announce can be replayed onto someone else's link), gets their own
   // mail flooded toward them, at most once per envelope per cooldown, and it
   // stays carried, since nothing acknowledges a flood. Never a spray: no budget
-  // would ever be spent, and every peer within seven hops would end up carrying
+  // would ever be spent, and every peer within 7 hops would end up carrying
   // a copy. A direct peer owed anything is then asked for the handshake that
   // proves its link (noteLinkProven).
   private sprayCourierTo(peerID: string, isDirectAnnounce: boolean): void {
@@ -9691,7 +9759,7 @@ export class MeshService {
   // Drop anything past its TTL and tell the sender. Cleanup only: no sends.
   //
   // A timer that re-sent over the radio would manufacture "attempts" out of
-  // elapsed time, shrinking a seven-day queue to minutes and re-flooding an
+  // elapsed time, shrinking a 7-day queue to minutes and re-flooding an
   // unreachable peer without end.
   private expireQueuedMail(): void {
     const outbox = useOutboxStore.getState();
@@ -9738,7 +9806,7 @@ export class MeshService {
     // iOS raises "inactive" for the app switcher, Control Center and every
     // permission dialog, and on both edges of a background round trip, so
     // without this one pull-down of Control Center re-publishes the whole
-    // pending outbox three times. Relay reconnects flap similarly.
+    // pending outbox 3 times. Relay reconnects flap similarly.
     //
     // Trailing, not dropped: the opportunity that lands inside the window can
     // be the one that matters (relays connecting seconds after a foreground
@@ -9942,7 +10010,7 @@ export class MeshService {
         if (!connected) {
           // Withdraw the gateway claim now rather than at the next tick. The
           // capability is gated on live relays, and an offline gateway would
-          // otherwise go on being chosen by its neighbors for up to thirty
+          // otherwise go on being chosen by its neighbors for up to 30
           // seconds. The connect path below re-announces for the other edge.
           this.announceManager.announceNow();
           // And the bridge banner, whose "active" depends on live relays.

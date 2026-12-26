@@ -1005,7 +1005,7 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
   // The signing preimage normalizes ttl and isRSR, so a captured VOICE_FRAME
   // replays byte for byte and verifies against the real speaker's
   // announce-bound key. The deduplicator is no defense either: its window is
-  // five minutes and its state is per device, so it knows nothing for a phone
+  // 5 minutes and its state is per device, so it knows nothing for a phone
   // that never heard the original. Without a freshness bound, someone could
   // record Alice in one room and play her voice out of a stranger's phone
   // later, attributed to her and presented as live.
@@ -1054,7 +1054,7 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
   );
   s.check("frames were captured off the air", captured.length > 0);
 
-  // 45 s on: inside the two-minute ingress window every packet gets, past the
+  // 45 s on: inside the 2-minute ingress window every packet gets, past the
   // 30 s a burst lives. Stale audio is not worth anyone's airtime either, so
   // dave neither plays nor forwards it.
   const spokenAt = s.world.wallClock();
@@ -1081,7 +1081,7 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
     `played=${String(dave.voice?.framesPlayed.length)} relayed=${daveRelayed}`,
   );
 
-  // Well past the 30 s window. Also past the deduplicator's five minutes, so
+  // Well past the 30 s window. Also past the deduplicator's 5 minutes, so
   // dedup cannot be what refuses the replay.
   await s.world.advance(10 * 60 * 1000);
 

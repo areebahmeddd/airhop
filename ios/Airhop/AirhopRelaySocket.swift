@@ -5,7 +5,7 @@
 // one huge frame, and it cannot speak SOCKS5 either. Each socket's lifecycle
 // reaches JS as `RelaySocketEvent`s keyed by a per-connection id.
 //
-// Two sessions: one through Arti's SOCKS5 proxy, one direct. JS names the route
+// Two routes: one through Arti's SOCKS5 proxy, one direct. JS names the route
 // per connection (tor-routing.ts is the one place that decides it), since iOS
 // has no process-wide proxy hook. While Tor is wanted, the relay pool is held
 // until a circuit exists, so nothing reaches the direct session in its name.
@@ -18,17 +18,17 @@
 // JS WebSocket shim: src/services/relay-websocket.ts
 //
 // Security:
-//  - TLS is validated end to end to the relay by URLSession's default trust
-//    evaluation. There is deliberately no urlSession(_:didReceive:), so there is
-//    no certificate bypass: SOCKS only tunnels the TCP stream; the wss://
-//    handshake and certificate check still happen against the real relay.
-//  - Both sessions are ephemeral, so no cookies, cache or credentials persist to
-//    disk that could correlate one Tor circuit with another.
-//  - waitsForConnectivity is off: if Arti's SOCKS port is not listening the
-//    connect fails fast and is reported as an error + close. The JS layer keeps
-//    Tor selected and retries; it never silently falls back to the clear net.
+//  - TLS is checked against the real relay by URLSession's default trust
+//    evaluation, since SOCKS only tunnels the TCP stream. There is deliberately
+//    no urlSession(_:didReceive:), which could bypass it.
+//  - Every session is ephemeral: cookies, cache or credentials on disk could
+//    correlate one Tor circuit with another.
+//  - waitsForConnectivity is off, so a connect fails at once while Arti is not
+//    listening. The JS layer keeps Tor selected and retries. It never silently
+//    falls back to the clear net.
 
 import Foundation
+import Network
 import React
 
 @objc(AirhopRelaySocket)
@@ -46,9 +46,9 @@ final class AirhopRelaySocket: RCTEventEmitter, URLSessionWebSocketDelegate {
   // delegate).
   private let lock = NSLock()
   private var tasks: [String: URLSessionWebSocketTask] = [:]
-  // Keyed by route, created on first use. A session holds its delegate
-  // strongly, so each is invalidated with the module.
-  private var sessions: [Bool: URLSession] = [:]
+  // Keyed by Arti's port, nil for direct, and created on first use. A session
+  // holds its delegate strongly, so each is invalidated with the module.
+  private var sessions: [UInt16?: URLSession] = [:]
   private var hasListeners = false
 
   // Serialized delegate queue keeps receive callbacks and delegate events off
@@ -60,10 +60,25 @@ final class AirhopRelaySocket: RCTEventEmitter, URLSessionWebSocketDelegate {
     return queue
   }()
 
-  private func session(viaTor: Bool) -> URLSession {
+  // Nil when Tor is asked for and Arti is not listening.
+  private func session(viaTor: Bool) -> URLSession? {
+    var port: NWEndpoint.Port?
+    if viaTor {
+      let bound = ArtiStatus.current.port
+      guard bound != 0 else { return nil }
+      port = NWEndpoint.Port(rawValue: bound)
+    }
     lock.lock()
     defer { lock.unlock() }
-    if let session = sessions[viaTor] { return session }
+    if let session = sessions[port?.rawValue] { return session }
+    if port != nil {
+      // Arti takes a new port with every start, so any other Tor session
+      // points at one nothing listens on.
+      for (old, stale) in sessions where old != nil {
+        stale.finishTasksAndInvalidate()
+        sessions[old] = nil
+      }
+    }
     let cfg = URLSessionConfiguration.ephemeral
     cfg.waitsForConnectivity = false
     // CFNetwork would otherwise send the app build, the Darwin version and the
@@ -73,15 +88,15 @@ final class AirhopRelaySocket: RCTEventEmitter, URLSessionWebSocketDelegate {
       "User-Agent": "Airhop",
       "Accept-Language": "en-US,en;q=0.9",
     ]
-    if viaTor {
-      cfg.connectionProxyDictionary = [
-        "SOCKSEnable": 1,
-        "SOCKSProxy": AirhopTorEndpoint.socksHost,
-        "SOCKSPort": AirhopTorEndpoint.socksPort,
-      ]
+    if let port {
+      var proxy = ProxyConfiguration(
+        socksv5Proxy: .hostPort(host: .ipv4(.loopback), port: port))
+      proxy.applyCredential(username: "airhop", password: AirhopTorSecret.value)
+      proxy.allowFailover = false
+      cfg.proxyConfigurations = [proxy]
     }
     let session = URLSession(configuration: cfg, delegate: self, delegateQueue: delegateQueue)
-    sessions[viaTor] = session
+    sessions[port?.rawValue] = session
     return session
   }
 
@@ -151,7 +166,12 @@ final class AirhopRelaySocket: RCTEventEmitter, URLSessionWebSocketDelegate {
       emit(id, "close", ["code": 1006, "reason": "invalid websocket url"])
       return
     }
-    let task = session(viaTor: viaTor).webSocketTask(with: url)
+    guard let session = self.session(viaTor: viaTor) else {
+      emit(id, "error", ["message": "Tor is not running"])
+      emit(id, "close", ["code": 1006, "reason": "Tor is not running"])
+      return
+    }
+    let task = session.webSocketTask(with: url)
     task.maximumMessageSize = AirhopRelaySocket.maxMessageBytes
     store(id, task)
     task.resume()

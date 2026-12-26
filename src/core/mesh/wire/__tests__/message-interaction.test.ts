@@ -203,7 +203,7 @@ describe("isReactionEnvelope", () => {
 });
 
 describe("encodeReaction", () => {
-  it("carries the first eight characters of the ID and the trimmed emoji", () => {
+  it("carries the first 8 characters of the ID and the trimmed emoji", () => {
     expect(encodeReaction("👍", "abcd1234-full-id")).toBe(
       "[react:abcd1234:👍]",
     );
@@ -570,7 +570,7 @@ describe("parseBoundedReply", () => {
     expect(parseBoundedReply(`> @a: ${"s".repeat(81)}\nyo`)).toBeNull();
   });
 
-  it("allows two characters of padding in the header and no more", () => {
+  it("allows 2 characters of padding in the header and no more", () => {
     expect(parseBoundedReply("> @alice:   hi\nyo")).not.toBeNull();
     expect(parseBoundedReply("> @alice:    hi\nyo")).toBeNull();
     // Zero-width spaces trim away like spaces, so they count as padding.

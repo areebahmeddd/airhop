@@ -266,7 +266,7 @@ test("MI02 a prekey bundle is kept only once its owner proves their key", async 
 
 test("MI03 live voice from a clock running ahead is heard; too far ahead or too old is not", async () => {
   // bitchat bounds only the past for live frames (30 s) and leaves the
-  // future to its two-minute ingress guard. Bounding the future at 30 s here
+  // future to its 2-minute ingress guard. Bounding the future at 30 s here
   // would cut a fast-clocked talker off at every Airhop hop while bitchat
   // phones hear and relay them.
   const s = (scenario = new Scenario({
@@ -391,7 +391,7 @@ test("MI05 a DM waiting on a handshake is not spent like a failed send", async (
   );
 
   // Twenty minutes of dave announcing, each announce a flush: well past eight
-  // charged attempts at their two-minute spacing.
+  // charged attempts at their 2-minute spacing.
   for (let i = 0; i < 20; i++) {
     await s.world.advance(60_000);
     announce();

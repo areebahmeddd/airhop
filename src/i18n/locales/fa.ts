@@ -2192,8 +2192,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor شروع نشد. کمی بعد دوباره تلاش کنید.",
   "settings.conn.tor_bad_bridges":
     "Tor نتوانست از این خط‌های پل استفاده کند. آن‌ها را بررسی کنید، یا اتصال دیگری انتخاب کنید.",
-  "settings.conn.tor_port_busy":
-    "برنامهٔ دیگری از درگاهی که Tor لازم دارد استفاده می‌کند، اغلب برنامه‌ای دیگر که Tor را اجرا می‌کند. آن را ببندید، سپس دوباره تلاش کنید.",
   "settings.tor.status": "وضعیت Tor",
   "settings.tor.connection": "اتصال",
   "settings.tor.mode_off": "مستقیم",

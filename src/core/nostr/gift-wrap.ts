@@ -31,7 +31,7 @@
 //
 // Security notes:
 //   - Relay operators see: kind 1059, recipient pubkey, and a timestamp
-//     randomized +/-15 minutes (bitchat's window), or up to two days back for
+//     randomized +/-15 minutes (bitchat's window), or up to 2 days back for
 //     a standard client (NIP-59's). They cannot read the content or the
 //     sender identity.
 //   - A legacy rumor's recipient tag is not checked: the seal is encrypted to
@@ -148,7 +148,7 @@ export function wrapDm(
 
 // A DM as a standard Nostr client writes one: NIP-17 under the published
 // NIP-44, the text bare in a rumor that names its recipient and carries its
-// own id. The seal and wrap are backdated up to NIP-59's two days, as those
+// own id. The seal and wrap are backdated up to NIP-59's 2 days, as those
 // clients date theirs. `createdAtMs` is the message's own time, so a retry is
 // the same rumor, with the same id, to a client that collapses copies by it.
 export function wrapPlainDm(
@@ -211,7 +211,7 @@ function randomizedTimestamp(): number {
 // it.
 const RUMOR_CLOCK_SKEW_SECONDS = 15 * 60;
 
-// NIP-17 lets a sender backdate the wrap two days.
+// NIP-17 lets a sender backdate the wrap 2 days.
 const WRAP_BACKDATE_SECONDS = 2 * 24 * 60 * 60;
 
 const WRAP_FUTURE_SECONDS = TIMESTAMP_JITTER_SECONDS + RUMOR_CLOCK_SKEW_SECONDS;

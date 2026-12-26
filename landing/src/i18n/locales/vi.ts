@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Điều hướng chính",
   "nav.home": "Trang chủ Airhop",
   "nav.skip": "Chuyển tới nội dung",
-  "nav.menu.open": "Mở menu",
-  "nav.menu.close": "Đóng menu",
-  "nav.how_it_works": "Cách hoạt động",
   "nav.architecture": "Kiến trúc",
+  "nav.whitepaper": "Sách trắng",
   "nav.faq": "Câu hỏi thường gặp",
 
   "footer.aria": "Chân trang",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Kiến trúc",
   "footer.link.brand": "Bộ nhận diện",
-  "footer.link.faq": "Câu hỏi thường gặp",
+  "footer.link.blog": "Blog",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Điều khoản dịch vụ",
   "footer.link.privacy": "Chính sách quyền riêng tư",
@@ -68,7 +66,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "giao thức truyền",
   "home.about.link.security_model": "mô hình bảo mật",
   "home.about.body.built":
-    "Airhop là ứng dụng mã nguồn mở cho iOS và Android, dùng để nhắn tin riêng tư ngang hàng qua {mesh}. Ứng dụng được xây trên nền tảng của {bitchat}, tái sử dụng {wire_protocol} và {security_model} của nó. Nó hoạt động khi hoàn toàn không có internet, và tin nhắn được chuyển tiếp tự động giữa các thiết bị ở gần (khoảng 30 đến 50 mét mỗi chặng trong nhà, xa hơn ở ngoài trời), tối đa 7 chặng.",
+    "Airhop là ứng dụng mã nguồn mở đa nền tảng, dùng để nhắn tin riêng tư ngang hàng qua {mesh}. Ứng dụng được xây trên nền tảng của {bitchat}, tái sử dụng {wire_protocol} và {security_model} của nó. Nó hoạt động khi hoàn toàn không có internet, và tin nhắn được chuyển tiếp tự động giữa các thiết bị ở gần (khoảng 30 đến 50 mét mỗi chặng trong nhà, xa hơn ở ngoài trời), tối đa 7 chặng.",
   "home.about.body.identity":
     "Danh tính của bạn là một cặp khóa {ed25519} được tạo trên thiết bị của bạn và lưu trong {ios_keychain} hoặc {android_keystore}. Không có tài khoản, không đăng ký, và không có gì chạm tới máy chủ nào, tức là sau khi xóa ứng dụng, không còn gì dẫn ngược về bạn.",
   "home.about.body.crypto":
@@ -134,8 +132,6 @@ const strings: Strings = {
   "home.how.title": "Mạng mesh tự hình thành.",
   "home.how.sub":
     "Các nút ở gần tạo thành một mạng mesh tự phục hồi qua Bluetooth. Khi có internet, các relay Nostr mở rộng nó, không có hạ tầng nào do ai đó kiểm soát.",
-  "home.how.cta": "Đọc kiến trúc",
-  "home.how.paper": "Đọc sách trắng",
   "home.how.discover.title": "Phát hiện",
   "home.how.discover.line":
     "Các điện thoại chạy Airhop hoặc bitchat tự tìm thấy nhau qua Bluetooth. Không ghép đôi, không thiết lập.",
@@ -328,6 +324,11 @@ const strings: Strings = {
   "page.architecture.title": "Kiến trúc",
   "page.architecture.toc": "Trên trang này",
 
+  "page.blog.title": "Blog",
+  "page.blog.meta":
+    "Các bài viết về mạng, mã hóa, thanh toán ngoại tuyến và sóng vô tuyến.",
+  "page.blog.back": "Quay lại blog",
+
   "page.faq.eyebrow": "Câu hỏi thường gặp",
   "page.faq.title": "Những câu hỏi thường gặp",
   "page.faq.meta": "Các thắc mắc phổ biến về Airhop.",
@@ -362,6 +363,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Phân tích kỹ thuật đầy đủ về Airhop: danh tính, các đường truyền, mạng mesh Bluetooth, mã hóa, lớp internet Nostr, Tor, ví Cashu và định dạng truyền.",
 
+  "seo.blog.title": "Blog — Airhop",
   "seo.faq.title": "Câu hỏi thường gặp — Airhop",
   "seo.faq.description":
     "Giải đáp về nhắn tin qua mạng mesh Bluetooth của Airhop, mã hóa, thanh toán ngoại tuyến, lớp internet Nostr và khả năng tương thích với bitchat.",

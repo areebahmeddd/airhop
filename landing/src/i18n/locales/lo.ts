@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "ຫຼັກ",
   "nav.home": "ໜ້າຫຼັກ Airhop",
   "nav.skip": "ຂ້າມໄປຫາເນື້ອຫາ",
-  "nav.menu.open": "ເປີດເມນູ",
-  "nav.menu.close": "ປິດເມນູ",
-  "nav.how_it_works": "ເຮັດວຽກແນວໃດ",
   "nav.architecture": "ສະຖາປັດຕະຍະກຳ",
+  "nav.whitepaper": "ເອກະສານປົກຂາວ",
   "nav.faq": "ຄຳຖາມທີ່ພົບເລື້ອຍ",
 
   "footer.aria": "ສ່ວນທ້າຍ",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "ສະຖາປັດຕະຍະກຳ",
   "footer.link.brand": "ຊຸດແບຣນ",
-  "footer.link.faq": "ຄຳຖາມທີ່ພົບເລື້ອຍ",
+  "footer.link.blog": "ບລັອກ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "ເງື່ອນໄຂການໃຫ້ບໍລິການ",
   "footer.link.privacy": "ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "ໂປຣໂຕຄໍການສື່ສານ",
   "home.about.link.security_model": "ຮູບແບບຄວາມປອດໄພ",
   "home.about.body.built":
-    "Airhop ເປັນແອັບໂອເພັນຊອດສຳລັບ iOS ແລະ Android ເພື່ອສົ່ງຂໍ້ຄວາມເຂົ້າລະຫັດຈາກອຸປະກອນຫາອຸປະກອນຜ່ານ {mesh} ສ້າງຂຶ້ນເທິງພື້ນຖານຂອງ {bitchat} ໂດຍນຳໃຊ້ {wire_protocol} ແລະ {security_model}ຂອງມັນຄືນ ມັນເຮັດວຽກໄດ້ໂດຍບໍ່ຕ້ອງເຊື່ອມຕໍ່ອິນເຕີເນັດເລີຍ ແລະ ຂໍ້ຄວາມຈະຖືກສົ່ງຜ່ານອຸປະກອນທີ່ຢູ່ໃກ້ຄຽງໂດຍອັດຕະໂນມັດ (ປະມານ 30 ຫາ 50 ແມັດຕໍ່ທອດໃນອາຄານ, ໄກກວ່ານັ້ນໃນທີ່ໂລ່ງ) ສູງສຸດ 7 ທອດ",
+    "Airhop ເປັນແອັບໂອເພັນຊອດທີ່ໃຊ້ໄດ້ຫຼາຍແພລດຟອມ ເພື່ອສົ່ງຂໍ້ຄວາມເຂົ້າລະຫັດຈາກອຸປະກອນຫາອຸປະກອນຜ່ານ {mesh} ສ້າງຂຶ້ນເທິງພື້ນຖານຂອງ {bitchat} ໂດຍນຳໃຊ້ {wire_protocol} ແລະ {security_model}ຂອງມັນຄືນ ມັນເຮັດວຽກໄດ້ໂດຍບໍ່ຕ້ອງເຊື່ອມຕໍ່ອິນເຕີເນັດເລີຍ ແລະ ຂໍ້ຄວາມຈະຖືກສົ່ງຜ່ານອຸປະກອນທີ່ຢູ່ໃກ້ຄຽງໂດຍອັດຕະໂນມັດ (ປະມານ 30 ຫາ 50 ແມັດຕໍ່ທອດໃນອາຄານ, ໄກກວ່ານັ້ນໃນທີ່ໂລ່ງ) ສູງສຸດ 7 ທອດ",
   "home.about.body.identity":
     "ຕົວຕົນຂອງທ່ານແມ່ນຄູ່ກະແຈ {ed25519} ທີ່ສ້າງຂຶ້ນໃນອຸປະກອນຂອງທ່ານ ແລະ ເກັບໄວ້ໃນ {ios_keychain} ຫຼື {android_keystore} ບໍ່ມີບັນຊີ, ບໍ່ມີການລົງທະບຽນ ແລະ ບໍ່ມີຫຍັງແຕະຕ້ອງເຊີບເວີໃດໆ ດັ່ງນັ້ນເມື່ອລຶບແອັບ ກໍຈະບໍ່ເຫຼືອຫຍັງທີ່ໂຍງກັບມາຫາທ່ານ",
   "home.about.body.crypto":
@@ -128,8 +126,6 @@ const strings: Strings = {
   "home.how.title": "ເມຊສ້າງຕົວເອງ",
   "home.how.sub":
     "ໂນດທີ່ຢູ່ໃກ້ກັນສ້າງເມຊທີ່ຟື້ນຟູຕົວເອງໄດ້ຜ່ານ Bluetooth ເມື່ອມີອິນເຕີເນັດ ຣີເລ Nostr ຈະຂະຫຍາຍມັນອອກໄປ ໂດຍບໍ່ມີໂຄງສ້າງພື້ນຖານທີ່ໃຜຄວບຄຸມ",
-  "home.how.cta": "ອ່ານສະຖາປັດຕະຍະກຳ",
-  "home.how.paper": "ອ່ານເອກະສານປົກຂາວ",
   "home.how.discover.title": "ຄົ້ນພົບ",
   "home.how.discover.line":
     "ໂທລະສັບທີ່ໃຊ້ Airhop ຫຼື bitchat ຊອກຫາກັນເອງໂດຍອັດຕະໂນມັດຜ່ານ Bluetooth ບໍ່ຕ້ອງຈັບຄູ່ ບໍ່ຕ້ອງຕັ້ງຄ່າ",
@@ -305,6 +301,11 @@ const strings: Strings = {
   "page.architecture.title": "ສະຖາປັດຕະຍະກຳ",
   "page.architecture.toc": "ໃນໜ້ານີ້",
 
+  "page.blog.title": "ບລັອກ",
+  "page.blog.meta":
+    "ບົດຄວາມກ່ຽວກັບເຄືອຂ່າຍ, ການເຂົ້າລະຫັດ, ການຈ່າຍເງິນແບບອອບລາຍ ແລະ ວິທະຍຸ",
+  "page.blog.back": "ກັບໄປໜ້າບລັອກ",
+
   "page.faq.eyebrow": "ຄຳຖາມທີ່ພົບເລື້ອຍ",
   "page.faq.title": "ຄຳຖາມທີ່ພົບເລື້ອຍ",
   "page.faq.meta": "ຄຳຖາມທົ່ວໄປກ່ຽວກັບ Airhop",
@@ -339,6 +340,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "ລາຍລະອຽດທາງເທັກນິກທັງໝົດຂອງ Airhop: ຕົວຕົນ, ຊ່ອງທາງສົ່ງ, ເມຊ Bluetooth, ການເຂົ້າລະຫັດ, ຊັ້ນອິນເຕີເນັດ Nostr, Tor, ກະເປົາເງິນ Cashu ແລະ ຮູບແບບຂໍ້ມູນ",
 
+  "seo.blog.title": "ບລັອກ — Airhop",
   "seo.faq.title": "ຄຳຖາມທີ່ພົບເລື້ອຍ — Airhop",
   "seo.faq.description":
     "ຄຳຕອບກ່ຽວກັບການສົ່ງຂໍ້ຄວາມຜ່ານເມຊ Bluetooth ຂອງ Airhop, ການເຂົ້າລະຫັດ, ການຈ່າຍເງິນແບບອອບລາຍ, ຊັ້ນອິນເຕີເນັດ Nostr ແລະ ຄວາມເຂົ້າກັນໄດ້ກັບ bitchat",

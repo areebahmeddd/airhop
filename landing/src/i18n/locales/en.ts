@@ -6,10 +6,8 @@ export const strings = {
   "nav.aria": "Main",
   "nav.home": "Airhop home",
   "nav.skip": "Skip to content",
-  "nav.menu.open": "Open menu",
-  "nav.menu.close": "Close menu",
-  "nav.how_it_works": "How it works",
   "nav.architecture": "Architecture",
+  "nav.whitepaper": "Whitepaper",
   "nav.faq": "FAQ",
 
   "footer.aria": "Footer",
@@ -23,9 +21,9 @@ export const strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Architecture",
   "footer.link.brand": "Brand Kit",
-  "footer.link.faq": "FAQ",
+  "footer.link.blog": "Blog",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Terms of Service",
   "footer.link.privacy": "Privacy Policy",
@@ -65,7 +63,7 @@ export const strings = {
   "home.about.link.wire_protocol": "wire protocol",
   "home.about.link.security_model": "security model",
   "home.about.body.built":
-    "Airhop is an open-source iOS and Android app for encrypted peer-to-peer messaging over {mesh}. It is built on the foundation of {bitchat}, using the same {wire_protocol} and {security_model}. It works with zero internet connectivity, and messages relay automatically across nearby devices (roughly 30 to 50 meters per hop indoors, farther in the open), up to 7 hops.",
+    "Airhop is an open-source, cross-platform app for encrypted peer-to-peer messaging over {mesh}. It is built on the foundation of {bitchat}, using the same {wire_protocol} and {security_model}. It works with zero internet connectivity, and messages relay automatically across nearby devices (roughly 30 to 50 meters per hop indoors, farther in the open), up to 7 hops.",
   "home.about.body.identity":
     "Your identity is an {ed25519} key pair generated on your device and stored in {ios_keychain} or {android_keystore}. There are no accounts, no registrations, and nothing that touches any server, so deleting the app leaves nothing that links back to you.",
   "home.about.body.crypto":
@@ -130,8 +128,6 @@ export const strings = {
   "home.how.title": "The mesh forms itself.",
   "home.how.sub":
     "Nearby nodes form a self-healing mesh over Bluetooth. When there is internet, Nostr relays extend it, with no infrastructure anyone controls.",
-  "home.how.cta": "Read the architecture",
-  "home.how.paper": "Read the whitepaper",
   "home.how.discover.title": "Discover",
   "home.how.discover.line":
     "Phones running Airhop or bitchat find each other automatically over Bluetooth. No pairing, no setup.",
@@ -321,6 +317,11 @@ export const strings = {
   "page.architecture.title": "Architecture",
   "page.architecture.toc": "On this page",
 
+  "page.blog.title": "Blog",
+  "page.blog.meta":
+    "Posts on networks, encryption, offline payments and radio.",
+  "page.blog.back": "Back to blog",
+
   "page.faq.eyebrow": "FAQ",
   "page.faq.title": "Frequently asked questions",
   "page.faq.meta": "Common questions about Airhop.",
@@ -356,6 +357,7 @@ export const strings = {
   "seo.architecture.summary":
     "A full technical breakdown of Airhop: identity, transports, the Bluetooth mesh, encryption, the Nostr internet layer, Tor, the Cashu wallet, and the wire format.",
 
+  "seo.blog.title": "Blog — Airhop",
   "seo.faq.title": "Frequently Asked Questions — Airhop",
   "seo.faq.description":
     "Answers about Airhop’s Bluetooth mesh messaging, encryption, offline payments, the Nostr internet layer, and bitchat compatibility.",

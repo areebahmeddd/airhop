@@ -211,7 +211,7 @@ describe("media retention", () => {
     }
   });
 
-  it("returns to the seven-day default on a panic wipe", () => {
+  it("returns to the 7-day default on a panic wipe", () => {
     // A wipe leaves a first-run device. Inheriting the previous person's 30-day
     // window would keep the next one's media longer than the default promises.
     useSettingsStore.getState().setMediaRetentionDays(30);

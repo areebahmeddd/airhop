@@ -60,6 +60,15 @@ export function useLiveVideoSound(rowID: string): {
   };
 }
 
+// A surface that mounts mid-stream stays blank until the next keyframe, up to
+// 8 s away, so this asks the sender for one.
+export function useLiveVideoSurface(surfaceKey: string | null): void {
+  useEffect(() => {
+    if (surfaceKey === null) return;
+    getMeshService()?.liveVideoReceiver?.noteSurface(surfaceKey);
+  }, [surfaceKey]);
+}
+
 export default function LiveVideoBubble({
   message,
   onOpen,
@@ -79,6 +88,9 @@ export default function LiveVideoBubble({
   }, []);
 
   const live = message.liveVideo;
+  const surfaceKey =
+    live === undefined ? null : `${message.senderID}:${live.streamID}`;
+  useLiveVideoSurface(surfaceKey);
   if (live === undefined) return null;
   const reconnecting = live.state === "reconnecting";
   const elapsed = Math.max(0, Math.floor((now - live.startedAtMs) / 1000));
@@ -100,7 +112,7 @@ export default function LiveVideoBubble({
       >
         <AirhopVideoSurface
           style={StyleSheet.absoluteFill}
-          surfaceKey={`${message.senderID}:${live.streamID}`}
+          surfaceKey={surfaceKey ?? ""}
         />
         <View style={styles.topRow} pointerEvents="none">
           <LiveBadge />

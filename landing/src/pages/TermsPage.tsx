@@ -70,12 +70,12 @@ export default function TermsPage() {
                 delete what you or anyone else sends.
               </strong>{" "}
               Deleting your own notice broadcasts a signed retraction that other
-              devices honor, and notices expire on their own, but a copy that
-              has already reached another device may remain there.
+              devices honor, and notices expire on their own. A copy that has
+              already reached another device may still remain there.
             </p>
             <p className="text-[15px] leading-[1.75]">
               You can block anyone, so you no longer see them or receive their
-              messages, and report abuse to{" "}
+              messages. You can also report abuse to{" "}
               <TextLink href="mailto:hi@areeb.dev" tone="quiet">
                 hi@areeb.dev
               </TextLink>

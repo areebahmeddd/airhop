@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "اصلي لارښود",
   "nav.home": "د Airhop کور پاڼه",
   "nav.skip": "منځپانګې ته ورشئ",
-  "nav.menu.open": "مینو پرانیزئ",
-  "nav.menu.close": "مینو بند کړئ",
-  "nav.how_it_works": "څنګه کار کوي",
   "nav.architecture": "جوړښت",
+  "nav.whitepaper": "سپینه پاڼه",
   "nav.faq": "عامې پوښتنې",
 
   "footer.aria": "د پاڼې لاندینۍ برخه",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "جوړښت",
   "footer.link.brand": "د برانډ کټ",
-  "footer.link.faq": "عامې پوښتنې",
+  "footer.link.blog": "بلاګ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "د کارونې شرایط",
   "footer.link.privacy": "د محرمیت تګلاره",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "د لېږد پروتوکول",
   "home.about.link.security_model": "امنیتي ماډل",
   "home.about.body.built":
-    "Airhop د iOS او Android لپاره د خلاصې سرچینې یو اپ دی چې د {mesh} له لارې کوډ شوې کس په کس پیغام رسونه برابروي. دا د {bitchat} پر بنسټ جوړ شوی او د هغه {wire_protocol} او {security_model} کاروي. بې له هېڅ انټرنېټي نښلېدنې کار کوي، او پیغامونه په خپله له نږدې وسیلو تېرېږي (په ودانۍ کې دننه هر پړاو نږدې 30 تر 50 متره، په خلاصه فضا کې لا لرې)، تر 7 پړاوه پورې.",
+    "Airhop د خلاصې سرچینې یو څو پلیټفارمه اپ دی چې د {mesh} له لارې کوډ شوې کس په کس پیغام رسونه برابروي. دا د {bitchat} پر بنسټ جوړ شوی او د هغه {wire_protocol} او {security_model} کاروي. بې له هېڅ انټرنېټي نښلېدنې کار کوي، او پیغامونه په خپله له نږدې وسیلو تېرېږي (په ودانۍ کې دننه هر پړاو نږدې 30 تر 50 متره، په خلاصه فضا کې لا لرې)، تر 7 پړاوه پورې.",
   "home.about.body.identity":
     "ستاسو هویت د {ed25519} کیلي جوړه ده چې ستاسو په وسیله جوړېږي او په {ios_keychain} یا {android_keystore} کې ساتل کېږي. نه حساب شته، نه نوم لیکنه، او نه داسې څه چې کوم سرور ته ورسېږي، نو د اپ په ړنګولو هېڅ داسې څه نه پاتې کېږي چې تاسو پورې وتړل شي.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "مېش په خپله جوړېږي.",
   "home.how.sub":
     "نږدې وسیلې د Bluetooth له لارې ځان رغوونکی مېش جوړوي. کله چې انټرنېټ وي، د Nostr ریلې‌ګانې یې غځوي، پرته له داسې زیربنا چې د چا په واک کې وي.",
-  "home.how.cta": "جوړښت ولولئ",
-  "home.how.paper": "سپینه پاڼه ولولئ",
   "home.how.discover.title": "موندل",
   "home.how.discover.line":
     "هغه تلیفونونه چې Airhop یا bitchat چلوي، د Bluetooth له لارې په خپله یو بل پیدا کوي. نه جوړه کول، نه تنظیم.",
@@ -323,6 +319,10 @@ const strings: Strings = {
   "page.architecture.title": "جوړښت",
   "page.architecture.toc": "په دې پاڼه کې",
 
+  "page.blog.title": "بلاګ",
+  "page.blog.meta": "د شبکو، کوډ کولو، آفلاین تادیو او راډیو په اړه لیکنې.",
+  "page.blog.back": "بېرته بلاګ ته",
+
   "page.faq.eyebrow": "عامې پوښتنې",
   "page.faq.title": "ډېرې پوښتل کېدونکې پوښتنې",
   "page.faq.meta": "د Airhop په اړه عامې پوښتنې.",
@@ -358,6 +358,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "د Airhop بشپړ تخنیکي تشریح: هویت، د لېږد لارې، Bluetooth مېش، کوډ کول، د Nostr انټرنېټي پوړ، Tor، د Cashu بټوه، او د لېږد بڼه.",
 
+  "seo.blog.title": "بلاګ — Airhop",
   "seo.faq.title": "ډېرې پوښتل کېدونکې پوښتنې — Airhop",
   "seo.faq.description":
     "د Airhop د Bluetooth مېش پیغام رسونې، کوډ کولو، آفلاین تادیو، د Nostr انټرنېټي پوړ او له bitchat سره د سمون په اړه ځوابونه.",

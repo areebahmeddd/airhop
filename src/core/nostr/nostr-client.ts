@@ -65,7 +65,7 @@ const PUBLISH_TIMEOUT_MS = 8_000;
 
 // A relay that misses its first connect is dropped for good (see the header),
 // so this covers the slowest honest connect, not the typical one: TLS across a
-// three-hop Tor circuit, or a congested cellular link. nostr-tools allows 3 s.
+// 3-hop Tor circuit, or a congested cellular link. nostr-tools allows 3 s.
 const CONNECT_TIMEOUT_MS = 10_000;
 
 // Ceiling on a one-shot read (querySync). Without it a query resolves only
@@ -737,7 +737,7 @@ const RECONNECT_SKEW_SECONDS = 15 * 60;
 // every reconnect skip what was sent meanwhile; it trails the newest by the
 // skew instead, and never asks for more than the caller's `since`. A gift wrap
 // gets none: its `created_at` is blurred on purpose (15 minutes either side
-// here, up to two days back under NIP-59), so a wrap sent after the newest one
+// here, up to 2 days back under NIP-59), so a wrap sent after the newest one
 // seen can carry an older stamp, and a reconnect repeats the opening `since`.
 function resumeCursor(filter: Filter, newest: number): number | undefined {
   if (filter.kinds?.includes(KIND_GIFT_WRAP) === true) return undefined;

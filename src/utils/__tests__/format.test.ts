@@ -57,7 +57,7 @@ describe("formatListTimestamp", () => {
   });
 
   it("counts calendar days, not elapsed time", () => {
-    // 23:50 last night is twenty minutes ago but belongs to yesterday. This is
+    // 23:50 last night is 20 minutes ago but belongs to yesterday. This is
     // the case a `delta < 86400000` check gets wrong.
     jest.setSystemTime(new Date(2026, 6, 30, 0, 10, 0));
     expect(
@@ -85,7 +85,7 @@ describe("formatListTimestamp", () => {
   it("decides the year in the calendar the date is shown in", () => {
     // Persian renders Solar Hijri, whose year turns at Nowruz. 4 March 2026 is
     // in 1404 and NOW in 1405, though both are 2026: without its year the
-    // date reads as this Persian year's Esfand, eleven months ahead.
+    // date reads as this Persian year's Esfand, 11 months ahead.
     //
     // Booted right to left, since a left-to-right process defers Persian and
     // renders English.

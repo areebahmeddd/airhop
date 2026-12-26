@@ -389,20 +389,22 @@ function watchAir(radio: RadioFabric, fromID: string): Packet[] {
   return packets;
 }
 
-// A broadcast claiming `claimed` as its sender, signed by `signer`'s key.
+// A broadcast, or a packet to `to`, claiming `claimed` as its sender, signed by
+// `signer`'s key.
 function broadcastAs(
   claimed: SimDevice,
   signer: SimDevice,
   type: PacketType,
   payload: Uint8Array,
   timestamp: number,
+  to?: SimDevice,
 ): string {
   const packet: Packet = {
     type,
     ttl: 7,
-    flags: Flags.SIGNED,
+    flags: to === undefined ? Flags.SIGNED : Flags.HAS_RECIPIENT | Flags.SIGNED,
     senderID: hexToBytes(claimed.peerID),
-    recipientID: new Uint8Array(8),
+    recipientID: to === undefined ? new Uint8Array(8) : hexToBytes(to.peerID),
     timestamp,
     signature: new Uint8Array(64),
     payload,
@@ -524,7 +526,8 @@ test("R08 a forged board post, file, voice or video frame is relayed by no one",
   // bitchat's live video: a START under alice's ID signed by mallory, and one
   // alice did sign whose kind byte no client defines.
   const videoStart = new Uint8Array([
-    1, 2, 3, 4, 5, 6, 7, 8, 0, 0, 0x01, 1, 1, 0, 160, 0, 120, 15, 0, 200, 0,
+    1, 2, 3, 4, 5, 6, 7, 8, 0, 0, 0x01, 1, 1, 0, 160, 0, 120, 15, 0, 200, 0, 3,
+    32,
   ]);
   const videoBadKind = videoStart.slice();
   videoBadKind[10] = 0x09;
@@ -538,6 +541,19 @@ test("R08 a forged board post, file, voice or video frame is relayed by no one",
     mallory.id,
     broadcastAs(alice, alice, PacketType.VIDEO_FRAME, videoBadKind, now()),
   );
+  // Two alice signed that go to the wrong place: a viewer's report to
+  // everyone, and a stream's START to one phone.
+  const report = new Uint8Array([
+    1, 2, 3, 4, 5, 6, 7, 8, 0, 0, 0x05, 0, 0, 0, 0, 1, 0, 1,
+  ]);
+  const toCarol = (payload: Uint8Array): string =>
+    broadcastAs(alice, alice, PacketType.VIDEO_FRAME, payload, now(), carol);
+  radio.injectTo(
+    bob.id,
+    alice.id,
+    broadcastAs(alice, alice, PacketType.VIDEO_FRAME, report, now()),
+  );
+  radio.injectTo(bob.id, alice.id, toCarol(videoStart));
   await advanceFor(s.world, 10_000);
 
   s.check(
@@ -596,7 +612,16 @@ test("R08 a forged board post, file, voice or video frame is relayed by no one",
     alice.id,
     broadcastAs(alice, alice, PacketType.VIDEO_FRAME, videoStart, now()),
   );
+  radio.injectTo(bob.id, alice.id, toCarol(report));
   await advanceFor(s.world, 2_000);
+  s.check(
+    "bob relayed a report to the phone it is for",
+    air.some(
+      (p) =>
+        p.type === PacketType.VIDEO_FRAME &&
+        bytesToHex(p.recipientID) === carol.peerID,
+    ),
+  );
   s.check(
     "bob relayed each of alice's",
     air.some((p) => p.type === PacketType.BOARD_POST) &&
@@ -611,7 +636,7 @@ test("R08 a forged board post, file, voice or video frame is relayed by no one",
 });
 
 test("R09 a message addressed to a phone is not forwarded by that phone", async () => {
-  // It has arrived. Forwarding it onward would spend six more hops of airtime
+  // It has arrived. Forwarding it onward would spend 6 more hops of airtime
   // carrying one person's DM to everyone else, and a file addressed to us
   // would be echoed out whole.
   const s = (scenario = new Scenario({

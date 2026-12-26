@@ -2,7 +2,8 @@
 // helpers, an H.264 encoder fed with camera YUV, and an MP4 writer.
 //
 // The wire carries LIVE_VIDEO_V1's units: Annex B with 4-byte start codes and
-// SPS + PPS in-band on every IDR, so a stream encoded here decodes in bitchat.
+// the parameter sets in-band on every keyframe, so a stream encoded here
+// decodes in bitchat. H.264 is what this phone sends; HEVC may also arrive.
 package org.onemindlabs.airhop.video
 
 import android.media.MediaCodec
@@ -11,15 +12,35 @@ import android.media.MediaCodecList
 import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.os.Bundle
+import android.os.SystemClock
 import android.util.Log
 import java.io.File
 import java.nio.ByteBuffer
 
+// `parameterSets` are the NAL types a decoder needs before a keyframe, in the
+// order it wants them, and `delimiter` marks a unit's start and shows nothing.
+internal enum class VideoCodec(
+    val mime: String,
+    val parameterSets: List<Int>,
+    val delimiter: Int,
+) {
+    H264(MediaFormat.MIMETYPE_VIDEO_AVC, listOf(7, 8), 9),
+    HEVC(MediaFormat.MIMETYPE_VIDEO_HEVC, listOf(32, 33, 34), 35);
+
+    fun nalType(nal: ByteArray): Int {
+        if (nal.isEmpty()) return -1
+        val header = nal[0].toInt()
+        return if (this == H264) header and 0x1F else header shr 1 and 0x3F
+    }
+
+    companion object {
+        // The bridge's name for it (src/bridge/NativeAirhopVideo.ts).
+        fun named(name: String): VideoCodec = if (name == "hevc") HEVC else H264
+    }
+}
+
 internal object VideoNal {
-    const val TYPE_SPS = 7
-    const val TYPE_PPS = 8
-    const val TYPE_AUD = 9
-    const val TYPE_FILLER = 12
+    private const val H264_FILLER = 12
     private val START_CODE = byteArrayOf(0, 0, 0, 1)
 
     // NAL units of an Annex B buffer, without their start codes.
@@ -52,8 +73,6 @@ internal object VideoNal {
         }
     }
 
-    fun type(nal: ByteArray): Int = if (nal.isEmpty()) -1 else nal[0].toInt() and 0x1F
-
     fun join(nals: List<ByteArray>): ByteArray {
         val out = java.io.ByteArrayOutputStream(nals.sumOf { it.size + 4 })
         for (nal in nals) {
@@ -63,33 +82,46 @@ internal object VideoNal {
         return out.toByteArray()
     }
 
-    fun parameterSets(data: ByteArray): Pair<ByteArray, ByteArray>? {
+    // A keyframe's parameter sets, or null when one is missing.
+    fun parameterSets(data: ByteArray, codec: VideoCodec): List<ByteArray>? {
         val nals = split(data)
-        val sps = nals.firstOrNull { type(it) == TYPE_SPS } ?: return null
-        val pps = nals.firstOrNull { type(it) == TYPE_PPS } ?: return null
-        return sps to pps
+        return codec.parameterSets.map { type ->
+            nals.firstOrNull { codec.nalType(it) == type } ?: return null
+        }
     }
-
-    fun containsType(data: ByteArray, nalType: Int): Boolean =
-        split(data).any { type(it) == nalType }
 
     // Filler NAL units pad a CBR encoder's bitrate: pure airtime cost.
-    fun withoutFiller(data: ByteArray): ByteArray {
-        val nals = split(data)
-        if (nals.none { type(it) == TYPE_FILLER }) return data
-        return join(nals.filter { type(it) != TYPE_FILLER })
+    fun withoutFiller(h264: ByteArray): ByteArray {
+        val nals = split(h264)
+        if (nals.none { VideoCodec.H264.nalType(it) == H264_FILLER }) return h264
+        return join(nals.filter { VideoCodec.H264.nalType(it) != H264_FILLER })
     }
 
-    // The access unit without SPS, PPS and AUD, for a muxer whose track format
-    // already carries them.
-    fun withoutParameterSets(data: ByteArray): ByteArray =
+    // The access unit without parameter sets and delimiters, for a muxer whose
+    // track format already carries them.
+    fun withoutParameterSets(data: ByteArray, codec: VideoCodec): ByteArray =
         join(
             split(data).filter {
-                type(it) != TYPE_SPS && type(it) != TYPE_PPS && type(it) != TYPE_AUD
+                val type = codec.nalType(it)
+                type !in codec.parameterSets && type != codec.delimiter
             }
         )
 
-    fun withStartCode(nal: ByteArray): ByteArray = START_CODE + nal
+    // What a decoder or a muxer is told of the stream: H.264 takes each
+    // parameter set as an entry of its own, HEVC all three as one.
+    fun format(
+        codec: VideoCodec,
+        sets: List<ByteArray>,
+        width: Int,
+        height: Int,
+    ): MediaFormat =
+        MediaFormat.createVideoFormat(codec.mime, width, height).apply {
+            val entries =
+                if (codec == VideoCodec.HEVC) listOf(join(sets)) else sets.map { START_CODE + it }
+            entries.forEachIndexed { index, entry ->
+                setByteBuffer("csd-$index", ByteBuffer.wrap(entry))
+            }
+        }
 }
 
 internal class EncodedVideoFrame(val annexB: ByteArray, val ptsUs: Long, val keyframe: Boolean)
@@ -261,7 +293,7 @@ internal class H264Encoder(
 
     private fun forWire(annexB: ByteArray, keyframe: Boolean): ByteArray {
         if (!keyframe) return VideoNal.withoutFiller(annexB)
-        if (VideoNal.containsType(annexB, VideoNal.TYPE_SPS)) return annexB
+        if (VideoNal.parameterSets(annexB, VideoCodec.H264) != null) return annexB
         val csd =
             parameterSets
                 ?: outputFormat?.let { format ->
@@ -279,20 +311,72 @@ internal class H264Encoder(
     }
 }
 
-// MediaMuxer around already-encoded H.264 and raw AAC. Nothing is written before
-// a keyframe with SPS and PPS, which sets the track format; a sample at or before
-// its track's last pts is dropped. Never throws.
+// A recording's sound, kept as long as its picture. Players run sound frames
+// back to back and time the picture by them, so a hole, left by a sender that
+// skips silence or by loss on the way, would pull all that follows ahead of the
+// picture. Holes are filled with silent frames.
+//
+// Stamps are the sender's word, and a false one must not cost storage: nothing
+// is written further ahead than this recording has run, plus MAX_AHEAD_MS.
+internal class SoundTrack(
+    private val startUs: Long,
+    private val nowMs: () -> Long = SystemClock::elapsedRealtime,
+    private val write: (aac: ByteArray, ptsUs: Long) -> Unit,
+) {
+    companion object {
+        // 1024 samples at 16 kHz.
+        const val FRAME_US = 64_000L
+        private const val MAX_AHEAD_MS = 30_000L
+        // Sound this far behind the picture is not coming any more. Silence
+        // follows at this distance, so a long quiet stretch is not filled all at
+        // once.
+        private const val WAIT_US = 10_000_000L
+        // One AAC-LC mono frame with a zero spectrum, the same at any bitrate.
+        private val SILENCE =
+            byteArrayOf(0x00, 0xC8.toByte(), 0x00, 0x80.toByte(), 0x23, 0x80.toByte())
+    }
+
+    private val startedMs = nowMs()
+    private var endUs = startUs
+
+    fun add(aac: ByteArray, ptsUs: Long) {
+        // Too far ahead, from before the first picture, or over sound already
+        // there.
+        if (!fillTo(ptsUs) || ptsUs < endUs - FRAME_US / 2) return
+        write(aac, ptsUs)
+        endUs = ptsUs + FRAME_US
+    }
+
+    fun onPicture(ptsUs: Long) {
+        fillTo(ptsUs - WAIT_US)
+    }
+
+    // Silence up to `ptsUs`, to the nearest frame. False when `ptsUs` is too far
+    // ahead to be true.
+    fun fillTo(ptsUs: Long): Boolean {
+        if (ptsUs - startUs > (nowMs() - startedMs + MAX_AHEAD_MS) * 1_000) return false
+        while (ptsUs - endUs >= FRAME_US / 2) {
+            write(SILENCE, endUs)
+            endUs += FRAME_US
+        }
+        return true
+    }
+}
+
+// MediaMuxer around already-encoded video and raw AAC. Nothing is written before
+// a keyframe with its parameter sets, which sets the track format. A picture at
+// or before the last is dropped. Never throws.
 internal class Mp4Writer(
     val file: File,
+    private val codec: VideoCodec,
     private val width: Int,
     private val height: Int,
     private val includeAudio: Boolean,
 ) {
     private var muxer: MediaMuxer? = null
     private var videoTrack = -1
-    private var audioTrack = -1
+    private var sound: SoundTrack? = null
     private var lastVideoPts = -1L
-    private var lastAudioPts = -1L
     private var firstPts = -1L
     private var endPts = 0L
     private var videoSamples = 0
@@ -306,28 +390,26 @@ internal class Mp4Writer(
         if (failed || ptsUs <= lastVideoPts) return
         if (muxer == null) {
             if (!keyframe) return
-            val sets = VideoNal.parameterSets(annexB) ?: return
-            if (!start(sets.first, sets.second)) return
-            firstPts = ptsUs
+            val sets = VideoNal.parameterSets(annexB, codec) ?: return
+            if (!start(sets, ptsUs)) return
         }
-        val sample = VideoNal.withoutParameterSets(annexB)
+        val sample = VideoNal.withoutParameterSets(annexB, codec)
         if (sample.isEmpty()) return
         write(videoTrack, sample, ptsUs, keyframe)
         lastVideoPts = ptsUs
         videoSamples++
+        sound?.onPicture(ptsUs)
     }
 
     @Synchronized
     fun writeAudio(aac: ByteArray, ptsUs: Long) {
-        if (failed || !includeAudio || muxer == null || audioTrack < 0) return
-        if (ptsUs <= lastAudioPts || ptsUs < firstPts) return
-        write(audioTrack, aac, ptsUs, false)
-        lastAudioPts = ptsUs
+        if (!failed && muxer != null) sound?.add(aac, ptsUs)
     }
 
     // False, and no file left, when no picture was written.
     @Synchronized
     fun finish(): Boolean {
+        if (!failed && muxer != null) sound?.fillTo(lastVideoPts)
         val mediaMuxer = muxer
         muxer = null
         val ok =
@@ -347,21 +429,20 @@ internal class Mp4Writer(
         file.delete()
     }
 
-    private fun start(sps: ByteArray, pps: ByteArray): Boolean =
+    private fun start(sets: List<ByteArray>, ptsUs: Long): Boolean =
         try {
             file.parentFile?.mkdirs()
             file.delete()
-            val format =
-                MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
-                    setByteBuffer("csd-0", ByteBuffer.wrap(VideoNal.withStartCode(sps)))
-                    setByteBuffer("csd-1", ByteBuffer.wrap(VideoNal.withStartCode(pps)))
-                }
             val mediaMuxer =
                 MediaMuxer(file.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4)
-            videoTrack = mediaMuxer.addTrack(format)
-            if (includeAudio) audioTrack = mediaMuxer.addTrack(aacFormat())
+            videoTrack = mediaMuxer.addTrack(VideoNal.format(codec, sets, width, height))
+            val audioTrack = if (includeAudio) mediaMuxer.addTrack(aacFormat()) else -1
             mediaMuxer.start()
             muxer = mediaMuxer
+            firstPts = ptsUs
+            if (includeAudio) {
+                sound = SoundTrack(ptsUs) { aac, at -> write(audioTrack, aac, at, false) }
+            }
             true
         } catch (error: Exception) {
             Log.w(TAG, "MP4 muxer unavailable: ${error.message}")

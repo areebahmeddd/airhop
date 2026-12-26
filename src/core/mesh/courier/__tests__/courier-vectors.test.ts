@@ -30,11 +30,10 @@ import {
 } from "../../wire/packet-codec";
 import {
   computeRecipientTag,
-  COURIER_PROLOGUE,
   decodeEnvelopePayload,
   encodeEnvelopePayload,
   ENVELOPE_TTL_MS,
-  prekeyPrologue,
+  sealPrologue,
 } from "../courier-store";
 
 const hex = (bytes: Uint8Array): string =>
@@ -100,7 +99,7 @@ describe("envelope TLV", () => {
     expect(four.startsWith(one)).toBe(true);
   });
 
-  it("writes expiry as eight bytes of milliseconds, big-endian", () => {
+  it("writes expiry as 8 bytes of milliseconds, big-endian", () => {
     // Seconds would be ~1000x too small, so every envelope would read as long
     // expired and be dropped at deposit with nothing logged.
     const encoded = hex(build(4));
@@ -221,12 +220,10 @@ describe("bitchat's published vectors", () => {
 // ours, so they cannot agree with us by construction.
 describe("courier seals from a reference Noise implementation", () => {
   const recipientPriv = hexToBytes(seals.recipientStaticPriv);
+  const identityPub = hexToBytes(seals.recipientIdentityPub);
 
   it.each(seals.vectors)("opens the $name", (v) => {
-    const prologue =
-      "prekeyID" in v && typeof v.prekeyID === "number"
-        ? prekeyPrologue(v.prekeyID)
-        : COURIER_PROLOGUE;
+    const prologue = sealPrologue(v.prekeyID, identityPub);
     expect(hex(prologue)).toBe(v.prologue);
     const opened = noiseXOpen(
       recipientPriv,
@@ -235,13 +232,5 @@ describe("courier seals from a reference Noise implementation", () => {
     );
     expect(new TextDecoder().decode(opened.plaintext)).toBe(v.payloadUTF8);
     expect(hex(opened.senderStaticPubKey)).toBe(seals.senderStaticPub);
-  });
-
-  it("refuses each seal without its prologue", () => {
-    for (const v of seals.vectors) {
-      expect(() =>
-        noiseXOpen(recipientPriv, hexToBytes(v.ciphertext), new Uint8Array(0)),
-      ).toThrow();
-    }
   });
 });

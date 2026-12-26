@@ -404,7 +404,7 @@ describe("two people talking at once", () => {
     jest.advanceTimersByTime(400);
 
     player.handlePacket(makeCanceledPacket(1), "alice");
-    // Up to two seconds of what she took back can still be queued in the audio
+    // Up to 2 seconds of what she took back can still be queued in the audio
     // pipeline; stopping the session is what stops it being heard.
     expect(stopped).toEqual([hex(1)]);
     expect(finished).toEqual([]);

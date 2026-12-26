@@ -14,13 +14,8 @@ class TorStartFailureTest {
     }
 
     @Test
-    fun aTakenPortIsItsOwnFailure() {
-        assertEquals(TorStartFailure.PORT_BUSY, TorStartFailure.codeFor(-5))
-    }
-
-    @Test
     fun everythingElseIsGeneric() {
-        for (rc in listOf(-2, -3, -4, -6, -9, -100)) {
+        for (rc in listOf(-2, -3, -4, -5, -6, -9, -10, -100)) {
             assertEquals(TorStartFailure.OTHER, TorStartFailure.codeFor(rc))
         }
     }

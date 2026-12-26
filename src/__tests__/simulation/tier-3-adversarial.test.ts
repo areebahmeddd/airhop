@@ -873,7 +873,7 @@ test("C09b a genuine old LEAVE dressed as a sync reply is refused", async () => 
   );
   stop();
 
-  // A recording of alice's real, signed departure from ten minutes ago, and
+  // A recording of alice's real, signed departure from 10 minutes ago, and
   // an equally old message of hers, both re-tagged as replies. Neither ttl nor
   // IS_RSR is signed, so both signatures still verify.
   const at = s.world.wallClock() - 10 * 60_000;
@@ -1836,7 +1836,7 @@ test("C11b a genuine ratchet message replayed past dedup does not evict the sess
   // The frame is alice's own, sealed under the live session, so only the
   // session's replay window stands between it and a spent message key. Dedup
   // holds 1000 packet IDs and anyone in range can push that many inside the
-  // two-minute freshness window. Tearing a session down on that failure would
+  // 2-minute freshness window. Tearing a session down on that failure would
   // let any listener evict it at will.
   const s = (scenario = new Scenario({
     id: "C11b",

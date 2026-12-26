@@ -87,7 +87,7 @@ it("forgets a cell's speakers once the cell is left", async () => {
   deliver(speak("hello"));
   expect(service.participantsFor(CHANNEL)).toHaveLength(1);
 
-  // Left and rejoined well inside the five-minute window: a speaker only
+  // Left and rejoined well inside the 5-minute window: a speaker only
   // filtered by age would still be listed.
   useChatStore.getState().removeChannel(CHANNEL);
   await service.refresh();

@@ -104,7 +104,7 @@ const NAV_COLUMNS: {
         external: false,
       },
       { labelKey: "footer.link.brand", href: "/brand/", external: false },
-      { labelKey: "footer.link.faq", href: "/faq/", external: false },
+      { labelKey: "footer.link.blog", href: "/blog/", external: false },
     ],
   },
   {
@@ -112,8 +112,8 @@ const NAV_COLUMNS: {
     links: [
       { labelKey: "footer.link.x", href: SOCIAL_LINKS.x, external: true },
       {
-        labelKey: "footer.link.instagram",
-        href: SOCIAL_LINKS.instagram,
+        labelKey: "footer.link.nostr",
+        href: SOCIAL_LINKS.nostr,
         external: true,
       },
       {

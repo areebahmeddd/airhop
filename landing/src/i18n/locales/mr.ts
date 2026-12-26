@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "मुख्य",
   "nav.home": "Airhop मुख्यपृष्ठ",
   "nav.skip": "मजकुरावर जा",
-  "nav.menu.open": "मेनू उघडा",
-  "nav.menu.close": "मेनू बंद करा",
-  "nav.how_it_works": "हे कसे काम करते",
   "nav.architecture": "आर्किटेक्चर",
+  "nav.whitepaper": "व्हाइटपेपर",
   "nav.faq": "नेहमीचे प्रश्न",
 
   "footer.aria": "तळभाग",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "आर्किटेक्चर",
   "footer.link.brand": "ब्रँड किट",
-  "footer.link.faq": "नेहमीचे प्रश्न",
+  "footer.link.blog": "ब्लॉग",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "सेवा अटी",
   "footer.link.privacy": "गोपनीयता धोरण",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "वायर प्रोटोकॉल",
   "home.about.link.security_model": "सुरक्षा मॉडेल",
   "home.about.body.built":
-    "Airhop हे iOS आणि Android साठी एक ओपन-सोर्स ॲप आहे, जे {mesh} वर एन्क्रिप्ट केलेले पीअर-टू-पीअर संदेशवहन देते. ते {bitchat} च्या पायावर उभारलेले आहे आणि त्याचा {wire_protocol} व {security_model} पुन्हा वापरते. ते इंटरनेटशिवाय पूर्णपणे काम करते, आणि संदेश जवळपासच्या डिव्हाइसमधून आपोआप पुढे जातात (घरात प्रति टप्पा साधारण 30 ते 50 मीटर, मोकळ्या जागेत त्याहून जास्त), 7 टप्प्यांपर्यंत.",
+    "Airhop हे एक ओपन-सोर्स, क्रॉस-प्लॅटफॉर्म ॲप आहे, जे {mesh} वर एन्क्रिप्ट केलेले पीअर-टू-पीअर संदेशवहन देते. ते {bitchat} च्या पायावर उभारलेले आहे आणि त्याचा {wire_protocol} व {security_model} पुन्हा वापरते. ते इंटरनेटशिवाय पूर्णपणे काम करते, आणि संदेश जवळपासच्या डिव्हाइसमधून आपोआप पुढे जातात (घरात प्रति टप्पा साधारण 30 ते 50 मीटर, मोकळ्या जागेत त्याहून जास्त), 7 टप्प्यांपर्यंत.",
   "home.about.body.identity":
     "तुमची ओळख ही तुमच्या डिव्हाइसवर तयार झालेली {ed25519} की जोडी आहे, जी {ios_keychain} किंवा {android_keystore} मध्ये साठवली जाते. खाती नाहीत, नोंदणी नाही, आणि कोणत्याही सर्व्हरला स्पर्श करणारे काहीच नाही, त्यामुळे ॲप हटवल्यानंतर तुमच्यापर्यंत पोहोचवणारे काहीही मागे उरत नाही.",
   "home.about.body.crypto":
@@ -132,8 +130,6 @@ const strings: Strings = {
   "home.how.title": "मेश आपोआप तयार होते.",
   "home.how.sub":
     "जवळपासचे नोड Bluetooth वर स्वतःहून दुरुस्त होणारे मेश तयार करतात. इंटरनेट असताना Nostr रिले ते आणखी पुढे नेतात, आणि कोणाच्याही नियंत्रणातील पायाभूत सुविधा लागत नाहीत.",
-  "home.how.cta": "आर्किटेक्चर वाचा",
-  "home.how.paper": "व्हाइटपेपर वाचा",
   "home.how.discover.title": "शोध",
   "home.how.discover.line":
     "Airhop किंवा bitchat चालवणारे फोन Bluetooth वर एकमेकांना आपोआप शोधतात. पेअरिंग नाही, सेटअप नाही.",
@@ -320,6 +316,10 @@ const strings: Strings = {
   "page.architecture.title": "आर्किटेक्चर",
   "page.architecture.toc": "या पानावर",
 
+  "page.blog.title": "ब्लॉग",
+  "page.blog.meta": "नेटवर्क, एन्क्रिप्शन, ऑफलाइन पेमेंट आणि रेडिओ यांवरील लेख.",
+  "page.blog.back": "ब्लॉगवर परत",
+
   "page.faq.eyebrow": "नेहमीचे प्रश्न",
   "page.faq.title": "वारंवार विचारले जाणारे प्रश्न",
   "page.faq.meta": "Airhop बद्दलचे सामान्य प्रश्न.",
@@ -354,6 +354,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Airhop चा संपूर्ण तांत्रिक तपशील: ओळख, ट्रान्सपोर्ट, Bluetooth मेश, एन्क्रिप्शन, Nostr इंटरनेट स्तर, Tor, Cashu वॉलेट, आणि वायर फॉरमॅट.",
 
+  "seo.blog.title": "ब्लॉग — Airhop",
   "seo.faq.title": "वारंवार विचारले जाणारे प्रश्न — Airhop",
   "seo.faq.description":
     "Airhop चे Bluetooth मेश संदेशवहन, एन्क्रिप्शन, ऑफलाइन पेमेंट, Nostr इंटरनेट स्तर आणि bitchat सुसंगतता यांबद्दल उत्तरे.",

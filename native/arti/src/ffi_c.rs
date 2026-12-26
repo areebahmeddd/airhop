@@ -13,8 +13,11 @@
 
 use std::ffi::{c_char, c_int, CStr};
 
-/// Start Tor and bind its SOCKS5 listener on `127.0.0.1:socks_port`,
-/// reaching the network through `bridge_lines` when any are given.
+/// Start Tor and bind its SOCKS5 listener on a loopback port the kernel picks,
+/// reaching the network through `bridge_lines` when any are given. The port is
+/// in `airhop_tor_status`.
+///
+/// `socks_secret` is the password every connection must give, 1 to 255 bytes.
 ///
 /// `bridge_lines` is a newline-separated list in standard Tor format; empty or
 /// null is a direct connection to a public relay. `obfs4_port`,
@@ -28,12 +31,13 @@ use std::ffi::{c_char, c_int, CStr};
 ///
 /// # Safety
 ///
-/// `data_dir` must be a non-null, NUL-terminated C string, and `bridge_lines`
-/// either null or the same. Both must stay valid for the duration of the call.
+/// `data_dir` and `socks_secret` must be non-null, NUL-terminated C strings, and
+/// `bridge_lines` either null or the same. All must stay valid for the duration
+/// of the call.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn airhop_tor_start(
     data_dir: *const c_char,
-    socks_port: u16,
+    socks_secret: *const c_char,
     bridge_lines: *const c_char,
     obfs4_port: u16,
     snowflake_port: u16,
@@ -46,6 +50,12 @@ pub unsafe extern "C" fn airhop_tor_start(
         let Ok(dir) = (unsafe { CStr::from_ptr(data_dir) }).to_str() else {
             return crate::AIRHOP_TOR_ERR_DATA_DIR;
         };
+        if socks_secret.is_null() {
+            return crate::AIRHOP_TOR_ERR_SOCKS_SECRET;
+        }
+        let Ok(secret) = (unsafe { CStr::from_ptr(socks_secret) }).to_str() else {
+            return crate::AIRHOP_TOR_ERR_SOCKS_SECRET;
+        };
         let lines = if bridge_lines.is_null() {
             ""
         } else {
@@ -56,7 +66,7 @@ pub unsafe extern "C" fn airhop_tor_start(
         };
         crate::start(
             dir,
-            socks_port,
+            secret,
             lines,
             crate::TransportPorts {
                 obfs4: obfs4_port,
@@ -89,6 +99,7 @@ pub extern "C" fn airhop_tor_set_dormant(dormant: bool) -> c_int {
 ///   bit  2      blocked
 ///   bit  3      bridged
 ///   bits 8..15  progress, 0 to 100
+///   bits 16..31 SOCKS port, 0 while not running
 /// ```
 ///
 /// Never fails, and is safe to call at any time including before a start and

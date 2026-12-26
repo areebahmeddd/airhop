@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Urambazaji mkuu",
   "nav.home": "Ukurasa wa mwanzo wa Airhop",
   "nav.skip": "Rukia hadi maudhui",
-  "nav.menu.open": "Fungua menyu",
-  "nav.menu.close": "Funga menyu",
-  "nav.how_it_works": "Jinsi inavyofanya kazi",
   "nav.architecture": "Muundo",
+  "nav.whitepaper": "Waraka",
   "nav.faq": "Maswali ya kawaida",
 
   "footer.aria": "Sehemu ya chini",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Muundo",
   "footer.link.brand": "Kifurushi cha Chapa",
-  "footer.link.faq": "Maswali ya kawaida",
+  "footer.link.blog": "Blogu",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Masharti ya Huduma",
   "footer.link.privacy": "Sera ya Faragha",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "itifaki ya upitishaji",
   "home.about.link.security_model": "muundo wake wa usalama",
   "home.about.body.built":
-    "Airhop ni programu ya chanzo huria kwa iOS na Android kwa ujumbe wa faragha kati ya vifaa moja kwa moja kupitia {mesh}. Imejengwa juu ya msingi wa {bitchat}, ikitumia tena {wire_protocol} na {security_model}. Inafanya kazi bila muunganisho wowote wa intaneti, na ujumbe hupitishwa kiotomatiki kati ya vifaa vilivyo karibu (takriban mita 30 hadi 50 kwa kila hatua ndani ya jengo, zaidi nje), hadi hatua 7.",
+    "Airhop ni programu ya chanzo huria inayofanya kazi kwenye mifumo mbalimbali kwa ujumbe wa faragha kati ya vifaa moja kwa moja kupitia {mesh}. Imejengwa juu ya msingi wa {bitchat}, ikitumia tena {wire_protocol} na {security_model}. Inafanya kazi bila muunganisho wowote wa intaneti, na ujumbe hupitishwa kiotomatiki kati ya vifaa vilivyo karibu (takriban mita 30 hadi 50 kwa kila hatua ndani ya jengo, zaidi nje), hadi hatua 7.",
   "home.about.body.identity":
     "Utambulisho wako ni jozi ya funguo za {ed25519} inayotengenezwa kwenye kifaa chako na kuhifadhiwa katika {ios_keychain} au {android_keystore}. Hakuna akaunti, hakuna usajili, wala kitu chochote kinachogusa seva, yaani programu ikifutwa haibaki chochote kinachokuelekea.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "Mesh hujiunda yenyewe.",
   "home.how.sub":
     "Vituo vilivyo karibu huunda mesh inayojirekebisha kupitia Bluetooth. Intaneti ikiwepo, vipeperushi vya Nostr huipanua, bila miundombinu inayodhibitiwa na yeyote.",
-  "home.how.cta": "Soma muundo",
-  "home.how.paper": "Soma waraka",
   "home.how.discover.title": "Kugundua",
   "home.how.discover.line":
     "Simu zinazotumia Airhop au bitchat hugunduana kiotomatiki kupitia Bluetooth. Hakuna kuunganisha, hakuna kusanidi.",
@@ -330,6 +326,11 @@ const strings: Strings = {
   "page.architecture.title": "Muundo",
   "page.architecture.toc": "Kwenye ukurasa huu",
 
+  "page.blog.title": "Blogu",
+  "page.blog.meta":
+    "Makala kuhusu mitandao, ufichaji, malipo nje ya mtandao na redio.",
+  "page.blog.back": "Rudi kwenye blogu",
+
   "page.faq.eyebrow": "Maswali ya kawaida",
   "page.faq.title": "Maswali yanayoulizwa mara kwa mara",
   "page.faq.meta": "Maswali ya kawaida kuhusu Airhop.",
@@ -365,6 +366,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Uchambuzi kamili wa kiufundi wa Airhop: utambulisho, njia za usafirishaji, mesh ya Bluetooth, ufichaji, tabaka la intaneti la Nostr, Tor, pochi ya Cashu, na muundo wa upitishaji.",
 
+  "seo.blog.title": "Blogu — Airhop",
   "seo.faq.title": "Maswali Yanayoulizwa Mara kwa Mara — Airhop",
   "seo.faq.description":
     "Majibu kuhusu ujumbe wa mesh ya Bluetooth wa Airhop, ufichaji, malipo nje ya mtandao, tabaka la intaneti la Nostr, na uendanaji na bitchat.",

@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "التنقل الرئيسي",
   "nav.home": "الصفحة الرئيسية لـ Airhop",
   "nav.skip": "تخطَّ إلى المحتوى",
-  "nav.menu.open": "فتح القائمة",
-  "nav.menu.close": "إغلاق القائمة",
-  "nav.how_it_works": "كيف يعمل",
   "nav.architecture": "البنية",
+  "nav.whitepaper": "الورقة البيضاء",
   "nav.faq": "الأسئلة الشائعة",
 
   "footer.aria": "تذييل الصفحة",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "البنية",
   "footer.link.brand": "حزمة العلامة",
-  "footer.link.faq": "الأسئلة الشائعة",
+  "footer.link.blog": "المدونة",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "شروط الخدمة",
   "footer.link.privacy": "سياسة الخصوصية",
@@ -66,7 +64,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "بروتوكول النقل",
   "home.about.link.security_model": "نموذج الأمان",
   "home.about.body.built":
-    "Airhop تطبيق مفتوح المصدر لنظامي iOS و Android للمراسلة الخاصة بين الأجهزة مباشرةً عبر {mesh}. بُني على أساس {bitchat}، مع إعادة استخدام {wire_protocol} و{security_model} الخاص به. يعمل بلا أي اتصال بالإنترنت، وتُنقل الرسائل تلقائيًا عبر الأجهزة القريبة (نحو 30 إلى 50 مترًا لكل قفزة داخل المباني، وأبعد في الأماكن المفتوحة)، حتى 7 قفزات.",
+    "Airhop تطبيق مفتوح المصدر ومتعدد المنصات للمراسلة الخاصة بين الأجهزة مباشرةً عبر {mesh}. بُني على أساس {bitchat}، مع إعادة استخدام {wire_protocol} و{security_model} الخاص به. يعمل بلا أي اتصال بالإنترنت، وتُنقل الرسائل تلقائيًا عبر الأجهزة القريبة (نحو 30 إلى 50 مترًا لكل قفزة داخل المباني، وأبعد في الأماكن المفتوحة)، حتى 7 قفزات.",
   "home.about.body.identity":
     "هويتك زوج مفاتيح {ed25519} يُنشأ على جهازك ويُحفظ في {ios_keychain} أو {android_keystore}. لا حسابات ولا تسجيل ولا شيء يمر بأي خادم، فحذف التطبيق لا يترك ما يدل عليك.",
   "home.about.body.crypto":
@@ -130,8 +128,6 @@ const strings: Strings = {
   "home.how.title": "الشبكة تتشكّل من تلقاء نفسها.",
   "home.how.sub":
     "العقد القريبة تكوّن شبكة متشابكة تُصلح نفسها عبر Bluetooth. وحين يتوفر إنترنت تمدّها مُرحّلات Nostr، بلا بنية تحتية يتحكم بها أحد.",
-  "home.how.cta": "اقرأ البنية",
-  "home.how.paper": "اقرأ الورقة البيضاء",
   "home.how.discover.title": "الاكتشاف",
   "home.how.discover.line":
     "الهواتف التي تشغّل Airhop أو bitchat تجد بعضها تلقائيًا عبر Bluetooth. بلا إقران وبلا إعداد.",
@@ -316,6 +312,10 @@ const strings: Strings = {
   "page.architecture.title": "البنية",
   "page.architecture.toc": "في هذه الصفحة",
 
+  "page.blog.title": "المدونة",
+  "page.blog.meta": "مقالات عن الشبكات والتشفير والمدفوعات دون اتصال والراديو.",
+  "page.blog.back": "العودة إلى المدونة",
+
   "page.faq.eyebrow": "الأسئلة الشائعة",
   "page.faq.title": "الأسئلة الشائعة",
   "page.faq.meta": "أسئلة متكررة عن Airhop.",
@@ -350,6 +350,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "تفصيل تقني كامل لـ Airhop: الهوية، والنواقل، وشبكة Bluetooth المتشابكة، والتشفير، وطبقة إنترنت Nostr، و Tor، ومحفظة Cashu، وصيغة النقل.",
 
+  "seo.blog.title": "المدونة — Airhop",
   "seo.faq.title": "الأسئلة الشائعة — Airhop",
   "seo.faq.description":
     "إجابات عن المراسلة عبر شبكة Bluetooth المتشابكة في Airhop، والتشفير، والمدفوعات دون اتصال، وطبقة إنترنت Nostr، والتوافق مع bitchat.",

@@ -2178,8 +2178,6 @@ export const strings: Strings = {
     "Tor를 시작할 수 없습니다. 잠시 후 다시 시도하세요.",
   "settings.conn.tor_bad_bridges":
     "Tor가 이 브리지 라인을 사용할 수 없습니다. 확인하거나 다른 연결 방식을 선택하세요.",
-  "settings.conn.tor_port_busy":
-    "Tor에 필요한 포트를 다른 앱이 사용 중이며, 대개 Tor를 실행하는 다른 앱입니다. 그 앱을 닫은 뒤 다시 시도하세요.",
   "settings.tor.status": "Tor 상태",
   "settings.tor.connection": "연결 방식",
   "settings.tor.mode_off": "직접",

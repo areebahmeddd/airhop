@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Babban kewayawa",
   "nav.home": "Shafin farko na Airhop",
   "nav.skip": "Tsallaka zuwa abin ciki",
-  "nav.menu.open": "Buɗe menu",
-  "nav.menu.close": "Rufe menu",
-  "nav.how_it_works": "Yadda yake aiki",
   "nav.architecture": "Tsari",
+  "nav.whitepaper": "Takardar bayani",
   "nav.faq": "Tambayoyi",
 
   "footer.aria": "Ƙasan shafi",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Tsari",
   "footer.link.brand": "Kayan tambari",
-  "footer.link.faq": "Tambayoyi",
+  "footer.link.blog": "Bulogi",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Sharuɗɗan amfani",
   "footer.link.privacy": "Manufar sirri",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "ƙa'idar sadarwa",
   "home.about.link.security_model": "tsarin tsaronsa",
   "home.about.body.built":
-    "Airhop buɗaɗɗiyar manhaja ce ta iOS da Android don saƙonni masu rufin sirri daga waya zuwa waya ta {mesh}. An gina shi a kan tushen {bitchat}, yana amfani da {wire_protocol} da {security_model}. Yana aiki ba tare da intanet ko kaɗan ba, kuma ana isar da saƙonni da kansu ta na'urorin da ke kusa (kusan mita 30 zuwa 50 a kowane mataki a cikin gini, fiye da haka a fili), har zuwa mataki 7.",
+    "Airhop buɗaɗɗiyar manhaja ce mai aiki a dandamali daban-daban don saƙonni masu rufin sirri daga waya zuwa waya ta {mesh}. An gina shi a kan tushen {bitchat}, yana amfani da {wire_protocol} da {security_model}. Yana aiki ba tare da intanet ko kaɗan ba, kuma ana isar da saƙonni da kansu ta na'urorin da ke kusa (kusan mita 30 zuwa 50 a kowane mataki a cikin gini, fiye da haka a fili), har zuwa mataki 7.",
   "home.about.body.identity":
     "Shaidarku maɓallai biyu ne na {ed25519} da aka ƙirƙira a wayarku kuma aka adana a {ios_keychain} ko {android_keystore}. Babu asusu, babu rajista, kuma babu abin da ya taɓa wata sabar, don haka goge manhajar ba ya barin komai da zai danganta da ku.",
   "home.about.body.crypto":
@@ -134,8 +132,6 @@ const strings: Strings = {
   "home.how.title": "Ragar na haɗa kanta.",
   "home.how.sub":
     "Na'urorin da ke kusa suna haɗa raga mai gyara kanta ta Bluetooth. Idan akwai intanet, sabobin Nostr suna faɗaɗa ta, ba tare da wani tsari da wani ke iko da shi ba.",
-  "home.how.cta": "Karanta tsarin",
-  "home.how.paper": "Karanta takardar bayani",
   "home.how.discover.title": "Ganowa",
   "home.how.discover.line":
     "Wayoyin da ke amfani da Airhop ko bitchat suna gano juna da kansu ta Bluetooth. Babu haɗawa, babu saiti.",
@@ -328,6 +324,11 @@ const strings: Strings = {
   "page.architecture.title": "Tsari",
   "page.architecture.toc": "A wannan shafin",
 
+  "page.blog.title": "Bulogi",
+  "page.blog.meta":
+    "Rubuce-rubuce kan hanyoyin sadarwa, rufin sirri, biya ba tare da intanet ba da rediyo.",
+  "page.blog.back": "Koma bulogi",
+
   "page.faq.eyebrow": "Tambayoyi",
   "page.faq.title": "Tambayoyin da ake yawan yi",
   "page.faq.meta": "Tambayoyin da aka saba yi game da Airhop.",
@@ -363,6 +364,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Cikakken bayanin fasaha na Airhop: shaida, hanyoyin isarwa, ragar Bluetooth, rufin sirri, matakin intanet na Nostr, Tor, walat ɗin Cashu, da tsarin sadarwa.",
 
+  "seo.blog.title": "Bulogi — Airhop",
   "seo.faq.title": "Tambayoyin da ake yawan yi — Airhop",
   "seo.faq.description":
     "Amsoshi game da saƙonnin ragar Bluetooth na Airhop, rufin sirri, biya ba tare da intanet ba, matakin intanet na Nostr, da dacewa da bitchat.",

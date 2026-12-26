@@ -2,7 +2,9 @@
 // and a fake clock.
 
 import { Prng } from "../../../../__tests__/simulation/harness/prng";
+import { LivePlayoutClock } from "../live-playout-clock";
 import { LIVE_VIDEO_QUALITIES } from "../live-video-quality";
+import { expandCount, expandSequence } from "../sequence";
 import {
   decodeVideoBurstPacket,
   encodeEntries,
@@ -12,25 +14,33 @@ import {
   type VideoTrack,
 } from "../video-burst-packet";
 import {
-  expandCount,
-  expandSequence,
   VideoStreamAssembler,
   type LiveVideoOutput,
 } from "../video-stream-assembler";
 import {
-  fecPolicy,
   parityCount,
   VideoStreamPacketizer,
   type LiveVideoFecPolicy,
 } from "../video-stream-packetizer";
 
 const config: LiveVideoConfig = {
+  videoCodec: "h264",
   width: 144,
   height: 192,
   fps: 8,
   bitrateKbps: 24,
-  hasAudio: true,
+  audioCodec: "aac",
+  repairWindowMs: 650,
 };
+
+const fecPolicy = (
+  parityRatio: number,
+  keyframeParityRatio: number,
+): LiveVideoFecPolicy => ({
+  ...LIVE_VIDEO_QUALITIES.low.fec,
+  parityRatio,
+  keyframeParityRatio,
+});
 
 type VideoOut = Extract<LiveVideoOutput, { kind: "video" }>;
 
@@ -70,11 +80,11 @@ const LOW: Profile = {
   audioBytes: [80, 109],
 };
 
-// The High preset: 24 fps and 360 kbps with a 2 s GOP, a keyframe about ten
-// deltas' worth, and 24 kbps of audio.
+// The High preset, a keyframe about 10 deltas' worth, with one every 2 s as
+// viewers on a lossy link ask for them.
 const HIGH: Profile = {
-  frameMs: 42,
-  gop: 48,
+  frameMs: 33,
+  gop: 60,
   keyframeBytes: 16_000,
   deltaBytes: [1_200, 1_899],
   audioBytes: [170, 209],
@@ -105,7 +115,7 @@ function run(
     fec,
   );
   const assembler = new VideoStreamAssembler(
-    undefined,
+    new LivePlayoutClock(),
     undefined,
     maxBufferedBytes,
   );
@@ -296,7 +306,7 @@ describe("live video over a lossy channel", () => {
       config,
       fecPolicy(0.25, 0.5),
     );
-    const assembler = new VideoStreamAssembler();
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     const packets = [
       ...packetizer.start(),
       ...packetizer.add(
@@ -327,7 +337,7 @@ describe("live video over a lossy channel", () => {
       config,
       fecPolicy(0.2, 0.4),
     );
-    const assembler = new VideoStreamAssembler();
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     const outputs: LiveVideoOutput[] = [];
     const random = new Prng(9);
     const deliver = (packets: Uint8Array[], now: number, silent: boolean) => {
@@ -390,6 +400,8 @@ describe("VideoStreamAssembler edge cases", () => {
   ): LiveVideoEntry => ({
     track,
     keyframe,
+    discardable: false,
+    referenceBack: track === "video" && !keyframe ? 1 : 0,
     unitSequence: sequence,
     ptsMs: sequence,
     fragmentIndex: 0,
@@ -398,7 +410,7 @@ describe("VideoStreamAssembler edge cases", () => {
   });
 
   test("unit sequences expand across the 16-bit wrap", () => {
-    const assembler = new VideoStreamAssembler();
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     const outputs = [65_534, 65_535, 0, 1].flatMap((sequence, i) =>
       assembler.onPacket(
         dataPacket(i, i, [unit("video", sequence, i === 0)]),
@@ -416,8 +428,8 @@ describe("VideoStreamAssembler edge cases", () => {
     expect(expandCount(0, 0)).toBe(0);
   });
 
-  test("a gap is skipped after the deadline and breaks the video chain", () => {
-    const assembler = new VideoStreamAssembler(900);
+  test("a gap is skipped once the unit after it is due, and breaks the video chain", () => {
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     const first = assembler.onPacket(
       dataPacket(0, 0, [unit("video", 0, true)]),
       0,
@@ -426,23 +438,56 @@ describe("VideoStreamAssembler edge cases", () => {
     // Unit 1 is lost; unit 2, a delta, waits for it.
     assembler.onPacket(dataPacket(1, 2, [unit("video", 2)]), 0, 100);
     expect(videoOf(first)).toHaveLength(1);
-    expect(assembler.onTick(999)).toEqual([]);
+    expect(assembler.needsKeyframe).toBe(false);
+    // Unit 2 is due 900 ms after its pts, less the time to decode it.
+    expect(assembler.onTick(861)).toEqual([]);
     // The gap is skipped, and the delta after it withheld rather than decoded.
-    expect(assembler.onTick(1_000)).toEqual([
+    expect(assembler.onTick(862)).toEqual([
       { kind: "videoSkipped", count: 1 },
       { kind: "videoSkipped", count: 1 },
     ]);
     expect(assembler.stats().skippedVideoUnits).toBe(2);
+    expect(assembler.needsKeyframe).toBe(true);
     const resumed = assembler.onPacket(
       dataPacket(2, 3, [unit("video", 3, true)]),
       0,
       1_100,
     );
     expect(videoOf(resumed).map((u) => u.sequence)).toEqual([3]);
+    expect(assembler.needsKeyframe).toBe(false);
+  });
+
+  test("a lost picture nothing is predicted from costs only itself", () => {
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
+    const outputs = [
+      unit("video", 0, true),
+      // Unit 1, a discardable picture, is lost. Unit 2 names the keyframe.
+      { ...unit("video", 2), referenceBack: 2 },
+      { ...unit("video", 3), discardable: true },
+      { ...unit("video", 4), referenceBack: 2 },
+    ].flatMap((entry, i) =>
+      assembler.onPacket(dataPacket(i, i, [entry]), 0, 0),
+    );
+    outputs.push(...assembler.onTick(2_000));
+    expect(videoOf(outputs).map((u) => u.sequence)).toEqual([0, 2, 3, 4]);
+    expect(assembler.needsKeyframe).toBe(false);
+  });
+
+  test("a picture predicted from a discardable one is withheld", () => {
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
+    const outputs = [
+      unit("video", 0, true),
+      { ...unit("video", 1), discardable: true },
+      unit("video", 2),
+    ].flatMap((entry, i) =>
+      assembler.onPacket(dataPacket(i, i, [entry]), 0, 0),
+    );
+    expect(videoOf(outputs).map((u) => u.sequence)).toEqual([0, 1]);
+    expect(assembler.needsKeyframe).toBe(true);
   });
 
   test("a delta completing first waits for the keyframe still arriving", () => {
-    const assembler = new VideoStreamAssembler();
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     const half = (fragmentIndex: number): LiveVideoEntry => ({
       ...unit("video", 0, true),
       fragmentIndex,
@@ -462,7 +507,7 @@ describe("VideoStreamAssembler edge cases", () => {
   });
 
   test("a half-heard delta before the first keyframe holds nothing up", () => {
-    const assembler = new VideoStreamAssembler();
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     // A late joiner caught only the tail of delta 0, which can never decode.
     assembler.onPacket(
       dataPacket(0, 0, [
@@ -480,7 +525,7 @@ describe("VideoStreamAssembler edge cases", () => {
   });
 
   test("a ready backlog past the cap skips the head gap", () => {
-    const assembler = new VideoStreamAssembler();
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     const outputs = assembler.onPacket(
       dataPacket(0, 0, [unit("audio", 0)]),
       0,
@@ -521,7 +566,7 @@ describe("VideoStreamAssembler edge cases", () => {
   });
 
   test("far-ahead units that never finish stay within the byte budget, then expire", () => {
-    const assembler = new VideoStreamAssembler();
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     assembler.onPacket(dataPacket(0, 0, [unit("video", 0, true)]), 0, 0);
     // Forty units of 255 fragments, all but the last of each sent: about
     // 3 MB that counts alone would hold until the stream ended.
@@ -537,7 +582,7 @@ describe("VideoStreamAssembler edge cases", () => {
     }
     expect(peak).toBeGreaterThan(2 * 1024 * 1024 - 310);
     expect(peak).toBeLessThanOrEqual(2 * 1024 * 1024);
-    // Three gap waits after the last unit's first piece, nothing is left.
+    // 3 playout delays after the last unit's first piece, nothing is left.
     expect(assembler.onTick(1_017 + 2_700)).toEqual([]);
     expect(assembler.stats().bufferedBytes).toBe(0);
     // The stream plays on with its picture intact.
@@ -550,8 +595,8 @@ describe("VideoStreamAssembler edge cases", () => {
     expect(assembler.isFinished).toBe(false);
   });
 
-  test("a pending unit expires three gap waits after its first piece", () => {
-    const assembler = new VideoStreamAssembler(900);
+  test("a pending unit expires three playout delays after its first piece", () => {
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     assembler.onPacket(dataPacket(0, 0, [unit("video", 0, true)]), 0, 0);
     // A slow unit finishing just inside its expiry still plays.
     assembler.onPacket(dataPacket(1, 1, [piece("video", 1, 0, 2, 50)]), 0, 100);
@@ -581,7 +626,11 @@ describe("VideoStreamAssembler edge cases", () => {
   });
 
   test("over the byte budget, pending units go before any gap is skipped", () => {
-    const assembler = new VideoStreamAssembler(900, 256 * 1024, 1_000);
+    const assembler = new VideoStreamAssembler(
+      new LivePlayoutClock(),
+      256 * 1024,
+      1_000,
+    );
     const outputs = [
       dataPacket(0, 0, [piece("video", 0, 0, 1, 100, true)]),
       // Half of a unit far ahead, then unit 1 lost and deltas behind it.
@@ -595,14 +644,18 @@ describe("VideoStreamAssembler edge cases", () => {
   });
 
   test("ready units over the byte budget freeze the picture until the next keyframe", () => {
-    const assembler = new VideoStreamAssembler(900, 256 * 1024, 1_000);
+    const assembler = new VideoStreamAssembler(
+      new LivePlayoutClock(),
+      256 * 1024,
+      1_000,
+    );
     const first = assembler.onPacket(
       dataPacket(0, 0, [piece("video", 0, 0, 1, 100, true)]),
       0,
       0,
     );
     expect(videoOf(first)).toHaveLength(1);
-    // Unit 1 is lost; deltas pile up behind it well inside the gap wait.
+    // Unit 1 is lost. Deltas pile up behind it well before it is given up.
     for (const sequence of [2, 3, 4]) {
       const held = assembler.onPacket(
         dataPacket(sequence, sequence, [piece("video", sequence, 0, 1, 300)]),
@@ -636,7 +689,11 @@ describe("VideoStreamAssembler edge cases", () => {
   // The excess sits in audio: video, short only a piece still on its way,
   // must not lose its gap to it.
   test("over the byte budget, the track holding the excess skips, not the other", () => {
-    const assembler = new VideoStreamAssembler(900, 256 * 1024, 1_000);
+    const assembler = new VideoStreamAssembler(
+      new LivePlayoutClock(),
+      256 * 1024,
+      1_000,
+    );
     const outputs = [
       dataPacket(0, 0, [
         piece("video", 0, 0, 1, 50, true),
@@ -654,7 +711,7 @@ describe("VideoStreamAssembler edge cases", () => {
   });
 
   test("CANCELED ends the stream at once", () => {
-    const assembler = new VideoStreamAssembler();
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     const cancel: VideoBurstPacket = {
       streamID: new Uint8Array(8),
       sequence: 1,
@@ -669,7 +726,7 @@ describe("VideoStreamAssembler edge cases", () => {
   });
 
   test("flush ends once without an END", () => {
-    const assembler = new VideoStreamAssembler();
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     assembler.onPacket(dataPacket(0, 0, [unit("video", 0, true)]), 0, 0);
     expect(assembler.flush()).toEqual([{ kind: "ended", durationMs: 0 }]);
     expect(assembler.isFinished).toBe(true);
@@ -677,7 +734,7 @@ describe("VideoStreamAssembler edge cases", () => {
   });
 
   test("recent loss reflects the missing sequences", () => {
-    const assembler = new VideoStreamAssembler();
+    const assembler = new VideoStreamAssembler(new LivePlayoutClock());
     for (let sequence = 0; sequence < 128; sequence += 2) {
       assembler.onPacket(
         dataPacket(sequence, sequence, [unit("audio", sequence)]),
@@ -695,12 +752,43 @@ describe("VideoStreamAssembler edge cases", () => {
 describe("FEC policy", () => {
   const policy: LiveVideoFecPolicy = fecPolicy(0.25, 0.5);
 
-  test("two parity shards from four sources, and never past the cap", () => {
+  test("two parity shards from six sources, and never past the cap", () => {
     expect(parityCount(policy, 1, false)).toBe(1);
-    expect(parityCount(policy, 4, false)).toBe(2);
+    expect(parityCount(policy, 4, false)).toBe(1);
+    expect(parityCount(policy, 6, false)).toBe(2);
     expect(parityCount(policy, 12, false)).toBe(3);
     expect(parityCount(policy, 12, true)).toBe(6);
     expect(parityCount(fecPolicy(1, 1), 32, true)).toBe(16);
     expect(parityCount(fecPolicy(0, 0), 8, true)).toBe(0);
+  });
+
+  test("congestion control scales it, but a keyframe keeps half of its own", () => {
+    expect(parityCount(policy, 12, false, 2)).toBe(6);
+    expect(parityCount(policy, 12, false, 0)).toBe(0);
+    expect(parityCount(policy, 12, true, 0)).toBe(3);
+  });
+});
+
+describe("VideoStreamPacketizer", () => {
+  test("a picture too big to send holds back the rest until a keyframe", () => {
+    const packetizer = new VideoStreamPacketizer(
+      new Uint8Array(8),
+      config,
+      fecPolicy(0.25, 0.5),
+    );
+    const add = (keyframe: boolean, bytes: number): number =>
+      packetizer.add(
+        { track: "video", ptsMs: 0, keyframe, data: new Uint8Array(bytes) },
+        0,
+      ).length;
+    // Nothing before the first keyframe either.
+    expect(add(false, 1_000)).toBe(0);
+    expect(add(true, 1_000)).toBeGreaterThan(0);
+    expect(packetizer.needsKeyframe).toBe(false);
+    add(false, 200_000);
+    expect(packetizer.needsKeyframe).toBe(true);
+    expect(add(false, 1_000)).toBe(0);
+    expect(add(true, 1_000)).toBeGreaterThan(0);
+    expect(packetizer.unitsEmitted("video")).toBe(2);
   });
 });

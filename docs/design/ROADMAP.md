@@ -16,17 +16,17 @@ What Airhop adds to bitchat, what each version sets out to do, and the risks the
 
 **Airhop:** Two transports beside Bluetooth, picked per link, with Bluetooth as the fallback. Wi-Fi Aware is the fast path between two Androids or two iPhones. Apple requires a paired data path Android cannot complete, so it never crosses platforms. LAN closes that gap with mDNS discovery and TCP links. It is off by default, since announcing yourself on a network is visible to everyone on it.
 
-### Gap 3: Per-Message Forward Secrecy
-
-**bitchat:** A live DM runs on one Noise XX session, so a leaked session key exposes the whole session. bitchat seals courier mail to a one-time prekey when it holds one and to the recipient's long-term key otherwise, where a leak of that key exposes every piece of mail still waiting.
-
-**Airhop:** Signal's Double Ratchet inside the Noise session for Airhop-to-Airhop DMs, so every message has its own key. Courier mail seals to a one-time prekey in bitchat's format, with bundles signed and carried over the mesh only, so waiting mail survives the long-term key leaking later. Internet DMs between Airhop phones seal to keys each phone hands the other privately.
-
-### Gap 4: Reaching the Network Where Tor Is Blocked
+### Gap 3: Reaching the Network Where Tor Is Blocked
 
 **bitchat:** Routes internet traffic through Tor, with no bridges and no pluggable transports. The first hop is a publicly listed relay, so a network that blocks Tor blocks bitchat's internet half outright, and deep packet inspection sees Tor in use.
 
 **Airhop:** The same embedded Arti, plus obfs4, Snowflake and WebTunnel compiled into the app. A bridge is an unlisted entry point and the transport in front of it disguises the connection, so Tor keeps working where it is blocked and stops being visible where it is watched. Bridges are off by default, since they cost speed. Built-in bridge lines sync from the Tor Project.
+
+### Gap 4: Per-Message Forward Secrecy
+
+**bitchat:** A live DM runs on one Noise XX session, so a leaked session key exposes the whole session. bitchat seals courier mail to a one-time prekey when it holds one and to the recipient's long-term key otherwise, where a leak of that key exposes every piece of mail still waiting.
+
+**Airhop:** Signal's Double Ratchet inside the Noise session for Airhop-to-Airhop DMs, so every message has its own key. Courier mail seals to a one-time prekey in bitchat's format, with bundles signed and carried over the mesh only, so waiting mail survives the long-term key leaking later. Internet DMs between Airhop phones seal to keys each phone hands the other privately.
 
 ### Gap 5: Cashu Wallet
 
@@ -99,7 +99,7 @@ A terminal node relays, carries courier mail and bridges to Nostr where phones a
 
 **Goal:** Companion apps for Apple Watch and Wear OS.
 
-A watch has neither the battery nor the radio time to be a useful mesh node, and the phone already is one, so both are interfaces to the phone app rather than nodes. Notifications, rings included, already reach it by mirroring, so reading and replying need nothing new. Mirrored cards follow the notification preview setting, and message text never sits on an always-on face. Each ships inside the phone app's store listing.
+A watch has neither the battery nor the radio time to be a useful mesh node, and the phone already is one, so both watch apps are interfaces to the phone app rather than nodes. Notifications, rings included, already reach the watch by mirroring, so reading and replying need nothing new. Mirrored cards follow the notification preview setting, and message text never sits on an always-on face. Each watch app ships inside the phone app's store listing.
 
 - [x] Apple Watch app over WatchConnectivity: panic trigger and an unread-count complication
 - [x] Wear OS app over the Wearable Data Layer: panic trigger, an unread-count tile and complication
@@ -138,12 +138,12 @@ The iOS app already runs on Apple silicon Macs with CoreBluetooth unchanged, so 
 
 **Goal:** Keep recorded direct messages safe from a future quantum computer.
 
-Every DM key comes from X25519, which a large enough quantum computer would break. The exposure is traffic recorded now and opened later: a live DM sniffed over Bluetooth, and, kept far longer, a courier drop or an internet DM sitting on a relay. Signal answered this with [PQXDH](https://signal.org/docs/specifications/pqxdh/), which pairs X25519 with the post-quantum [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), so an attacker has to break both. Airhop follows it between Airhop phones, announced by a capability bit in the authenticated peer state, so a session with a bitchat phone is unchanged:
+Every DM key comes from X25519, which a large enough quantum computer would break. The exposure is traffic recorded now and opened later: a live DM sniffed over Bluetooth, and, kept far longer, a courier drop or an internet DM sitting on a relay. Signal answered this with [PQXDH](https://signal.org/docs/specifications/pqxdh), which pairs X25519 with the post-quantum [ML-KEM](https://csrc.nist.gov/pubs/fips/203/final), so an attacker has to break both. Airhop follows it between Airhop phones, announced by a capability bit in the authenticated peer state, so a session with a bitchat phone is unchanged:
 
 - **Live DMs.** An ML-KEM-768 exchange inside the established Noise session, its secret mixed into the Double Ratchet seed. Running it after the handshake rather than in it keeps the Noise XX bytes bitchat speaks exactly as they are. It costs about 2.2 KiB, 5 BLE fragments, once per session.
 - **Mail.** An ML-KEM prekey beside each X25519 one, as PQXDH does, so a courier envelope or an internet DM sealed to it holds too. Internet DM prekeys already travel inside the Noise session. Courier bundles are bitchat's format and flood in the clear, so they need an Airhop-only form. Each ML-KEM key is 1,184 bytes, and each envelope grows by 1,088.
 
-**Out of scope:** signatures and Signal's Triple Ratchet. Signatures stay as they are, since a forged Ed25519 signature needs a quantum computer at the moment of forging, and recorded traffic gives it nothing. The Triple Ratchet ([SPQR](https://signal.org/blog/spqr/)) keeps adding ML-KEM secrets as a conversation runs, at a cost in bytes on every message.
+**Out of scope:** signatures and Signal's Triple Ratchet. Signatures stay as they are, since a forged Ed25519 signature needs a quantum computer at the moment of forging, and recorded traffic gives it nothing. The Triple Ratchet ([SPQR](https://signal.org/blog/spqr)) keeps adding ML-KEM secrets as a conversation runs, at a cost in bytes on every message.
 
 - [ ] ML-KEM-768 through [`@noble/post-quantum`](https://github.com/paulmillr/noble-post-quantum), added to the crypto allow-list in [AGENTS.md](../../AGENTS.md)
 - [ ] Live DMs, gated on the new capability bit
@@ -172,7 +172,7 @@ It lets developers build bitchat-compatible apps without reimplementing Noise XX
 
 **Goal:** Independent verification of every security guarantee.
 
-Airhop cannot be recommended for high-risk use until someone outside the project has checked its cryptography. [OTF's Security Lab](https://www.opentech.fund/labs/security-lab/) funds audits of internet freedom tools and publishes the reports.
+Airhop cannot be recommended for high-risk use until someone outside the project has checked its cryptography. [OTF's Security Lab](https://opentech.fund/labs/security-lab) funds audits of internet freedom tools and publishes the reports.
 
 - [ ] Engage a third-party security firm (Cure53 or equivalent) for a full cryptographic audit covering `src/core/crypto/`, packet signing, key storage, the post-quantum exchange, the wallet, and the public API surface of `@airhop/core`
 - [ ] Engage a second independent auditor for the BLE mesh layer, Nostr bridge, device transfer, Tor integration, and `@airhop/ble`

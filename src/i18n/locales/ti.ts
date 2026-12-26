@@ -2077,8 +2077,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor ክጅምር ኣይከኣለን። ድሕሪ ቁሩብ ዳግማይ ፈትኑ።",
   "settings.conn.tor_bad_bridges":
     "Tor ነዞም መስመራት ድልድል ክጥቀመሎም ኣይከኣለን። ፈትሽዎም፣ ወይ ካልእ ምትእስሳር ምረጹ።",
-  "settings.conn.tor_port_busy":
-    "ካልእ ኣፕ፣ መብዛሕትኡ ግዜ Tor ዘስርሕ ካልእ ኣፕ፣ ነቲ Tor ዘድልዮ ፖርት ይጥቀመሉ ኣሎ። ዕጸውዎ፣ ድሕሪኡ ዳግማይ ፈትኑ።",
   "settings.tor.status": "ኩነታት Tor",
   "settings.tor.connection": "ምትእስሳር",
   "settings.tor.mode_off": "ቀጥታ",

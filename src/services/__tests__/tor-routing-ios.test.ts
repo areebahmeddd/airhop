@@ -20,7 +20,6 @@ const mockGetTorStatus = jest.fn<
   Promise<{
     isReady: boolean;
     isStarting: boolean;
-    port: number;
     progress: number;
     bootstrapSummary: string;
   }>,
@@ -200,7 +199,6 @@ function status(over: Partial<{ isReady: boolean; isStarting: boolean }> = {}) {
   return {
     isReady: false,
     isStarting: false,
-    port: 0,
     progress: 0,
     bootstrapSummary: "",
     ...over,

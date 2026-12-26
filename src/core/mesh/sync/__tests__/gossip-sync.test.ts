@@ -282,7 +282,7 @@ describe("GossipSync: candidate age bounds", () => {
     expect(gs.handleFilter(emptyFilterPacket())).toHaveLength(0);
   });
 
-  // bitchat serves and accepts six hours of public history.
+  // bitchat serves and accepts 6 hours of public history.
   test("a public message stays a candidate for 6 hours", () => {
     const gs = new GossipSync();
     gs.track(
@@ -351,7 +351,7 @@ describe("GossipSync: candidate age bounds", () => {
     expect(gs.handleFilter(emptyFilterPacket())).toHaveLength(0);
   });
 
-  // Ingress shows and relays a packet up to two minutes ahead, so sync must
+  // Ingress shows and relays a packet up to 2 minutes ahead, so sync must
   // keep serving it too, or a fast sender's message is never backfilled.
   test("a packet inside the ingress skew is still carried", () => {
     const gs = new GossipSync();
@@ -382,7 +382,7 @@ describe("isSyncReplyInWindow", () => {
   const hour = 60 * 60_000;
   const day = 24 * hour;
 
-  test("public and group messages: six hours", () => {
+  test("public and group messages: 6 hours", () => {
     for (const type of [
       PacketType.CHANNEL_MSG,
       PacketType.CHANNEL_MSG_AIRHOP,
@@ -398,7 +398,7 @@ describe("isSyncReplyInWindow", () => {
     expect(at(PacketType.ANNOUNCE, 60_001)).toBe(false);
   });
 
-  test("board posts and fragments: seven days", () => {
+  test("board posts and fragments: 7 days", () => {
     for (const type of [PacketType.BOARD_POST, PacketType.FRAGMENT]) {
       expect(at(type, 7 * day)).toBe(true);
       expect(at(type, 7 * day + 1)).toBe(false);

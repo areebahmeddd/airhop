@@ -2273,8 +2273,6 @@ export const strings: Strings = {
     "Tor lama bilaabi karin. Isku day mar kale wax yar kadib.",
   "settings.conn.tor_bad_bridges":
     "Tor ma isticmaali karin sadarradan buundada. Hubi, ama dooro isku xir kale.",
-  "settings.conn.tor_port_busy":
-    "App kale ayaa isticmaalaya port-ka uu Tor u baahan yahay, inta badan app kale oo Tor wada. Xir, kadibna isku day mar kale.",
   "settings.tor.status": "Xaaladda Tor",
   "settings.tor.connection": "Isku xirka",
   "settings.tor.mode_off": "Toos",

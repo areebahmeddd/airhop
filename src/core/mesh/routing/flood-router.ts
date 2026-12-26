@@ -34,8 +34,8 @@ const DEFAULT_TTL = 7;
 // Neighbor count at which the mesh counts as dense.
 const HIGH_DEGREE_THRESHOLD = 6;
 
-// Media fragments and live voice, whose jitter live video shares. A stream
-// emits 15 to 24 packets a second into a 350 ms jitter buffer, so the ordinary
+// Media fragments and live voice, whose jitter live video shares. A talker
+// emits 15 packets a second into a 350 ms jitter buffer, so the ordinary
 // window (up to 220 ms a hop) would spend the buffer in 3 hops.
 const STREAM_TTL_CAP = 7;
 const STREAM_TTL_CAP_DENSE = 5;

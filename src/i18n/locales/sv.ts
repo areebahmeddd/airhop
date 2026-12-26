@@ -2209,8 +2209,6 @@ export const strings: Strings = {
     "Det gick inte att starta Tor. Försök igen om en stund.",
   "settings.conn.tor_bad_bridges":
     "Tor kunde inte använda de här bryggraderna. Kontrollera dem eller välj en annan anslutning.",
-  "settings.conn.tor_port_busy":
-    "En annan app använder porten som Tor behöver, ofta en annan app som kör Tor. Stäng den och försök sedan igen.",
   "settings.tor.status": "Tor-status",
   "settings.tor.connection": "Anslutning",
   "settings.tor.mode_off": "Direkt",

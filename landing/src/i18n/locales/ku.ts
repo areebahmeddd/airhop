@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "Navîgasyona sereke",
   "nav.home": "Rûpela sereke ya Airhopê",
   "nav.skip": "Here naverokê",
-  "nav.menu.open": "Menuyê veke",
-  "nav.menu.close": "Menuyê bigire",
-  "nav.how_it_works": "Çawa dixebite",
   "nav.architecture": "Mîmarî",
+  "nav.whitepaper": "Kaxeza spî",
   "nav.faq": "Pirs û bersiv",
 
   "footer.aria": "Binê rûpelê",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "Mîmarî",
   "footer.link.brand": "Kîta brandê",
-  "footer.link.faq": "Pirs û bersiv",
+  "footer.link.blog": "Blog",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "Mercên karûbarê",
   "footer.link.privacy": "Polîtîkaya nepeniyê",
@@ -67,7 +65,7 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "protokola pêwendiyê",
   "home.about.link.security_model": "modela ewlehiyê",
   "home.about.body.built":
-    "Airhop sepaneke çavkaniya vekirî ya iOS û Androidê ye ji bo peyamên şîfrekirî yên ji kesî bo kesî li ser {mesh}. Ew li ser bingeha {bitchat} hatiye avakirin û {wire_protocol} û {security_model} ya wê ji nû ve bi kar tîne. Bê tu girêdana înternetê dixebite, û peyam bixweber di nav amûrên li nêzîk re derbas dibin (li hundir her gav nêzîkî 30 heta 50 metre, li derve dûrtir), heta 7 gav.",
+    "Airhop sepaneke çavkaniya vekirî û pir-platformî ye ji bo peyamên şîfrekirî yên ji kesî bo kesî li ser {mesh}. Ew li ser bingeha {bitchat} hatiye avakirin û {wire_protocol} û {security_model} ya wê ji nû ve bi kar tîne. Bê tu girêdana înternetê dixebite, û peyam bixweber di nav amûrên li nêzîk re derbas dibin (li hundir her gav nêzîkî 30 heta 50 metre, li derve dûrtir), heta 7 gav.",
   "home.about.body.identity":
     "Nasnameya te ji cotek miftên {ed25519} pêk tê ku li ser amûra te tê çêkirin û di {ios_keychain} an {android_keystore} de tê hilanîn. Ne hesab, ne qeydkirin û ne jî tiştek ku digihîje serverekî heye, ji ber vê yekê dema tu sepanê jê bibî, tu şopek ku te nîşan bide namîne.",
   "home.about.body.crypto":
@@ -133,8 +131,6 @@ const strings: Strings = {
   "home.how.title": "Tevn xwe bi xwe ava dibe.",
   "home.how.sub":
     "Girêkên li nêzîk bi Bluetoothê tevneke ku xwe sererast dike ava dikin. Dema înternet hebe, relayên Nostr wê dirêj dikin, bêyî binesaziyeke ku kesek kontrol bike.",
-  "home.how.cta": "Mîmariyê bixwîne",
-  "home.how.paper": "Kaxeza spî bixwîne",
   "home.how.discover.title": "Dîtin",
   "home.how.discover.line":
     "Telefonên ku Airhop an bitchat bi kar tînin hevdu bi Bluetoothê bixweber dibînin. Ne cotkirin, ne sazkirin.",
@@ -324,6 +320,11 @@ const strings: Strings = {
   "page.architecture.title": "Mîmarî",
   "page.architecture.toc": "Li ser vê rûpelê",
 
+  "page.blog.title": "Blog",
+  "page.blog.meta":
+    "Nivîsên li ser şebeke, şîfrekirin, dravdanên derhêl û radyoyê.",
+  "page.blog.back": "Vegere blogê",
+
   "page.faq.eyebrow": "Pirs û bersiv",
   "page.faq.title": "Pirsên pir tên pirsîn",
   "page.faq.meta": "Pirsên berbelav li ser Airhopê.",
@@ -358,6 +359,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "Şiroveyeke teknîkî ya tevahî ya Airhopê: nasname, veguhastin, tevna Bluetoothê, şîfrekirin, qata înternetê ya Nostrê, Tor, berîka Cashu û formata protokolê.",
 
+  "seo.blog.title": "Blog — Airhop",
   "seo.faq.title": "Pirsên pir tên pirsîn — Airhop",
   "seo.faq.description":
     "Bersiv li ser peyamşandina Airhopê bi tevna Bluetoothê, şîfrekirin, dravdanên derhêl, qata înternetê ya Nostrê û hevahengiya bi bitchatê re.",

@@ -56,7 +56,7 @@ type ViewMode = "list" | "radar";
 
 // `no-reply` is its own value rather than a null result: the service resolves
 // null on timeout, null already means "not asked", and collapsing the two would
-// render a silent peer as an untouched button after a ten-second wait.
+// render a silent peer as an untouched button after a 10-second wait.
 type ProbeState = MeshPingResult | "pending" | "no-reply" | null;
 
 const AVATAR_SIZE = 46;
@@ -431,7 +431,7 @@ export default function PeerList({
 //
 //   direct     a GATT link we hold. One hop, stated, nothing sent
 //   idle       relayed, offers to ask
-//   pending    a ping is out, up to ten seconds before it gives up
+//   pending    a ping is out, up to 10 seconds before it gives up
 //   answered   a hop count and a round trip, or no reply
 function DistanceRow({
   isDirect,

@@ -8,7 +8,7 @@
 import { MAX_FRAMED_FILE_BYTES } from "./file-packet";
 import { PacketType } from "./packet-type";
 
-// DEFLATE's hard expansion bound: a 258-byte match costs at least two bits.
+// DEFLATE's hard expansion bound: a 258-byte match costs at least 2 bits.
 // A declared size past this multiple of the compressed bytes cannot be real.
 const MAX_DEFLATE_RATIO = 1032;
 // What bitchat lets a file or Noise frame expand, refusing one past it. A

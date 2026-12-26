@@ -677,7 +677,7 @@ describe("a file no remaining link can carry", () => {
   });
 });
 
-// A receiver drops an assembly still incomplete five minutes after its first
+// A receiver drops an assembly still incomplete 5 minutes after its first
 // fragment, so a paced Bluetooth send is never cut for a link so narrow it
 // would take more than half of that. The floor goes to the budget, which in a
 // room leaves narrower neighbors out, and a budget under it is refused.
@@ -724,7 +724,7 @@ describe("a paced send longer than a receiver holds the assembly", () => {
     expect(floor).toBeLessThanOrEqual(130);
   });
 
-  // 400 KB in 64-byte fragments is 6,250 of them, over three minutes at 30 ms.
+  // 400 KB in 64-byte fragments is 6,250 of them, over 3 minutes at 30 ms.
   it("is refused before it starts", () => {
     const { service, broadcast } = makeFramedService(112);
     const outcome = jest.fn();

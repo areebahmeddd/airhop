@@ -268,7 +268,7 @@ describe("bitchat vector: public channel message payload", () => {
   // bitchat drops a payload it cannot read as UTF-8 rather than showing
   // replacement characters. So does Airhop, on the type they share.
   test("undecodable bytes are dropped, not rendered", () => {
-    // 0xC3 opens a two-byte sequence that never arrives.
+    // 0xC3 opens a 2-byte sequence that never arrives.
     expect(decodeMeshPublicPayload(new Uint8Array([0x68, 0xc3]))).toBeNull();
   });
 

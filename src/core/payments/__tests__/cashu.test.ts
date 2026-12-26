@@ -116,7 +116,7 @@ describe("findTokensInText", () => {
   // base64url ends about one token in 192 with "-", which no word boundary
   // can follow, so the token is found whole and the full stop after it left.
   it("finds a token ending in a dash whole, before a full stop", () => {
-    // The memo closes the encoding: one ending in "~" (0x7e, low six bits 62)
+    // The memo closes the encoding: one ending in "~" (0x7e, low 6 bits 62)
     // and aligned to a whole base64 group ends the token in "-".
     let token = "";
     for (let pad = 0; pad < 3 && !token.endsWith("-"); pad++) {

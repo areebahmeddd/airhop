@@ -1,6 +1,6 @@
 // Signal Double Ratchet algorithm.
 //
-// Spec: https://signal.org/docs/specifications/doubleratchet/
+// Spec: https://signal.org/docs/specifications/doubleratchet
 //
 // Provides per-message forward secrecy and break-in recovery. Used for LIVE
 // direct messages between two Airhop peers, inside their Noise session
