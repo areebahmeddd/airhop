@@ -126,7 +126,7 @@ jobs:
           <details>
           <summary><strong>Verify the source</strong></summary>
 
-          \`airhop-${TAG}-sources.sha256\` lists the SHA-256 of every file in this release. Check out ${TAG}, or unpack the source archive below, and save the list in its root. Then run there:
+          \`airhop-${TAG}-sources.sha256\` lists the SHA-256 of every file in this release. Save it in the root of the source, then run:
 
           \`\`\`
           sha256sum -c airhop-${TAG}-sources.sha256
