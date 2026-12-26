@@ -99,7 +99,7 @@ A terminal node relays, carries courier mail and bridges to Nostr where phones a
 
 **Goal:** Companion apps for Apple Watch and Wear OS.
 
-A watch has neither the battery nor the radio time to be a useful mesh node, and the phone already is one, so both are interfaces to the phone app rather than nodes. Notifications, rings included, already reach it by mirroring, so reading and replying need nothing new. Mirrored cards follow the notification preview setting, and message text never sits on an always-on face. Each ships inside the phone app's store listing.
+A watch has neither the battery nor the radio time to be a useful mesh node, and the phone already is one, so both watch apps are interfaces to the phone app rather than nodes. Notifications, rings included, already reach the watch by mirroring, so reading and replying need nothing new. Mirrored cards follow the notification preview setting, and message text never sits on an always-on face. Each watch app ships inside the phone app's store listing.
 
 - [x] Apple Watch app over WatchConnectivity: panic trigger and an unread-count complication
 - [x] Wear OS app over the Wearable Data Layer: panic trigger, an unread-count tile and complication

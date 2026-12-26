@@ -78,7 +78,7 @@ The construction is in [PROTOCOLS.md section 7.2](../../docs/spec/PROTOCOLS.md#7
 
 - **Sealing.** To a peer proven to run Airhop, the `bitchat1:` content goes sealed (Noise X, `"airhop1:"` prefix) to one of their one-time keys, else their weekly last-resort key, else the long-term key as bitchat sends it. Receipts, batches and location DMs stay unsealed.
 - **What the seal proves.** The sender's peer ID: it binds the npub to that peer, over a mapping another peer only claimed. A one-time key opens only for the peer it was handed to and is deleted as it opens.
-- **Batches.** Keys arrive in a signed batch (`0x57`) meant for one contact, inside the session with `0x54` or inside a gift wrap, never broadcast. Each carries a rising `issuedAt`, so a delayed copy cannot roll a contact back. A message under the long-term key earns its sender a batch; one that does not open earns a batch flagged to resend queued mail, even from a peer not yet proven.
+- **Batches.** Keys arrive in a signed batch (`0x57`) meant for one contact, inside the session with `0x54` or inside a gift wrap, never broadcast. Each carries a rising `issuedAt`, so a delayed copy cannot roll a contact back. A message under the long-term key earns its sender a batch. A message sealed to a key no longer held does not open, and earns a batch flagged to resend queued mail, even from a peer not yet proven.
 - **Local pool.** Four keychain values. It never evicts a key a contact may still seal to, and holds at most one batch unused and one retired per contact.
 
 ## Courier Drop (Kind 1401)

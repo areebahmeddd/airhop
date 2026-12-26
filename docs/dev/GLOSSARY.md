@@ -16,11 +16,11 @@ Short definitions of the terms used across the docs and the code, for anyone rea
 
 **Location channel**: A public room scoped to a geohash cell and carried over Nostr, from `#region` down to `#block`.
 
-**One-time prekey**: A single-use X25519 key a phone hands out in advance, signed. Courier prekeys go in a bundle (packet type `0x24`) flooded over the mesh, and a courier envelope is sealed to one. Internet DM prekeys go privately to one contact, with a weekly last-resort key beside them, and a DM over Nostr between Airhop phones is sealed to one. Either way a message stays safe if the recipient's long-term key leaks later.
+**One-time prekey**: A single-use X25519 key a phone hands out in advance, signed. Courier prekeys go in a bundle (packet type `0x24`) flooded over the mesh, and a courier envelope is sealed to one. Internet DM prekeys go privately to one contact, with a weekly last-resort key beside them, and a DM over Nostr between Airhop phones is sealed to one of those keys. Either way a message stays safe if the recipient's long-term key leaks later.
 
 **Peer ID**: A phone's 8-byte mesh address, `hex(SHA-256(noiseStaticPubKey)).slice(0, 16)`. It stays the same until a panic wipe replaces the identity.
 
-**Safety code**: Six words derived from one person's keys alone, stretched by 5,200 rounds of SHA-512. Each person reads theirs aloud and the other checks it against "Their code" on their own phone, to verify a contact without a camera. The device transfer shows six words from its own handshake in the same word lists.
+**Safety code**: Six words derived from one person's keys alone, stretched by 5,200 rounds of SHA-512. Each person reads theirs aloud and the other checks it against "Their code" on their own phone, to verify a contact without a camera. The device transfer also shows six words, drawn from the same word lists but derived from its own handshake.
 
 ## Cryptography
 

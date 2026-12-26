@@ -56,7 +56,7 @@ JVM tests, no device, under `app/src/test/`. They cover the pure pieces: `Framin
 cd android && ./gradlew :app:testDebugUnitTest :wear:testDebugUnitTest
 ```
 
-Keep new logic of that kind in a pure object beside its module, so it can be tested the same way.
+Keep new logic that needs no radio in a pure object beside its module, so it can be tested the same way.
 
 ## Formatting
 

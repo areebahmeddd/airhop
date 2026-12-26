@@ -58,7 +58,7 @@ For the full design, read the Airhop whitepaper, ["Strangers Are Zero-Trust Peer
 |                   | Private channels          | Invite-only encrypted rooms, open to anyone with the link                                                                           |
 |                   | Public channels           | IRC-style group chat rooms anyone nearby can join                                                                                   |
 |                   | Location channels         | Public rooms for any place, from a block to a region, bridged over the internet                                                     |
-|                   | Bulletin board            | Pin notices to your mesh or location for 1 to 7 days, with urgent flags                                                             |
+|                   | Bulletin board            | Pin notices to your mesh or location for up to 7 days, with urgent flags                                                            |
 |                   | Ring                      | Make a nearby contact's phone ring so they check their messages                                                                     |
 | 📎 **Sharing**    | Photos & videos           | Send photos (PNG, JPG, GIF, WebP, up to 512 KiB) and videos (MP4, MOV, up to 1 MiB)                                                 |
 |                   | Voice notes               | Send voice notes (AAC, up to 512 KiB) over the mesh                                                                                 |
@@ -126,7 +126,7 @@ Airhop chooses a transport per message. Bluetooth is the default, since it needs
 Notes on the numbers:
 
 - Text messages (channel and DM) are tiny and effectively instant on any transport. Throughput only matters for files.
-- The ~18 KiB/s figure is 464 bytes per fragment sent one every 25 ms. A link whose MTU leaves less than a full 512-byte frame carries smaller fragments, and a send is cut for the narrowest link it goes down. The delay is required: without it the radio drops fragments and the transfer never completes.
+- The ~18 KiB/s figure comes from sending one 464-byte fragment every 25 ms. A link whose MTU leaves less than a full 512-byte frame carries smaller fragments, and a send is cut for the narrowest link it goes down. The delay is required: without it the radio drops fragments and the transfer never completes.
 - A channel attachment paces at 30 ms instead (~15 KiB/s), since each broadcast fragment requires one radio write per connected peer, increasing airtime usage as the room grows.
 - A 1 MiB file (the per-file cap) takes about 56 seconds to one peer. bitchat rejects anything larger as it decodes the packet, so raising the cap would break compatibility.
 - LAN and Wi-Fi Aware need no such pacing, since the 25 ms delay is a Bluetooth requirement rather than a protocol one. The Bluetooth-sized fragments stay regardless: the receiver reassembles by index and a peer may be relaying to Bluetooth next.

@@ -32,7 +32,7 @@ bitchat is a **decentralized, peer-to-peer messaging application** designed for 
 
 - **No accounts.** Identity is a cryptographic key pair stored in the device Keychain. Nothing registers anywhere.
 - **No central server.** There is no bitchat server. Messages travel device-to-device.
-- **Erasable by design.** bitchat keeps conversation history on disk, encrypted, and can be set to keep it in memory only. Everything the store-and-forward stack persists is sealed ciphertext or already-public broadcast traffic, and the panic wipe (section 10.5) erases all of it. Accepted images and voice notes are the exception: they are written to disk unsealed, under the platform's data protection and a storage quota.
+- **Erasable by design.** bitchat keeps conversation history on disk, encrypted, and can be set to keep it in memory only. Everything the store-and-forward stack persists is sealed ciphertext or already-public broadcast traffic, and the panic wipe (section 10.5) erases all of it. Accepted images and voice notes are not sealed: they are written to disk under the platform's data protection and a storage quota.
 - **Censorship resistance.** Because there is no infrastructure to take down, the network cannot be "turned off."
 - **Emergency use.** Works in protests, natural disasters, remote areas: any situation where internet infrastructure has failed.
 
@@ -350,7 +350,7 @@ When no transport can deliver:
 
 - Gift-wrapped private messages rest on Nostr relays indefinitely (subject to relay policy).
 - bitchat accepts a private message up to 24 hours old, plus 15 minutes of clock skew. On reconnect, clients **re-subscribe with a lookback** of 72 hours 30 minutes: that window, plus the 48 hours NIP-59 may back-date a gift wrap and another 15 minutes of skew.
-- This is the fallback for contacts whose Nostr key is known when the BLE mesh and courier system both fail.
+- This is the fallback when the BLE mesh cannot deliver and the contact's Nostr key is known. The courier comes after it (section 7.2).
 
 ## 7. Channel Types and Routing Logic
 
@@ -400,7 +400,7 @@ A "gateway" device can bridge the BLE mesh to the Nostr internet:
 - Explicit user accept before anything touches disk (no auto-download).
 - Magic byte validation: declared MIME type must match actual file header bytes.
 - Sender authentication required: files from unverified/unknown peers are dropped.
-- **Gossip sync**: image transfer progress tracked and sync-able for 15 minutes.
+- **Gossip sync**: image transfers stay sync-able for 15 minutes, and their progress is tracked.
 - **Couriers carry text only** (16 KiB courier envelope cap). Images cannot be physically relayed.
 - Nostr path: bitchat uploads the file, encrypted, to a Blossom media server and sends a `[bitchat-media:v1:...]` marker in its place. Groups carry it, and a one-to-one DM over Nostr carries a marker past the 255-byte DM cap as extended content (`0x02`, [PROTOCOLS.md section 6.2](../spec/PROTOCOLS.md#62-envelope-plaintext)).
 
@@ -518,7 +518,7 @@ Triple-tap the app logo and confirm the dialog -> **erases**:
 | Gap                                | Notes                                                                                          |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
 | **Sparse network problem**         | With few users, mesh range collapses; the network requires critical mass                       |
-| **Discovery requires proximity**   | You cannot find strangers unless they are physically nearby or mutual favorites                |
+| **Discovery requires proximity**   | You can find only people who are physically nearby or already mutual favorites                 |
 | **Public rooms are not encrypted** | `#mesh` and location channels are signed, not encrypted; only private groups are sealed        |
 | **Relay quality variance**         | Not every relay reliably accepts kind 20000; the georelays filter checks it, but results drift |
 

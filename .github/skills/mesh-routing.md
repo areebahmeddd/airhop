@@ -48,7 +48,7 @@ A packet rebuilt from fragments goes through `admit`, not `receive`: it is dedup
 
 - **Never relayed:** `REQUEST_SYNC`, relay firmware's update types `0xA0` to `0xA3` (`isRelayFirmwareType`), anything with `ttl <= 1`, and a packet whose sender or recipient is this node. The caller still handles it, which is how an announce under our own ID reveals the identity running elsewhere.
 - **Full depth** (`ttl - 1`): handshakes, and with a recipient `NOISE_ENCRYPTED`, `COURIER_ENV`, `PING`, `PONG`, `NOSTR_CARRIER` and fragments.
-- **Clamped by degree** (`relayLimit`), the relayed copy carrying one less than the cap or its own TTL, whichever is lower:
+- **Clamped by degree** (`relayLimit`), the relayed copy carrying the lower of the cap and its own TTL, less one:
 
 | Class                           | Degree ≤ 2 | 3 to 5 | ≥ 6 |
 | ------------------------------- | ---------- | ------ | --- |
@@ -127,7 +127,7 @@ Three deliberate differences from bitchat: its chunk is 469 bytes under its smal
 
 ## Gossip Sync
 
-`REQUEST_SYNC` is link-local: sent at TTL 0 to one link peer, never relayed whatever TTL it arrives with. So are relay firmware's `0xA0` to `0xA3`, which a node sends at TTL 0 to the node beside it.
+`REQUEST_SYNC` is link-local: sent at TTL 0 to one link peer, never relayed whatever TTL it arrives with. Relay firmware's `0xA0` to `0xA3` are link-local too: a node sends them at TTL 0 to the node beside it.
 
 - **Answering.** Only a request that is plainly the link peer's own (bitchat's `BLEService.handleRequestSync`): TTL 0, `senderID` equal to the peer bound to the link it arrived on, a signature verifying against the key held for that peer, and a recipient that is this node or no one. A request for another phone is dropped before the duplicate filter, since one sender's requests share a packet ID. The budget is 8 responses per 30 s per peer, and replies go back down that link only, at TTL 0 with `IS_RSR` set, on every fragment too when a reply needs more than one frame.
 - **Accepting a reply.** An `IS_RSR` packet is judged on the sync rules alone, fresh or not (bitchat's `BLEIngressPacketGuard`): TTL 0, arriving on the link bound to a peer we asked in the last 30 s, never dated past the 2-minute skew, and a type we sync within the age we serve it for (`isSyncReplyInWindow`).
@@ -142,7 +142,7 @@ Three deliberate differences from bitchat: its chunk is 469 bytes under its smal
 The 6 h window is bitchat's `syncPublicMessageMaxAgeSeconds`, the default of `GossipSyncManager.Config.publicMessageMaxAgeSeconds`. Its 900 s `maxMessageAgeSeconds` applies to the other types. Copy constants from where they are applied, not from the first config default that looks right.
 
 - **Rounds** (`SYNC_ROUNDS`): announces, public, named-channel and group messages every 15 s; board posts alone every 60 s. Each round has its own 400-byte filter and since-cursor. A peer's first direct link also gets every round 1 s after it binds (`requestNow`, bitchat's `scheduleInitialSyncToPeer`), since the tick restarts with each launch and a phone that keeps relaunching would otherwise never catch up.
-- **Stores.** Only accepted packets are stored, one store per kind (public messages 1000 and 8 MiB, group messages 200 and 4 MiB, board posts 200, the latest announce per peer), so one kind cannot evict another and a forgery is never served. A sync reply this node refused is advertised in its filters, so peers stop offering it, but never served, until its author's signing key is first pinned: then it is dropped (`forgetDeclinedFrom`), and its IDs leave the flood router's dedup set (`FloodRouter.forget`), so the next round offers that history again and it is taken. A signed sync reply carrying our own packet is tracked again, so an author that relaunched can serve it, and is never shown as a second row.
+- **Stores.** Only accepted packets are stored, one store per kind (public messages 1000 and 8 MiB, group messages 200 and 4 MiB, board posts 200, the latest announce per peer), so one kind cannot evict another and a forgery is never served. A sync reply this node refused is never served, but it is advertised in this node's filters, so peers stop offering it. When its author's signing key is first pinned, it is dropped (`forgetDeclinedFrom`) and its IDs leave the flood router's dedup set (`FloodRouter.forget`), so the next round offers that history again and it is taken. A signed sync reply carrying our own packet is tracked again, so an author that relaunched can serve it, and is never shown as a second row.
 - **Never synced:** prekey bundles, DMs, live voice and video, files.
 - **Filter.** A Golomb-Coded Set, not a bloom filter, so the false-positive formula differs.
 
