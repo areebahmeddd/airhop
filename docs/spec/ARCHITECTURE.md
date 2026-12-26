@@ -228,7 +228,7 @@ After the hello both ends send a zero-length heartbeat every 8 s and close after
 
 Discovery is reopened under the same attach, keeping the links, after a session the framework ended (with a rebuild if it keeps happening), after 3 idle minutes with no link, and when a peer has failed four attempts over 2 minutes. `availabilityChanged(false)` means the radio is gone or the attach must be rebuilt, nothing less, so the JS ladder is a backstop rather than the recovery path.
 
-The ladder also carries a breaker. Three sessions the framework ends within 3 minutes of attaching, inside a quarter of an hour, pause the transport for the session. On some phones opening a data path resets the Wi-Fi chip, and a plain retry would drop the router connection once a minute for as long as the app runs. A radio the user switched off never counts; the drop names which it was. Flipping the Network screen switch clears the breaker.
+The ladder also carries a breaker. Three sessions the framework ends within 3 minutes of attaching, inside a quarter of an hour, pause the transport for the session. On some phones opening a data path resets the Wi-Fi chip, and a plain retry would drop the router connection once a minute for as long as the app runs. A radio the user switched off never counts. The drop names which it was. Flipping the Network screen switch clears the breaker.
 
 The module keeps its own event log and peer table for Diagnostics (`dumpState()`), because Samsung retail builds drop every informational logcat line.
 
@@ -254,13 +254,13 @@ mDNS discovery on `_airhop-lan-v1._tcp` plus TCP links closes it. The links carr
 
 Three things are unique to it.
 
-**Who to connect to.** Bluetooth answers this with physics: the radio holds six or so links and refuses more. mDNS returns the whole network, and taking all of it is quadratic. Thirty phones fully connected is 435 sockets, and one broadcast costs 841 writes instead of 29 because every phone relays to everyone it holds and the deduplicator discards the copies; a channel photo turns that into millions of writes for one file.
+**Who to connect to.** Bluetooth answers this with physics: the radio holds six or so links and refuses more. mDNS returns the whole network, and taking all of it is quadratic. Thirty phones fully connected is 435 sockets, and one broadcast costs 841 writes instead of 29 because every phone relays to everyone it holds and the deduplicator discards the copies. A channel photo turns that into millions of writes for one file.
 
-So LAN caps at 8, sized against bitchat's `bleMaxCentralLinks` of 6, which keeps a LAN room reading the way a Bluetooth room does to every constant tuned for Bluetooth density. Names are sorted into one ring and a device links to the four either side of it, dialing only those sorting after its own so no pair is dialed twice. Both ends compute the same ring, so they agree without negotiating, and below the cap the ring wraps and everyone is a neighbor, which is right for a hotspot. The rule is a pure TypeScript function; the native modules open the sockets they are told to.
+So LAN caps at 8, sized against bitchat's `bleMaxCentralLinks` of 6, which keeps a LAN room reading the way a Bluetooth room does to every constant tuned for Bluetooth density. Names are sorted into one ring and a device links to the four either side of it, dialing only those sorting after its own so no pair is dialed twice. Both ends compute the same ring, so they agree without negotiating, and below the cap the ring wraps and everyone is a neighbor, which is right for a hotspot. The rule is a pure TypeScript function, and the native modules open the sockets they are told to.
 
 **What to publish.** The instance name is random and minted per publishing session, never the peer ID: an mDNS record is cleartext to the network and is logged by ordinary infrastructure, so a stable name would let anyone holding logs from two networks link them. The ring sorts on that random name, so discovery needs no durable identifier, and identity is proven in the ANNOUNCE once the link is up.
 
-**A second way in.** Ships, hotels and conferences often filter mDNS while still letting devices reach each other, so peers who already share a Noise session also meet by address, as Briar's LAN plugin has contacts do ([`LanTcpPlugin`](https://github.com/briar/briar/blob/master/bramble-core/src/main/java/org/briarproject/bramble/plugin/tcp/LanTcpPlugin.java)). Each phone hands an Airhop peer its private IPv4 addresses and listening port inside the session (Noise payload `0x56`), and again whenever its LAN transport restarts on a new network, and the phone whose peer ID sorts lower dials it. It is the same link mDNS opens, and the dialer holds the same cap of 8; the phone dialed takes what arrives, up to native's inbound bound of 16, rather than leave a latecomer with no link.
+**A second way in.** Ships, hotels and conferences often filter mDNS while still letting devices reach each other, so peers who already share a Noise session also meet by address, as Briar's LAN plugin has contacts do ([`LanTcpPlugin`](https://github.com/briar/briar/blob/master/bramble-core/src/main/java/org/briarproject/bramble/plugin/tcp/LanTcpPlugin.java)). Each phone hands an Airhop peer its private IPv4 addresses and listening port inside the session (Noise payload `0x56`), and again whenever its LAN transport restarts on a new network, and the phone whose peer ID sorts lower dials it. It is the same link mDNS opens, and the dialer holds the same cap of 8. The phone dialed takes what arrives, up to native's inbound bound of 16, rather than leave a latecomer with no link.
 
 The address is the peer's word, so it is dialed only within these limits:
 
@@ -282,7 +282,7 @@ A direct dial follows the same local network switch as mDNS, and strangers on a 
 
 This is the only transport off by default. Publishing tells every device on the network, and whoever runs it, that this phone is carrying Airhop, which on a workplace or venue network is an attendance list, and the Settings copy says so.
 
-Only local interfaces take part. On Android an accepted socket whose interface can be named must be on Wi-Fi, its own hotspot, USB tethering or Ethernet (one it cannot name is accepted). iOS refuses cellular and loopback and does not use peer-to-peer Wi-Fi (AWDL), so two iPhones on different networks do not find each other. At most 16 inbound mesh sockets and 4 transfer sockets are held at once; one over the cap is closed on accept, since each is a thread. Both platforms hold at most 64 discovered mDNS names.
+Only local interfaces take part. On Android an accepted socket whose interface can be named must be on Wi-Fi, its own hotspot, USB tethering or Ethernet (one it cannot name is accepted). iOS refuses cellular and loopback and does not use peer-to-peer Wi-Fi (AWDL), so two iPhones on different networks do not find each other. At most 16 inbound mesh sockets and 4 transfer sockets are held at once. One over the cap is closed on accept, since each is a thread. Both platforms hold at most 64 discovered mDNS names.
 
 Links carry the same liveness as Android's Wi-Fi Aware links: a zero-length heartbeat every 8 s, closed after 30 s of silence, on both platforms. On Android a frame must also finish within 30 s of its first byte, and a write blocked for 30 s closes the link, so a peer that drips bytes or stops reading cannot hold a thread. iOS gets the write half from a 30 s TCP persist timeout.
 
@@ -480,7 +480,7 @@ Courier mail gets its forward secrecy from one-time prekeys instead. They are si
 
 - Signed before transmission, verified before display or action
 - The signature covers every packet field except the TTL, the solicited-response flag and the signature itself ([PROTOCOLS.md section 2](PROTOCOLS.md#2-packet-frame-layout))
-- Replay is bounded by a millisecond timestamp plus a deduplicator that rejects any packet ID already seen. There is no nonce field. Every packet is held to a ±2 minute freshness window at ingress, with gossip-sync replies judged by their own rules, and live voice and video to 30 seconds. The deduplicator is per device and cannot speak for a phone that never heard the original
+- Replay is bounded by a millisecond timestamp plus a deduplicator that rejects any packet ID already seen. There is no nonce field. Every packet is held to a ±2-minute freshness window at ingress, with gossip-sync replies judged by their own rules, and live voice and video to 30 seconds. The deduplicator is per device and cannot speak for a phone that never heard the original
 
 ### Not every packet is signed
 
@@ -510,7 +510,7 @@ The mesh tiers come first on purpose: when a radio already reaches the peer, usi
 
 **Relay copies.** A relay copy is paced: republished daily once a relay accepted it, every 2 minutes while none has, and retried by the 45 s outbox sweep as well as by announces, foregrounds and reconnects. It is never charged against the attempt cap, and a copy a relay accepted never shows as failed, since the recipient's inbox reads the full 7-day outbox lifetime back. One every relay refused drops back to queued.
 
-**Receipts.** They use the same ID on every path. The recipient answers each DM with a delivery receipt, and owes a read receipt until the thread is opened (bounded per conversation). Owed receipts are not stored: each launch rebuilds them from the unread rows from others. A read receipt goes back over the mesh when the sender is still reachable, and over Nostr when they have left; couriered mail owes one like any other DM. One that finds no route when the thread opens (in range with no session, or out of range with no Nostr) waits for that peer's next route, and in range a handshake is started for it.
+**Receipts.** They use the same ID on every path. The recipient answers each DM with a delivery receipt, and owes a read receipt until the thread is opened (bounded per conversation). Owed receipts are not stored: each launch rebuilds them from the unread rows from others. A read receipt goes back over the mesh when the sender is still reachable, and over Nostr when they have left. Couriered mail owes one like any other DM. One that finds no route when the thread opens (in range with no session, or out of range with no Nostr) waits for that peer's next route, and in range a handshake is started for it.
 
 **Deleted threads.** A DM brings a deleted thread back only when the chat store keeps the row, on every path. A row the store refuses (one the thread's clear predates, or a resend of one disappearing messages removed) is still acknowledged as delivered, since the sender waits on it, but owes no read receipt and recreates nothing.
 
@@ -522,7 +522,7 @@ A Nostr key keeps the first place it wrote to: a location DM from it in another 
 
 A pin or a ring needs a link and a session, and is refused rather than queued without them.
 
-A group invite or key update that finds no route waits for the member's next announce. A key update to a member with no link of their own waits too, even when it went out, since a member who just walked off still looks reachable for a while; an invite is not repeated, since a repeat after a decline would bring the group back.
+A group invite or key update that finds no route waits for the member's next announce. A key update to a member with no link of their own waits too, even when it went out, since a member who just walked off still looks reachable for a while. An invite is not repeated, since a repeat after a decline would bring the group back.
 
 ### Store-and-forward
 
@@ -557,15 +557,15 @@ A marker that arrives is drawn as a card and fetched on a tap, or on sight from 
 - **Attachments and local rows.** A photo, voice note or file, and a row this phone writes into the chat (a pin, a payment, a ring), follow each phone's own chat timer.
 - **Rooms.** Rooms, channels, groups and location chats follow the default on this phone alone, timed from when each message reached it, a local `receivedAtMs` rather than the sender's clock.
 - **When it is removed.** In a DM or a room alike, a message is hidden from the thread, search and the conversation lists the moment it expires, and is removed, with its files, its bell line, its outbox entry and any read receipt still owed for it, at launch, at the next message's deadline (checked at least hourly), and on a return to the app once a deadline has passed. The conversation's notification is dismissed once nothing in it is unread.
-- **What outlives the window.** A message still on its way stays past the window: one sending, queued or with a courier, a DM the outbox retries with no relay holding a copy, and a live stream. So does a Cashu token received in a DM until the wallet has claimed it, since its bubble holds the only copy; a token posted to a room expires like any other message.
+- **What outlives the window.** A message still on its way stays past the window: one sending, queued or with a courier, a DM the outbox retries with no relay holding a copy, and a live stream. So does a Cashu token received in a DM until the wallet has claimed it, since its bubble holds the only copy. A token posted to a room expires like any other message.
 - **Resends.** A removed DM's ID is kept for the outbox week, so a resend from a sender whose delivery receipt was lost is acknowledged and refused rather than shown again.
 - **Limits.** A clock that went back deletes nothing. A modified client or a screenshot can still keep a copy.
 
 ### Live voice and video
 
-Live push-to-talk (`0x29`) is AAC-LC at 16 kHz mono, played through a 350 ms jitter buffer. Live video (`0x2D`) is H.264 and AAC-LC with erasure-coded packets, sent from the attach menu, watched live in the chat or full screen, and kept as a recording. In a DM each rides a Noise payload instead of its own packet type.
+Live push-to-talk (`0x29`) is AAC-LC at 16 kHz mono, played through a 350 ms jitter buffer. Live video (`0x2D`) is sent as H.264 and AAC-LC in erasure-coded packets, from the attach menu, watched live in the chat or full screen, and kept as a recording. In a DM each rides a Noise payload instead of its own packet type.
 
-Both are bitchat's formats, so voice bursts and video streams cross between the two, and neither is gossip-synced, since stale media is worthless. Both go to each neighbor once, on its fastest link, from their origin and at every relay, and a live write left in a Bluetooth link's queue past 1.5 s is dropped unsent there. That queue's depth is what a video stream paces itself by, and the radio is asked for a faster connection interval while live video is sent or a received stream is live, not reconnecting.
+Both are bitchat's formats, so voice bursts and video streams cross between the two, and neither is gossip-synced, since stale media is worthless. Both go to each neighbor once, on its fastest link, from their origin and at every relay, and a live write left in a Bluetooth link's queue past 1.5 s is dropped unsent there. A video stream paces itself by its viewers' reports and that queue's depth. The radio is asked for a faster connection interval while live video is sent or a received stream is live, not reconnecting.
 
 A room stream reaches 2 hops, the sender's neighbors and theirs, at Low quality while any neighbor has only Bluetooth and High otherwise. A DM stream needs a direct link.
 
@@ -590,7 +590,7 @@ Public channels are registered nowhere, and anyone in them participates. There a
 - **`#bluetooth`**, bitchat's one public mesh room: everyone in radio range, with no location involved.
 - **Location channels**, `#block`, `#neighborhood`, `#city`, `#province` and `#region`, each a geohash cell of the phone's own position at a fixed precision, so everyone in the same place derives the same room.
 
-Both keep a 6 hour public message window, reconciled by gossip sync on connect. Moderation is a client-side block list; muted peer IDs are not surfaced.
+Both keep a 6 hour public message window, reconciled by gossip sync on connect. Moderation is a client-side block list. Muted peer IDs are not surfaced.
 
 ### One channel, two transports
 
@@ -684,7 +684,7 @@ A Cashu amount is an integer in the unit's smallest denomination (NUT-00), so 15
 
 ### Token in a message
 
-A payment is a message whose body is a token string. Whatever carries text carries it (encrypted in a DM, authenticated to the recipient), and the recipient sees a payment card. A token with DLEQ witnesses runs past the 255-byte message cap of the Noise, Nostr and courier paths, so only the Airhop-to-Airhop ratchet carries it; anywhere else the [payment ladder](#paying-a-person) picks another rail, and a queued token says where it can go.
+A payment is a message whose body is a token string. Whatever carries text carries it (encrypted in a DM, authenticated to the recipient), and the recipient sees a payment card. A token with DLEQ witnesses runs past the 255-byte message cap of the Noise, Nostr and courier paths, so only the Airhop-to-Airhop ratchet carries it. Anywhere else the [payment ladder](#paying-a-person) picks another rail, and a queued token says where it can go.
 
 A `cashuB` token names a v2 keyset by an 8-byte short id that only the mint's keyset list expands. When a token from a held mint names a keyset newer than the cached list, the wallet fetches that list (on Claim, and for the card at most once per mint every 5 minutes, whatever unit the token claims) and decodes again. A mint the user has not added is never contacted, and Claim refuses its token.
 
@@ -715,7 +715,7 @@ Every entry point that pays somebody (DM attach menu, contact sheet, Mesh peer s
 Radio leads so a person in front of you does not wait on a mint, and so it works with no internet. A nutzap beats a token because locked proofs are the recipient's whether or not they come online.
 
 - **One confirm.** The user is asked once, after the rail is known, and the question says whether the payment can be undone. A nutzap that fails to lock falls through to a token without asking again, unless the token was priced from a stale fee schedule, which is then said in a second confirm. An inexact token amount asks its overpay question in place of the confirm. A send is priced again as it is built, and refused if a background pass has made it cost more than the confirm showed.
-- **One commitment.** Proofs are reserved (rails 1, 3, 4) or P2PK-locked (rail 2), never both. A failure before committing falls through; after committing, only delivery retries. A lock whose request may have reached the mint stops the ladder.
+- **One commitment.** Proofs are reserved (rails 1, 3, 4) or P2PK-locked (rail 2), never both. A failure before committing falls through. After committing, only delivery retries. A lock whose request may have reached the mint stops the ladder.
 - **Finality is reported.** `PayResult.final` is true only for nutzaps, and the result names the rail and whether Activity will offer the money back.
 
 ### Recovery
@@ -733,7 +733,7 @@ The backup itself starts off, because "covered" is a promise about the person, n
 - `StoredProof.derived` marks what the phrase can rebuild, and the UI shows the uncovered remainder.
 - Backup cannot be turned off, since deleting a phrase coins derive from deletes the coins. Only the panic wipe removes it.
 - The words are shown only after the OS confirms the owner (Face ID, fingerprint or passcode), the check a transfer asks for, since they move every coin to any phone without a trace. A phone with no screen lock has no owner to ask and shows them.
-- The per-keyset counter only moves forward, and restore pushes it past everything the mint has signed, for every unit at every named mint. A reused counter recreates a signed secret and the mint refuses the swap (11003) with the inputs untouched. The wallet then scans the account's active keysets forward from the counter (NUT-09, gap 200), moves the counters past what it finds and retries the claim, nutzap or lock once; a refresh leaves its coins pending for the next pass. Counters reset when the phrase changes, and a mint added while a phrase is active is scanned the same way, so its counters start past what the phrase already used there.
+- The per-keyset counter only moves forward, and restore pushes it past everything the mint has signed, for every unit at every named mint. A reused counter recreates a signed secret and the mint refuses the swap (11003) with the inputs untouched. The wallet then scans the account's active keysets forward from the counter (NUT-09, gap 200), moves the counters past what it finds and retries the claim, nutzap or lock once. A refresh leaves its coins pending for the next pass. Counters reset when the phrase changes, and a mint added while a phrase is active is scanned the same way, so its counters start past what the phrase already used there.
 
 ### Mint network gate
 
@@ -811,7 +811,7 @@ The clients React Native builds share one connection pool, and a change of route
 
 System services such as the geocoder run in another process and are outside any app proxy, so no place name is looked up while the internet is off or Tor is on or wanted, on either platform.
 
-iOS has no equivalent hook, so nostr-tools is handed a WebSocket that speaks SOCKS5 and everything else stays outside the tunnel. That is why a Cashu mint call, and a photo or voice note sent or fetched through Blossom, is refused on iOS while Tor is on, and needs no such refusal on Android ([Mint network gate](#mint-network-gate)). A marker naming an onion server is fetched only on Android with Tor on or wanted; anywhere else its name would reach the system resolver.
+iOS has no equivalent hook, so nostr-tools is handed a WebSocket that speaks SOCKS5 and everything else stays outside the tunnel. That is why a Cashu mint call, and a photo or voice note sent or fetched through Blossom, is refused on iOS while Tor is on, and needs no such refusal on Android ([Mint network gate](#mint-network-gate)). A marker naming an onion server is fetched only on Android with Tor on or wanted. Anywhere else its name would reach the system resolver.
 
 That socket carries every iOS relay connection, Tor or not, because it also bounds what a relay can send: a message past 1 MiB fails the socket before more is buffered, where React Native's own WebSocket buffers any length a relay declares. It also sends a fixed User-Agent and language in place of the app build, Darwin version and device language CFNetwork would add. On Android, React Native's WebSocket is OkHttp's, which exposes no inbound limit, so a relay's message there has no size bound.
 
@@ -892,7 +892,7 @@ iOS keeps Keychain items when the app is deleted, while the app's own storage go
 
 A panic wipe whose keychain delete was refused marks the identity condemned, in the wipe marker's own partition rather than one the wipe clears. Launch deletes a condemned identity again and never boots it. The mark clears only when that delete succeeds or a new identity (onboarding, or a transfer arriving) takes its place.
 
-The launch sweep that deletes secrets with no identity to own them leaves two kinds of item alone. Both sets of prekeys (`IDENTITY_PREKEY_ITEMS`), because the mesh can hand out a batch right after onboarding, and a delete landing late would drop keys peers are already sealing to; every path that replaces an identity deletes them instead. And the wallet's file key, because the wallet partition opens at launch on every install, identity or not, and deleting its key under it would leave the wallet unreadable on the next launch. The panic wipe deletes them all.
+The launch sweep that deletes secrets with no identity to own them leaves two kinds of item alone. Both sets of prekeys (`IDENTITY_PREKEY_ITEMS`), because the mesh can hand out a batch right after onboarding, and a delete landing late would drop keys peers are already sealing to. Every path that replaces an identity deletes them instead. And the wallet's file key, because the wallet partition opens at launch on every install, identity or not, and deleting its key under it would leave the wallet unreadable on the next launch. The panic wipe deletes them all.
 
 ### Storage key names
 
@@ -945,7 +945,7 @@ Keys stay readable after first unlock and messages are on disk, so an unlocked p
 - **Never armed without a screen lock**, and turning it on asks once.
 - **Opens and turns itself off if the screen lock is removed.** That takes the passcode, so the owner did it.
 - **Locked from the first frame**, and after the chosen time away: immediately (default), or 1, 5 or 30 minutes. Away is the larger of wall time and the monotonic clock, so sleep counts and a wound-back clock does not dodge it. With a delay the screen is covered on leaving. An Android system prompt pausing the app is not leaving. iOS prompts never background it, so there a background mid-prompt still locks.
-- **Above everything.** Every Modal is `AppModal` and stands down while the lock asks. Back leaves the app; screen readers cannot reach beneath.
+- **Above everything.** Every Modal is `AppModal` and stands down while the lock asks. Back leaves the app, and screen readers cannot reach beneath.
 - **Nobody reads behind it.** Receipts, marking read, live voice and the Mesh and Wallet "seen" states wait, and messages notify as if the app were away.
 - **Nobody answers past it.** Message notifications lose Reply and Mark as read while it is on, and turning it on takes the cards already shown down.
 - **Reset settings leaves it on**, with its delay, as it leaves the media retention window, the internet switch and Tor, and its confirm says so: dropping any of them would lower a protection or delete media unasked. The panic wipe resets them.
@@ -954,7 +954,7 @@ The app-switcher snapshot stays blank either way (iOS cover, Android recents).
 
 ### Panic wipe
 
-Triggered from the You tab. One tap opens a confirmation sheet; three quick taps skip it and wipe immediately. A paired watch can trigger it too ([Smartwatch companions](#smartwatch-companions)). A second trigger while a wipe runs joins it.
+Triggered from the You tab. One tap opens a confirmation sheet. Three quick taps skip it and wipe immediately. A paired watch can trigger it too ([Smartwatch companions](#smartwatch-companions)). A second trigger while a wipe runs joins it.
 
 1. Issue the delete of every private key in the keychain
 2. Clear or delete every MMKV partition, including the encrypted wallet file, without waiting for the keychain, so a stalled Keystore cannot hold the messages on disk
@@ -1059,7 +1059,7 @@ After a restart the registry is empty, and an announce whose key contradicts a s
 
 | Threat                      | Countermeasure                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Replay                      | Content-derived packet IDs, a deduplicator, and a ±2 minute freshness window on every packet at ingress, so stale packets are neither relayed nor acted on. A packet tagged `IS_RSR` is judged on the sync rules alone, fresh or not: TTL 0, from the peer bound to the link a request went to in the last 30 s, and a type sync serves within the age it serves it for (announces 60 s, public and group messages 6 h, board posts 7 days). Live voice and video frames are also refused once 30 s old |
+| Replay                      | Content-derived packet IDs, a deduplicator, and a ±2-minute freshness window on every packet at ingress, so stale packets are neither relayed nor acted on. A packet tagged `IS_RSR` is judged on the sync rules alone, fresh or not: TTL 0, from the peer bound to the link a request went to in the last 30 s, and a type sync serves within the age it serves it for (announces 60 s, public and group messages 6 h, board posts 7 days). Live voice and video frames are also refused once 30 s old |
 | Replayed session traffic    | A Noise packet, or a ratchet message inside one, that fails to decrypt is discarded and never tears down a session, so a genuine packet replayed after it has left the dedup window cannot evict working keys or spend the handshake budget                                                                                                                                                                                                                                                             |
 | Handshake flood             | Inbound handshakes are rate-limited and pending ones expire ([Sessions: Noise XX](#sessions-noise-xx))                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Key compromise (session)    | Noise XX forward secrecy, so past sessions stay safe if a static key later leaks, and a session renewed daily, so a leaked transport key reads at most a day                                                                                                                                                                                                                                                                                                                                            |
@@ -1120,7 +1120,7 @@ Known limits Airhop does not defend against:
 - **Courier mail linkability.** The courier recipient tag is keyed on the recipient's public Noise key, which every announce broadcasts, so anyone in radio range can compute a peer's tags for any day and follow their mail. Inherited from bitchat, which documents the same flaw. Fixing it needs a coordinated v2 tag. See [PROTOCOLS.md section 6.3](PROTOCOLS.md#63-recipient-tag-and-seal).
 - **A location you chose to send.** A location pin carries real coordinates. It is encrypted inside the recipient's Noise session, so no relay can read it, but the recipient holds it and can do what they like with it, including screenshotting it. Sent only on an explicit tap, to one contact, never automatically, never as a reply in kind, and never forwarded onward by the app.
 - **Location inside a file sent unchanged.** JPEG and WebP photos and every picked or recorded video are always re-encoded, which drops their metadata, GPS included, and one the encoder cannot open is refused rather than sent as it is. A document, and a GIF or PNG small enough to fit and within bitchat's image bounds, are sent byte for byte, with whatever location they hold.
-- **Attachment confidentiality in a public room.** A photo posted to `#bluetooth` is signed but not encrypted, exactly like the text beside it. A private attachment is sealed inside the recipient's Noise session ([PROTOCOLS.md section 3.3](PROTOCOLS.md#private-media-0x20)). Mesh media stays restricted to `#bluetooth` and mesh DMs, and is never bridged; a photo or voice note that goes over the internet is sealed end to end first ([Attachments](#attachments)).
+- **Attachment confidentiality in a public room.** A photo posted to `#bluetooth` is signed but not encrypted, exactly like the text beside it. A private attachment is sealed inside the recipient's Noise session ([PROTOCOLS.md section 3.3](PROTOCOLS.md#private-media-0x20)). Mesh media stays restricted to `#bluetooth` and mesh DMs, and is never bridged. A photo or voice note that goes over the internet is sealed end to end first ([Attachments](#attachments)).
 - **The fact that Tor is in use, on a direct connection.** The first hop then goes to a publicly listed relay and deep packet inspection sees it. A bridge closes this and is a setting rather than the default, because it costs speed. See [Bridges](#bridges).
 - **Mint trust.** Cashu requires trusting the mint to honor redemption.
 - **A compromised OS.** All guarantees are void.
@@ -1234,7 +1234,7 @@ Gradle builds `android/` into an `.aab` and Xcode builds `ios/` into an `.ipa`, 
 
 Android is automated end to end. `ci.yml` builds a full R8-minified release on every change, so a broken keep rule or a dependency that stops being 16 KiB aligned fails a pull request rather than a tagged release. `release.yml` builds the APK and the phone and Wear OS AABs unsigned in one job, with no secrets, and signs them in a second job that checks out nothing and runs only the SDK's build tools, refusing any signer but the release certificate pinned in the workflow. The GitHub release stays a draft until the signed APK, the SBOM and the source manifest are on it, so a failed build never publishes an empty release.
 
-iOS is automated up to review submission. `ci.yml` compiles an unsigned Release build on a macOS runner, so native and release-only breakage fails the same pull request Android does. The `ios-release` job in `release.yml` signs with the distribution certificate, uploads to TestFlight through fastlane and pushes the listing; submitting for review is done by hand.
+iOS is automated up to review submission. `ci.yml` compiles an unsigned Release build on a macOS runner, so native and release-only breakage fails the same pull request Android does. The `ios-release` job in `release.yml` signs with the distribution certificate, uploads to TestFlight through fastlane and pushes the listing. Submitting for review is done by hand.
 
 A release candidate, tagged `vX.Y.Z-rc.N` from a commit off main, runs the same workflow as a GitHub pre-release: the signed APK, a TestFlight build and the Play bundle, but no App Store listing. A pre-release is never GitHub's latest release, so the landing page stays on the last final. A candidate's build number sorts below its final's, so the final installs over it.
 
@@ -1248,7 +1248,7 @@ The Tor client's binaries are committed, but built here rather than vendored, on
 
 ### Toolchain versions
 
-Language and build-tool versions, separate from the npm dependencies in `package.json`. Some are free to pick; the rest arrive with React Native or Expo and move only when those do.
+Language and build-tool versions, separate from the npm dependencies in `package.json`. Some are free to pick. The rest arrive with React Native or Expo and move only when those do.
 
 Android:
 
@@ -1297,24 +1297,24 @@ One value, several files. Each carries a comment saying so, and a mismatch fails
 - **Arti client.** `TOOLCHAIN.env`, `native/arti/Cargo.toml`.
 - **NDK (app).** `setup-android/action.yml`, React Native's `ndkVersion`.
 
-Changing anything under `native/` means rebuilding the committed binaries and re-recording their hashes in the same commit (`node scripts/verify-vendored.js --write`); see `native/README.md`.
+Changing anything under `native/` means rebuilding the committed binaries and re-recording their hashes in the same commit (`node scripts/verify-vendored.js --write`). See `native/README.md`.
 
 ## 14. Native Modules
 
 Hardware requires native code. Routing, crypto, Nostr and payments do not, and native code is harder to test, keep consistent across platforms and reason about. So there is one module per hardware or OS capability and no more.
 
-| Module              | Platform | Capability                                                                                                                                                                                                                    |
-| ------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AirhopBLEModule`   | Both     | BLE GATT Peripheral and Central, radio state, power mode                                                                                                                                                                      |
-| `AirhopVoiceModule` | Both     | AAC-LC capture and playback for live push-to-talk; voice notes record through `expo-audio`                                                                                                                                    |
-| `AirhopVideoModule` | Both     | Live video's camera and H.264 encoder, decoding onto a native surface, the MP4 a stream is recorded into, and re-encoding a video to the trimmed part and a smaller size before it is sent, with the trimmer's preview frames |
-| `AirhopWiFiModule`  | Both     | Wi-Fi Aware same-platform fast path                                                                                                                                                                                           |
-| `AirhopLANModule`   | Both     | mDNS discovery, its TCP links, a link dialed at an address a peer handed over, and the transfer socket                                                                                                                        |
-| `AirhopWiFiPairing` | iOS      | The system pairing sheet that fast path needs                                                                                                                                                                                 |
-| `AirhopTorModule`   | Both     | Embedded Arti's lifecycle and bootstrap status                                                                                                                                                                                |
-| `AirhopRelaySocket` | iOS      | The WebSocket every relay connection rides, through Arti's SOCKS5 or direct, with a 1 MiB cap on an incoming message                                                                                                          |
-| `AirhopAppModule`   | Both     | Process-level operations: recent log and the mesh snapshot on both; relaunch, start on boot, APK sharing and the ring loop on Android only, which iOS rejects                                                                 |
-| `AirhopWatchModule` | Both     | The watch link: hands the state string to WatchConnectivity or the Data Layer, and holds a watch's panic request until JS takes it                                                                                            |
+| Module              | Platform | Capability                                                                                                                                                                                                                                                      |
+| ------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AirhopBLEModule`   | Both     | BLE GATT Peripheral and Central, radio state, power mode                                                                                                                                                                                                        |
+| `AirhopVoiceModule` | Both     | AAC-LC capture and playback for live push-to-talk; voice notes record through `expo-audio`                                                                                                                                                                      |
+| `AirhopVideoModule` | Both     | Live video's camera and H.264 encoder, H.264 and HEVC decoding onto a native surface, Opus sound to AAC, the MP4 a stream is recorded into, and re-encoding a video to the trimmed part and a smaller size before it is sent, with the trimmer's preview frames |
+| `AirhopWiFiModule`  | Both     | Wi-Fi Aware same-platform fast path                                                                                                                                                                                                                             |
+| `AirhopLANModule`   | Both     | mDNS discovery, its TCP links, a link dialed at an address a peer handed over, and the transfer socket                                                                                                                                                          |
+| `AirhopWiFiPairing` | iOS      | The system pairing sheet that fast path needs                                                                                                                                                                                                                   |
+| `AirhopTorModule`   | Both     | Embedded Arti's lifecycle and bootstrap status                                                                                                                                                                                                                  |
+| `AirhopRelaySocket` | iOS      | The WebSocket every relay connection rides, through Arti's SOCKS5 or direct, with a 1 MiB cap on an incoming message                                                                                                                                            |
+| `AirhopAppModule`   | Both     | Process-level operations: recent log and the mesh snapshot on both; relaunch, start on boot, APK sharing and the ring loop on Android only, which iOS rejects                                                                                                   |
+| `AirhopWatchModule` | Both     | The watch link: hands the state string to WatchConnectivity or the Data Layer, and holds a watch's panic request until JS takes it                                                                                                                              |
 
 Services and widgets sit beside the modules rather than among them. On Android, `AirhopForegroundService` keeps the process, and so the mesh, alive in the background, `AirhopBootReceiver` with `AirhopBootService` handles the opt-in start after a reboot, and `AirhopWatchListenerService` with `AirhopWatchTaskService` takes a watch's panic request. The home screen widget is `AirhopMeshWidget` on Android and the `AirhopWidget` WidgetKit extension on iOS, each showing the reachable count and the time it was counted, drawn from the snapshot JS pushes (the iOS one reads it from the App Group the app writes it to).
 

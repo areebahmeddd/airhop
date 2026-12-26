@@ -8,7 +8,7 @@ description: >
 
 # Mesh Routing and Deduplication
 
-Which packets a node passes on, how far and how soon, how large packets are cut and rebuilt, and how peers backfill what they missed. The constants are in [PROTOCOLS.md](../../docs/spec/PROTOCOLS.md) sections 3.4, 4 and 5; this card is the working summary.
+Which packets a node passes on, how far and how soon, how large packets are cut and rebuilt, and how peers backfill what they missed. The constants are in [PROTOCOLS.md](../../docs/spec/PROTOCOLS.md) sections 3.4, 4 and 5. This card is the working summary.
 
 ## Key Files
 
@@ -33,7 +33,7 @@ Which packets a node passes on, how far and how soon, how large packets are cut 
 3. **Pre-relay checks** (`mayRelay`), run before a relay is scheduled:
    - `ANNOUNCE`: decodes, is fresh, names the peer its Noise key derives to, and verifies against the key it carries, never one pinned before it.
    - `CHANNEL_MSG`, `CHANNEL_MSG_AIRHOP`, `LEAVE`, `FILE_TRANSFER`: verifies against the key held for its sender.
-   - `VOICE_FRAME`, `VIDEO_FRAME`: verifies, is a broadcast, is not ours and is under 30 s old. Only the past is bounded; a frame dated ahead is left to the 2 minute skew.
+   - `VOICE_FRAME`, `VIDEO_FRAME`: verifies, is a broadcast (or an addressed video report), is not ours and is under 30 s old. Only the past is bounded. A frame dated ahead is left to the 2-minute skew.
    - `BOARD_POST`: decodes, carries a valid author signature and, as a post, is still live.
    - Broadcast `NOSTR_CARRIER`: passes bitchat's carrier relay gate (`carrierMayRelay`): a kind its direction carries, fresh within 15 minutes, a valid Schnorr signature, at most 720 checks a minute.
 4. **Record and relay** (`FloodRouter.receive`): records the ID, returns `true` for the caller to handle, and schedules a relay when `relayDecision` allows. So ingress is **peek, check, then record**. Fragments skip the peek and the checks and go straight here: a duplicate fragment (our own echoed back, or a late copy) returns `false` and is never fed to reassembly.
@@ -59,7 +59,7 @@ A packet rebuilt from fragments goes through `admit`, not `receive`: it is dedup
 
 An all-`0xFF` recipient counts as a broadcast, so such a fragment is clamped rather than relayed at full depth.
 
-**Origin TTL.** A broadcast this node authors (channel, group, board, public file, live voice per burst, live video per stream) draws its TTL from `[max(2, ceiling - 2), ceiling]` of `relayLimit` at this node's degree, so the maximum alone does not mark the author. Live video's ceiling is `2`, so a stream always starts there. Announces keep `7`, because a directly heard announce is recognized by `ttl === ANNOUNCE_TTL`; directed traffic, prekey bundles and gateway carriers keep `7` too.
+**Origin TTL.** A broadcast this node authors (channel, group, board, public file, live voice per burst, live video per stream) draws its TTL from `[max(2, ceiling - 2), ceiling]` of `relayLimit` at this node's degree, so the maximum alone does not mark the author. Live video's ceiling is `2`, so a stream always starts there. Announces keep `7`, because a directly heard announce is recognized by `ttl === ANNOUNCE_TTL`. Directed traffic, prekey bundles and gateway carriers keep `7` too.
 
 **Jitter.** Every relay waits a random delay so a room's relays do not collide: 10 to 35 ms for handshakes, 20 to 60 ms for other directed traffic, 8 to 25 ms for broadcast fragments and live voice and video, and for other broadcasts 10 to 40, 60 to 150, 80 to 180 or 100 to 220 ms at degree ≤ 2, 3 to 5, 6 to 9 and 10 up.
 
@@ -69,7 +69,7 @@ An all-`0xFF` recipient counts as a broadcast, so such a fragment is clamped rat
 
 - **Broadcasts and relays** go once per neighbor per transport, on that neighbor's roomiest link (among equals, one a handshake proved, then the most recently bound), falling back to its other links on the same transport if the write is refused, plus once to every link no announce has bound yet. A relay skips every link of the peer it arrived from, not just the ingress link.
 - **Our own direct announce** goes on every link (`everyLink`), since it is what binds a link to its peer.
-- **Live voice and video**, authored or relayed, take one link per peer, its fastest (`broadcastFastest`, which skips the ingress peer as a relay's fanout does): a stream started at Wi-Fi's budget would otherwise be copied onto every Bluetooth link too. Their writes carry a 1.5 s deadline (`write-deadline.ts`), past which native drops them unsent from the link's queue; everything else never expires.
+- **Live voice and video**, authored or relayed, take one link per peer, its fastest (`broadcastFastest`, which skips the ingress peer as a relay's fanout does): a stream started at Wi-Fi's budget would otherwise be copied onto every Bluetooth link too. Their writes carry a 1.5 s deadline (`write-deadline.ts`), past which native drops them unsent from the link's queue. Everything else never expires.
 - **Source routes.** A source-routed packet naming this node goes to the next named hop, falling back to the flood when anything about the route is unclear. Airhop follows routes and never originates them.
 
 bitchat's fanout subset is not implemented, nor its live video pruning, which needs a neighbor graph Airhop does not build.
@@ -89,11 +89,11 @@ PacketID = SHA-256(type[1] | senderID[8] | timestamp_u64_BE[8] | payload)[0:16]
 
 Oldest evicted on overflow. Fragments go in a second set of the same size and expiry: one 1 MiB file is over two thousand fragment IDs, which in a shared set would cut the message window to about half a minute (bitchat keeps fragments out of its dedup entirely). Live voice and video go in a third, 10,000 entries for 150 s, the 30 s past which `mayRelay` refuses a live frame plus the 2 minutes a sender's clock may run ahead: one stream plus a push-to-talk burst is about 35 IDs a second, which in the shared set would cut chat's window to about half a minute too. Call `originate(packet)` for everything this node sends, so its own broadcasts echoing back are not relayed.
 
-`seen(packet)` looks an ID up without recording it; only `receive`, `admit` and `originate` record. That split is what lets ingress drop a duplicate before verifying it while still recording an ID only after the check passed.
+`seen(packet)` looks an ID up without recording it. Only `receive`, `admit` and `originate` record. That split is what lets ingress drop a duplicate before verifying it while still recording an ID only after the check passed.
 
 ## Fragmentation
 
-**The budget is the whole encoded frame, not the payload.** 512 bytes is the Bluetooth ATT ceiling for one attribute write, and a frame past it fails to decode at the far end with nothing reported on either side. A link can carry less: a notification is held to the MTU its central negotiated (20 bytes before any exchange), and native reports each link's limit at link-up (`maxFrame`, kept by `LinkRegistry`), and again if the MTU exchange lands after the subscription (`linkMaxFrameChanged`, which also sends a link the greeting it was too narrow for). Android caps the report at 512; iOS can report a little more, which only a relayed fragment uses. A link that reports none is taken at 512.
+**The budget is the whole encoded frame, not the payload.** 512 bytes is the Bluetooth ATT ceiling for one attribute write, and a frame past it fails to decode at the far end with nothing reported on either side. A link can carry less: a notification is held to the MTU its central negotiated (20 bytes before any exchange), and native reports each link's limit at link-up (`maxFrame`, kept by `LinkRegistry`), and again if the MTU exchange lands after the subscription (`linkMaxFrameChanged`, which also sends a link the greeting it was too narrow for). Android caps the report at 512. iOS can report a little more, which only a relayed fragment uses. A link that reports none is taken at 512.
 
 ```text
 [8 bytes: stream ID, u64 BE, random per original packet]
@@ -103,13 +103,13 @@ Oldest evicted on overflow. Fragments go in a second set of the same size and ex
 [up to 464 bytes: data]
 ```
 
-512 = 16 v2 header + 8 senderID + 8 recipientID + 13 fragment header + 3 worst-case compression (a payload that shrinks by 1 byte gains a 4-byte size field) + 464 data. A narrower frame carries its size less those 48 (`fragmentDataSize`). Fragments are unsigned; authenticity belongs to the inner packet, verified after reassembly. A fragment copies only `ttl`, `recipientID` and `IS_RSR` from the packet it carries. The flag is there because bitchat accepts a reassembled sync reply only when every fragment carried it, and Airhop holds a reassembled `IS_RSR` packet to the same rule (`AssemblyInfo.allRSR`).
+512 = 16 v2 header + 8 senderID + 8 recipientID + 13 fragment header + 3 worst-case compression (a payload that shrinks by 1 byte gains a 4-byte size field) + 464 data. A narrower frame carries its size less those 48 (`fragmentDataSize`). Fragments are unsigned. Authenticity belongs to the inner packet, verified after reassembly. A fragment copies only `ttl`, `recipientID` and `IS_RSR` from the packet it carries. The flag is there because bitchat accepts a reassembled sync reply only when every fragment carried it, and Airhop holds a reassembled `IS_RSR` packet to the same rule (`AssemblyInfo.allRSR`).
 
 - **No nesting.** A fragment whose inner type is `FRAGMENT` is refused at decode.
 - **One set of fragments per send, cut for the narrowest link.** A packet goes whole when every Bluetooth link it reaches delivers it whole, and otherwise is cut once for the narrowest of them (`broadcastBluetooth`), so the same fragments fit every neighbor and every hop beyond. A link too narrow for even one fragment (`MIN_FRAGMENT_FRAME`, the 48 bytes of envelope plus the 64-byte minimum) is left out of that choice and takes only what fits it whole, so one such neighbor cannot shrink everyone's fragments to nothing. A peer's roomiest link comes first.
 - **Never cut a fragment again.** A relayed `FRAGMENT` goes whole to every link it fits and none narrower than `MIN_FRAGMENT_FRAME`, so a short last fragment cannot open an assembly the rest of its stream never reaches (`fragmentFloor`). bitchat's own fragments can exceed 512 bytes (below), and a fragment wrapped in fragments is dropped there.
-- **Refused before it starts.** A send that would need more than 10,000 fragments, the most a receiver accepts, fails before its first fragment (`canFragment`). A paced Bluetooth file also has a floor of its own: the narrowest frame that lands it within half the receiver's 5-minute assembly lifetime (`PACED_SEND_LIMIT_MS`, `smallestFragmentFrame`). In a room a neighbor under that floor is left out of the budget and the fanout, as one under `MIN_FRAGMENT_FRAME` is, since it could not finish the file anyway; the file is refused only when no Bluetooth neighbor clears it and no Wi-Fi Aware or LAN one is there. A DM whose link is under it fails. Only a large file meets it: 1 MiB to the room misses a 182-byte neighbor and reaches the rest in full frames.
-- **Live frames are cut unpaced.** A sealed live packet (DM or group voice, DM video) too long for its link goes as fragments written back to back with the live deadline (`sendLiveOnLink`); a full-frame link still takes it in one write. Public live packets fit a full frame and skip a narrower link.
+- **Refused before it starts.** A send that would need more than 10,000 fragments, the most a receiver accepts, fails before its first fragment (`canFragment`). A paced Bluetooth file also has a floor of its own: the narrowest frame that lands it within half the receiver's 5-minute assembly lifetime (`PACED_SEND_LIMIT_MS`, `smallestFragmentFrame`). In a room a neighbor under that floor is left out of the budget and the fanout, as one under `MIN_FRAGMENT_FRAME` is, since it could not finish the file anyway. The file is refused only when no Bluetooth neighbor clears it and no Wi-Fi Aware or LAN one is there. A DM whose link is under it fails. Only a large file meets it: 1 MiB to the room misses a 182-byte neighbor and reaches the rest in full frames.
+- **Live frames are cut unpaced.** A sealed live packet (DM or group voice, DM video) too long for its link goes as fragments written back to back with the live deadline (`sendLiveOnLink`). A full-frame link still takes it in one write. Public live packets fit a full frame and skip a narrower link.
 
 | Parameter                 | Value                                                                                   |
 | ------------------------- | --------------------------------------------------------------------------------------- |
@@ -130,7 +130,7 @@ Three deliberate differences from bitchat: its chunk is 469 bytes under its smal
 `REQUEST_SYNC` is link-local: sent at TTL 0 to one link peer, never relayed whatever TTL it arrives with. So are relay firmware's `0xA0` to `0xA3`, which a node sends at TTL 0 to the node beside it.
 
 - **Answering.** Only a request that is plainly the link peer's own (bitchat's `BLEService.handleRequestSync`): TTL 0, `senderID` equal to the peer bound to the link it arrived on, a signature verifying against the key held for that peer, and a recipient that is this node or no one. A request for another phone is dropped before the duplicate filter, since one sender's requests share a packet ID. The budget is 8 responses per 30 s per peer, and replies go back down that link only, at TTL 0 with `IS_RSR` set, on every fragment too when a reply needs more than one frame.
-- **Accepting a reply.** An `IS_RSR` packet is judged on the sync rules alone, fresh or not (bitchat's `BLEIngressPacketGuard`): TTL 0, arriving on the link bound to a peer we asked in the last 30 s, never dated past the 2 minute skew, and a type we sync within the age we serve it for (`isSyncReplyInWindow`).
+- **Accepting a reply.** An `IS_RSR` packet is judged on the sync rules alone, fresh or not (bitchat's `BLEIngressPacketGuard`): TTL 0, arriving on the link bound to a peer we asked in the last 30 s, never dated past the 2-minute skew, and a type we sync within the age we serve it for (`isSyncReplyInWindow`).
 
 | Type                                                 | Served and accepted for                                    |
 | ---------------------------------------------------- | ---------------------------------------------------------- |
@@ -139,12 +139,12 @@ Three deliberate differences from bitchat: its chunk is 469 bytes under its smal
 | `BOARD_POST`                                         | 7 days                                                     |
 | `FRAGMENT` (reply fragments)                         | 7 days; the reassembled packet meets its own type's window |
 
-The 6 h window is bitchat's `syncPublicMessageMaxAgeSeconds`, the default of `GossipSyncManager.Config.publicMessageMaxAgeSeconds`; its 900 s `maxMessageAgeSeconds` applies to the other types. Copy constants from where they are applied, not from the first config default that looks right.
+The 6 h window is bitchat's `syncPublicMessageMaxAgeSeconds`, the default of `GossipSyncManager.Config.publicMessageMaxAgeSeconds`. Its 900 s `maxMessageAgeSeconds` applies to the other types. Copy constants from where they are applied, not from the first config default that looks right.
 
 - **Rounds** (`SYNC_ROUNDS`): announces, public, named-channel and group messages every 15 s; board posts alone every 60 s. Each round has its own 400-byte filter and since-cursor. A peer's first direct link also gets every round 1 s after it binds (`requestNow`, bitchat's `scheduleInitialSyncToPeer`), since the tick restarts with each launch and a phone that keeps relaunching would otherwise never catch up.
 - **Stores.** Only accepted packets are stored, one store per kind (public messages 1000 and 8 MiB, group messages 200 and 4 MiB, board posts 200, the latest announce per peer), so one kind cannot evict another and a forgery is never served. A sync reply this node refused is advertised in its filters, so peers stop offering it, but never served, until its author's signing key is first pinned: then it is dropped (`forgetDeclinedFrom`), and its IDs leave the flood router's dedup set (`FloodRouter.forget`), so the next round offers that history again and it is taken. A signed sync reply carrying our own packet is tracked again, so an author that relaunched can serve it, and is never shown as a second row.
 - **Never synced:** prekey bundles, DMs, live voice and video, files.
-- **Filter.** A Golomb-Coded Set, not a bloom filter; the false-positive formula differs.
+- **Filter.** A Golomb-Coded Set, not a bloom filter, so the false-positive formula differs.
 
 ## Announce Cadence
 

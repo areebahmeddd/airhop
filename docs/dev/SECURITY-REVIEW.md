@@ -292,7 +292,7 @@ A stored swap preview is cashu-ts's own `serializeSwapPreview` output, wrapped i
 
 ### 3.6 Live and Recorded Media
 
-The live video and push-to-talk core matches bitchat constant for constant (packet format, Reed-Solomon polynomial and coefficients, packetizer, assembler, pacer, congestion controller, the Low and High presets and the receiver's caps), and its golden vectors pass. The receiver adds 2 bounds bitchat lacks: a byte budget, and an expiry for units that never finish.
+The live video and push-to-talk core matches bitchat constant for constant (packet format, Reed-Solomon polynomial and coefficients, packetizer, assembler, pacer, viewers' reports and the rate control they feed, the Low and High presets and the receiver's caps), and its golden vectors pass. The receiver adds 2 bounds bitchat lacks: a byte budget, and an expiry for units that never finish.
 
 The findings sat in the radio layer underneath, which has to serialize, prioritize and age out live packets, and in recording and lifecycle edges.
 
@@ -311,7 +311,7 @@ The findings sat in the radio layer underneath, which has to serialize, prioriti
 | MED-20 | Low    | Fixed         | Live input bounds: the Android decoder copied input with no capacity check, voice decode accepted zero-length frames and trailing bytes, live media shared the chat dedup window, and assembler maps were bounded by count, not bytes. | A capacity check; strict voice decode; room live media in its own dedup set (10,000 IDs for 150 s); a 2 MiB budget per stream across unfinished and waiting units, with a unit dropped once it is still unfinished 2.7 s after its first piece. DM live frames still share the main set (section 5).                         |
 | MED-24 | Low    | Fixed in part | A stream's START claimed sound before the mic opened, so a failed open left viewers a sound toggle over silence.                                                                                                                       | A failed mic drops sound and requests a keyframe, so the next START corrects every viewer. The first START still claims sound, and the recording keeps an empty audio track.                                                                                                                                                 |
 
-**Checked and sound.** Hostile input is bounded. Streams are keyed by authenticated sender and an 8-byte stream ID, with locally built paths; forged frames are never relayed, and private video plays only after Noise decryption. Native H.264 and MP4 parsing is bounds-checked Swift and Kotlin. A picked video is always re-encoded, which drops its metadata. Incoming files get MIME and file-signature checks and the strict `video_` and `note_` name rules. The transcode plan matches bitchat at the 100 KiB budget.
+**Checked and sound.** Hostile input is bounded. Streams are keyed by authenticated sender and an 8-byte stream ID, with locally built paths. Forged frames are never relayed, and private video plays only after Noise decryption. Native H.264 and MP4 parsing is bounds-checked Swift and Kotlin. A picked video is always re-encoded, which drops its metadata. Incoming files get MIME and file-signature checks and the strict `video_` and `note_` name rules. The transcode plan matches bitchat at the 100 KiB budget.
 
 ### 3.7 App Layer
 

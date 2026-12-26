@@ -559,7 +559,7 @@ All node tables & 1.39~MiB, nearly all PSRAM & 118.7 to 123.9~KiB internal \\
 \end{tabular}
 \end{table}
 
-The compact set gives up capacity, not behavior. Its seen-sets hold 512 IDs per class: a message every 0.6~s over the 5-minute message window, or about 21~s of one peak-rate video stream (about 24 packets per second), after which a repeat may be forwarded once more. A compressed packet decoding to more than 4~KiB is refused, which text in a 512-byte frame cannot reach without better than 8 to 1 compression. Mail is limited to envelopes of about 4~KiB, and a returning phone catches up on the last 32 public messages rather than 512.
+The compact set gives up capacity, not behavior. Its seen-sets hold 512 IDs per class: a message every 0.6~s over the 5-minute message window, or about 21~s of one video stream over BLE (about 24 packets per second), after which a repeat may be forwarded once more. A compressed packet decoding to more than 4~KiB is refused, which text in a 512-byte frame cannot reach without better than 8 to 1 compression. Mail is limited to envelopes of about 4~KiB, and a returning phone catches up on the last 32 public messages rather than 512.
 
 % ===================================================================
 \section{Implementation}
