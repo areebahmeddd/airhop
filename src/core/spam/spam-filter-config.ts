@@ -35,7 +35,7 @@ const MESH_MAX_BACKDATE_SECONDS = MAX_AGE_MESSAGE_MS / 1000;
 // A message judged more than an hour back is synced history, and also spends
 // from this per-sender budget, counted on arrival: a burst of 30, then 30
 // every 10 minutes. Its time is the sender's to pick, so without the budget a
-// mesh sender backdating a flood across the six hours would pass some 2,000
+// mesh sender backdating a flood across the 6 hours would pass some 2,000
 // posts at once. A real sync fits in it.
 export const SYNCED_HISTORY_BUCKET: TokenBucketConfig = {
   capacity: 30,
@@ -70,7 +70,7 @@ export const SPAM_FILTER_CONFIG = {
   // spread over many throwaway identities.
   crossUserAllowedRepeats: 2,
   // The same for a reply's quote header, judged apart from its body: one
-  // sender may answer a message four times in the window, and eight senders
+  // sender may answer a message 4 times in the window, and 8 senders
   // may answer it before a ninth is hidden.
   allowedQuoteRepeats: 3,
   crossUserAllowedQuoteRepeats: 7,

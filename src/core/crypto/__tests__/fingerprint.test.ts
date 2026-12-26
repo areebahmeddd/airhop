@@ -131,7 +131,7 @@ describe("safetyNumberIndices", () => {
 
   // Most significant bit first. Two devices that disagree here render different
   // words for the same keys, which reads to their users as an attack.
-  it("reads seven bits at a time from the top of the digest", () => {
+  it("reads 7 bits at a time from the top of the digest", () => {
     // 0b1111111 0000000 1111111 ... : alternating runs across byte boundaries.
     const digest = new Uint8Array(32);
     digest[0] = 0b11111110;

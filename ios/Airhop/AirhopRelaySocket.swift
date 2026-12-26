@@ -18,15 +18,14 @@
 // JS WebSocket shim: src/services/relay-websocket.ts
 //
 // Security:
-//  - TLS is validated end to end to the relay by URLSession's default trust
-//    evaluation. There is deliberately no urlSession(_:didReceive:), so there is
-//    no certificate bypass: SOCKS only tunnels the TCP stream; the wss://
-//    handshake and certificate check still happen against the real relay.
-//  - Every session is ephemeral, so no cookies, cache or credentials persist to
-//    disk that could correlate one Tor circuit with another.
-//  - waitsForConnectivity is off: if Arti is not listening the connect fails
-//    fast and is reported as an error + close. The JS layer keeps Tor selected
-//    and retries; it never silently falls back to the clear net.
+//  - TLS is checked against the real relay by URLSession's default trust
+//    evaluation, since SOCKS only tunnels the TCP stream. There is deliberately
+//    no urlSession(_:didReceive:), which could bypass it.
+//  - Every session is ephemeral: cookies, cache or credentials on disk could
+//    correlate one Tor circuit with another.
+//  - waitsForConnectivity is off, so a connect fails at once while Arti is not
+//    listening. The JS layer keeps Tor selected and retries. It never silently
+//    falls back to the clear net.
 
 import Foundation
 import Network

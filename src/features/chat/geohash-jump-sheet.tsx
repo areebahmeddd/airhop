@@ -51,7 +51,7 @@ import {
 import { GeohashPicker, globeAvailable } from "./geohash-picker";
 
 // How long typing has to stop before the cell's name is looked up. Long enough
-// that a six-character geohash costs one lookup rather than six.
+// that a 6-character geohash costs one lookup rather than six.
 const NAME_LOOKUP_DEBOUNCE_MS = 500;
 
 const REMOVE_ICON_SIZE = 15;

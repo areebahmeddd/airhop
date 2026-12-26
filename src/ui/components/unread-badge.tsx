@@ -27,7 +27,7 @@ import {
 const ROW_SIZE = 18;
 const COMPACT_SIZE = 16;
 
-// Past two digits the exact count stops mattering and starts widening the pill.
+// Past 2 digits the exact count stops mattering and starts widening the pill.
 const MAX_SHOWN = 99;
 
 interface Props {

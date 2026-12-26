@@ -167,7 +167,7 @@ describe("FloodRouter", () => {
   });
 
   // A 1 MiB file is over two thousand fragment IDs. Sharing the 1,000-entry
-  // set with messages would push a message out long before its five minutes,
+  // set with messages would push a message out long before its 5 minutes,
   // and its late copy would be handled and relayed a second time.
   describe("fragments", () => {
     it("do not crowd message IDs out of the dedup set", () => {
@@ -193,7 +193,7 @@ describe("FloodRouter", () => {
   });
 
   // One stream plus a push-to-talk burst is about 35 IDs a second, which in
-  // the shared set would cut chat's five minutes to about thirty seconds.
+  // the shared set would cut chat's 5 minutes to about 30 seconds.
   describe("live voice and video", () => {
     it("do not crowd message IDs out of the dedup set", () => {
       const message = makePacket(0x01);
@@ -297,7 +297,7 @@ describe("FloodRouter time-critical relay policy", () => {
   // ordinary traffic. Voice is the reason: a talker emits ~15 packets a second
   // and the far side plays them out of a 350 ms jitter buffer, so the ordinary
   // window (up to 220 ms per hop) would spend the whole buffer on relaying
-  // before three hops were done.
+  // before 3 hops were done.
   function voicePacket(ttl = 7): Packet {
     return {
       type: PacketType.VOICE_FRAME,

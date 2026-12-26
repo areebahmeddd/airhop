@@ -148,7 +148,7 @@ describe("mid-session radio chaos and lifecycle", () => {
     v.assert();
   });
 
-  test("S16 Bluetooth flipped five times in two seconds", async () => {
+  test("S16 Bluetooth flipped 5 times in 2 seconds", async () => {
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     const v = new Verdict(
       "S16",

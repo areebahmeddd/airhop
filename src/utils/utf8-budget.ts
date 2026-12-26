@@ -4,7 +4,7 @@
 // Wire lengths are byte counts; `TextInput`'s `maxLength` is a UTF-16 unit
 // count. They disagree on anything but ASCII, and by a lot: one emoji is one
 // grapheme, two UTF-16 units, four UTF-8 bytes. So `maxLength={255}` over a
-// 255-BYTE envelope admits 255 emoji, four times too large, which then fails to
+// 255-BYTE envelope admits 255 emoji, 4 times too large, which then fails to
 // encode with nothing shown to either side.
 //
 // Truncation drops whole code points rather than slicing, since a raw `.slice()`

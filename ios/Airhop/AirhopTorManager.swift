@@ -80,7 +80,7 @@ struct ArtiStatus {
   /// struct mirrors the whole status word; nothing reads it.
   let bridged: Bool
   let progress: Int
-  /// The loopback port the SOCKS listener is on, 0 while nothing is running.
+  /// The SOCKS listener's loopback port, 0 while nothing is running.
   let port: UInt16
 
   // Mirrors AIRHOP_TOR_STATUS_* in native/arti/src/lib.rs.

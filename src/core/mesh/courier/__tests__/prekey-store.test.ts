@@ -501,7 +501,7 @@ describe("PeerPrekeyStore", () => {
 
   // "Newer" is judged by the bundle's own date, and bundles are persisted, so
   // one dated ahead would shut out every genuine bundle after it.
-  it("refuses a bundle dated more than five minutes ahead", () => {
+  it("refuses a bundle dated more than 5 minutes ahead", () => {
     const o = owner();
     const peers = new PeerPrekeyStore(freshId("peers"));
     const b = o.local.buildBundle(o.noise.pub, o.signPriv)!;

@@ -99,7 +99,7 @@ describe("envelope TLV", () => {
     expect(four.startsWith(one)).toBe(true);
   });
 
-  it("writes expiry as eight bytes of milliseconds, big-endian", () => {
+  it("writes expiry as 8 bytes of milliseconds, big-endian", () => {
     // Seconds would be ~1000x too small, so every envelope would read as long
     // expired and be dropped at deposit with nothing logged.
     const encoded = hex(build(4));

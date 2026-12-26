@@ -28,7 +28,7 @@ const MIN_MIDWORD_QUERY_LENGTH = 4;
 const WORD_BOUNDARY = /[^\p{L}\p{M}\p{N}_]/u;
 
 // Scripts written without spaces between words, where every match is mid-word
-// and two characters are a whole word: "预览" (preview) inside "隐藏通知预览".
+// and 2 characters are a whole word: "预览" (preview) inside "隐藏通知预览".
 // Korean is not one of them; it spaces its words.
 const UNSPACED_SCRIPT =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;

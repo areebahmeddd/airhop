@@ -190,9 +190,9 @@ private enum class PowerMode(
 // nothing but the smallest frames go out unacknowledged.
 private const val DEFAULT_ATT_MTU = 23
 
-// ATT write-command header: one byte opcode plus a two-byte handle. The usable
+// ATT write-command header: 1-byte opcode plus a 2-byte handle. The usable
 // payload of a write without response is MTU minus this, and of a notification
-// too, whose header is the same three bytes.
+// too, whose header is the same 3 bytes.
 private const val ATT_WRITE_OVERHEAD = 3
 
 // The largest frame this app puts on the radio, mirroring MAX_BLE_FRAME in
@@ -306,7 +306,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     private val inactivityTimeoutMs = 60_000L
 
     // Error disconnects, and the window they must fall inside, before a device
-    // is refused. Five in five minutes is not a flaky radio but a device that
+    // is refused. Five in 5 minutes is not a flaky radio but a device that
     // cannot hold a link, and each retry costs a slot.
     private val errorLimit = 5
     private val errorWindowMs = 5 * 60_000L

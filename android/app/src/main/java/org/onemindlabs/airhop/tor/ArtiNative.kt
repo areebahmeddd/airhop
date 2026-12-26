@@ -21,7 +21,7 @@ data class ArtiStatus(
     // Circuits run through a bridge rather than a public relay. Decoded so the
     // class mirrors the whole status word; the app does not read it.
     val bridged: Boolean,
-    // The loopback port the SOCKS listener is on, 0 while nothing is running.
+    // The SOCKS listener's loopback port, 0 while nothing is running.
     val port: Int,
 ) {
     companion object {
@@ -107,8 +107,6 @@ object ArtiNative {
     // Returns once the SOCKS listener is accepting, which is before the first
     // circuit exists. Blocks while the client is built and the port bound, so
     // callers keep it off the main thread. status() then has the port.
-    //
-    // `socksSecret` is the password every connection to the listener must give.
     //
     // Bridges are passed here rather than set separately; see start in
     // native/arti/src/lib.rs for why. A transport port of 0 says that transport

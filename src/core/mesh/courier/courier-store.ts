@@ -61,11 +61,10 @@ const REMOTE_HANDOVER_COOLDOWN_MS = 10 * 60 * 1000;
 
 // ---- Seal prologues ----
 
-// The Noise X prologues, one for a static seal and one for a prekey seal. The
-// prekey one binds the prekey ID, so a ciphertext cannot be opened against
-// another prekey. It also binds the recipient's static key: otherwise someone
-// could publish a copy of another person's prekey, and pass the mail they get
-// on to that person as if it had been written to them.
+// The Noise X prologues. The prekey one binds the prekey ID, so a ciphertext
+// opens against no other prekey, and the recipient's static key. Without that
+// key, someone could publish another person's prekey as their own and pass on
+// the mail sealed to it as if it had been written to that person.
 export const COURIER_PROLOGUE = new TextEncoder().encode("bitchat-courier-v1");
 const PREKEY_PROLOGUE_PREFIX = new TextEncoder().encode("bitchat-prekey-v2");
 
@@ -78,7 +77,6 @@ function prekeyPrologue(
   return concatBytes(PREKEY_PROLOGUE_PREFIX, id, recipientNoisePubKey);
 }
 
-// The prologue an envelope is sealed under, from its prekey ID TLV.
 export function sealPrologue(
   prekeyID: number | undefined,
   recipientNoisePubKey: Uint8Array,

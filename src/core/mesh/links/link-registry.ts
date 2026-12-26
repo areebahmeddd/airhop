@@ -392,7 +392,7 @@ export class LinkRegistry {
   // to peers reachable on that transport.
   //
   // Order matters to both callers: a sync request is link-local, so asking a
-  // peer three hops away wastes a write, and couriers are the first few of
+  // peer 3 hops away wastes a write, and couriers are the first few of
   // these.
   directPeers(kind?: TransportKind): readonly string[] {
     const peers: string[] = [];

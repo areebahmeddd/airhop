@@ -15,7 +15,7 @@ export interface LocalSubnet {
 const MIN_PREFIX = 8;
 const IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
 
-// The four octets of a dotted IPv4 literal, or null for anything else.
+// The 4 octets of a dotted IPv4 literal, or null for anything else.
 export function ipv4Octets(host: string): number[] | null {
   const match = IPV4.exec(host);
   if (match === null) return null;

@@ -70,7 +70,7 @@ const fields = {
 };
 
 describe("group key-sync request (BCKS1)", () => {
-  test("the magic is the six bytes BCKS1 and a NUL", () => {
+  test("the magic is the 6 bytes BCKS1 and a NUL", () => {
     expect([...GROUP_KEY_SYNC_MAGIC]).toEqual([
       0x42, 0x43, 0x4b, 0x53, 0x31, 0x00,
     ]);

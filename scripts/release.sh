@@ -27,7 +27,7 @@ fi
 VERSION="${MAJOR}.${MINOR}.${PATCH}"
 TAG="v${ARG}"
 FINAL_TAG="v${VERSION}"
-# The Android versionCode and iOS build number. The last two digits are the
+# The Android versionCode and iOS build number. The last 2 digits are the
 # candidate, or 99 for the final, so each upload sorts above the one before:
 # 1.1.0-rc.1 is 1010001, 1.1.0 is 1010099.
 BUILD=$((MAJOR * 1000000 + MINOR * 10000 + PATCH * 100 + ${RC:-99}))

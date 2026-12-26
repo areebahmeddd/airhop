@@ -51,7 +51,7 @@ const DANGLING_NICKNAME = /[\p{M}\u200D\uFE0E\uFE0F]/u;
 // Fit a nickname into a byte budget, canonicalized first.
 //
 // Truncation counts UTF-8 bytes and drops whole code points. Slicing the string
-// would count UTF-16 units: 32 emoji are 128 bytes, four times the budget, and
+// would count UTF-16 units: 32 emoji are 128 bytes, 4 times the budget, and
 // a slice can split a surrogate pair, which decodes to a replacement character
 // on the far side.
 export function fitNickname(nickname: string, maxBytes: number): Uint8Array {

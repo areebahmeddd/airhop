@@ -53,7 +53,7 @@ describe("wrapDm / unwrapDm", () => {
   });
 
   it("sets a timestamp within 15 minutes of now", () => {
-    // bitchat's window, not NIP-59's two days: a wider blur would set our
+    // bitchat's window, not NIP-59's 2 days: a wider blur would set our
     // events apart from bitchat's on a relay.
     const sender = makePair();
     const recipient = makePair();
@@ -222,7 +222,7 @@ function wrapRumor(
   );
 }
 
-// A wrap may be backdated two days; the rumor window stays exact.
+// A wrap may be backdated 2 days. The rumor window stays exact.
 describe("gift wrap timestamp window", () => {
   const HOUR = 3600;
   const DAY = 24 * HOUR;
@@ -242,7 +242,7 @@ describe("gift wrap timestamp window", () => {
     return unwrapDm(wrap, recipient.priv, DAY).content;
   }
 
-  it("subscribes far enough back for a two-day backdate on a day-old message", () => {
+  it("subscribes far enough back for a 2-day backdate on a day-old message", () => {
     const now = Math.floor(Date.now() / 1000);
     expect(giftWrapSince(DAY)).toBeLessThanOrEqual(now - 3 * DAY);
   });
@@ -251,7 +251,7 @@ describe("gift wrap timestamp window", () => {
     expect(unwrapAt(22 * HOUR)).toBe("hi");
   });
 
-  it("accepts a day-old message in a wrap backdated two days", () => {
+  it("accepts a day-old message in a wrap backdated 2 days", () => {
     expect(unwrapAt(3 * DAY, DAY - HOUR)).toBe("hi");
   });
 
@@ -676,7 +676,7 @@ describe("wrapPlainDm", () => {
     );
   });
 
-  it("backdates the seal and the wrap within NIP-59's two days", () => {
+  it("backdates the seal and the wrap within NIP-59's 2 days", () => {
     const sender = makePair();
     const recipient = makePair();
     const { event } = wrapPlainDm("x", sender.priv, recipient.pub, Date.now());

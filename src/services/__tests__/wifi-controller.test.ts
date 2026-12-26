@@ -192,7 +192,7 @@ test("backs off when the transport keeps dropping seconds after it starts", asyn
     await settle(125);
   }
 
-  // Climbing the ladder, twenty seconds buys the first few rungs. Reset on
+  // Climbing the ladder, 20 seconds buys the first few rungs. Reset on
   // every drop, it buys one attach per drop.
   expect(mockStartWiFi.mock.calls.length - afterStart).toBeLessThan(10);
 });

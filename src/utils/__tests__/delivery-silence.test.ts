@@ -6,7 +6,7 @@
 // a lost phone look the same, so one rule covers them all.
 //
 // It must not be called failure. Gift wraps sit on relays and the inbox asks
-// for them with no lower time bound, so a peer returning after three weeks
+// for them with no lower time bound, so a peer returning after 3 weeks
 // still receives everything.
 
 import type { ChatMessage } from "@store/chat-store";

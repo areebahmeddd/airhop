@@ -301,7 +301,7 @@ test("SY02 a phone's own sync requests never leave the link", async () => {
 });
 
 test("SY03 an old packet is refused even when its signature is perfect", async () => {
-  // The deduplicator is not the defense here: its window is five minutes and
+  // The deduplicator is not the defense here: its window is 5 minutes and
   // its state is per device, so it says nothing about a phone that never saw
   // the original. Someone can record a message in one room and play it into
   // strangers' phones later, attributed to its author and presented as current.
@@ -361,7 +361,7 @@ test("SY03 an old packet is refused even when its signature is perfect", async (
   const fresh = "the meeting is at five";
   const staleAt = s.world.wallClock() - 6 * 60_000;
 
-  // Mallory replays something alice said six minutes ago, byte-perfect.
+  // Mallory replays something alice said 6 minutes ago, byte-perfect.
   radio.injectTo(
     carol.id,
     mallory.id,
@@ -754,7 +754,7 @@ test("SY09 a bitchat transfer that outlasts the window still completes", async (
 
   // Under the 30 s idle timeout, so only the freshness window is in play.
   // Kept inside the public spam filter's 1200 characters, and made of
-  // four-byte characters so it still runs to enough fragments.
+  // 4-byte characters so it still runs to enough fragments.
   const gapMs = 25_000;
   const text = incompressible(s.world, 1_150, CJK_EXTENSION_B);
   const frames = bitchatFragments(
@@ -1061,7 +1061,7 @@ async function askedNeighbor(s: Scenario): Promise<{
 }
 
 test("SY12 a sync reply is taken only inside the window it would be served for", async () => {
-  // bitchat serves six hours of public history, so a reply that old is
+  // bitchat serves 6 hours of public history, so a reply that old is
   // backfill. One from just past it is a recording wearing the flag.
   const s = (scenario = new Scenario({
     id: "SY12",

@@ -54,7 +54,7 @@ export const BurstFlags = {
   CANCELED: 0x04, // Session aborted
 } as const;
 
-// Modifier bit on the flags byte: a 16-byte group ID follows it. The low seven
+// Modifier bit on the flags byte: a 16-byte group ID follows it. The low 7
 // bits still name the kind.
 export const BURST_GROUP_SCOPED = 0x80;
 const BURST_KIND_MASK = 0x7f;
@@ -80,7 +80,7 @@ const MAX_FRAMES_PER_PACKET = 8;
 export const MAX_BURST_MS = 120_000;
 
 // Ceiling on the finalized voice note kept for a burst. At ~130 bytes a frame
-// and 64 ms per frame this is a little over four minutes, about the 512 KiB
+// and 64 ms per frame this is a little over 4 minutes, about the 512 KiB
 // the file transfer would accept anyway. MAX_BURST_MS stops capture long before
 // that on the wall clock; the cap holds if the clock is wound back mid-burst, so
 // the array cannot grow without bound.
@@ -554,7 +554,7 @@ export function encodeBurstCanceled(
 //
 // The frames on the wire are bare AAC: no container and no header, because the
 // codec byte already says what they are. A file needs to be self-describing,
-// and ADTS is the cheapest way: seven bytes in front of each frame carrying the
+// and ADTS is the cheapest way: 7 bytes in front of each frame carrying the
 // profile, sample rate and channel count. Every player on both platforms reads
 // it, and audio/aac is on bitchat's MIME allow-list, so the result travels as
 // an ordinary voice note.

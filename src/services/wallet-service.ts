@@ -142,7 +142,7 @@ export { WalletError } from "./wallet-errors";
 
 // ---- Network limits ----
 
-// Every mint request is bounded well under cashu-ts's five-minute default. A
+// Every mint request is bounded well under cashu-ts's 5-minute default. A
 // mint that accepts the connection and never answers (captive portal, cell
 // handover, overloaded mint) would otherwise hold the confirm button spinning,
 // and the reconcile pass, which walks mints one at a time and which every later

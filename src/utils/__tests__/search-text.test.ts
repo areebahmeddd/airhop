@@ -1,5 +1,5 @@
 // How good a match is: the floor that keeps "tor" out of "storage" must not
-// also keep every two-character Chinese or Japanese word out of every result.
+// also keep every 2-character Chinese or Japanese word out of every result.
 
 import { scoreMatch, searchKey } from "../search-text";
 

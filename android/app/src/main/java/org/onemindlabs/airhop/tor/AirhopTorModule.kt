@@ -227,7 +227,7 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
                     return@execute
                 }
                 // Give up as soon as the answer is known. A bridge deadline runs
-                // to three minutes, and Arti reporting a blockage, or a client
+                // to 3 minutes, and Arti reporting a blockage, or a client
                 // that is gone, is that answer already. startTor resolves only
                 // after the client is running, so neither is a startup window.
                 if (status.blocked || !status.running) {

@@ -73,8 +73,8 @@ final class AirhopTorModule: RCTEventEmitter {
   }
 
   /// The rejection codes tor-routing.ts branches on, matching TorStartFailure
-  /// in ArtiNative.kt. Only the failures with a different remedy are told
-  /// apart, such as bridge lines Arti refused, which retrying cannot fix.
+  /// in ArtiNative.kt. Bridge lines Arti refused are told apart because
+  /// retrying cannot fix them.
   private static func rejection(
     for failure: AirhopTorStartFailure
   ) -> (code: String, message: String) {

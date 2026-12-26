@@ -535,7 +535,7 @@ describe("FragmentManager reassembly timeout", () => {
     expect(reassembled).not.toBeNull();
   });
 
-  test("drops a stream trickled out past five minutes", () => {
+  test("drops a stream trickled out past 5 minutes", () => {
     // Never silent for 30 s, so only the cap on the whole ends it.
     jest.useFakeTimers();
     jest.setSystemTime(new Date("2026-01-01T00:00:00Z"));

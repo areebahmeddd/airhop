@@ -466,7 +466,7 @@ describe("CANCELED is repeated", () => {
     jest.useRealTimers();
   });
 
-  it("sends the same retraction three times inside half a second", async () => {
+  it("sends the same retraction 3 times inside half a second", async () => {
     const { packets, session, feed } = makeSession();
     await session.startPtt();
     // Enough audio for the burst to have been announced. A retraction only
@@ -591,7 +591,7 @@ describe("framesToAdtsFile", () => {
 });
 
 describe("burst duration ceiling", () => {
-  it("stops emitting once the burst passes two minutes", async () => {
+  it("stops emitting once the burst passes 2 minutes", async () => {
     const now = jest.spyOn(performance, "now");
     try {
       now.mockReturnValue(1_000_000);
@@ -767,7 +767,7 @@ describe("exact control packet lengths", () => {
       expect(decodeBurstPacket(plusOne(start))).toBeNull();
     });
 
-    it(`END takes exactly six bytes (${label})`, () => {
+    it(`END takes exactly 6 bytes (${label})`, () => {
       const end = encodeBurstEnd(burstID, 9, 8, 512, scope);
       expect(decodeBurstPacket(end)?.kind).toBe("end");
       expect(decodeBurstPacket(end.slice(0, -1))).toBeNull();
