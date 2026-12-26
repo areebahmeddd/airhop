@@ -8,15 +8,16 @@
 // knowledge, no sizing decisions: those live in core/mesh/video/,
 // live-video-*.ts and video-prepare.ts.
 //
-// Units cross the bridge as base64 Annex B with SPS and PPS on every keyframe,
-// exactly the LIVE_VIDEO_V1 unit format. Audio is not captured here; the
-// microphone belongs to AirhopVoiceModule, whose frames TypeScript hands back
-// for the recording.
+// Units cross the bridge as base64 Annex B with their parameter sets on every
+// keyframe, exactly the LIVE_VIDEO_V1 unit format. Audio is not captured here;
+// the microphone belongs to AirhopVoiceModule, whose frames TypeScript hands
+// back for the recording. A stream's Opus sound becomes such frames in
+// OpusToAAC.
 //
 // Threading: every exported method returns at once. The camera has its own
-// session queue, recordings their own serial queue, display work runs on the
-// main thread with the layers it feeds, and transcodes run one after another
-// as tasks off it.
+// session queue, recordings and Opus sound a serial queue each, display work
+// runs on the main thread with the layers it feeds, and transcodes run one
+// after another as tasks off it.
 //
 // Events emitted to TypeScript:
 //   AirhopVideo.encoded            { dataBase64, ptsMs, keyframe }
@@ -278,6 +279,10 @@ final class AirhopVideoModule: RCTEventEmitter {
   private let recordingQueue = DispatchQueue(label: "org.onemindlabs.airhop.video.recording")
   // Recording-queue state.
   private var recordings: [String: VideoMp4Writer] = [:]
+  private let opusQueue = DispatchQueue(label: "org.onemindlabs.airhop.video.opus")
+  // Opus-queue state. Nil once its codecs failed: a stream's frames are counted
+  // from its first packet, so a fresh pair could not take over.
+  private var opusStreams: [String: OpusToAAC?] = [:]
   // Its own lock: the recording queue can be busy finishing a file.
   private let optionsLock = NSLock()
   private var cameraOptions: NSDictionary?
@@ -301,6 +306,7 @@ final class AirhopVideoModule: RCTEventEmitter {
       self.recordings.values.forEach { $0.cancel() }
       self.recordings.removeAll()
     }
+    opusQueue.async { self.opusStreams.removeAll() }
     transcodeLock.lock()
     transcodes.values.forEach { $0.cancel() }
     transcodeLock.unlock()
@@ -326,10 +332,14 @@ final class AirhopVideoModule: RCTEventEmitter {
 
   // MARK: Display
 
-  @objc func decodeVideo(_ surfaceKey: String, dataBase64: String, keyframe: Bool) {
-    guard let data = Data(base64Encoded: dataBase64) else { return }
+  @objc func decodeVideo(
+    _ surfaceKey: String, codec: String, dataBase64: String, keyframe: Bool
+  ) {
+    guard let data = Data(base64Encoded: dataBase64), let codec = VideoCodec(rawValue: codec)
+    else { return }
     DispatchQueue.main.async {
-      AirhopVideoDisplays.shared.decode(key: surfaceKey, annexB: data, keyframe: keyframe)
+      AirhopVideoDisplays.shared.decode(
+        key: surfaceKey, codec: codec, annexB: data, keyframe: keyframe)
     }
   }
 
@@ -342,6 +352,7 @@ final class AirhopVideoModule: RCTEventEmitter {
   @objc func startRecording(
     _ recordingKey: String,
     path: String,
+    codec: String,
     width: Double,
     height: Double,
     hasAudio: Bool,
@@ -354,7 +365,8 @@ final class AirhopVideoModule: RCTEventEmitter {
     }
     recordingQueue.async {
       self.recordings[recordingKey]?.cancel()
-      self.recordings[recordingKey] = VideoMp4Writer(url: url, hasAudio: hasAudio)
+      self.recordings[recordingKey] = VideoMp4Writer(
+        url: url, codec: VideoCodec(rawValue: codec) ?? .h264, hasAudio: hasAudio)
       resolve(nil)
     }
   }
@@ -396,6 +408,31 @@ final class AirhopVideoModule: RCTEventEmitter {
     recordingQueue.async {
       self.recordings.removeValue(forKey: recordingKey)?.cancel()
     }
+  }
+
+  // MARK: Opus sound
+
+  @objc func transcodeOpus(
+    _ key: String,
+    packetsBase64: [String],
+    resolver resolve: @escaping RCTPromiseResolveBlock,
+    rejecter reject: @escaping RCTPromiseRejectBlock
+  ) {
+    let packets = packetsBase64.map { Data(base64Encoded: $0) ?? Data() }
+    opusQueue.async {
+      let known: OpusToAAC? = self.opusStreams[key] ?? OpusToAAC()
+      guard let frames = known?.transcode(packets) else {
+        self.opusStreams.updateValue(nil, forKey: key)
+        reject("OPUS_UNAVAILABLE", "Opus codecs unavailable", nil)
+        return
+      }
+      self.opusStreams.updateValue(known, forKey: key)
+      resolve(frames.map { $0.base64EncodedString() })
+    }
+  }
+
+  @objc func releaseOpus(_ key: String) {
+    opusQueue.async { self.opusStreams.removeValue(forKey: key) }
   }
 
   // MARK: Transcode

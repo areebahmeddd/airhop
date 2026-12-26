@@ -10,12 +10,10 @@ import type { LiveVideoQuality } from "./live-video-quality";
 import { MAX_VIDEO_PACKET_BYTES } from "./video-burst-packet";
 
 // Headroom over the preset's own rate, so the encoder's bursts (a keyframe is
-// ten deltas' worth) clear the queue rather than sit in it.
+// 10 deltas' worth) clear the queue rather than sit in it.
 const PACING_HEADROOM = 1.8;
 const BURST_PACKETS = 6;
 const OUTBOUND_DEADLINE_MS = 1_200;
-// A route never paced below this, whatever it reports.
-const MIN_PACKET_BUDGET = 4;
 
 export class LiveVideoPacer {
   staleDropped = 0;
@@ -37,15 +35,15 @@ export class LiveVideoPacer {
   // Paced to the lower of what the preset needs and what the route carries.
   static forQuality(
     quality: LiveVideoQuality,
-    packetBudget: number,
+    packetRate: number,
   ): LiveVideoPacer {
-    const pace = paceFor(quality, packetBudget);
+    const pace = paceFor(quality, packetRate);
     return new LiveVideoPacer(pace.bytesPerSecond, pace.packetsPerSecond);
   }
 
-  // The route narrowed mid-stream: what is queued now leaves at its pace.
-  repace(quality: LiveVideoQuality, packetBudget: number): void {
-    const pace = paceFor(quality, packetBudget);
+  // Congestion control moved the rate: what is queued now leaves at the new one.
+  repace(quality: LiveVideoQuality, packetRate: number): void {
+    const pace = paceFor(quality, packetRate);
     this.bytesPerSecond = pace.bytesPerSecond;
     this.packetsPerSecond = pace.packetsPerSecond;
   }
@@ -123,15 +121,14 @@ export class LiveVideoPacer {
 
 function paceFor(
   quality: LiveVideoQuality,
-  packetBudget: number,
+  packetRate: number,
 ): { bytesPerSecond: number; packetsPerSecond: number } {
-  const budget = Math.max(MIN_PACKET_BUDGET, packetBudget);
   const presetBytes =
     ((quality.videoBitrate + quality.audioBitrate) / 8) *
     (1 + quality.fec.parityRatio) *
     PACING_HEADROOM;
   return {
-    bytesPerSecond: Math.min(presetBytes, budget * MAX_VIDEO_PACKET_BYTES),
-    packetsPerSecond: budget,
+    bytesPerSecond: Math.min(presetBytes, packetRate * MAX_VIDEO_PACKET_BYTES),
+    packetsPerSecond: packetRate,
   };
 }

@@ -3,55 +3,133 @@
 import { LiveVideoCongestionController } from "../live-video-congestion";
 import { LiveVideoPacer } from "../live-video-pacer";
 import { BLE_PACKET_BUDGET, LIVE_VIDEO_QUALITIES } from "../live-video-quality";
+import type { LiveVideoReport } from "../live-video-report";
+
+const LOW = {
+  videoBitrate: LIVE_VIDEO_QUALITIES.low.videoBitrate,
+  audioBitrate: LIVE_VIDEO_QUALITIES.low.audioBitrate,
+  parityRatio: LIVE_VIDEO_QUALITIES.low.fec.parityRatio,
+};
+
+const report = (
+  queueDelayMs: number,
+  received = 20,
+  expected = received,
+): LiveVideoReport => ({
+  kind: "feedback",
+  needsKeyframe: false,
+  queueDelayMs,
+  received,
+  expected,
+});
 
 describe("LiveVideoCongestionController", () => {
-  test("a growing queue backs off, then recovers gradually", () => {
-    const c = new LiveVideoCongestionController(60_000);
-    c.onBacklog(20, 0);
-    expect(c.bitrate).toBe(48_000);
+  const controller = (): LiveVideoCongestionController =>
+    new LiveVideoCongestionController(LOW, BLE_PACKET_BUDGET);
+
+  test("a queue here backs the bitrate off, then it recovers gradually", () => {
+    const c = controller();
+    expect(c.bitrate).toBe(18_000);
+    c.update(20, null, 0);
+    expect(c.bitrate).toBe(14_400);
     // Rate-limited: a second high sample inside a second does not compound.
-    c.onBacklog(20, 500);
-    expect(c.bitrate).toBe(48_000);
-    c.onBacklog(20, 1_000);
-    expect(c.bitrate).toBe(38_400);
-    // Calm: nothing for two seconds, then a step a second, capped at the preset.
+    c.update(20, null, 500);
+    expect(c.bitrate).toBe(14_400);
+    c.update(20, null, 1_000);
+    expect(c.bitrate).toBe(11_520);
+    // Calm: nothing for 2 s, then a step a second, capped at the preset.
     let now = 2_000;
-    c.onBacklog(0, now);
-    expect(c.bitrate).toBe(38_400);
-    for (let i = 0; i < 20; i++) c.onBacklog(0, (now += 1_000));
-    expect(c.bitrate).toBe(60_000);
+    c.update(0, null, now);
+    expect(c.bitrate).toBe(11_520);
+    for (let i = 0; i < 20; i++) c.update(0, null, (now += 1_000));
+    expect(c.bitrate).toBe(18_000);
+    // The pacer already bounds a queue here, so its rate never moved.
+    expect(c.packetRate).toBe(BLE_PACKET_BUDGET);
   });
 
   test("a deep queue skips video and resumes with a keyframe", () => {
-    const c = new LiveVideoCongestionController(60_000);
-    const deep = c.onBacklog(80, 0);
+    const c = controller();
+    const deep = c.update(80, null, 0);
     expect(deep.skipVideo).toBe(true);
     expect(deep.requestKeyframe).toBe(false);
-    expect(c.onBacklog(30, 250).skipVideo).toBe(true);
-    const drained = c.onBacklog(2, 500);
+    expect(c.update(30, null, 250).skipVideo).toBe(true);
+    const drained = c.update(2, null, 500);
     expect(drained.skipVideo).toBe(false);
     expect(drained.requestKeyframe).toBe(true);
-    expect(c.onBacklog(2, 750).requestKeyframe).toBe(false);
+    expect(c.update(2, null, 750).requestKeyframe).toBe(false);
     expect(c.skipEpisodes).toBe(1);
   });
 
   test("the bitrate never drops below the floor", () => {
-    const c = new LiveVideoCongestionController(20_000);
-    for (let now = 0; now < 30 * 250; now += 250) c.onBacklog(100, now);
-    expect(c.bitrate).toBe(6_000);
+    const c = controller();
+    for (let now = 0; now < 30_000; now += 250) c.update(100, null, now);
+    expect(c.bitrate).toBe(5_400);
   });
 
-  test("a middling queue resets the calm timer", () => {
-    const c = new LiveVideoCongestionController(60_000, {
-      minBitrate: 10_000,
-    });
-    c.onBacklog(20, 0);
-    c.onBacklog(0, 1_000);
-    c.onBacklog(10, 2_500);
-    c.onBacklog(0, 3_000);
-    expect(c.bitrate).toBe(48_000);
-    c.onBacklog(0, 5_000);
-    expect(c.bitrate).toBe(53_000);
+  test("a viewer's queue brings the packet rate under what it received", () => {
+    const c = controller();
+    c.onReport("a", report(50, 20), 0);
+    c.update(0, 20, 0);
+    // 15 packets in the last second, half a second of them still queued.
+    c.onReport("a", report(500, 15), 1_000);
+    const decision = c.update(0, 20, 1_000);
+    expect(decision.packetRate).toBeCloseTo(15 * 0.85, 5);
+    expect(c.congested).toBe(true);
+    expect(decision.skipVideo).toBe(false);
+  });
+
+  test("a queue already draining is not cut for again", () => {
+    const c = controller();
+    let rate = 0;
+    for (const [second, delay] of [900, 700, 500, 350].entries()) {
+      c.onReport("a", report(delay), second * 1_000);
+      const next = c.update(0, 20, second * 1_000).packetRate;
+      if (second >= 2) expect(next).toBe(rate);
+      rate = next;
+    }
+  });
+
+  test("calm reports let a stream that uses its rate climb, and silence takes it back", () => {
+    const c = controller();
+    let now = 0;
+    for (; now <= 10_000; now += 1_000) {
+      c.onReport("a", report(10), now);
+      c.update(0, c.packetRate, now);
+    }
+    expect(c.packetRate).toBeGreaterThan(BLE_PACKET_BUDGET * 1.5);
+    // One not using its rate has not shown the path carries more.
+    const before = c.packetRate;
+    for (const end = now + 5_000; now <= end; now += 1_000) {
+      c.onReport("a", report(10), now);
+      c.update(0, 5, now);
+    }
+    expect(c.packetRate).toBe(before);
+    // Nobody confirms it any more.
+    c.update(0, 5, now + 4_000);
+    expect(c.packetRate).toBe(BLE_PACKET_BUDGET);
+  });
+
+  test("the worst-placed viewer decides", () => {
+    const c = controller();
+    c.onReport("near", report(5), 0);
+    c.onReport("far", report(1_500), 0);
+    expect(c.update(0, null, 0).skipVideo).toBe(true);
+  });
+
+  test("loss without a queue grows parity, and it eases back slowly", () => {
+    const c = controller();
+    c.onReport("a", report(10, 18, 20), 0);
+    expect(c.update(0, null, 0).parityScale).toBeCloseTo(2.5, 5);
+    c.onReport("a", report(10), 1_000);
+    expect(c.update(0, null, 1_000).parityScale).toBeCloseTo(2.5, 5);
+    c.onReport("a", report(10), 3_000);
+    expect(c.update(0, null, 3_000).parityScale).toBeCloseTo(2.25, 5);
+  });
+
+  test("a route that narrows starts over from what the new one carries", () => {
+    const c = new LiveVideoCongestionController(LOW, 300);
+    c.narrow(BLE_PACKET_BUDGET);
+    expect(c.update(0, null, 0).packetRate).toBe(BLE_PACKET_BUDGET);
   });
 });
 

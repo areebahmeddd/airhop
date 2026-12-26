@@ -3,14 +3,20 @@
 //
 // Packets arrive duplicated, reordered or not at all. A DATA shard is parsed
 // the moment it lands; parity rebuilds lost shards once any k symbols of a
-// block are present. A gap is skipped after `gapMs`, and a skipped video unit
-// breaks the reference chain, so deltas are withheld until the next keyframe:
-// the player freezes on the last good picture rather than showing corruption.
+// block are present. A missing unit is waited for until the next one that did
+// arrive is about to be due: by then any parity that could rebuild it is here.
 //
-// Pure: the caller supplies the clock and confines it to one queue.
+// Every picture names the one it is predicted from, and is released only if
+// that one was. So a lost picture nothing depends on costs itself alone, and
+// any other loss holds the last good picture until the next keyframe rather
+// than showing corruption.
+//
+// Pure: the caller supplies time and confines it to one queue.
 
 import { fecRegion, fecSymbol } from "./fec-symbol";
+import type { LivePlayoutClock } from "./live-playout-clock";
 import { reconstruct } from "./reed-solomon";
+import { expandCount, expandSequence } from "./sequence";
 import {
   decodeEntries,
   type LiveVideoConfig,
@@ -26,25 +32,25 @@ const MAX_READY_UNITS = 192;
 // Bytes in pending and ready units, both tracks together. The counts alone
 // let a signed stream strand its whole receive allowance (24 MiB) in units
 // that never finish. The High preset sends about 48 KB/s, and an honest
-// stream holds one gap wait of it plus a keyframe, under 200 KB.
+// stream holds about a second of it plus a keyframe, under 200 KB.
 const DEFAULT_MAX_BUFFERED_BYTES = 2 * 1024 * 1024;
-// A pending unit goes this many gap waits (2.7 s) after its first piece
-// landed: a cap, not a bound every path stays under. The sender drops what
-// waited 1.2 s in its queue and parity repairs within one gap wait, which
-// leaves 0.6 s for relay jitter; a path that spreads one unit's pieces wider
-// loses it as packet loss rather than holding memory for it.
-const PENDING_EXPIRY_GAPS = 3;
+// Playout delays a unit may stay unfinished after its first piece. A path that
+// spreads the pieces wider than that loses it, rather than holding memory.
+const PENDING_EXPIRY_DELAYS = 3;
 // Sequences behind the recent-loss figure the viewer's quality badge shows.
 const LOSS_WINDOW = 128;
-// Longer than the widest block window plus relay jitter, so parity can land.
-const DEFAULT_GAP_MS = 900;
+// A gap is given up this long before the next unit is due, leaving time to
+// decode it.
+const SKIP_LEAD_MS = 40;
+// Pictures a later one may still name: a reference reaches 7 back.
+const MAX_RELEASED_REFERENCES = 16;
 const DEFAULT_MAX_UNIT_BYTES = 256 * 1024;
 
 const TRACKS: readonly VideoTrack[] = ["video", "audio"];
 
 export type LiveVideoOutput =
   | { kind: "config"; config: LiveVideoConfig }
-  // A keyframe, or a delta whose references all arrived.
+  // A keyframe, or a picture whose reference was released.
   | {
       kind: "video";
       sequence: number;
@@ -81,6 +87,8 @@ interface BlockState {
 
 interface PendingUnit {
   keyframe: boolean;
+  discardable: boolean;
+  referenceBack: number;
   ptsMs: number;
   fragments: (Uint8Array | null)[];
   received: number;
@@ -91,6 +99,8 @@ interface PendingUnit {
 interface ReadyUnit {
   ptsMs: number;
   keyframe: boolean;
+  discardable: boolean;
+  referenceBack: number;
   data: Uint8Array;
 }
 
@@ -100,18 +110,19 @@ interface TrackState {
   ready: Map<number, ReadyUnit>;
   next: number | null;
   lastReference: number | null;
-  gapSinceMs: number | null;
   released: number;
 }
 
 function sameConfig(a: LiveVideoConfig, b: LiveVideoConfig | null): boolean {
   return (
     b !== null &&
+    a.videoCodec === b.videoCodec &&
     a.width === b.width &&
     a.height === b.height &&
     a.fps === b.fps &&
     a.bitrateKbps === b.bitrateKbps &&
-    a.hasAudio === b.hasAudio
+    a.audioCodec === b.audioCodec &&
+    a.repairWindowMs === b.repairWindowMs
   );
 }
 
@@ -124,29 +135,14 @@ function minKey(map: ReadonlyMap<number, unknown>): number | null {
 // Where a track's playback starts: the first unit to complete, unless a
 // keyframe before it is still arriving (its last fragment rebuilt from parity,
 // say). Starting past that keyframe would refuse its last fragment as already
-// played, and the picture would wait a whole GOP. Only a keyframe is worth the
-// gap deadline's wait: no delta before the first keyframe can be decoded.
+// played, and the picture would wait for the next one. Only a keyframe is worth
+// that: no delta before the first keyframe can be decoded.
 function playbackStart(track: TrackState, completed: number): number {
   let start = completed;
   for (const [sequence, unit] of track.pending) {
     if (unit.keyframe && sequence < start) start = sequence;
   }
   return start;
-}
-
-// The unbounded value of a 16-bit wire counter closest to `reference`.
-export function expandSequence(value: number, reference: number): number {
-  let candidate = reference - (reference & 0xffff) + value;
-  if (candidate - reference > 0x8000) candidate -= 0x10000;
-  if (reference - candidate > 0x8000) candidate += 0x10000;
-  return candidate;
-}
-
-// END counts units, not sequences: a count of N means sequences 0 to N - 1.
-export function expandCount(count: number, reference: number): number {
-  let candidate = reference - (reference & 0xffff) + count;
-  if (candidate < reference - 0x8000) candidate += 0x10000;
-  return candidate;
 }
 
 export class VideoStreamAssembler {
@@ -156,7 +152,10 @@ export class VideoStreamAssembler {
     audio: VideoStreamAssembler.track(),
   };
   private lastConfig: LiveVideoConfig | null = null;
-  private videoChainBroken = true;
+  // Pictures released that a later one may name, oldest first.
+  private releasedReferences: number[] = [];
+  // Pictures are being withheld for want of a keyframe.
+  private withholding = false;
   private expectedUnits: Record<VideoTrack, number> | null = null;
   private endDurationMs: number | null = null;
   private finished = false;
@@ -170,7 +169,7 @@ export class VideoStreamAssembler {
   private buffered = 0;
 
   constructor(
-    private readonly gapMs = DEFAULT_GAP_MS,
+    private readonly clock: LivePlayoutClock,
     private readonly maxUnitBytes = DEFAULT_MAX_UNIT_BYTES,
     private readonly maxBufferedBytes = DEFAULT_MAX_BUFFERED_BYTES,
   ) {}
@@ -181,7 +180,6 @@ export class VideoStreamAssembler {
       ready: new Map(),
       next: null,
       lastReference: null,
-      gapSinceMs: null,
       released: 0,
     };
   }
@@ -194,6 +192,13 @@ export class VideoStreamAssembler {
   // than a pause.
   get endReceived(): boolean {
     return this.expectedUnits !== null;
+  }
+
+  // A picture was withheld for want of its reference and no keyframe has come
+  // since, so the viewer should ask for one. False while a new stream's first
+  // keyframe is still on its way.
+  get needsKeyframe(): boolean {
+    return this.withholding;
   }
 
   get isFinished(): boolean {
@@ -235,6 +240,7 @@ export class VideoStreamAssembler {
       case "start":
         if (!sameConfig(packet.config, this.lastConfig)) {
           this.lastConfig = packet.config;
+          this.clock.setRepairWindow(packet.config.repairWindowMs);
           out.push({ kind: "config", config: packet.config });
         }
         break;
@@ -254,6 +260,9 @@ export class VideoStreamAssembler {
       case "canceled":
         this.finished = true;
         return [{ kind: "canceled" }];
+      // A viewer's report, which travels the other way.
+      case "feedback":
+        break;
     }
     out.push(...this.release(nowMs));
     return out;
@@ -295,7 +304,7 @@ export class VideoStreamAssembler {
     if (state.complete || state.sources.has(index)) return;
     if (state.sourceCount !== null && index >= state.sourceCount) return;
     state.sources.set(index, region);
-    this.ingestRegion(region, nowMs);
+    this.ingestRegion(region, nowMs, false);
     this.tryRecover(state, nowMs);
   }
 
@@ -355,7 +364,7 @@ export class VideoStreamAssembler {
       if (region === null) continue;
       state.sources.set(i, region);
       this.recoveredShards++;
-      this.ingestRegion(region, nowMs);
+      this.ingestRegion(region, nowMs, true);
     }
   }
 
@@ -378,13 +387,21 @@ export class VideoStreamAssembler {
 
   // ---- Units ----
 
-  private ingestRegion(region: Uint8Array, nowMs: number): void {
+  private ingestRegion(
+    region: Uint8Array,
+    nowMs: number,
+    rebuilt: boolean,
+  ): void {
     for (const entry of decodeEntries(region) ?? []) {
-      this.ingestEntry(entry, nowMs);
+      this.ingestEntry(entry, nowMs, rebuilt);
     }
   }
 
-  private ingestEntry(entry: LiveVideoEntry, nowMs: number): void {
+  private ingestEntry(
+    entry: LiveVideoEntry,
+    nowMs: number,
+    rebuilt: boolean,
+  ): void {
     const track = this.tracks[entry.track];
     const sequence = expandSequence(
       entry.unitSequence,
@@ -399,6 +416,8 @@ export class VideoStreamAssembler {
       }
       pending = {
         keyframe: entry.keyframe,
+        discardable: entry.discardable,
+        referenceBack: entry.referenceBack,
         ptsMs: entry.ptsMs,
         fragments: new Array<Uint8Array | null>(entry.fragmentCount).fill(null),
         received: 0,
@@ -406,10 +425,13 @@ export class VideoStreamAssembler {
         firstMs: nowMs,
       };
       track.pending.set(sequence, pending);
+      if (!rebuilt) this.clock.observe(entry.ptsMs, nowMs);
     }
     if (
       pending.fragments.length !== entry.fragmentCount ||
       pending.keyframe !== entry.keyframe ||
+      pending.discardable !== entry.discardable ||
+      pending.referenceBack !== entry.referenceBack ||
       pending.fragments[entry.fragmentIndex] !== null
     ) {
       return;
@@ -435,6 +457,8 @@ export class VideoStreamAssembler {
     track.ready.set(sequence, {
       ptsMs: pending.ptsMs,
       keyframe: pending.keyframe,
+      discardable: pending.discardable,
+      referenceBack: pending.referenceBack,
       data,
     });
     if (track.ready.size > MAX_READY_UNITS) {
@@ -454,32 +478,27 @@ export class VideoStreamAssembler {
         if (unit !== undefined) {
           track.ready.delete(next);
           this.buffered -= unit.data.length;
-          track.gapSinceMs = null;
           track.next = next + 1;
           track.released++;
           this.emit(type, next, unit, out);
           continue;
         }
         const target = minKey(track.ready);
-        if (target === null) {
-          track.gapSinceMs = null;
-          break;
-        }
-        const since = track.gapSinceMs ?? nowMs;
-        track.gapSinceMs = since;
+        if (target === null) break;
+        const due = this.clock.dueMs(track.ready.get(target)?.ptsMs ?? 0);
         // Over budget with nothing pending left to let go, ready units alone
         // are the excess: the track holding most of them skips its gap now,
         // as a full ready queue does, and the other plays on.
         if (
           nowMs === Infinity ||
-          nowMs - since >= this.gapMs ||
+          due === null ||
+          nowMs >= due - SKIP_LEAD_MS ||
           (this.buffered > this.maxBufferedBytes && this.holdsMostReady(type))
         ) {
           const skipped = this.skip(type, target);
           if (type === "video" && skipped > 0) {
             out.push({ kind: "videoSkipped", count: skipped });
           }
-          track.gapSinceMs = null;
           continue;
         }
         break;
@@ -523,11 +542,24 @@ export class VideoStreamAssembler {
       out.push({ kind: "audio", sequence, ptsMs: unit.ptsMs, data: unit.data });
       return;
     }
-    if (unit.keyframe) this.videoChainBroken = false;
-    if (this.videoChainBroken) {
+    if (unit.keyframe) {
+      // Nothing after a keyframe is predicted from anything before it.
+      this.releasedReferences = [];
+      this.withholding = false;
+    } else if (
+      this.withholding ||
+      !this.releasedReferences.includes(sequence - unit.referenceBack)
+    ) {
+      this.withholding = true;
       this.skippedVideo++;
       out.push({ kind: "videoSkipped", count: 1 });
       return;
+    }
+    if (!unit.discardable) {
+      this.releasedReferences.push(sequence);
+      if (this.releasedReferences.length > MAX_RELEASED_REFERENCES) {
+        this.releasedReferences.shift();
+      }
     }
     out.push({
       kind: "video",
@@ -546,10 +578,9 @@ export class VideoStreamAssembler {
       for (const sequence of track.pending.keys()) {
         if (sequence < target) this.dropPending(track, sequence);
       }
-      if (type === "video") {
-        this.videoChainBroken = true;
-        this.skippedVideo += skipped;
-      }
+      // Whether a skipped picture mattered shows when the next names its
+      // reference.
+      if (type === "video") this.skippedVideo += skipped;
     }
     track.next = target;
     return skipped;
@@ -557,9 +588,9 @@ export class VideoStreamAssembler {
 
   // Pending units past their expiry go, then the oldest while still over the
   // byte budget. To the viewer it is packet loss: the gap is skipped, the
-  // picture freezes until the next keyframe, and the stream stays up.
+  // picture may hold until the next keyframe, and the stream stays up.
   private trimPending(nowMs: number): void {
-    const expiry = this.gapMs * PENDING_EXPIRY_GAPS;
+    const expiry = this.clock.delayMs * PENDING_EXPIRY_DELAYS;
     for (const type of TRACKS) {
       const track = this.tracks[type];
       for (const [sequence, unit] of track.pending) {

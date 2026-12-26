@@ -156,6 +156,17 @@ test("LM01 a stream raises the Bluetooth priority on both phones, and ending it 
     await waitFor(s.world, () => priority(bob), 5_000),
   );
 
+  // What bob received comes back to her alone, signed and addressed.
+  const heard = jest.spyOn(started!, "onReport");
+  s.check(
+    "bob's report on her stream reached alice",
+    await waitFor(
+      s.world,
+      () => heard.mock.calls.some(([viewer]) => viewer === bob.peerID),
+      5_000,
+    ),
+  );
+
   await advanceFor(s.world, 2_000);
   await s.world.resolve(live(alice).stopLiveVideo(true));
   s.check("alice lowered it once she stopped", !priority(alice));
@@ -213,7 +224,7 @@ test("LM02 a room stream on Wi-Fi takes Bluetooth's pace only once no neighbor i
   s.check("alice went live in the room", session !== null);
   s.check(
     "paced to Wi-Fi while bob is on it",
-    session?.summary().packetBudget === WIFI_PACKET_BUDGET,
+    session?.summary().packetRate === WIFI_PACKET_BUDGET,
   );
 
   // A newcomer on Bluetooth alone is passed by when crowded; the viewer on
@@ -229,7 +240,7 @@ test("LM02 a room stream on Wi-Fi takes Bluetooth's pace only once no neighbor i
   await advanceFor(s.world, 2_000);
   s.check(
     "the stream keeps Wi-Fi's pace beside her",
-    session?.summary().packetBudget === WIFI_PACKET_BUDGET,
+    session?.summary().packetRate === WIFI_PACKET_BUDGET,
   );
 
   wifi.unlink("alice", "bob");
@@ -237,7 +248,7 @@ test("LM02 a room stream on Wi-Fi takes Bluetooth's pace only once no neighbor i
     "with Wi-Fi gone it takes Bluetooth's",
     await waitFor(
       s.world,
-      () => session?.summary().packetBudget === BLE_PACKET_BUDGET,
+      () => session?.summary().packetRate === BLE_PACKET_BUDGET,
       2_000,
     ),
   );
@@ -245,7 +256,7 @@ test("LM02 a room stream on Wi-Fi takes Bluetooth's pace only once no neighbor i
   await advanceFor(s.world, 5_000);
   s.check(
     "and keeps it once Wi-Fi is back",
-    session?.summary().packetBudget === BLE_PACKET_BUDGET,
+    session?.summary().packetRate === BLE_PACKET_BUDGET,
   );
 
   await s.world.resolve(live(alice).stopLiveVideo(true));

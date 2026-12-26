@@ -17,23 +17,33 @@
 // close open a row for the new segment, since joining two recordings needs a
 // remux; the sender's file, being the whole stream, replaces both.
 //
+// The sender hears back how its stream arrives (live-video-report.ts). It sets
+// its pace by that, and sends a keyframe when one is asked for: they come 8 s
+// apart otherwise.
+//
 // Every wait above runs on the monotonic clock: the phone's clock set mid
 // stream would read as a long silence or a burst of late frames. Wall time
 // only names the recording and stamps the row.
 
 import NativeAirhopVideo from "@bridge/NativeAirhopVideo";
-import { bytesToBase64 } from "@core/encoding/base64";
+import { base64ToBytes, bytesToBase64 } from "@core/encoding/base64";
+import { LivePlayoutClock } from "@core/mesh/video/live-playout-clock";
 import { LiveVideoPlayout } from "@core/mesh/video/live-video-playout";
+import { LiveVideoReporter } from "@core/mesh/video/live-video-report";
+import { opusPackets, OpusSoundTimeline } from "@core/mesh/video/opus-sound";
 import {
   decodeVideoBurstPacket,
+  encodeVideoBurstPacket,
   STREAM_ID_BYTES,
+  type LiveVideoCodec,
+  type LiveVideoConfig,
 } from "@core/mesh/video/video-burst-packet";
 import {
   VideoStreamAssembler,
   type LiveVideoOutput,
 } from "@core/mesh/video/video-stream-assembler";
 import { liveVideoFileName } from "@core/mesh/wire/file-packet";
-import { bytesToHex } from "@noble/hashes/utils.js";
+import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import {
   useChatStore,
   type ChatAttachment,
@@ -55,22 +65,25 @@ import { sweepMediaIfDue } from "./media-retention";
 // LIVE_VIDEO_V1's resource bounds. Every one caps what a hostile sender in
 // range can make this phone hold.
 const MAX_STREAMS = 4;
+// Opus packets waiting for native: 5 s of sound. Native works far faster than
+// sound plays, so only a flood gets here.
+const MAX_OPUS_WAITING = 250;
 const MAX_STREAM_BYTES = 24 * 1024 * 1024;
 const MAX_BYTES_PER_SECOND = 96_000;
 const BURST_ALLOWANCE_SECONDS = 3;
 
 const QUIET_MS = 4_000;
 // A stream that shows no picture in this long is let go, with its empty
-// recording and its MAX_STREAMS slot. A late joiner gets a picture at the next
-// keyframe, two seconds at most, so this is generous. It is not shut out: a
+// recording and its MAX_STREAMS slot. Longer than the 8 s between keyframes, so
+// a late joiner whose request was lost still gets one. It is not shut out: a
 // sender sending sound only has no keyframe to offer, and its next packet opens
 // the stream again.
 const PICTURE_DEADLINE_MS = 10_000;
 const CLOSE_AFTER_SILENCE_MS = 90_000;
-// Fine enough for 24 fps; the clock below is what keeps frames even.
-const TICK_MS = 40;
-// How long a stream that ended is remembered, so its END copies and stray
-// late packets cannot open it again.
+// Fine enough for 30 fps. The playout clock is what keeps frames even.
+const TICK_MS = 20;
+// How many ended streams are remembered, so END copies and stray late packets
+// cannot open one again.
 const FINISHED_MEMORY = 64;
 
 // A live recording as this receiver and the sender name theirs:
@@ -89,6 +102,9 @@ export function liveVideoRowID(senderPeerID: string, streamID: string): string {
 
 interface Unit {
   track: "video" | "audio";
+  // The picture's format, null for sound. A START can change it while pictures
+  // in the old one still wait their turn.
+  codec: LiveVideoCodec | null;
   ptsMs: number;
   keyframe: boolean;
   data: Uint8Array;
@@ -99,18 +115,36 @@ interface Stream {
   senderPeerID: string;
   streamID: string;
   channel: string;
+  // Unique to this segment. It names the segment's recording and Opus decoder
+  // too, since one still finishing must not meet the next one's.
   rowID: string;
+  clock: LivePlayoutClock;
   assembler: VideoStreamAssembler;
   playout: LiveVideoPlayout<Unit>;
+  reporter: LiveVideoReporter;
+  reportsSent: number;
   // Set once START arrives: until then there is no recording.
-  config: { width: number; height: number; hasAudio: boolean } | null;
+  config: LiveVideoConfig | null;
+  // Opus sound becoming AAC in native, null until there is some.
+  opus: OpusSoundTimeline | null;
+  // Packets, base64, for the next call, and the call native is working on.
+  opusWaiting: string[];
+  soundWork: Promise<void> | null;
   // Whether the row is in the chat; it is added with the first picture.
   rowAdded: boolean;
   // Video went undecoded while nobody watched; decoding resumes at a keyframe.
   decodeStale: boolean;
+  // A surface appeared mid-stream and shows nothing until a keyframe.
+  surfaceWaiting: boolean;
+  // A keyframe is held in the playout queue, so none need be asked for.
+  keyframeQueued: boolean;
   recordingPath: string | null;
+  // The recording holds one format. Pictures in another are not written to it.
+  recordingCodec: LiveVideoCodec | null;
   openedAtMs: number;
   lastPacketMs: number;
+  // The sender ended it, and its last moments play until then.
+  endsAtMs: number | null;
   quiet: boolean;
   totalBytes: number;
   byteTokens: number;
@@ -124,6 +158,12 @@ export interface LiveVideoReceiverDeps {
   // Live voice owns the speaker while anyone is talking.
   playAudio: (streamKey: string, frames: Uint8Array[]) => void;
   stopAudio: (streamKey: string) => void;
+  // One report, for the sender of a stream in `channel`.
+  sendReport: (
+    senderPeerID: string,
+    channel: string,
+    payload: Uint8Array,
+  ) => void;
   // A stream opened, closed, went quiet or resumed; `streamCount` and
   // `liveCount` have the new numbers.
   onStreamsChanged?: () => void;
@@ -165,12 +205,19 @@ export class LiveVideoReceiver {
   }
 
   // One VideoBurstPacket from `senderPeerID`, already authenticated: signed and
-  // fresh on the mesh, or sealed in that peer's Noise session.
-  onPacket(senderPeerID: string, channel: string, payload: Uint8Array): void {
+  // fresh on the mesh, or sealed in that peer's Noise session. `sentAtMs` is
+  // the time its sender stamped on it.
+  onPacket(
+    senderPeerID: string,
+    channel: string,
+    payload: Uint8Array,
+    sentAtMs: number,
+  ): void {
     if (!useSettingsStore.getState().liveVideoEnabled) return;
     if (!LiveVideoReceiver.available) return;
     const packet = decodeVideoBurstPacket(payload);
-    if (packet === null || packet.streamID.length !== STREAM_ID_BYTES) return;
+    // A report is for a stream's sender, and must never open one here.
+    if (packet === null || packet.kind === "feedback") return;
     const streamID = bytesToHex(packet.streamID);
     const key = `${senderPeerID}:${streamID}`;
     const now = this.now();
@@ -212,12 +259,9 @@ export class LiveVideoReceiver {
       return;
     }
     stream.lastPacketMs = now;
+    stream.reporter.onPacket(packet.sequence, sentAtMs, now);
     if (stream.quiet) this.setQuiet(stream, false);
-    this.apply(
-      stream,
-      stream.assembler.onPacket(packet, payload.length, now),
-      now,
-    );
+    this.apply(stream, stream.assembler.onPacket(packet, payload.length, now));
     this.ensureTicking();
   }
 
@@ -264,6 +308,13 @@ export class LiveVideoReceiver {
     return live;
   }
 
+  // A new surface decodes nothing until a keyframe, so one is asked for rather
+  // than leaving it blank for seconds.
+  noteSurface(key: string): void {
+    const stream = this.streams.get(key);
+    if (stream !== undefined) stream.surfaceWaiting = true;
+  }
+
   // ---- Sound ----
 
   // The one row whose sound plays, or null for none.
@@ -300,7 +351,8 @@ export class LiveVideoReceiver {
   // if its packets come back, as they do once a stopped mesh restarts.
   private end(stream: Stream, reopenable: boolean): void {
     if (stream.rowAdded) {
-      this.close(stream, reopenable ? "reopenable" : "ended");
+      const over = !reopenable || stream.endsAtMs !== null;
+      this.close(stream, over ? "ended" : "reopenable");
       return;
     }
     this.streams.delete(stream.key);
@@ -314,7 +366,8 @@ export class LiveVideoReceiver {
     ) {
       this.rememberFinished(stream.key, true);
     }
-    NativeAirhopVideo?.cancelRecording(stream.key);
+    this.releaseOpus(stream);
+    NativeAirhopVideo?.cancelRecording(stream.rowID);
     if (stream.recordingPath !== null) deleteFile(stream.recordingPath);
     if (this.streams.size === 0) this.stopTicking();
   }
@@ -330,10 +383,11 @@ export class LiveVideoReceiver {
     this.rememberFinished(stream.key, why === "reopenable");
     this.deps.stopAudio(stream.key);
     NativeAirhopVideo?.releaseDecoder(stream.key);
+    this.releaseOpus(stream);
     if (this.audibleRow === stream.rowID) this.setAudible(null);
     if (why === "replaced") {
       if (stream.recordingPath !== null) {
-        NativeAirhopVideo?.cancelRecording(stream.key);
+        NativeAirhopVideo?.cancelRecording(stream.rowID);
         deleteFile(stream.recordingPath);
       }
       return;
@@ -353,20 +407,33 @@ export class LiveVideoReceiver {
     // from the rows the stream already left.
     const base = liveVideoRowID(senderPeerID, streamID);
     const resumed = streamRows(channel, senderPeerID, streamID).length > 0;
+    // Shared, so the assembler gives a gap up just as playout needs the unit
+    // after it.
+    const clock = new LivePlayoutClock();
     const stream: Stream = {
       key,
       senderPeerID,
       streamID,
       channel,
       rowID: resumed ? `${base}-${String(Date.now())}` : base,
-      assembler: new VideoStreamAssembler(),
-      playout: new LiveVideoPlayout<Unit>(),
+      clock,
+      assembler: new VideoStreamAssembler(clock),
+      playout: new LiveVideoPlayout<Unit>(clock),
+      reporter: new LiveVideoReporter(isDmChannel(channel), now),
+      reportsSent: 0,
       config: null,
+      opus: null,
+      opusWaiting: [],
+      soundWork: null,
       rowAdded: false,
       decodeStale: false,
+      surfaceWaiting: false,
+      keyframeQueued: false,
       recordingPath: null,
+      recordingCodec: null,
       openedAtMs: now,
       lastPacketMs: now,
+      endsAtMs: null,
       quiet: false,
       totalBytes: 0,
       byteTokens: MAX_BYTES_PER_SECOND * BURST_ALLOWANCE_SECONDS,
@@ -396,7 +463,7 @@ export class LiveVideoReceiver {
     return stream.totalBytes <= MAX_STREAM_BYTES ? "ok" : "total";
   }
 
-  private apply(stream: Stream, outputs: LiveVideoOutput[], now: number): void {
+  private apply(stream: Stream, outputs: LiveVideoOutput[]): void {
     for (const out of outputs) {
       switch (out.kind) {
         case "config":
@@ -405,14 +472,20 @@ export class LiveVideoReceiver {
         case "video":
         case "audio": {
           if (stream.config === null) break;
+          if (out.kind === "audio" && stream.config.audioCodec === "opus") {
+            this.decodeOpus(stream, out.ptsMs, out.data);
+            break;
+          }
           const unit: Unit = {
             track: out.kind,
+            codec: out.kind === "video" ? stream.config.videoCodec : null,
             ptsMs: out.ptsMs,
             keyframe: out.kind === "video" && out.keyframe,
             data: out.data,
           };
           this.record(stream, unit);
-          stream.playout.push(unit, now);
+          stream.playout.push(unit);
+          if (unit.keyframe) stream.keyframeQueued = true;
           // The assembler releases no video before a keyframe, so this is the
           // first picture.
           if (unit.track === "video" && !stream.rowAdded) this.addRow(stream);
@@ -421,8 +494,9 @@ export class LiveVideoReceiver {
         case "videoSkipped":
           break;
         case "ended":
-          this.present(stream, stream.playout.flush());
-          this.close(stream, "ended");
+          // Viewers run behind the sender, so closing now would cut off the
+          // last second.
+          stream.endsAtMs = this.now() + stream.clock.delayMs;
           return;
         case "canceled":
           this.cancel(stream);
@@ -431,29 +505,28 @@ export class LiveVideoReceiver {
     }
   }
 
-  private configure(
-    stream: Stream,
-    config: { width: number; height: number; hasAudio: boolean },
-  ): void {
-    if (stream.config !== null) {
+  private configure(stream: Stream, config: LiveVideoConfig): void {
+    const first = stream.config === null;
+    stream.config = config;
+    if (!first) {
       // A new START mid-stream: a new size the row should take. The recording
       // keeps the first format; a decoder reconfigures on its next keyframe.
-      stream.config = { ...stream.config, ...config };
       this.updateRow(stream);
       return;
     }
-    stream.config = config;
     const file = new FileSystem.File(
       FileSystem.Paths.cache,
       `${isDmChannel(stream.channel) ? INCOMING_PRIVATE_FILE_PREFIX : INCOMING_FILE_PREFIX}${String(Date.now())}_${liveVideoFileName(stream.streamID)}`,
     );
     stream.recordingPath = file.uri;
+    stream.recordingCodec = config.videoCodec;
     void NativeAirhopVideo?.startRecording(
-      stream.key,
+      stream.rowID,
       file.uri,
+      config.videoCodec,
       config.width,
       config.height,
-      config.hasAudio,
+      config.audioCodec !== "none",
     ).catch(() => {
       stream.recordingPath = null;
     });
@@ -479,7 +552,7 @@ export class LiveVideoReceiver {
         startedAtMs: Date.now(),
         width: config.width,
         height: config.height,
-        hasAudio: config.hasAudio,
+        hasAudio: config.audioCodec !== "none",
       },
     });
   }
@@ -495,7 +568,7 @@ export class LiveVideoReceiver {
         state: stream.quiet ? "reconnecting" : "live",
         width: stream.config.width,
         height: stream.config.height,
-        hasAudio: stream.config.hasAudio,
+        hasAudio: stream.config.audioCodec !== "none",
       },
       attachment: undefined,
     });
@@ -507,15 +580,90 @@ export class LiveVideoReceiver {
     this.deps.onStreamsChanged?.();
   }
 
+  // Opus goes through native and comes back as AAC. The clock holds sound back
+  // most of a second, so the round trip costs nothing.
+  //
+  // One call at a time per stream, taking all that came meanwhile: streams share
+  // one native queue, and a flood of sound in one must not hold up the others.
+  private decodeOpus(stream: Stream, ptsMs: number, data: Uint8Array): void {
+    const native = NativeAirhopVideo;
+    const packets = opusPackets(data);
+    if (packets === null || native === null || native === undefined) return;
+    if (stream.opusWaiting.length >= MAX_OPUS_WAITING) return;
+    const timeline = (stream.opus ??= new OpusSoundTimeline());
+    timeline.feed(ptsMs, packets.length);
+    stream.opusWaiting.push(...packets.map(bytesToBase64));
+    stream.soundWork ??= this.transcodeWaiting(stream, native, timeline);
+  }
+
+  private async transcodeWaiting(
+    stream: Stream,
+    native: NonNullable<typeof NativeAirhopVideo>,
+    timeline: OpusSoundTimeline,
+  ): Promise<void> {
+    while (stream.opusWaiting.length > 0) {
+      const batch = stream.opusWaiting;
+      stream.opusWaiting = [];
+      // No decoder: the stream goes on without its sound.
+      const frames = await native
+        .transcodeOpus(stream.rowID, batch)
+        .catch(() => []);
+      for (const frame of frames) {
+        const unit: Unit = {
+          track: "audio",
+          codec: null,
+          ptsMs: timeline.next(),
+          keyframe: false,
+          data: base64ToBytes(frame),
+        };
+        this.record(stream, unit);
+        stream.playout.push(unit);
+      }
+    }
+    stream.soundWork = null;
+  }
+
+  // After the last call, which would open the codecs again.
+  private releaseOpus(stream: Stream): void {
+    if (stream.opus === null) return;
+    void Promise.resolve(stream.soundWork).then(() =>
+      NativeAirhopVideo?.releaseOpus(stream.rowID),
+    );
+  }
+
+  // Tells the sender how its packets fare, when a report is due.
+  private report(stream: Stream, now: number): void {
+    const blank =
+      (stream.decodeStale || stream.surfaceWaiting) &&
+      !stream.keyframeQueued &&
+      this.deps.watchedChannel() === stream.channel;
+    // Nothing shows without a START, which comes again with each keyframe.
+    const unstarted = stream.config === null;
+    const report = stream.reporter.take(
+      stream.assembler.needsKeyframe || blank || unstarted,
+      now,
+    );
+    if (report === null) return;
+    const payload = encodeVideoBurstPacket({
+      ...report,
+      streamID: hexToBytes(stream.streamID),
+      sequence: stream.reportsSent & 0xffff,
+    });
+    stream.reportsSent++;
+    if (payload !== null) {
+      this.deps.sendReport(stream.senderPeerID, stream.channel, payload);
+    }
+  }
+
   private record(stream: Stream, unit: Unit): void {
     const native = NativeAirhopVideo;
     if (native === null || native === undefined) return;
     if (stream.recordingPath === null) return;
     const b64 = bytesToBase64(unit.data);
-    if (unit.track === "video") {
-      native.appendVideo(stream.key, b64, unit.ptsMs, unit.keyframe);
-    } else {
-      native.appendAudio(stream.key, b64, unit.ptsMs);
+    if (unit.track === "audio") {
+      native.appendAudio(stream.rowID, b64, unit.ptsMs);
+    } else if (unit.codec === stream.recordingCodec) {
+      native.appendVideo(stream.rowID, b64, unit.ptsMs, unit.keyframe);
     }
   }
 
@@ -527,14 +675,19 @@ export class LiveVideoReceiver {
     for (const unit of units) {
       if (unit.track === "audio") {
         if (audible) sound.push(unit.data);
-      } else if (!watching) {
+        continue;
+      }
+      if (unit.keyframe) stream.keyframeQueued = false;
+      if (!watching) {
         // The decoder missed this unit, so the deltas after it have nothing
         // under them until the next keyframe.
         stream.decodeStale = true;
       } else if (!stream.decodeStale || unit.keyframe) {
         stream.decodeStale = false;
+        if (unit.keyframe) stream.surfaceWaiting = false;
         NativeAirhopVideo?.decodeVideo(
           stream.key,
+          unit.codec ?? "h264",
           bytesToBase64(unit.data),
           unit.keyframe,
         );
@@ -555,7 +708,8 @@ export class LiveVideoReceiver {
     this.rememberFinished(stream.key, false);
     this.deps.stopAudio(stream.key);
     NativeAirhopVideo?.releaseDecoder(stream.key);
-    NativeAirhopVideo?.cancelRecording(stream.key);
+    this.releaseOpus(stream);
+    NativeAirhopVideo?.cancelRecording(stream.rowID);
     if (stream.recordingPath !== null) deleteFile(stream.recordingPath);
     if (this.audibleRow === stream.rowID) this.setAudible(null);
     removeRows(stream.channel, stream.senderPeerID, stream.streamID);
@@ -566,7 +720,9 @@ export class LiveVideoReceiver {
     const path = stream.recordingPath;
     let attachment: ChatAttachment | null = null;
     if (path !== null) {
-      const result = await NativeAirhopVideo?.finishRecording(stream.key)
+      // The last of its sound may still be on its way back from native.
+      await stream.soundWork;
+      const result = await NativeAirhopVideo?.finishRecording(stream.rowID)
         .then((r) => r ?? null)
         .catch(() => null);
       if (result !== null && result !== undefined) {
@@ -632,12 +788,19 @@ export class LiveVideoReceiver {
   private tick(): void {
     const now = this.now();
     for (const stream of [...this.streams.values()]) {
+      if (stream.endsAtMs !== null) {
+        this.present(stream, stream.playout.take(now));
+        const played = stream.playout.size === 0 && stream.soundWork === null;
+        if (played || now >= stream.endsAtMs) this.close(stream, "ended");
+        continue;
+      }
       if (!stream.rowAdded) {
         // Reopenable, as PICTURE_DEADLINE_MS explains.
         if (now - stream.openedAtMs >= PICTURE_DEADLINE_MS) {
           this.end(stream, true);
         } else {
-          this.apply(stream, stream.assembler.onTick(now), now);
+          this.apply(stream, stream.assembler.onTick(now));
+          if (this.streams.has(stream.key)) this.report(stream, now);
         }
         continue;
       }
@@ -645,7 +808,7 @@ export class LiveVideoReceiver {
       if (silent >= CLOSE_AFTER_SILENCE_MS) {
         // drain, not flush: flush ends the stream for good, and one closed by
         // silence must stay open to a resumed segment.
-        this.apply(stream, stream.assembler.drain(), now);
+        this.apply(stream, stream.assembler.drain());
         this.present(stream, stream.playout.flush());
         if (this.streams.has(stream.key)) this.close(stream, "reopenable");
         continue;
@@ -653,18 +816,19 @@ export class LiveVideoReceiver {
       if (silent >= QUIET_MS) {
         if (stream.assembler.endReceived) {
           // Whatever is still missing is tail loss, not a pause.
-          this.apply(stream, stream.assembler.flush(), now);
+          this.apply(stream, stream.assembler.flush());
           continue;
         }
         if (!stream.quiet) {
           this.setQuiet(stream, true);
-          this.apply(stream, stream.assembler.drain(), now);
+          this.apply(stream, stream.assembler.drain());
         }
       } else {
-        this.apply(stream, stream.assembler.onTick(now), now);
+        this.apply(stream, stream.assembler.onTick(now));
       }
       if (this.streams.has(stream.key)) {
         this.present(stream, stream.playout.take(now));
+        if (!stream.assembler.endReceived) this.report(stream, now);
       }
     }
     if (this.streams.size === 0) this.stopTicking();

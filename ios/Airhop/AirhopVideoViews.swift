@@ -1,11 +1,11 @@
 // AirhopVideoViews: the two native views live video draws into, and the
 // registry that routes decoded units to them.
 //
-// A surface is an AVSampleBufferDisplayLayer, which decodes H.264 itself, so
-// there is no separate decoder to keep in step with it. Units arrive already
-// paced by TypeScript and are shown the moment they land. Every surface under
-// a key gets them (SurfaceRegistry), so a stream plays in its bubble and its
-// full-screen viewer at once.
+// A surface is an AVSampleBufferDisplayLayer, which decodes H.264 and HEVC
+// itself, so there is no separate decoder to keep in step with it. Units arrive
+// already paced by TypeScript and are shown the moment they land. Every surface
+// under a key gets them (SurfaceRegistry), so a stream plays in its bubble and
+// its full-screen viewer at once.
 import AVFoundation
 import React
 import UIKit
@@ -18,7 +18,7 @@ final class AirhopVideoDisplays {
   // A stream's parameter sets, shared by every layer showing it.
   private final class Stream {
     var format: CMVideoFormatDescription?
-    var parameters: (sps: Data, pps: Data)?
+    var parameters: [Data] = []
   }
 
   // Main thread only: the views and their layers live there.
@@ -33,7 +33,7 @@ final class AirhopVideoDisplays {
     surfaces.detach(view, key: key)
   }
 
-  func decode(key: String, annexB: Data, keyframe: Bool) {
+  func decode(key: String, codec: VideoCodec, annexB: Data, keyframe: Bool) {
     let stream: Stream
     if let known = streams[key] {
       stream = known
@@ -56,15 +56,15 @@ final class AirhopVideoDisplays {
     guard !units.isEmpty else { return }
     let targets = surfaces.receivers(key: key, keyframe: keyframe)
     guard !targets.isEmpty else { return }
-    if keyframe, let sets = VideoNAL.parameterSets(in: units),
-      stream.parameters?.sps != sets.sps || stream.parameters?.pps != sets.pps
+    if keyframe, let sets = VideoNAL.parameterSets(in: units, codec: codec),
+      sets != stream.parameters
     {
-      stream.format = VideoNAL.formatDescription(sps: sets.sps, pps: sets.pps)
+      stream.format = VideoNAL.formatDescription(sets: sets, codec: codec)
       stream.parameters = sets
     }
     let kept = units.filter {
-      let type = VideoNAL.type($0)
-      return type != VideoNAL.typeSPS && type != VideoNAL.typePPS && type != VideoNAL.typeAUD
+      let type = codec.nalType($0)
+      return !codec.parameterSets.contains(type) && !codec.ignored.contains(type)
     }
     guard let format = stream.format else { return }
     let avcc = VideoNAL.avcc(from: kept)

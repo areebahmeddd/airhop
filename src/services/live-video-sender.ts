@@ -2,13 +2,12 @@
 // frames in, signed packets out, paced to what the route carries, and the same
 // samples recorded into the MP4 that follows the stream as a file.
 //
-// Every 250 ms congestion control reads the deeper of two queues: the pacing
-// queue's, and the radio's, the typical depth of the link queues its writes
-// reported (LinkRegistry.broadcastFastest), or a full one when they refused.
-// A growing queue lowers the encoder's bitrate, a deep one drops video at the
-// source (audio keeps flowing) until it drains and a keyframe restarts the
-// picture. There is no receiver feedback to steer by; a broadcast has many
-// listeners and none of them answer.
+// Every 250 ms congestion control sets the pace from viewers' reports
+// (live-video-report.ts) and from the deeper of two queues here: the pacer's and
+// the radio's, as its writes reported it (LinkRegistry.broadcastFastest). A
+// growing queue lowers the encoder's bitrate. A deep one drops video at the
+// source, while sound keeps flowing, until it drains and a keyframe restarts the
+// picture.
 //
 // One session per stream, one stream at a time. The caller owns the camera,
 // so a viewfinder can run before and after.
@@ -20,6 +19,7 @@ import { base64ToBytes, bytesToBase64 } from "@core/encoding/base64";
 import type { FastestResult } from "@core/mesh/links/link-registry";
 import { LiveVideoCongestionController } from "@core/mesh/video/live-video-congestion";
 import { LiveVideoPacer } from "@core/mesh/video/live-video-pacer";
+import type { LiveVideoReport } from "@core/mesh/video/live-video-report";
 import {
   KEYFRAME_INTERVAL_SECONDS,
   MIN_LIVE_VIDEO_MS,
@@ -30,7 +30,10 @@ import {
   STREAM_ID_BYTES,
   type LiveVideoConfig,
 } from "@core/mesh/video/video-burst-packet";
-import { VideoStreamPacketizer } from "@core/mesh/video/video-stream-packetizer";
+import {
+  repairWindowMs,
+  VideoStreamPacketizer,
+} from "@core/mesh/video/video-stream-packetizer";
 import {
   liveVideoFileName,
   MAX_BITCHAT_VIDEO_BYTES,
@@ -52,6 +55,11 @@ const EVT_CAMERA_ERROR = "AirhopVideo.cameraError";
 
 const TICK_MS = 20;
 const CONGESTION_CHECK_MS = 250;
+// Checks the sending rate is measured over: a second.
+const SENT_RATE_CHECKS = 4;
+// At most one keyframe in this long, however many viewers ask: each costs 10
+// pictures' airtime.
+const KEYFRAME_SPACING_MS = 1_500;
 // How long the END and the queue ahead of it may take to leave once the user
 // stops. Past it the rest is dropped; viewers still finish on silence.
 const FINAL_DRAIN_MS = 8_000;
@@ -61,7 +69,7 @@ const AUDIO_FRAME_MS = 64;
 // What the studio's timer and signal meter show.
 export interface LiveVideoSendStats {
   elapsedMs: number;
-  // The queue is past its high water and the bitrate is backing off.
+  // A queue is standing, here or at a viewer, and the rate is backing off.
   congested: boolean;
   // So far behind that only sound is going out.
   skipping: boolean;
@@ -74,7 +82,8 @@ export interface LiveVideoSendSummary extends LiveVideoSendStats {
   withSound: boolean;
   // Where congestion control has the encoder now, in bits per second.
   videoBitrate: number;
-  packetBudget: number;
+  // The pacing now, in packets a second.
+  packetRate: number;
 }
 
 export interface FinishedLiveVideo {
@@ -94,7 +103,7 @@ interface Deps {
   audio: NativeAudioCapture | null;
   // Ends the stream on the session's own initiative: the camera was taken.
   onFailure: () => void;
-  // Packets a second the route carries; see live-video-quality.ts.
+  // Packets a second the route carries unconfirmed; see live-video-quality.ts.
   packetBudget: number;
   // The route's budget now, read with every congestion check. Only a lower
   // one counts, for the rest of the stream: a route that narrows to Bluetooth
@@ -128,6 +137,13 @@ export class LiveVideoSendSession {
   private mediaOriginMs = 0;
   private lastCongestionMs = -Infinity;
   private awaitingKeyframe = false;
+  // A keyframe is wanted (a viewer asked, or the picture restarts) and goes
+  // once KEYFRAME_SPACING_MS allows.
+  private keyframeWanted = false;
+  private lastKeyframeMs = -Infinity;
+  // Packets sent, now and at each of the last few checks.
+  private packetsSent = 0;
+  private sentAtChecks: { atMs: number; packets: number }[] = [];
   private audioFrames = 0;
   private audioOffsetMs: number | null = null;
   // Since the last congestion check: link writes refused, against link writes
@@ -136,10 +152,7 @@ export class LiveVideoSendSession {
   private refusedInWindow = 0;
   private writesInWindow = 0;
   private queuedInWindow = 0;
-  private lastBacklog = 0;
   private packetBudget: number;
-  private highWater = 0;
-  private skipWater = 0;
   // Live from start() until stop() is called.
   private running = false;
   // stop()'s answer, shared by every caller: the studio and the mesh can both
@@ -164,11 +177,13 @@ export class LiveVideoSendSession {
     this.streamID = bytesToHex(id);
     this.recordingKey = `send:${this.streamID}`;
     this.streamConfig = {
+      videoCodec: "h264",
       width: quality.width,
       height: quality.height,
       fps: quality.fps,
       bitrateKbps: Math.round(quality.videoBitrate / 1000),
-      hasAudio: deps.audio !== null,
+      audioCodec: deps.audio !== null ? "aac" : "none",
+      repairWindowMs: repairWindowMs(quality.fec),
     };
     this.packetizer = new VideoStreamPacketizer(
       id,
@@ -177,11 +192,14 @@ export class LiveVideoSendSession {
     );
     this.packetBudget = deps.packetBudget;
     this.pacer = LiveVideoPacer.forQuality(quality, this.packetBudget);
-    this.setMarks();
-    this.congestion = new LiveVideoCongestionController(quality.videoBitrate, {
-      highWater: this.highWater,
-      skipWater: this.skipWater,
-    });
+    this.congestion = new LiveVideoCongestionController(
+      {
+        videoBitrate: quality.videoBitrate,
+        audioBitrate: quality.audioBitrate,
+        parityRatio: quality.fec.parityRatio,
+      },
+      this.packetBudget,
+    );
     this.recording = new FileSystem.File(
       FileSystem.Paths.cache,
       `${CACHE_FILE_PREFIX}${String(Date.now())}_${liveVideoFileName(this.streamID)}`,
@@ -219,7 +237,7 @@ export class LiveVideoSendSession {
   stats(): LiveVideoSendStats {
     return {
       elapsedMs: this.running ? this.now() - this.startedAtMs : 0,
-      congested: this.lastBacklog >= this.highWater,
+      congested: this.congestion.congested,
       skipping: this.congestion.skipping,
     };
   }
@@ -230,7 +248,7 @@ export class LiveVideoSendSession {
       quality: this.quality.name,
       withSound: this.withSound,
       videoBitrate: this.congestion.bitrate,
-      packetBudget: this.packetBudget,
+      packetRate: Math.round(this.congestion.packetRate),
     };
   }
 
@@ -241,6 +259,7 @@ export class LiveVideoSendSession {
     await native.startRecording(
       this.recordingKey,
       this.recording.uri,
+      this.streamConfig.videoCodec,
       this.quality.width,
       this.quality.height,
       this.deps.audio !== null,
@@ -301,7 +320,7 @@ export class LiveVideoSendSession {
   dropSound(): void {
     if (!this.withSound || this.stopping !== null) return;
     this.withSound = false;
-    this.streamConfig.hasAudio = false;
+    this.streamConfig.audioCodec = "none";
     NativeAirhopVideo?.requestKeyframe();
     // Nothing more is coming from a microphone that failed; this releases its
     // event subscriptions. A no-op on one that never opened.
@@ -315,6 +334,17 @@ export class LiveVideoSendSession {
     this.writesInWindow += result.sent + result.refused + result.skipped;
     this.refusedInWindow += result.refused;
     if (result.sent + result.skipped > 0) this.queuedInWindow = result.queued;
+  }
+
+  // A report naming another stream, as when it crosses the end of the last, is
+  // ignored.
+  onReport(viewer: string, streamID: string, report: LiveVideoReport): void {
+    if (!this.running || streamID !== this.streamID) return;
+    this.congestion.onReport(viewer, report, this.elapsed());
+    // While video is skipped the restart brings a keyframe anyway.
+    if (report.needsKeyframe && !this.congestion.skipping) {
+      this.keyframeWanted = true;
+    }
   }
 
   // Ends the stream: END (or CANCELED), the queue drained, the recording
@@ -391,14 +421,20 @@ export class LiveVideoSendSession {
     if (this.congestion.skipping || (this.awaitingKeyframe && !keyframe)) {
       return;
     }
-    if (keyframe) this.awaitingKeyframe = false;
     const data = base64ToBytes(dataBase64);
     if (data.length === 0) return;
     const at = this.elapsed();
+    if (keyframe) {
+      this.awaitingKeyframe = false;
+      this.keyframeWanted = false;
+      this.lastKeyframeMs = at;
+    }
     this.pacer.enqueue(
       this.packetizer.add({ track: "video", ptsMs, keyframe, data }, at),
       at,
     );
+    // One too big to send left the pictures after it without their reference.
+    if (this.packetizer.needsKeyframe) this.keyframeWanted = true;
   }
 
   private onAudio(frame: Uint8Array): void {
@@ -428,35 +464,47 @@ export class LiveVideoSendSession {
     const at = this.elapsed();
     if (at - this.lastCongestionMs >= CONGESTION_CHECK_MS) {
       this.lastCongestionMs = at;
+      // The preset is fixed on air, so a stream whose route narrows paces and
+      // backs off as one started on the narrower route would.
       const budget = this.deps.routeBudget?.() ?? this.packetBudget;
-      if (budget < this.packetBudget) this.narrow(budget);
-      this.lastBacklog = Math.max(this.pacer.backlog, this.radioBacklog());
-      const decision = this.congestion.onBacklog(this.lastBacklog, at);
+      if (budget < this.packetBudget) {
+        this.packetBudget = budget;
+        this.congestion.narrow(budget);
+      }
+      const decision = this.congestion.update(
+        Math.max(this.pacer.backlog, this.radioBacklog()),
+        this.sentRate(at),
+        at,
+      );
+      this.pacer.repace(this.quality, decision.packetRate);
+      this.packetizer.parityScale = decision.parityScale;
       NativeAirhopVideo?.setBitrate(decision.bitrate);
       if (decision.skipVideo) this.awaitingKeyframe = true;
-      if (decision.requestKeyframe) NativeAirhopVideo?.requestKeyframe();
+      if (decision.requestKeyframe) this.keyframeWanted = true;
+    }
+    if (
+      this.keyframeWanted &&
+      at - this.lastKeyframeMs >= KEYFRAME_SPACING_MS
+    ) {
+      this.keyframeWanted = false;
+      this.lastKeyframeMs = at;
+      NativeAirhopVideo?.requestKeyframe();
     }
     this.pacer.enqueue(this.packetizer.tick(at), at);
     this.pacer.drain(at, (packet) => this.sendPacket(packet));
   }
 
-  // Back off at 0.6 s of the route's packets queued, drop video at 1.5 s.
-  private setMarks(): void {
-    this.highWater = Math.max(6, Math.floor((this.packetBudget * 6) / 10));
-    this.skipWater = Math.max(18, Math.floor((this.packetBudget * 3) / 2));
-  }
-
-  // The preset is fixed on air, so a stream whose route narrows paces and
-  // backs off as one started on the narrower route would: at Low's rate it
-  // carries on, at High's it falls back to sound alone until the queue drains.
-  private narrow(budget: number): void {
-    this.packetBudget = budget;
-    this.pacer.repace(this.quality, budget);
-    this.setMarks();
-    this.congestion.setMarks(this.highWater, this.skipWater);
+  // Packets a second over the last few checks, null until there are enough.
+  private sentRate(at: number): number | null {
+    this.sentAtChecks.push({ atMs: at, packets: this.packetsSent });
+    if (this.sentAtChecks.length <= SENT_RATE_CHECKS) return null;
+    const since = this.sentAtChecks.shift();
+    if (since === undefined || at <= since.atMs) return null;
+    return ((this.packetsSent - since.packets) * 1_000) / (at - since.atMs);
   }
 
   private sendPacket(packet: Uint8Array): void {
+    this.packetsSent++;
     this.deps.send(packet);
   }
 
@@ -472,7 +520,10 @@ export class LiveVideoSendSession {
     this.refusedInWindow = 0;
     this.writesInWindow = 0;
     if (refused === 0) return queued;
-    const full = refused * 2 >= writes ? this.skipWater : this.highWater;
+    const full =
+      refused * 2 >= writes
+        ? this.congestion.skipWater
+        : this.congestion.highWater;
     return Math.max(queued, full);
   }
 

@@ -7,16 +7,16 @@
 // no pacing, no packet knowledge, no sizing decisions. Those live in
 // core/mesh/video/, live-video-*.ts and video-prepare.ts.
 //
-// Units cross the bridge as base64 Annex B with SPS and PPS on every keyframe,
-// the LIVE_VIDEO_V1 unit format. Audio is not captured here; the microphone
-// belongs to AirhopVoiceModule, whose frames TypeScript hands back for the
-// recording.
+// Units cross the bridge as base64 Annex B with their parameter sets on every
+// keyframe, the LIVE_VIDEO_V1 unit format. Audio is not captured here. The
+// microphone belongs to AirhopVoiceModule, whose frames TypeScript hands back
+// for the recording. A stream's Opus sound becomes such frames in OpusToAac.
 //
 // Threading contract: every @ReactMethod returns at once. The camera binds on
 // the main thread, the encoder is set up and torn down on an executor of its
 // own, encoding runs on CameraX's analysis thread and a drain thread, each
-// surface decodes on its own thread, recordings share one worker, and
-// transcodes run one at a time on the transcoder's own looper.
+// surface decodes on its own thread, recordings share one worker, Opus sound
+// has another, and transcodes run one at a time on the transcoder's own looper.
 //
 // Events emitted to TypeScript:
 //   AirhopVideo.encoded            { dataBase64, ptsMs, keyframe }
@@ -35,6 +35,7 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule
 import com.facebook.react.bridge.ReactMethod
 import com.facebook.react.bridge.ReadableArray
 import com.facebook.react.bridge.ReadableMap
+import com.facebook.react.bridge.WritableNativeArray
 import com.facebook.react.bridge.WritableNativeMap
 import com.facebook.react.modules.core.DeviceEventManagerModule
 import java.io.File
@@ -59,6 +60,10 @@ class AirhopVideoModule(private val reactContext: ReactApplicationContext) :
     private val encoderExecutor = Executors.newSingleThreadExecutor()
     // Recording-thread state.
     private val recordings = HashMap<String, Mp4Writer>()
+    private val opusExecutor = Executors.newSingleThreadExecutor()
+    // Opus-thread state. Null once its codecs failed: a stream's frames are
+    // counted from its first packet, so a fresh pair could not take over.
+    private val opusStreams = HashMap<String, OpusToAac?>()
     @Volatile private var cameraOptions: ReadableMap? = null
     // Its threads start with the first video shrunk, not with the app.
     private val transcoderSlot = lazy { VideoTranscoder(reactContext) }
@@ -97,9 +102,10 @@ class AirhopVideoModule(private val reactContext: ReactApplicationContext) :
     // ---- Display ----
 
     @ReactMethod
-    fun decodeVideo(surfaceKey: String, dataBase64: String, keyframe: Boolean) {
+    fun decodeVideo(surfaceKey: String, codec: String, dataBase64: String, keyframe: Boolean) {
         val data = runCatching { Base64.decode(dataBase64, Base64.NO_WRAP) }.getOrNull() ?: return
-        VideoSurfaces.all(surfaceKey).forEach { it.submit(data, keyframe) }
+        val format = VideoCodec.named(codec)
+        VideoSurfaces.all(surfaceKey).forEach { it.submit(format, data, keyframe) }
     }
 
     @ReactMethod
@@ -113,6 +119,7 @@ class AirhopVideoModule(private val reactContext: ReactApplicationContext) :
     fun startRecording(
         recordingKey: String,
         path: String,
+        codec: String,
         width: Double,
         height: Double,
         hasAudio: Boolean,
@@ -125,7 +132,14 @@ class AirhopVideoModule(private val reactContext: ReactApplicationContext) :
         }
         val queued = recordingExecutor.enqueue {
             recordings.remove(recordingKey)?.cancel()
-            recordings[recordingKey] = Mp4Writer(file, width.toInt(), height.toInt(), hasAudio)
+            recordings[recordingKey] =
+                Mp4Writer(
+                    file,
+                    VideoCodec.named(codec),
+                    width.toInt(),
+                    height.toInt(),
+                    hasAudio,
+                )
             promise.resolve(null)
         }
         if (!queued) promise.reject("RECORDING_FAILED", "video module shut down")
@@ -170,6 +184,40 @@ class AirhopVideoModule(private val reactContext: ReactApplicationContext) :
     @ReactMethod
     fun cancelRecording(recordingKey: String) {
         recordingExecutor.enqueue { recordings.remove(recordingKey)?.cancel() }
+    }
+
+    // ---- Opus sound ----
+
+    @ReactMethod
+    fun transcodeOpus(key: String, packets: ReadableArray, promise: Promise) {
+        val data =
+            (0 until packets.size()).map { index ->
+                runCatching { Base64.decode(packets.getString(index), Base64.NO_WRAP) }
+                    .getOrDefault(ByteArray(0))
+            }
+        val queued = opusExecutor.enqueue {
+            try {
+                if (key !in opusStreams) {
+                    opusStreams[key] = null
+                    opusStreams[key] = OpusToAac()
+                }
+                val frames = checkNotNull(opusStreams[key]).transcode(data)
+                promise.resolve(
+                    WritableNativeArray().apply {
+                        frames.forEach { pushString(Base64.encodeToString(it, Base64.NO_WRAP)) }
+                    }
+                )
+            } catch (error: Exception) {
+                opusStreams.put(key, null)?.release()
+                promise.reject("OPUS_UNAVAILABLE", error.message)
+            }
+        }
+        if (!queued) promise.reject("OPUS_UNAVAILABLE", "video module shut down")
+    }
+
+    @ReactMethod
+    fun releaseOpus(key: String) {
+        opusExecutor.enqueue { opusStreams.remove(key)?.release() }
     }
 
     // ---- Transcode ----
@@ -365,6 +413,11 @@ class AirhopVideoModule(private val reactContext: ReactApplicationContext) :
             recordings.clear()
         }
         recordingExecutor.shutdown()
+        opusExecutor.enqueue {
+            opusStreams.values.forEach { it?.release() }
+            opusStreams.clear()
+        }
+        opusExecutor.shutdown()
         if (transcoderSlot.isInitialized()) transcoder.release()
         super.invalidate()
     }

@@ -19,7 +19,6 @@ import android.os.HandlerThread
 import android.util.Log
 import android.view.Surface
 import android.view.TextureView
-import java.nio.ByteBuffer
 
 internal object VideoSurfaces : SurfaceRegistry<VideoSurfaceView>()
 
@@ -50,7 +49,7 @@ internal class VideoSurfaceView(context: Context) :
     private var texture: SurfaceTexture? = null
     private var surface: Surface? = null
     private var codec: MediaCodec? = null
-    private var parameters: Pair<ByteArray, ByteArray>? = null
+    private var parameters: List<ByteArray>? = null
     private var awaitingKeyframe = true
     private var inputPtsUs = 0L
 
@@ -68,10 +67,10 @@ internal class VideoSurfaceView(context: Context) :
     // Nothing may escape this thread: an uncaught throw on it ends the process,
     // and the bytes come from any signed sender in range. A CodecException or a
     // buffer overflow holds the picture until the next keyframe.
-    fun submit(annexB: ByteArray, keyframe: Boolean) {
+    fun submit(format: VideoCodec, annexB: ByteArray, keyframe: Boolean) {
         handler.post {
             try {
-                decode(annexB, keyframe)
+                decode(format, annexB, keyframe)
             } catch (error: RuntimeException) {
                 Log.w(TAG, "Decoder error, waiting for a keyframe: ${error.message}")
                 releaseCodec()
@@ -133,20 +132,20 @@ internal class VideoSurfaceView(context: Context) :
 
     override fun onSurfaceTextureUpdated(texture: SurfaceTexture) = Unit
 
-    private fun decode(annexB: ByteArray, keyframe: Boolean) {
+    private fun decode(format: VideoCodec, annexB: ByteArray, keyframe: Boolean) {
         val target = surface ?: return
         if (awaitingKeyframe && !keyframe) return
         if (keyframe) {
-            val sets = VideoNal.parameterSets(annexB) ?: return
+            val sets = VideoNal.parameterSets(annexB, format) ?: return
+            // Another format's sets differ too, so they are the whole test.
             val known = parameters
-            if (
-                codec == null ||
-                    known == null ||
-                    !known.first.contentEquals(sets.first) ||
-                    !known.second.contentEquals(sets.second)
-            ) {
+            val same =
+                known != null &&
+                    known.size == sets.size &&
+                    known.indices.all { known[it].contentEquals(sets[it]) }
+            if (codec == null || !same) {
                 releaseCodec()
-                if (!configure(target, sets)) return
+                if (!configure(target, format, sets)) return
             }
             awaitingKeyframe = false
         }
@@ -173,24 +172,25 @@ internal class VideoSurfaceView(context: Context) :
         render(decoder, OUTPUT_WAIT_US)
     }
 
-    private fun configure(target: Surface, sets: Pair<ByteArray, ByteArray>): Boolean =
+    private fun configure(
+        target: Surface,
+        format: VideoCodec,
+        sets: List<ByteArray>,
+    ): Boolean =
         try {
-            val format =
-                MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, MAX_WIDTH, MAX_HEIGHT)
-                    .apply {
-                        setByteBuffer("csd-0", ByteBuffer.wrap(VideoNal.withStartCode(sets.first)))
-                        setByteBuffer("csd-1", ByteBuffer.wrap(VideoNal.withStartCode(sets.second)))
-                        setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, MAX_INPUT_BYTES)
-                    }
+            val media =
+                VideoNal.format(format, sets, MAX_WIDTH, MAX_HEIGHT).apply {
+                    setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, MAX_INPUT_BYTES)
+                }
             codec =
-                MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC).apply {
-                    configure(format, target, null, 0)
+                MediaCodec.createDecoderByType(format.mime).apply {
+                    configure(media, target, null, 0)
                     start()
                 }
             parameters = sets
             true
         } catch (error: Exception) {
-            Log.w(TAG, "H.264 decoder unavailable: ${error.message}")
+            Log.w(TAG, "$format decoder unavailable: ${error.message}")
             releaseCodec()
             false
         }

@@ -25,6 +25,11 @@ import {
   type VideoTrack,
 } from "./video-burst-packet";
 
+// Pacing between a shard and the parity behind it.
+const PACING_SLACK_MS = 50;
+// The most parity grows when viewers report loss.
+export const MAX_PARITY_SCALE = 2.5;
+
 // A fragment carrying less than this is not worth its 11-byte header.
 const MIN_FRAGMENT_BYTES = 24;
 // END is sent more than once: a lost one leaves viewers waiting out their
@@ -49,31 +54,27 @@ export interface LiveVideoFecPolicy {
   blockWindowMs: number;
 }
 
-export function fecPolicy(
-  parityRatio: number,
-  keyframeParityRatio: number,
-): LiveVideoFecPolicy {
-  return {
-    parityRatio,
-    keyframeParityRatio,
-    maxSourceShards: 12,
-    shardFlushMs: 150,
-    blockWindowMs: 400,
-  };
+// The longest a shard can wait for the last parity that rebuilds it, which
+// START announces so viewers play that far behind.
+export function repairWindowMs(policy: LiveVideoFecPolicy): number {
+  return policy.shardFlushMs + policy.blockWindowMs + PACING_SLACK_MS;
 }
 
+// `scale` is congestion control's say (live-video-congestion.ts): 0 sheds the
+// parity of every block but a keyframe's, and above 1 answers reported loss.
 export function parityCount(
   policy: LiveVideoFecPolicy,
   sourceCount: number,
   containsKeyframe: boolean,
+  scale = 1,
 ): number {
   const ratio = containsKeyframe
-    ? policy.keyframeParityRatio
-    : policy.parityRatio;
+    ? policy.keyframeParityRatio * Math.max(scale, 0.5)
+    : policy.parityRatio * scale;
   if (ratio <= 0) return 0;
-  // Two from four sources up: one lost delta frame freezes the picture until
-  // the next keyframe, so a double loss is worth absorbing.
-  const floor = sourceCount >= 4 ? 2 : 1;
+  // At least 2 from 6 sources up, so 2 lost in a row do not freeze the
+  // picture until the next keyframe.
+  const floor = sourceCount >= 6 && (containsKeyframe || scale >= 0.75) ? 2 : 1;
   return Math.min(
     Math.max(Math.ceil(sourceCount * ratio), floor),
     MAX_BLOCK_PARITY_SHARDS,
@@ -92,6 +93,11 @@ export class VideoStreamPacketizer {
   private readonly unitSequence = { video: 0, audio: 0 };
   private readonly unitCount = { video: 0, audio: 0 };
 
+  // Set by congestion control; see parityCount.
+  parityScale = 1;
+  // Each picture is predicted from the one before, so after one that could not
+  // be sent the rest are withheld until a keyframe.
+  needsKeyframe = true;
   packetCount = 0;
   droppedUnits = 0;
   parityPackets = 0;
@@ -114,6 +120,11 @@ export class VideoStreamPacketizer {
   add(unit: LiveMediaUnit, nowMs: number): Uint8Array[] {
     const out: Uint8Array[] = [];
     if (unit.data.length === 0) return out;
+    const isDelta = unit.track === "video" && !unit.keyframe;
+    if (isDelta && this.needsKeyframe) {
+      this.droppedUnits++;
+      return out;
+    }
     const bodyBudget = this.maxEntriesRegion - ENTRY_HEADER_BYTES;
     if (unit.keyframe && unit.track === "video") {
       // A keyframe gets its own, more strongly protected block, announced by a
@@ -140,8 +151,10 @@ export class VideoStreamPacketizer {
       1 + Math.ceil((unit.data.length - firstChunk) / bodyBudget);
     if (fragmentCount > 0xff) {
       this.droppedUnits++;
+      if (unit.track === "video") this.needsKeyframe = true;
       return out;
     }
+    if (unit.keyframe) this.needsKeyframe = false;
     const sequence = this.unitSequence[unit.track];
     this.unitSequence[unit.track] = (sequence + 1) & 0xffff;
     this.unitCount[unit.track] = Math.min(
@@ -158,6 +171,9 @@ export class VideoStreamPacketizer {
       const entry: LiveVideoEntry = {
         track: unit.track,
         keyframe: unit.keyframe,
+        // The encoder predicts each picture from the one before it.
+        discardable: false,
+        referenceBack: isDelta ? 1 : 0,
         unitSequence: sequence,
         ptsMs,
         fragmentIndex: fragment,
@@ -241,7 +257,7 @@ export class VideoStreamPacketizer {
   private closeBlock(): Uint8Array[] {
     if (this.blockRegions.length === 0) return [];
     const k = this.blockRegions.length;
-    const r = parityCount(this.fec, k, this.blockHasKeyframe);
+    const r = parityCount(this.fec, k, this.blockHasKeyframe, this.parityScale);
     const out: Uint8Array[] = [];
     if (r > 0) {
       const length =
