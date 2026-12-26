@@ -25,17 +25,12 @@ export const NoisePayloadType = {
   // format serves both scopes and only the envelope differs.
   VOICE_FRAME: 0x08,
   // One live video packet, a VideoBurstPacket: the same bytes a public stream
-  // carries in a VIDEO_FRAME packet (LIVE_VIDEO_V1). 0x0A, since 0x09 is the
-  // private-file alias below.
+  // carries in a VIDEO_FRAME packet (LIVE_VIDEO_V1).
   VIDEO_FRAME: 0x0a,
   // A whole file, encrypted inside the session rather than signed in the open.
   // Body is a FilePacket TLV, the same bytes a public FILE_TRANSFER carries,
   // so one encoder serves both and only the envelope differs.
-  //
-  // 0x20 is the value every sender emits. 0x09 is an alias accepted on
-  // receive and never emitted.
   PRIVATE_FILE: 0x20,
-  PRIVATE_FILE_LEGACY_ALIAS: 0x09,
   // Capabilities and signing key, proven inside the session instead of
   // asserted in an announce. See peer-state-packet.ts for why.
   AUTHENTICATED_PEER_STATE: 0x21,
@@ -96,7 +91,7 @@ export interface NoisePayload {
 // PrivateMessagePacket TLV type bytes.
 const TLV_MESSAGE_ID = 0x00;
 const TLV_CONTENT = 0x01;
-// Content with a two-byte big-endian length, for a remote media marker past
+// Content with a 2-byte big-endian length, for a remote media marker past
 // 255 bytes. Sent only over Nostr and only for a marker, since a decoder that
 // lacks the tag rejects the message; decoded on every path.
 const TLV_EXTENDED_CONTENT = 0x02;

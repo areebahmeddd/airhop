@@ -94,6 +94,8 @@ const SKIPPED = new Set([
   // A Noise key under 32 bytes is refused: a peer ID is the hash of a 32-byte
   // Curve25519 key, so a shorter one can name nobody.
   "announce_decode/announce_noise_key_16_bytes_accepted",
+  // The private file's prerelease value, which no released client sends.
+  "noise_payload/noise_payload_decode_9",
 ]);
 
 // Where Airhop's output differs from bitchat's, keyed `kind/name`. Both
@@ -503,8 +505,8 @@ describe("noise_payload", () => {
   const known = new Set<number>(Object.values(NoisePayloadType));
 
   // decodeNoisePayload only splits off the type byte. Refusing an unknown type
-  // and folding 0x09 into 0x20 happen at dispatch, so a rejected case is checked
-  // as a type no handler exists for.
+  // happens at dispatch, so a rejected case is checked as a type no handler
+  // exists for.
   replay<
     { bytes?: Hex; type?: number; data?: Hex },
     { encoded?: Hex; decodes?: boolean; type?: number; data?: Hex }
@@ -520,11 +522,7 @@ describe("noise_payload", () => {
       if (d !== null) expect(known.has(d.type)).toBe(false);
       return;
     }
-    const type =
-      d!.type === NoisePayloadType.PRIVATE_FILE_LEGACY_ALIAS
-        ? NoisePayloadType.PRIVATE_FILE
-        : d!.type;
-    expect(type).toBe(e.type);
+    expect(d!.type).toBe(e.type);
     expect(hex(d!.body)).toBe(e.data);
   });
 });

@@ -37,7 +37,6 @@ import {
   decodePrivateMessagePacket,
   encodeNoisePayload,
   encodePrivateMessagePacket,
-  NoisePayloadType,
 } from "../noise-payload";
 import {
   decodePacket,
@@ -368,16 +367,6 @@ describe("noisePayload", () => {
     const d = decodeNoisePayload(hexToBytes(c.encodedHex));
     expect(d?.type).toBe(c.typeByte);
     expect(hex(d?.body)).toBe(c.bodyHex);
-  });
-
-  // bitchat folds 0x09 into the private file on receive; Airhop recognizes it
-  // at dispatch the same way.
-  test("the legacy private-file alias decodes", () => {
-    const d = decodeNoisePayload(
-      hexToBytes(vectors.noisePayload.legacyPrivateFileAliasHex),
-    );
-    expect(d?.type).toBe(NoisePayloadType.PRIVATE_FILE_LEGACY_ALIAS);
-    expect(hex(d?.body)).toBe("deadbeef");
   });
 });
 
