@@ -74,12 +74,12 @@ export function MeshBridge() {
         markerEnd="url(#mb-arrow)"
       />
       <text x={16} y={244} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        Off by default. Each island publishes its public #bluetooth chat to the
-        shared neighborhood cell and listens to it and the 8 around it,
+        Off by default. Each island signs its public #bluetooth chat with an
+        unlinkable per-cell key and publishes it to the shared neighborhood
       </text>
       <text x={16} y={262} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        signed by an unlinkable per-cell key. A mesh-only phone rides through a
-        bridge peer. DMs never cross the bridge.
+        cell, then listens to that cell and the 8 around it. A mesh-only phone
+        rides through a bridge peer. DMs never cross the bridge.
       </text>
     </svg>
   );

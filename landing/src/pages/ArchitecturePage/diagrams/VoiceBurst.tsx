@@ -150,8 +150,8 @@ export function VoiceBurst() {
         sub-second audio, and the note that follows
       </text>
       <text x={16} y={288} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        is what makes delivery reliable. If the note arrives after a complete
-        burst it silently replaces the partial file, with no second message.
+        is what makes delivery reliable. Live audio leaves nothing in the chat,
+        so the note is also the record of what was said.
       </text>
     </svg>
   );

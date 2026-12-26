@@ -246,8 +246,9 @@ export default function PrivacyPage() {
             <p className="text-[15px] leading-[1.75]">
               Airhop can carry the mesh over a Wi-Fi network you are already
               joined to, which is the only way an iPhone and an Android phone
-              reach each other without Bluetooth. Finding other devices uses
-              mDNS, the same mechanism a printer uses to appear on a network.
+              reach each other without Bluetooth or the internet. Finding other
+              devices uses mDNS, the same mechanism a printer uses to appear on
+              a network.
             </p>
             <p className="text-[15px] leading-[1.75]">
               <strong>
@@ -322,7 +323,7 @@ export default function PrivacyPage() {
                 photo or voice note for someone out of Bluetooth range, or a
                 voice note to a group, is encrypted on your phone and uploaded
                 to a public Blossom media server. The link and key are sent
-                inside the private message or group post. One sent to you is
+                inside the private message or group post. A file sent to you is
                 fetched when you tap it, or on its own from a verified contact
                 or in a group. The server sees the IP address of whoever uploads
                 or fetches the file, and when, but never the content. The
@@ -447,17 +448,18 @@ export default function PrivacyPage() {
               Tor hides your address from the relay, but not the fact that you
               are using Tor. On a direct connection the first hop goes to a
               publicly listed relay, so whoever runs your network can see Tor in
-              use, and may block it. Bridges close that. A bridge is an unlisted
-              entry point, and obfs4, Snowflake or WebTunnel sits in front of it
-              so the connection looks like random noise or ordinary web traffic
-              rather than Tor. All three are built into the app, and bridges are
-              off by default.
+              use, and may block it. Bridges close that gap. A bridge is an
+              unlisted entry point, and obfs4, Snowflake or WebTunnel sits in
+              front of it so the connection looks like random noise or ordinary
+              web traffic rather than Tor. All three are built into the app, and
+              bridges are off by default.
             </p>
             <p className="text-[15px] leading-[1.75]">
               A bridge replaces the public relay your connection would normally
-              start from, so it sees your address instead of that relay.
-              Snowflake adds a volunteer's browser in front of the bridge, which
-              sees the same. Neither can read what you send.{" "}
+              start from, so the bridge, not that relay, sees your address.
+              Snowflake adds a volunteer's browser in front of the bridge, and
+              that browser sees your address too. Neither can read what you
+              send.{" "}
               <strong>
                 This project operates no bridge and no volunteer proxy
               </strong>

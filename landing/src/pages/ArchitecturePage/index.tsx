@@ -1174,11 +1174,11 @@ export default function ArchitecturePage() {
               <p>
                 <TextLink href={CLI_URL}>airhop-cli</TextLink> runs Airhop's own
                 protocol code on Linux and Raspberry Pi, so a board on a shelf
-                joins the mesh as a full node. It relays and carries courier
-                mail like an Airlink node, and unlike one it reaches the
-                internet over Nostr, so it can serve as the gateway or the
-                bridge for the phones around it. It has its own identity, a
-                terminal chat screen and scriptable commands.
+                joins the mesh as a full node. Like an Airlink node, it relays
+                and carries courier mail. It also reaches the internet over
+                Nostr, which an Airlink node does not, so it can serve as the
+                gateway or the bridge for the phones around it. It has its own
+                identity, a terminal chat screen and scriptable commands.
               </p>
             </Section>
 
@@ -1206,9 +1206,9 @@ export default function ArchitecturePage() {
               <p>
                 On Android the mesh survives backgrounding through a foreground
                 service, which is what the ongoing notification actually is.
-                Without it the system would suspend the app within minutes. It
-                carries a Stop mesh button that shuts the radios down cleanly,
-                which is the same thing as switching to Away.
+                Without it the system would suspend the app within minutes. The
+                notification carries a Stop mesh button that shuts the radios
+                down cleanly, which is the same thing as switching to Away.
               </p>
 
               <Note label="A backgrounded iPhone is invisible to Android">
@@ -1294,7 +1294,7 @@ export default function ArchitecturePage() {
                 form is still accepted on receipt. In the public Bluetooth room
                 there is nobody to seal to, so{" "}
                 <strong className="text-ink">
-                  any device relaying that one can open it
+                  any device relaying a room attachment can open it
                 </strong>
                 , exactly like the text beside it. A room attachment is signed
                 and a direct one is authenticated by its session, so either way
@@ -1341,7 +1341,7 @@ export default function ArchitecturePage() {
               title="Rooms"
               lede="Four kinds of room, and what separates them is entirely a question of who holds the key."
             >
-              <Figure caption="The four room types. The two on the right are encrypted. The two on the left are readable by anyone in range, by design.">
+              <Figure caption="The four room types. The two on the right are encrypted. The two on the left are public, readable by anyone who joins, by design.">
                 <RoomTypes />
               </Figure>
 
@@ -1436,16 +1436,16 @@ export default function ArchitecturePage() {
                 </strong>
                 . Before sending, a trimmer under the preview lets you pick
                 which minute, or any shorter part. Left alone, a longer video
-                sends its first minute. That part is then shrunk to whoever
-                receives it, the same way a photo is. Anything a bitchat phone
-                might get, in the Bluetooth room or a DM with someone not known
-                to run Airhop, is fitted to 100 KiB, the size bitchat sends its
-                own clips at. Another Airhop phone gets the full 1 MiB. The
-                picture size, frame rate and sound follow from what that budget
-                affords, so a short clip stays sharp and a full minute becomes a
-                small, silent one. Like a photo, a picked or recorded video is
-                always re-encoded, which strips the location a phone camera
-                writes.
+                sends its first minute. That part is then shrunk before it goes,
+                to a size that depends on who receives it. Anything a bitchat
+                phone might get, in the Bluetooth room or a DM with someone not
+                known to run Airhop, is fitted to 100 KiB, the size bitchat
+                sends its own clips at. Another Airhop phone gets the full 1
+                MiB. The picture size, frame rate and sound follow from what
+                that budget affords, so a short clip stays sharp and a full
+                minute becomes a small, silent one. Like a photo, a picked or
+                recorded video is always re-encoded, which strips the location a
+                phone camera writes.
               </p>
 
               <Note label="What the quality setting actually does">
@@ -1500,11 +1500,11 @@ export default function ArchitecturePage() {
               </p>
               <p>
                 Staying out of the fragment scheduler is the hard part, and it
-                is solved with size. A burst is capped at 210 bytes, well under
-                the 464 bytes a fragment carries, so live audio is never split.
-                A Bluetooth link too narrow for a burst is passed over, and a
-                frame that waits over 1.5 s behind other traffic is dropped
-                rather than played late.
+                is solved with size. A voice packet is capped at 210 bytes, well
+                under the 464 bytes a fragment carries, so live audio is never
+                split. A Bluetooth link too narrow for a voice packet is passed
+                over, and a frame that waits over 1.5 s behind other traffic is
+                dropped rather than played late.
               </p>
 
               <Figure caption="Live frames on top, the reliable copy underneath. Both rows carry the same audio, and only the timing differs.">
@@ -1579,11 +1579,13 @@ export default function ArchitecturePage() {
               <p>
                 Live voice is offered in the public mesh room, in direct
                 messages and in private groups. In a group each burst is sealed
-                to every member in range inside their own session, with no voice
-                note after it, so a member out of range misses it. A private
-                channel would have its audio broadcast in the clear, which would
-                undo its privacy, so it has no mic at all. Location channels are
-                excluded too, since that would put your voice on public relays.
+                to every member in range inside their own session. When the
+                internet can carry it, the recording follows as a voice note
+                through a media server, for members out of range. Otherwise they
+                miss it. A private channel would have its audio broadcast in the
+                clear, which would undo its privacy, so it has no mic at all.
+                Location channels are excluded too, since that would put your
+                voice on public relays.
               </p>
             </Section>
 
@@ -1642,8 +1644,9 @@ export default function ArchitecturePage() {
                 packet usually costs nothing. When a block cannot be rebuilt the
                 picture freezes instead of smearing, and the viewer's phone asks
                 for a fresh keyframe, a whole picture that depends on nothing
-                before it. Someone who walks into range halfway through gets one
-                the same way, and the stream's settings ride ahead of each.
+                before it. Someone who walks into range halfway through gets a
+                keyframe the same way, and the stream's settings ride ahead of
+                every keyframe.
               </p>
 
               <Figure caption="One stream, two halves. The sender never waits on a viewer.">
@@ -1763,7 +1766,7 @@ export default function ArchitecturePage() {
                 later cannot open a message whose prekey is already gone.
               </p>
               <p>
-                With no prekey under a week old, as before the first one
+                With no prekey under a week old, as happens until the first one
                 arrives, a message goes under the long-term key. A bitchat peer
                 always gets bitchat's form. Someone writing from another Nostr
                 app is answered in the published NIP-44 their app reads.
@@ -1843,8 +1846,8 @@ export default function ArchitecturePage() {
                 A phone with no signal can still reach the location channels if
                 someone beside it lends their connection. Turn the gateway on
                 and your phone relays that offline peer's public geohash traffic
-                to Nostr and carries the channel back over Bluetooth, riding
-                packet type <C>0x28</C> and verified against each event's own
+                to Nostr and carries the channel back over Bluetooth. Each event
+                rides in packet type <C>0x28</C> and is checked against its own
                 Schnorr signature first. It only ever touches public location
                 chat, never a private message, which it could not read anyway.
                 It runs only while your internet switch is on, and going Away
@@ -1865,9 +1868,9 @@ export default function ArchitecturePage() {
                 your ~1.2 km neighborhood, tagged with a distinct <C>r</C> so it
                 never mixes with the location channels. A bridging phone listens
                 to that cell and the 8 around it, so a crowd astride a cell edge
-                still meets. Every phone in range of it sees the other crowd's
-                messages, marked with a network glyph, even with its own bridge
-                switch off.
+                still meets. Every phone in range of a bridging phone sees the
+                other crowd's messages, marked with a network glyph, even with
+                its own bridge switch off.
               </p>
               <p>
                 No phone becomes a server. Every bridging device signs with a
@@ -2387,7 +2390,7 @@ export default function ArchitecturePage() {
                   ],
                   [
                     "Claiming someone else's Nostr key",
-                    "A peer names its Nostr key only inside an encrypted session, and only to a contact or someone it has messaged, never in an announce. Even then it is a forwarding address and nothing more. It never folds a conversation keyed by that npub or redirects mail waiting for it. Only a card scanned in person can, or that npub's own messages naming the same peer",
+                    "A peer names its Nostr key only inside an encrypted session, and only to a contact or someone it has messaged, never in an announce. Even then it is a forwarding address and nothing more. It never folds a conversation keyed by that npub or redirects mail waiting for it. Only a card scanned in person, or that npub's own messages naming the same peer, can do that",
                   ],
                   [
                     "Message forgery",
@@ -2403,7 +2406,7 @@ export default function ArchitecturePage() {
                   ],
                   [
                     "Forcing media into the clear",
-                    "An attachment is sealed only to a peer that proved inside its session it can open one, and is never sent unsealed, so announcing a capability away changes nothing",
+                    "An attachment is sealed only to a peer that proved inside its session it can open one, and is never sent unsealed, so an announce that hides the capability changes nothing",
                   ],
                   [
                     "Relay tampering",

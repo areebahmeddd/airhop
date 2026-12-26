@@ -282,9 +282,9 @@ export default function BrandPage() {
             <p className="text-sm leading-relaxed text-secondary">
               Slightly cool neutrals, shared by the app and this site. One ramp
               covers light and dark, and depth comes from stepping surfaces, not
-              shadows. These values are the source of truth for both. Semantic
-              hues are never decorative, and every value is contrast-checked
-              against its surface.
+              shadows. These values are the source of truth for both the app and
+              the site. Semantic hues are never decorative, and every value is
+              contrast-checked against its surface.
             </p>
             <div className="mt-6 space-y-8">
               <div>

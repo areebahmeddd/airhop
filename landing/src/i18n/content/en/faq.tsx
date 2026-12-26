@@ -63,8 +63,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
           <>
             Airhop is built on <TextLink href={BITCHAT_URL}>bitchat</TextLink>{" "}
             and stays wire-compatible with it, but adds Double Ratchet forward
-            secrecy and offline ecash payments, neither of which bitchat has.
-            Beyond the protocol,{" "}
+            secrecy and a full ecash wallet with Lightning and recovery, neither
+            of which bitchat has. Beyond the protocol,{" "}
             <strong>user experience is everything to us</strong>. Great privacy
             tools should be easy to use, not something people have to figure
             out.
@@ -190,8 +190,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
               </li>
               <li>
                 <strong>Private groups:</strong> each member in range hears you,
-                sealed inside their own encrypted session. No voice note
-                follows.
+                sealed inside their own encrypted session. When the internet can
+                carry it, the recording follows as a voice note for members out
+                of range.
               </li>
               <li>
                 <strong>Private channels:</strong> excluded on purpose. A live
@@ -281,8 +282,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
             KiB/s on a link, shared with everyone relaying through it. Live
             voice fits inside that at about 2 KiB/s, which is exactly why
             holding the mic works, and one-way live video fits at a small
-            picture. A call doubles that in both directions, so it would have to
-            ride the fast transports instead.
+            picture. A call needs that in both directions at once, so it would
+            have to ride the fast transports instead.
             <br />
             <br />
             <strong>The fast transports cannot reach every pair.</strong> Wi-Fi
@@ -761,10 +762,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
                 rotates.
               </li>
             </ul>
-            <strong>The exception is public rooms</strong>, which anyone nearby
-            can join and so are readable by design: #bluetooth, location
-            channels, and the attachments, live voice and live video posted in
-            them. Attachments there are signed rather than encrypted for bitchat
+            <strong>The exception is public rooms</strong>, which anyone can
+            join, so they are readable by design: #bluetooth, location channels,
+            and the attachments, live voice and live video posted in them.
+            Attachments there are signed rather than encrypted for bitchat
             compatibility, so nobody can forge or alter one, but any device
             relaying it can open it. In a direct message, attachments and live
             streams are sealed in the same Noise session as your text. A
@@ -1121,8 +1122,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <strong>Other people, yes.</strong> Open the contact info of someone
             you have messaged or scanned, and tap the pencil to give them a name
             only you see, like Mom or Sam from work. It is never sent to anyone.
-            The name they chose stays on their contact info, so you can always
-            tell who they really are, and clearing the field hands it back.
+            Their own name stays on their contact info, so you can always tell
+            who they really are, and clearing the field brings it back.
           </>
         ),
       },
@@ -1447,10 +1448,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
               DLEQ proof
             </TextLink>
             ). A token is only taken when every coin in it checks out, and a
-            coin whose proof fails is rejected outright. That proves the mint
-            issued it.{" "}
+            coin whose proof fails is rejected outright. A valid proof shows the
+            mint issued the coin.{" "}
             <strong>
-              It can never prove it is unspent, because only the mint knows
+              It can never show the coin is unspent, because only the mint knows
               that.
             </strong>{" "}
             Once you are back online, Airhop confirms it with the mint by itself
