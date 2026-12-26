@@ -117,7 +117,7 @@ I don't think there's one best way to find things without a directory. It depend
 
 ## Why Airhop doesn't use a DHT
 
-[Airhop](https://github.com/areebahmeddd/airhop), an experimental offline messenger and a side project of mine, has to find people too, but a DHT would be the wrong tool. It assumes that a node stays put long enough for its place in the map to be useful. In a crowd of people with Bluetooth phones, neighbors change by the minute, and keeping the map fresh would cost more than the messages. So Airhop floods: everyone passes a message on once, up to 7 hops. The limit keeps one message from using up everyone's radio time. Flooding would be wasteful across the internet. In a room, it works quite well. (I work out where it stops working in [How Far Can a Message Go?](/blog/how-far-can-a-message-go/).)
+[Airhop](https://github.com/areebahmeddd/airhop), an offline messenger and a side project of mine, has to find people too, but a DHT would be the wrong tool. It assumes that a node stays put long enough for its place in the map to be useful. In a crowd of people with Bluetooth phones, neighbors change by the minute, and keeping the map fresh would cost more than the messages. So Airhop floods: everyone passes a message on once, up to 7 hops. The limit keeps one message from using up everyone's radio time. Flooding would be wasteful across the internet. In a room, it works quite well. (I work out where it stops working in [How Far Can a Message Go?](/blog/how-far-can-a-message-go/).)
 
 ## Further reading
 

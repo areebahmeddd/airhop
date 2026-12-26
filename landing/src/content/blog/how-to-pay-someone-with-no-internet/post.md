@@ -109,7 +109,7 @@ I see them as layers more than rivals. Bitcoin settles slowly and trusts nobody.
 
 ## How Airhop uses it
 
-[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an experimental offline messenger where phones pass messages along over Bluetooth. A payment is just a message with a Cashu token inside. Whatever can carry the message can carry the money, including a few hops of Bluetooth.
+[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an offline messenger where phones pass messages along over Bluetooth. A payment is just a message with a Cashu token inside. Whatever can carry the message can carry the money, including a few hops of Bluetooth.
 
 When it arrives with no internet, the phone checks each coin's signature against the mint's saved keys. If they all pass, the coins show up as **unconfirmed**, up to 10,000 sat for each mint. (A sat is the smallest unit of bitcoin, one hundred-millionth of it.) That cap is the most you can lose to a double spend at that mint while you're offline. Once the phone can reach the mint, it swaps them on its own.
 

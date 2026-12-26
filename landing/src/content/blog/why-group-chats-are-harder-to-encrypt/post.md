@@ -92,7 +92,7 @@ It depends on the size of the group, and on whether you have a server to put cha
 
 ## Why Airhop uses a simple shared key
 
-[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an experimental offline messenger where phones pass messages along over Bluetooth. Its private groups hold up to 64 people, with one key for the group. After reading about MLS, I guess that looks like a step backward.
+[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an offline messenger where phones pass messages along over Bluetooth. Its private groups hold up to 64 people, with one key for the group. After reading about MLS, I guess that looks like a step backward.
 
 The reason is the mesh. A crowd of phones can split in two when people walk to opposite ends of a field, and each half carries on alone, maybe for hours. MLS needs one agreed order of changes, and a split crowd can't provide one.
 

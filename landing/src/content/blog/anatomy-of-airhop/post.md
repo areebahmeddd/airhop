@@ -5,7 +5,7 @@ She types it and presses send. Bob is too far away for Bluetooth to reach direct
 ![Alice, Carol and Bob, connected only by Bluetooth](images/1-the-scene.png)
 _Carol has no idea she is about to help._
 
-[**Airhop**](https://github.com/areebahmeddd/airhop) is a side project of mine, an experimental messenger for moments like this. Phones form a mesh over Bluetooth and pass each other's messages along, with no accounts and no servers. It's built on [bitchat](https://github.com/permissionlesstech/bitchat)'s Bluetooth protocol, so the two apps can talk to each other.
+[**Airhop**](https://github.com/areebahmeddd/airhop) is a side project of mine, a messenger for moments like this. Phones form a mesh over Bluetooth and pass each other's messages along, with no accounts and no servers. It's built on [bitchat](https://github.com/permissionlesstech/bitchat)'s Bluetooth protocol, so the two apps can talk to each other.
 
 ## Before Alice typed anything
 

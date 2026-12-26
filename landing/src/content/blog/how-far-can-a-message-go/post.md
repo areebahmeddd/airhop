@@ -110,7 +110,7 @@ Two things are harder:
 
 ## Where Airhop and Airlink fit
 
-[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an experimental offline messenger built on [bitchat](https://github.com/permissionlesstech/bitchat)'s Bluetooth protocol. Phones pass messages along for each other. It floods, and a message stops after 7 hops at most. (I follow one message all the way in [Anatomy of Airhop](/blog/anatomy-of-airhop/).)
+[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an offline messenger built on [bitchat](https://github.com/permissionlesstech/bitchat)'s Bluetooth protocol. Phones pass messages along for each other. It floods, and a message stops after 7 hops at most. (I follow one message all the way in [Anatomy of Airhop](/blog/anatomy-of-airhop/).)
 
 Why 7? Going twice as far covers 4 times the area, so about 4 times as many phones have to repeat every message. At 30 meters a hop, 7 hops reach about 200 meters in every direction, which is enough for a crowd or a large building. There's nothing special about the number itself. I think it's a fair balance between reach and airtime.
 

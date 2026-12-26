@@ -17,8 +17,8 @@ import {
   isIndexable,
   lastModified,
   NOT_FOUND_SEO,
-  pageText,
   PAGES,
+  pageText,
   type PageSeo,
 } from "../src/lib/seo.ts";
 

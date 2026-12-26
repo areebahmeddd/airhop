@@ -99,7 +99,7 @@ This is already the normal case on the web. By late 2026, more than 70% of the h
 
 ## Please do not write your own
 
-Use a library that experts have reviewed, such as [noble](https://paulmillr.com/noble/) for JavaScript, which has been through several independent audits. It's what I use in [Airhop](https://github.com/areebahmeddd/airhop), an experimental offline messenger and a side project of mine. Correct-looking crypto code can leak a key through how long it takes to run, and no test you write will tell you.
+Use a library that experts have reviewed, such as [noble](https://paulmillr.com/noble/) for JavaScript, which has been through several independent audits. It's what I use in [Airhop](https://github.com/areebahmeddd/airhop), an offline messenger and a side project of mine. Correct-looking crypto code can leak a key through how long it takes to run, and no test you write will tell you.
 
 Sony is a good example. The PlayStation 3 only ran software signed with Sony's private key, using a kind of signature that needs a fresh random number every time. Sony [used the same number again and again](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm). In 2010, a group of hackers showed that two such signatures and some school algebra were enough to work out the private key. The signature scheme itself was fine, but Sony used it the wrong way.
 

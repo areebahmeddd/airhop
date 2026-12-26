@@ -137,7 +137,7 @@ Tailscale is less work, because they run the control server for you. Most of its
 
 ## How this compares with Airhop
 
-[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an experimental offline messenger built on [bitchat](https://github.com/permissionlesstech/bitchat)'s Bluetooth protocol. When two phones are close to each other, there's no router between them, so there's no NAT to get through.
+[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an offline messenger built on [bitchat](https://github.com/permissionlesstech/bitchat)'s Bluetooth protocol. When two phones are close to each other, there's no router between them, so there's no NAT to get through.
 
 When they're far apart and have internet, Airhop doesn't try hole punching at all. Both phones call out to public relays on [Nostr](https://nostr.how/en/what-is-nostr), an open network of simple servers, and leave messages for each other there. Each message is end-to-end encrypted and then [**gift-wrapped**](https://github.com/nostr-protocol/nips/blob/master/59.md), which means it's sealed inside a second encrypted envelope signed with a throwaway key. So even though anyone can run a relay, the relay can't read the message or see who sent it. It only sees who it's for.
 

@@ -83,7 +83,14 @@ export function LiveVideoPath() {
         stroke={LINE}
         markerEnd="url(#lv-arrow)"
       />
-      <Box x={234} y={178} w={170} h={60} label="playout" sub="350 ms behind" />
+      <Box
+        x={234}
+        y={178}
+        w={170}
+        h={60}
+        label="playout"
+        sub="about 1 s behind"
+      />
       <line
         x1={408}
         y1={208}

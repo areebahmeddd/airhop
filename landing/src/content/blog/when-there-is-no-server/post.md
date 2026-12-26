@@ -97,7 +97,7 @@ That's a lot of extra work, and I think a server is still the right choice for m
 
 So if your users are nearly always online and are fine with trusting one company, use a server. It's simpler, faster and easier to fix. Going without one makes sense when the app has to work during an outage, or when no single company should be able to read it, block it or switch it off.
 
-That's the case I'm exploring with [Airhop](https://github.com/areebahmeddd/airhop), a side project of mine. It's an experimental offline messenger where phones pass messages along over Bluetooth. Phones introduce themselves to each other, strangers' phones carry the messages, keys prove who is who, and every phone follows the same simple rules to decide. (I follow one message through it in [Anatomy of Airhop](/blog/anatomy-of-airhop/).)
+That's the case I'm exploring with [Airhop](https://github.com/areebahmeddd/airhop), a side project of mine. It's an offline messenger where phones pass messages along over Bluetooth. Phones introduce themselves to each other, strangers' phones carry the messages, keys prove who is who, and every phone follows the same simple rules to decide. (I follow one message through it in [Anatomy of Airhop](/blog/anatomy-of-airhop/).)
 
 ## Further reading
 

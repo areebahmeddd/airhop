@@ -95,7 +95,7 @@ One limit remains in all of these. They protect the **secrecy** of your messages
 
 ## How I used this in Airhop
 
-[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an experimental offline messenger where phones pass messages along over Bluetooth. It has both situations. Sometimes two phones are in the same room, and sometimes one is away.
+[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an offline messenger where phones pass messages along over Bluetooth. It has both situations. Sometimes two phones are in the same room, and sometimes one is away.
 
 - **Both present:** Noise XX, since they're strangers. Then a Double Ratchet runs inside the session. A ratchet needs a shared secret to start from, and the handshake has just made one, so we derive the seed from it with HKDF, a function that turns one secret into several keys. It costs no extra messages.
 - **One away:** a single sealed Noise X message, to a one-time prekey that the other phone handed out earlier. There's no server to keep the prekeys, so phones pass them around the mesh.

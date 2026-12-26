@@ -107,7 +107,7 @@ For most people, a messaging app that stores very little is already a big improv
 
 ## What Airhop hides, and what it doesn't
 
-[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an experimental offline messenger where phones pass messages along over Bluetooth. It has two very different situations to deal with.
+[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an offline messenger where phones pass messages along over Bluetooth. It has two very different situations to deal with.
 
 **Over Bluetooth**, no server is collecting records, and an observer has to be within radio range. But the phones in between need an address to deliver to, so each packet shows the sender's ID and the recipient's. Those IDs don't change, so someone with receivers in several places could recognize a phone when it comes back.
 

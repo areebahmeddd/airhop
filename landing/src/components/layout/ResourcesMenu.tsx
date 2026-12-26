@@ -59,7 +59,7 @@ export default function ResourcesMenu() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute -end-[17px] top-full z-40 mt-[15px] w-max min-w-[calc(100%+24px)] space-y-0.5 md:-end-[25px] md:min-w-[calc(100%+32px)] rounded-2xl border border-line bg-card p-1.5"
+            className="absolute -end-[17px] top-full z-40 mt-[15px] w-max min-w-[calc(100%+24px)] space-y-0.5 rounded-2xl border border-line bg-card p-1.5 md:-end-[25px] md:min-w-[calc(100%+32px)]"
           >
             {RESOURCES.map(({ labelKey, href }) => (
               <li key={href}>

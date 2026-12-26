@@ -107,7 +107,7 @@ I think most real products need both, for different data.
 
 ## How this plays out in Airhop
 
-[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an experimental offline messenger where phones pass messages along over Bluetooth. A mesh of phones can't hold a vote. People wander off, and there's never a "majority" to count, because nobody knows how many people there are. So almost everything in Airhop is the merging kind.
+[Airhop](https://github.com/areebahmeddd/airhop) is a side project of mine, an offline messenger where phones pass messages along over Bluetooth. A mesh of phones can't hold a vote. People wander off, and there's never a "majority" to count, because nobody knows how many people there are. So almost everything in Airhop is the merging kind.
 
 - **Messages** are a growing set. Every 15 seconds, a phone sends each neighbor a filter of at most 400 bytes, and gets back what it's missing. Someone who walks in late catches up.
 - **Notice board posts** expire after a week at most, which keeps old markers from piling up. Only the author can remove one early, with a signed note that spreads the same way.

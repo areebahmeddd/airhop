@@ -1608,7 +1608,8 @@ export default function ArchitecturePage() {
                 picture and the same AAC-LC as live voice for the sound, cut
                 into packets of{" "}
                 <strong className="text-ink">at most 352 bytes</strong>, so none
-                is ever fragmented. The packet type is bitchat's, <C>0x2D</C>,
+                is ever fragmented. Airhop also plays streams filmed in HEVC or
+                carrying Opus sound. The packet type is bitchat's, <C>0x2D</C>,
                 and the encoding is too, so a stream from either app plays on
                 the other.
               </p>
@@ -1624,7 +1625,7 @@ export default function ArchitecturePage() {
                   ],
                   [
                     "High",
-                    "480 x 640, 24 fps",
+                    "480 x 640, 30 fps",
                     "360 kbps",
                     "Everyone in range has Wi-Fi Aware or the same Wi-Fi",
                   ],
@@ -1639,25 +1640,26 @@ export default function ArchitecturePage() {
                 </TextLink>{" "}
                 parity, and any k of its k + r pieces rebuild it, so a lost
                 packet usually costs nothing. When a block cannot be rebuilt the
-                picture freezes instead of smearing, and picks up at the next
-                keyframe, which comes every 2 seconds. The stream's settings
-                ride ahead of every keyframe too, so someone who walks into
-                range halfway through can start watching within a couple of
-                seconds.
+                picture freezes instead of smearing, and the viewer's phone asks
+                for a fresh keyframe, a whole picture that depends on nothing
+                before it. Someone who walks into range halfway through gets one
+                the same way, and the stream's settings ride ahead of each.
               </p>
 
-              <Figure caption="One stream, two halves. The sender never waits on a viewer, and a viewer never asks for anything back.">
+              <Figure caption="One stream, two halves. The sender never waits on a viewer.">
                 <LiveVideoPath />
               </Figure>
 
               <p>
                 The sender paces itself to the route. Each neighbor gets one
-                copy, on its fastest link, so the stream is held to{" "}
-                <strong className="text-ink">24 packets a second</strong> only
-                while someone in range has nothing faster than Bluetooth. When
-                everyone also shares Wi-Fi Aware or a local network, the limit
-                rises to 300 packets a second. If the queue grows or the radio
-                starts refusing writes, the bitrate backs off. If the stream
+                copy, on its fastest link. A stream starts at{" "}
+                <strong className="text-ink">24 packets a second</strong> when
+                someone in range has nothing faster than Bluetooth, and at 300
+                when everyone also shares Wi-Fi Aware or a local network. From
+                there the viewers steer it. Every second or two, each reports
+                how long packets wait on the way and how many arrive. The rate
+                rises while the path is clear and falls when a queue builds, and
+                packets lost on a clear path bring more parity. If the stream
                 falls far enough behind, the video is dropped and the sound
                 carries on.
               </p>
@@ -1696,7 +1698,7 @@ export default function ArchitecturePage() {
                 offered only in the public mesh room and in direct messages, and
                 a phone follows at most 4 streams at once, one per sender. Each
                 holds at most 2 MiB of frames still being assembled, and a frame
-                still unfinished after about 2.7 seconds is let go.
+                still unfinished after about 3 seconds is let go.
               </p>
             </Section>
 
@@ -2409,7 +2411,7 @@ export default function ArchitecturePage() {
                   ],
                   [
                     "Replay",
-                    "Content-derived packet ID, deduplicated for 5 minutes, and a ±2 minute freshness window on every packet. Only a sync reply this phone asked for in the last 30 seconds may be older",
+                    "Content-derived packet ID, deduplicated for 5 minutes, and a ±2-minute freshness window on every packet. Only a sync reply this phone asked for in the last 30 seconds may be older",
                   ],
                   [
                     "Handshake flood",
