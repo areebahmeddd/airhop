@@ -70,18 +70,40 @@ export function subscribe(notify: () => void) {
   };
 }
 
+let sweep: ViewTransition | null = null;
+let press = { x: 0, y: 0 };
+
+function clearSweep() {
+  sweep = null;
+  delete document.documentElement.dataset.themeSwitching;
+  delete document.documentElement.dataset.themeSweep;
+}
+
+function forwardClick(e: MouseEvent) {
+  if (e.target !== document.documentElement) return;
+  const target = document.elementFromPoint(e.clientX, e.clientY);
+  if (target !== document.elementFromPoint(press.x, press.y)) return;
+  target?.dispatchEvent(new MouseEvent("click", e));
+}
+
+document.addEventListener(
+  "pointerdown",
+  (e) => {
+    if (!sweep) return;
+    sweep.skipTransition();
+    press = { x: e.clientX, y: e.clientY };
+    document.addEventListener("click", forwardClick, { once: true });
+  },
+  { capture: true },
+);
+
 export function setTheme(theme: Theme) {
-  if (current === theme) return;
+  if ((picked ?? current) === theme) return;
 
   picked = theme;
   writeStored(theme);
 
   const root = document.documentElement;
-  const clear = () => {
-    delete root.dataset.themeSwitching;
-    delete root.dataset.themeSweep;
-  };
-
   root.dataset.themeSwitching = "";
 
   const sweepable =
@@ -91,7 +113,7 @@ export function setTheme(theme: Theme) {
   if (!sweepable) {
     publish(theme);
     root.getBoundingClientRect();
-    clear();
+    clearSweep();
     return;
   }
 
@@ -99,5 +121,9 @@ export function setTheme(theme: Theme) {
   const transition = document.startViewTransition(() => {
     publish(theme);
   });
-  void transition.finished.then(clear, clear);
+  sweep = transition;
+  transition.ready.catch(() => {});
+  void transition.finished.finally(() => {
+    if (sweep === transition) clearSweep();
+  });
 }

@@ -4,7 +4,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import SwipeHint from "@/components/ui/SwipeHint";
 import { useInView } from "@/hooks/useInView";
 import { useT, type TranslationKey } from "@/i18n";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { lazy, Suspense } from "react";
 
 const RelayMap = lazy(() => import("./RelayMap"));
@@ -39,7 +39,8 @@ const LEGEND_KEYS: TranslationKey[] = [
 
 export default function HowItWorks() {
   const T = useT();
-  const reduceMotion = useReducedMotion();
+  const { ref: meshRef, inView: meshInView } =
+    useInView<HTMLDivElement>("-60px");
   const { ref: relayMapRef, inView: relayMapInView } =
     useInView<HTMLDivElement>();
 
@@ -98,21 +99,28 @@ export default function HowItWorks() {
             </div>
 
             <div
-              className="overflow-x-auto p-6 [contain:layout] sm:p-8"
+              ref={meshRef}
+              role="group"
+              aria-label={T("home.how.diagram")}
+              tabIndex={0}
+              className="overflow-x-auto p-6 [contain:layout] focus-visible:-outline-offset-2! sm:p-8"
               dir="ltr"
-              lang="en"
             >
               <svg
                 width="850"
                 height="380"
                 viewBox="0 0 850 380"
                 className="mx-auto block"
+                lang="en"
                 aria-hidden="true"
               >
                 <style>{`
-                  @keyframes blePathFlow { to { stroke-dashoffset: -40; } }
-                  .ble-f { stroke-dasharray: 5 3; animation: blePathFlow 6s linear infinite; }
-                  .ble-r { stroke-dasharray: 3 7; animation: blePathFlow 8s linear infinite reverse; }
+                  @keyframes bleForward { to { stroke-dashoffset: -32; } }
+                  @keyframes bleReturn { to { stroke-dashoffset: 20; } }
+                  @keyframes bleHop { from { opacity: 1; } to { opacity: 1; transform: translateX(188px); } }
+                  .ble-f { animation: bleForward 4.8s linear; }
+                  .ble-r { animation: bleReturn 4s linear; }
+                  .ble-hop { animation: bleHop 1.8s linear 2; }
                 `}</style>
 
                 <path
@@ -120,49 +128,51 @@ export default function HowItWorks() {
                   fill="none"
                   stroke={ink}
                   strokeWidth="2"
-                  className="ble-f"
+                  strokeDasharray="5 3"
+                  className={meshInView ? "ble-f" : undefined}
                 />
                 <path
                   d="M 191,196 H 379"
                   fill="none"
                   stroke={mute}
                   strokeWidth="1.5"
-                  className="ble-r"
+                  strokeDasharray="3 7"
+                  className={meshInView ? "ble-r" : undefined}
                 />
                 <path
                   d="M 471,184 H 659"
                   fill="none"
                   stroke={ink}
                   strokeWidth="2"
-                  className="ble-f"
+                  strokeDasharray="5 3"
+                  className={meshInView ? "ble-f" : undefined}
                 />
                 <path
                   d="M 471,196 H 659"
                   fill="none"
                   stroke={mute}
                   strokeWidth="1.5"
-                  className="ble-r"
+                  strokeDasharray="3 7"
+                  className={meshInView ? "ble-r" : undefined}
                 />
 
-                {!reduceMotion && (
-                  <>
-                    <circle r="3.5" fill={ink}>
-                      <animateMotion
-                        dur="1.8s"
-                        repeatCount="indefinite"
-                        path="M 191,184 H 379"
-                      />
-                    </circle>
-                    <circle r="3.5" fill={ink}>
-                      <animateMotion
-                        dur="1.8s"
-                        repeatCount="indefinite"
-                        begin="0.9s"
-                        path="M 471,184 H 659"
-                      />
-                    </circle>
-                  </>
-                )}
+                <circle
+                  cx="191"
+                  cy="184"
+                  r="3.5"
+                  fill={ink}
+                  opacity="0"
+                  className={meshInView ? "ble-hop" : undefined}
+                />
+                <circle
+                  cx="471"
+                  cy="184"
+                  r="3.5"
+                  fill={ink}
+                  opacity="0"
+                  className={meshInView ? "ble-hop" : undefined}
+                  style={{ animationDelay: "0.9s" }}
+                />
 
                 <line
                   x1="94"
@@ -212,10 +222,10 @@ export default function HowItWorks() {
                 />
 
                 <rect
-                  x="204"
-                  y="150"
-                  width="162"
-                  height="16"
+                  x="199"
+                  y="148"
+                  width="172"
+                  height="18"
                   rx="2"
                   fill={fill}
                   stroke={line}
@@ -225,7 +235,7 @@ export default function HowItWorks() {
                   x="285"
                   y="161"
                   textAnchor="middle"
-                  fontSize="8"
+                  fontSize="10"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
                   fill={mute}
                 >
@@ -283,7 +293,7 @@ export default function HowItWorks() {
                   x="425"
                   y="88"
                   textAnchor="middle"
-                  fontSize="8"
+                  fontSize="10"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
                   fill={mute}
                 >
@@ -294,7 +304,7 @@ export default function HowItWorks() {
                   x="765"
                   y="28"
                   textAnchor="middle"
-                  fontSize="8"
+                  fontSize="10"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
                   fontWeight="bold"
                   fill={relay}
@@ -353,7 +363,7 @@ export default function HowItWorks() {
                   x="198"
                   y="346"
                   textAnchor="middle"
-                  fontSize="8"
+                  fontSize="10"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
                   fill={mute}
                 >

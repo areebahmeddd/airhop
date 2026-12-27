@@ -1348,10 +1348,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
               <li>
                 <strong>For real sats:</strong> pick a publicly run mint with a
                 track record.{" "}
-                <TextLink href="https://bitcoinmints.com">
-                  bitcoinmints.com
-                </TextLink>{" "}
-                tracks who is running what.
+                <TextLink href="https://cashu.info">cashu.info</TextLink> tests
+                whether public mints pay out.
               </li>
               <li>
                 <strong>To trust nobody:</strong> run your own with{" "}

@@ -187,14 +187,14 @@ export default function About() {
                 <p className="font-semibold text-ink">
                   {T("home.about.optional.title")}
                 </p>
-                <ol className="mt-3 list-decimal space-y-2 ps-5">
+                <ul className="mt-3 list-disc space-y-2 ps-5">
                   <li>
                     <span className="font-semibold text-ink">
                       {T("home.about.optional.payments.label")}
                     </span>{" "}
                     <Payments />
                   </li>
-                </ol>
+                </ul>
               </div>
               <p>{T("home.about.body.compatible")}</p>
             </div>

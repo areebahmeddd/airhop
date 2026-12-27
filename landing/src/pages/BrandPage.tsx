@@ -115,11 +115,9 @@ const COPIED_MS = 1500;
 
 function CopyRow({
   value,
-  label = value,
   children,
 }: {
   value: string;
-  label?: string;
   children: React.ReactNode;
 }) {
   const [copied, setCopied] = useState(false);
@@ -148,8 +146,8 @@ function CopyRow({
       type="button"
       onClick={copy}
       className="group flex w-full items-center gap-3 border-b border-line py-2.5 text-start transition-colors hover:bg-card-subtle active:bg-inner"
-      aria-label={`Copy ${label}`}
     >
+      <span className="sr-only">Copy</span>
       {children}
       <span className="relative h-3.5 w-3.5 shrink-0 text-mute transition-colors group-hover:text-secondary">
         <Copy
@@ -415,13 +413,15 @@ export default function BrandPage() {
                   <dt className="w-32 shrink-0 text-xs text-secondary">
                     {f.k}
                   </dt>
-                  <dd className="text-xs text-ink">{f.v}</dd>
+                  <dd className="min-w-0 text-xs wrap-anywhere text-ink">
+                    {f.v}
+                  </dd>
                 </div>
               ))}
             </dl>
 
             <div className="mt-6 space-y-3">
-              <CopyRow value={BOILERPLATE_SHORT} label="one line">
+              <CopyRow value={BOILERPLATE_SHORT}>
                 <span className="min-w-0 flex-1">
                   <span className="block font-mono text-[10px] font-bold tracking-[0.18em] text-mute uppercase">
                     One line
@@ -431,7 +431,7 @@ export default function BrandPage() {
                   </span>
                 </span>
               </CopyRow>
-              <CopyRow value={BOILERPLATE_LONG} label="full paragraph">
+              <CopyRow value={BOILERPLATE_LONG}>
                 <span className="min-w-0 flex-1">
                   <span className="block font-mono text-[10px] font-bold tracking-[0.18em] text-mute uppercase">
                     Full paragraph

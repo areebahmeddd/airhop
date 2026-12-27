@@ -58,18 +58,6 @@
   --color-alert: var(--alert);
   --color-sun: var(--sun);
   --color-moon: var(--moon);
-  --color-white: var(--t-canvas);
-  --color-black: var(--t-ink);
-  --color-gray-50: var(--t-card-subtle);
-  --color-gray-100: var(--t-inner);
-  --color-gray-200: var(--t-line);
-  --color-gray-300: var(--t-line-strong);
-  --color-gray-400: var(--t-secondary);
-  --color-gray-500: var(--t-secondary);
-  --color-gray-600: var(--t-secondary);
-  --color-gray-700: var(--t-secondary);
-  --color-gray-800: var(--t-ink);
-  --color-gray-900: var(--t-ink);
 }
 
 @supports (interpolate-size: allow-keywords) {
@@ -89,6 +77,11 @@ body {
   color: var(--t-ink);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  overflow-wrap: anywhere;
 }
 
 :focus-visible {
@@ -410,8 +403,7 @@ body {
 
   .heart-pixel {
     fill: var(--t-ink);
-    animation-duration: 7s;
-    animation-iteration-count: infinite;
+    animation-duration: 4.8s;
     animation-timing-function: linear;
   }
 }

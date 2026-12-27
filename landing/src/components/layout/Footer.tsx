@@ -2,6 +2,7 @@ import LanguagePicker from "@/components/ui/LanguagePicker";
 import PixelBird from "@/components/ui/PixelBird";
 import TextLink from "@/components/ui/TextLink";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { useInView } from "@/hooks/useInView";
 import { useT, type TranslationKey } from "@/i18n";
 import { useRichText } from "@/i18n/rich-text";
 import {
@@ -41,9 +42,11 @@ const UNFILL_END = 92;
 function PixelHeart() {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const steps = FILLED_PIXELS.length - 1;
+  const { ref, inView } = useInView<SVGSVGElement>("0px");
 
   return (
     <svg
+      ref={ref}
       viewBox="0 0 7 6"
       className="inline-block h-[9px] w-[10.5px] -translate-y-px align-middle"
       aria-hidden="true"
@@ -64,7 +67,7 @@ function PixelHeart() {
           width={1}
           height={1}
           className="heart-pixel"
-          style={{ animationName: `${uid}-${i}` }}
+          style={{ animationName: inView ? `${uid}-${i}` : undefined }}
         />
       ))}
     </svg>
@@ -190,7 +193,7 @@ export default function Footer() {
             className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-8 lg:mt-0 lg:gap-6"
           >
             {NAV_COLUMNS.map((col) => (
-              <div key={col.headingKey} className="min-w-0">
+              <div key={col.headingKey} className="min-w-0 wrap-anywhere">
                 <p
                   id={`${headingId}-${col.headingKey}`}
                   className="label mb-4 flex h-4 items-center text-[10px] leading-4 font-semibold tracking-[0.18em] text-secondary"
