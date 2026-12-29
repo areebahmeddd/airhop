@@ -2611,17 +2611,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Fur Siyaasadda asturnaanta",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kaar ama UPI",
-  "settings.support.card_desc":
-    "Bangiga internetka iyo boorsooyinka, adduunka oo dhan",
-  "settings.support.card_a11y":
-    "Ku taageer kaar, UPI, bangiga internetka, ama boorso",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Bil kasta ama hal mar, khidmad madal la'aan",
   "settings.support.sponsors_a11y": "Ku taageer GitHub Sponsors",
   "settings.support.note":
-    "Airhop waxaan ku dhisaa waqtigayga firaaqada ah. Ma jiraan maalgashadayaal iyo xayeysiis toona. Haddii uu ku anfacayo, tabarucaadu wax weyn ayay ka tartaa sii socodsiinta horumarinta. Si kastaba, astaan kasta way sii ahaanaysaa bilaash.",
+    "Airhop waxaan ku dhisaa waqtigayga firaaqada ah. Ma jiraan maalgashadayaal iyo xayeysiis toona. Haddii uu ku anfacayo, tabarucaadu waxay iga caawisaa inaan sii wado ka shaqayntiisa. Si kastaba, astaan kasta way sii ahaanaysaa bilaash.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Nooca",

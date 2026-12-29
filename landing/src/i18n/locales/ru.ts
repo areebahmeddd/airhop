@@ -313,7 +313,6 @@ const strings: Strings = {
   "home.contribute.title": "Независимо и в открытую.",
   "home.contribute.sub":
     "Нет инвесторов, нет рекламы и нет платного тарифа. Все функции в любом случае остаются бесплатными, а работу оплачивают те, кому она пригодилась.",
-  "home.contribute.sponsor.donate": "Пожертвовать один раз",
   "home.contribute.sponsor.github": "Спонсировать на GitHub",
 
   "page.architecture.eyebrow": "Документация",

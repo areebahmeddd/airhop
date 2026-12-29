@@ -2386,14 +2386,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "ፖሊሲ ብሕትውና ክፈት",
 
   // ---- Settings: support ----
-  "settings.support.card": "ካርድ ወይ UPI",
-  "settings.support.card_desc": "ናይ ኢንተርነት ባንኪን ቦርሳታትን፣ ኣብ መላእ ዓለም",
-  "settings.support.card_a11y": "ብካርድ፣ UPI፣ ናይ ኢንተርነት ባንኪ ወይ ቦርሳ ደግፍ",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "ወርሓዊ ወይ ሓንሳእ፣ ክፍሊት መድረኽ የለን",
   "settings.support.sponsors_a11y": "ብመገዲ GitHub Sponsors ደግፍ",
   "settings.support.note":
-    "Airhop ብናጻ ግዜይ እየ ዝሰርሖ። ኢንቨስተራት የለዉን፣ ረኽላም ድማ የለን። ጠቓሚ እንተኾይኑልኩም፣ ዝኾነ ወፈያ ምምዕባል ንክቕጽል ብዙሕ ይሕግዝ። ብዝኾነ፣ ኩሉ ተግባራት ብናጻ ይጸንሑ።",
+    "Airhop ብናጻ ግዜይ እየ ዝሰርሖ። ኢንቨስተራት የለዉን፣ ረኽላም ድማ የለን። ጠቓሚ እንተኾይኑልኩም፣ ዝኾነ ወፈያ ኣብኡ ምስራሕ ንክቕጽል ይሕግዘኒ። ብዝኾነ፣ ኩሉ ተግባራት ብናጻ ይጸንሑ።",
 
   // ---- Settings: about and version ----
   "settings.about.version": "ሕታም",

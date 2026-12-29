@@ -307,7 +307,6 @@ const strings: Strings = {
   "home.contribute.title": "လွတ်လပ်ပြီး ပွင့်လင်းစွာ။",
   "home.contribute.sub":
     "ရင်းနှီးမြှုပ်နှံသူမရှိ၊ ကြော်ငြာမရှိ၊ ငွေပေးရသောအဆင့်လည်းမရှိ။ လုပ်ဆောင်ချက်အားလုံး မည်သို့ပင်ဖြစ်စေ အခမဲ့ဖြစ်နေမည်ဖြစ်ပြီး ဤအလုပ်ကို အသုံးဝင်သည်ဟု ယူဆသူများက ထောက်ပံ့ထားသည်။",
-  "home.contribute.sponsor.donate": "တစ်ကြိမ်လှူဒါန်းရန်",
   "home.contribute.sponsor.github": "GitHub တွင် ပံ့ပိုးရန်",
 
   "page.architecture.eyebrow": "စာရွက်စာတမ်း",

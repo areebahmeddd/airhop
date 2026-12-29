@@ -317,7 +317,6 @@ const strings: Strings = {
   "home.contribute.title": "Ανεξάρτητο και ανοιχτό.",
   "home.contribute.sub":
     "Δεν υπάρχουν επενδυτές, διαφημίσεις ή επί πληρωμή πακέτο. Κάθε λειτουργία μένει δωρεάν σε κάθε περίπτωση, και η δουλειά χρηματοδοτείται από όσους τη βρίσκουν χρήσιμη.",
-  "home.contribute.sponsor.donate": "Εφάπαξ δωρεά",
   "home.contribute.sponsor.github": "Χορηγία στο GitHub",
 
   "page.architecture.eyebrow": "Τεκμηρίωση",

@@ -309,7 +309,6 @@ const strings: Strings = {
   "home.contribute.title": "ಸ್ವತಂತ್ರ, ಮತ್ತು ಮುಕ್ತವಾಗಿ.",
   "home.contribute.sub":
     "ಹೂಡಿಕೆದಾರರಿಲ್ಲ, ಜಾಹೀರಾತುಗಳಿಲ್ಲ, ಪಾವತಿಸುವ ಶ್ರೇಣಿ ಇಲ್ಲ. ಹೇಗಿದ್ದರೂ ಪ್ರತಿ ವೈಶಿಷ್ಟ್ಯವೂ ಉಚಿತವಾಗಿಯೇ ಇರುತ್ತದೆ, ಮತ್ತು ಇದನ್ನು ಉಪಯುಕ್ತವೆಂದು ಕಂಡುಕೊಳ್ಳುವ ಜನರೇ ಈ ಕೆಲಸಕ್ಕೆ ಹಣ ನೀಡುತ್ತಾರೆ.",
-  "home.contribute.sponsor.donate": "ಒಮ್ಮೆ ದೇಣಿಗೆ ನೀಡಿ",
   "home.contribute.sponsor.github": "GitHub ನಲ್ಲಿ ಪ್ರಾಯೋಜಿಸಿ",
 
   "page.architecture.eyebrow": "ದಾಖಲಾತಿ",

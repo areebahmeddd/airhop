@@ -318,7 +318,6 @@ const strings: Strings = {
   "home.contribute.title": "Madax bannaan, oo cad.",
   "home.contribute.sub":
     "Ma jiraan maalgashadayaal, xayeysiis, ama heer lacag ah. Astaan kasta bilaash ayay ahaanaysaa si kastaba, shaqadana waxaa maalgeliya dadka faa'iido ku arka.",
-  "home.contribute.sponsor.donate": "Hal mar deeq bixi",
   "home.contribute.sponsor.github": "Ku taageer GitHub",
 
   "page.architecture.eyebrow": "Dukumentiyo",

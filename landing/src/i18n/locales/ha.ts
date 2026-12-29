@@ -317,7 +317,6 @@ const strings: Strings = {
   "home.contribute.title": "Mai zaman kansa, kuma a bayyane.",
   "home.contribute.sub":
     "Babu masu zuba jari, babu talla, babu matakin biya. Kowane fasali zai kasance kyauta ko ta yaya, kuma mutanen da suka same shi da amfani ne ke ɗaukar nauyin aikin.",
-  "home.contribute.sponsor.donate": "Ba da gudummawa sau ɗaya",
   "home.contribute.sponsor.github": "Ɗauki nauyi a GitHub",
 
   "page.architecture.eyebrow": "Takardun bayani",

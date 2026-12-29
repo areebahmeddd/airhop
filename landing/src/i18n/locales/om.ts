@@ -319,7 +319,6 @@ const strings: Strings = {
   "home.contribute.title": "Walabaa, ifatti.",
   "home.contribute.sub":
     "Invastaroonni, beeksisni, sadarkaan kaffaltii hin jiru. Amaloonni hundi bilisaan itti fufu, hojiin kunis namoota fayyadamaa ta'ee argataniin maallaqeeffama.",
-  "home.contribute.sponsor.donate": "Al tokko kenni",
   "home.contribute.sponsor.github": "GitHub irratti deeggari",
 
   "page.architecture.eyebrow": "Sanadoota",

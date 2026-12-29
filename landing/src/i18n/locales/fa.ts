@@ -312,7 +312,6 @@ const strings: Strings = {
   "home.contribute.title": "مستقل، و در فضای باز.",
   "home.contribute.sub":
     "نه سرمایه‌گذاری هست، نه تبلیغی، نه نسخهٔ پولی. همهٔ قابلیت‌ها در هر حال رایگان می‌مانند، و این کار را کسانی تأمین می‌کنند که آن را مفید می‌دانند.",
-  "home.contribute.sponsor.donate": "کمک یک‌باره",
   "home.contribute.sponsor.github": "پشتیبانی در GitHub",
 
   "page.architecture.eyebrow": "مستندات",

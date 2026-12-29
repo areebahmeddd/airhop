@@ -314,7 +314,6 @@ const strings: Strings = {
   "home.contribute.title": "Onafhankelijk, en in de openbaarheid.",
   "home.contribute.sub":
     "Er zijn geen investeerders, geen advertenties en geen betaalde versie. Alle functies blijven hoe dan ook gratis, en het werk wordt gefinancierd door de mensen die het nuttig vinden.",
-  "home.contribute.sponsor.donate": "Doneer eenmalig",
   "home.contribute.sponsor.github": "Sponsor op GitHub",
 
   "page.architecture.eyebrow": "Documentatie",

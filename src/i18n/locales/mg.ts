@@ -2631,18 +2631,13 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Sokafy ny Politikan'ny fiainana manokana",
 
   // ---- Settings: support ----
-  "settings.support.card": "Karatra na UPI",
-  "settings.support.card_desc":
-    "Banky an-tserasera sy kitapom-bola, manerantany",
-  "settings.support.card_a11y":
-    "Manohana amin'ny karatra, UPI, banky an-tserasera na kitapom-bola",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Isam-bolana na indray mandeha, tsy misy saran'ny sehatra",
   "settings.support.sponsors_a11y":
     "Manohana amin'ny alalan'ny GitHub Sponsors",
   "settings.support.note":
-    "Amboariko amin'ny fotoana malalaka ny Airhop. Tsy misy mpampiasa vola ary tsy misy dokambarotra. Raha mahasoa anao izy, dia manampy be ny fanomezana mba tsy hijanona ny fampandrosoana. Na ahoana na ahoana, maimaim-poana foana ny fiasa rehetra.",
+    "Amboariko amin'ny fotoana malalaka ny Airhop. Tsy misy mpampiasa vola ary tsy misy dokambarotra. Raha mahasoa anao izy, dia manampy ahy hanohy ny asa aminy ny fanomezana. Na ahoana na ahoana, maimaim-poana foana ny fiasa rehetra.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Kinova",

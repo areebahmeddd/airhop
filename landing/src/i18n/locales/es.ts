@@ -315,7 +315,6 @@ const strings: Strings = {
   "home.contribute.title": "Independiente y a la vista de todos.",
   "home.contribute.sub":
     "No hay inversores, ni anuncios, ni versión de pago. Todas las funciones siguen siendo gratuitas de todos modos, y el trabajo lo financia la gente que lo encuentra útil.",
-  "home.contribute.sponsor.donate": "Donar una vez",
   "home.contribute.sponsor.github": "Patrocinar en GitHub",
 
   "page.architecture.eyebrow": "Documentación",

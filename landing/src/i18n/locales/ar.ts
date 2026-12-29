@@ -305,7 +305,6 @@ const strings: Strings = {
   "home.contribute.title": "مستقل، وفي العلن.",
   "home.contribute.sub":
     "لا مستثمرين ولا إعلانات ولا نسخة مدفوعة. كل الميزات تبقى مجانية على أي حال، والعمل يموّله من يجده مفيدًا.",
-  "home.contribute.sponsor.donate": "تبرّع لمرة واحدة",
   "home.contribute.sponsor.github": "الرعاية عبر GitHub",
 
   "page.architecture.eyebrow": "التوثيق",

@@ -302,7 +302,6 @@ const strings: Strings = {
   "home.contribute.title": "ራሱን የቻለ፣ በግልጽ።",
   "home.contribute.sub":
     "ባለሀብቶች የሉም፣ ማስታወቂያ የለም፣ የሚከፈልበት ደረጃም የለም። ሁሉም ባህሪያት ለማንኛውም ነጻ ሆነው ይቀጥላሉ፤ ሥራውም ጠቃሚ ሆኖ ባገኙት ሰዎች ይደገፋል።",
-  "home.contribute.sponsor.donate": "አንድ ጊዜ ይለግሱ",
   "home.contribute.sponsor.github": "በ GitHub ላይ ስፖንሰር ያድርጉ",
 
   "page.architecture.eyebrow": "ሰነድ",

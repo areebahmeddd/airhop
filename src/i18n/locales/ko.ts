@@ -2493,14 +2493,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "개인정보 처리방침 열기",
 
   // ---- Settings: support ----
-  "settings.support.card": "카드 또는 UPI",
-  "settings.support.card_desc": "인터넷뱅킹과 전자지갑, 전 세계",
-  "settings.support.card_a11y": "카드, UPI, 인터넷뱅킹, 전자지갑으로 후원하기",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "매월 또는 한 번, 플랫폼 수수료 없음",
   "settings.support.sponsors_a11y": "GitHub Sponsors로 후원하기",
   "settings.support.note":
-    "저는 여유 시간에 Airhop을 만듭니다. 투자자도 광고도 없습니다. 도움이 되었다면 여러분의 후원이 개발을 이어가는 데 큰 힘이 됩니다. 어느 쪽이든 모든 기능은 계속 무료입니다.",
+    "저는 여유 시간에 Airhop을 만듭니다. 투자자도 광고도 없습니다. 유용하게 쓰고 계신다면 여러분의 후원이 제가 개발을 이어가는 데 힘이 됩니다. 어느 쪽이든 모든 기능은 계속 무료입니다.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "버전",

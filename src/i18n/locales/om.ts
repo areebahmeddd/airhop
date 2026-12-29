@@ -2616,17 +2616,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Imaammata iccitii bani",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kaardii ykn UPI",
-  "settings.support.card_desc":
-    "Baankii interneetii fi boorsaalee, addunyaa guutuu",
-  "settings.support.card_a11y":
-    "Kaardii, UPI, baankii interneetii ykn boorsaan deeggari",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Ji'aan ykn al tokko, kaffaltii waltajjii malee",
   "settings.support.sponsors_a11y": "Karaa GitHub Sponsors deeggari",
   "settings.support.note":
-    "Airhop yeroo boqonnaa kootti nan ijaara. Invastaroonnis beeksifni daldalaas hin jiran. Yoo siif fayyade, gumaachi kee hojiin misoomaa akka itti fufu baay'ee gargaara. Haala lamaaniinuu amaloonni hundi kaffaltii malee ta'anii turu.",
+    "Airhop yeroo boqonnaa kootti nan ijaara. Invastaroonnis beeksifni daldalaas hin jiran. Yoo siif fayyade, gumaachi kee akkan hojii isaa itti fufu na gargaara. Haala lamaaniinuu amaloonni hundi kaffaltii malee ta'anii turu.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Vershinii",

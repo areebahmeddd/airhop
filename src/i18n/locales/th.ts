@@ -2372,14 +2372,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "เปิดนโยบายความเป็นส่วนตัว",
 
   // ---- Settings: support ----
-  "settings.support.card": "บัตรหรือ UPI",
-  "settings.support.card_desc": "เน็ตแบงกิงและกระเป๋าเงินดิจิทัล ทั่วโลก",
-  "settings.support.card_a11y": "สนับสนุนด้วยบัตร UPI เน็ตแบงกิง หรือกระเป๋าเงินดิจิทัล",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "รายเดือนหรือครั้งเดียว ไม่มีค่าธรรมเนียมแพลตฟอร์ม",
   "settings.support.sponsors_a11y": "สนับสนุนผ่าน GitHub Sponsors",
   "settings.support.note":
-    "ผมสร้าง Airhop ในเวลาว่าง ไม่มีนักลงทุนและไม่มีโฆษณา หากมันมีประโยชน์กับคุณ การสนับสนุนจะช่วยให้การพัฒนาดำเนินต่อไปได้อีกยาว ไม่ว่าทางใดทุกฟีเจอร์ก็ยังคงใช้ฟรี",
+    "ผมสร้าง Airhop ในเวลาว่าง ไม่มีนักลงทุนและไม่มีโฆษณา หากมันมีประโยชน์กับคุณ การสนับสนุนจะช่วยให้ผมพัฒนามันต่อไปได้ ไม่ว่าทางใดทุกฟีเจอร์ก็ยังคงใช้ฟรี",
 
   // ---- Settings: about and version ----
   "settings.about.version": "เวอร์ชัน",

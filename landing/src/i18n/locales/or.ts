@@ -307,7 +307,6 @@ const strings: Strings = {
   "home.contribute.title": "ସ୍ୱାଧୀନ, ଏବଂ ଖୋଲାଖୋଲି।",
   "home.contribute.sub":
     "କୌଣସି ନିବେଶକ ନାହାନ୍ତି, ବିଜ୍ଞାପନ ନାହିଁ, ଏବଂ ପଇସା ଦେଇ ମିଳୁଥିବା କୌଣସି ପ୍ଲାନ ନାହିଁ। ପ୍ରତ୍ୟେକ ଫିଚର ସବୁବେଳେ ମାଗଣା ରହିବ, ଏବଂ ଏହାକୁ ଉପଯୋଗୀ ମନେ କରୁଥିବା ଲୋକମାନେ ଏହି କାମର ଖର୍ଚ୍ଚ ବହନ କରନ୍ତି।",
-  "home.contribute.sponsor.donate": "ଥରେ ଦାନ କରନ୍ତୁ",
   "home.contribute.sponsor.github": "GitHub ସାଇଟରେ ସ୍ପନସର କରନ୍ତୁ",
 
   "page.architecture.eyebrow": "ଡକ୍ୟୁମେଣ୍ଟେସନ",

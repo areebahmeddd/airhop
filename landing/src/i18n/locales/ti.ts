@@ -298,7 +298,6 @@ const strings: Strings = {
   "home.contribute.title": "ናጻን ግሉጽን።",
   "home.contribute.sub":
     "ኣወፈርቲ የለዉን፣ መወዓውዒታት የለን፣ ብኽፍሊት ዝኸውን ደረጃ እውን የለን። ኩሉ ባህርያት ብዝኾነ ኩነታት ነጻ ይጸንሕ፣ እቲ ስራሕ ድማ ብቶም ጠቓሚ ኮይኑ ዝረኸብዎ ሰባት ይምወል።",
-  "home.contribute.sponsor.donate": "ሓንሳእ ለግስ",
   "home.contribute.sponsor.github": "ኣብ GitHub ደግፍ",
 
   "page.architecture.eyebrow": "ሰነዳት",

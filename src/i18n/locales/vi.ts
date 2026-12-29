@@ -2533,16 +2533,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Mở Chính sách quyền riêng tư",
 
   // ---- Settings: support ----
-  "settings.support.card": "Thẻ hoặc UPI",
-  "settings.support.card_desc": "Ngân hàng trực tuyến và ví điện tử, toàn cầu",
-  "settings.support.card_a11y":
-    "Ủng hộ bằng thẻ, UPI, ngân hàng trực tuyến hoặc ví điện tử",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Hằng tháng hoặc một lần, không mất phí nền tảng",
   "settings.support.sponsors_a11y": "Ủng hộ qua GitHub Sponsors",
   "settings.support.note":
-    "Tôi làm Airhop lúc rảnh rỗi. Không có nhà đầu tư và không có quảng cáo. Nếu nó hữu ích với bạn, một khoản đóng góp giúp việc phát triển tiếp tục rất nhiều. Dù thế nào thì mọi tính năng vẫn luôn miễn phí.",
+    "Tôi làm Airhop lúc rảnh rỗi. Không có nhà đầu tư và không có quảng cáo. Nếu nó hữu ích với bạn, một khoản đóng góp giúp tôi tiếp tục phát triển nó. Dù thế nào thì mọi tính năng vẫn luôn miễn phí.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Phiên bản",

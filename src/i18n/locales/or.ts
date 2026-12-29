@@ -2457,15 +2457,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "ଗୋପନୀୟତା ନୀତି ଖୋଲନ୍ତୁ",
 
   // ---- Settings: support ----
-  "settings.support.card": "କାର୍ଡ କିମ୍ବା UPI",
-  "settings.support.card_desc": "ନେଟବ୍ୟାଙ୍କିଂ ଓ ୱାଲେଟ, ସାରା ବିଶ୍ୱରେ",
-  "settings.support.card_a11y":
-    "କାର୍ଡ, UPI, ନେଟବ୍ୟାଙ୍କିଂ କିମ୍ବା ୱାଲେଟ ଦ୍ୱାରା ସମର୍ଥନ କରନ୍ତୁ",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "ମାସିକ କିମ୍ବା ଥରେ, କୌଣସି ପ୍ଲାଟଫର୍ମ ଶୁଳ୍କ ନାହିଁ",
   "settings.support.sponsors_a11y": "GitHub Sponsors ଦ୍ୱାରା ସମର୍ଥନ କରନ୍ତୁ",
   "settings.support.note":
-    "ମୁଁ ମୋର ଖାଲି ସମୟରେ Airhop ଆପ ତିଆରି କରେ। କୌଣସି ନିବେଶକ ନାହାନ୍ତି ଏବଂ କୌଣସି ବିଜ୍ଞାପନ ନାହିଁ। ଯଦି ଏହା ଆପଣଙ୍କ ପାଇଁ ଉପଯୋଗୀ, ଏକ ଅବଦାନ ବିକାଶ ଜାରି ରଖିବାରେ ବହୁତ ସାହାଯ୍ୟ କରେ। ଯେକୌଣସି ଅବସ୍ଥାରେ ପ୍ରତ୍ୟେକ ସୁବିଧା ମାଗଣା ରହେ।",
+    "ମୁଁ ମୋର ଖାଲି ସମୟରେ Airhop ଆପ ତିଆରି କରେ। କୌଣସି ନିବେଶକ ନାହାନ୍ତି ଏବଂ କୌଣସି ବିଜ୍ଞାପନ ନାହିଁ। ଯଦି ଏହା ଆପଣଙ୍କ ପାଇଁ ଉପଯୋଗୀ, ଏକ ଅବଦାନ ମୋତେ ଏହା ଉପରେ କାମ ଜାରି ରଖିବାରେ ସାହାଯ୍ୟ କରେ। ଯେକୌଣସି ଅବସ୍ଥାରେ ପ୍ରତ୍ୟେକ ସୁବିଧା ମାଗଣା ରହେ।",
 
   // ---- Settings: about and version ----
   "settings.about.version": "ସଂସ୍କରଣ",

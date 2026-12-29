@@ -2647,16 +2647,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Άνοιγμα της Πολιτικής απορρήτου",
 
   // ---- Settings: support ----
-  "settings.support.card": "Κάρτα ή UPI",
-  "settings.support.card_desc":
-    "Ηλεκτρονική τραπεζική και πορτοφόλια, παγκοσμίως",
-  "settings.support.card_a11y":
-    "Υποστήριξη με κάρτα, UPI, ηλεκτρονική τραπεζική ή πορτοφόλι",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "Μηνιαία ή εφάπαξ, χωρίς χρέωση πλατφόρμας",
   "settings.support.sponsors_a11y": "Υποστήριξη μέσω GitHub Sponsors",
   "settings.support.note":
-    "Φτιάχνω το Airhop στον ελεύθερο χρόνο μου. Δεν υπάρχουν επενδυτές ούτε διαφημίσεις. Αν σας είναι χρήσιμο, μια συνεισφορά βοηθά πολύ να συνεχιστεί η ανάπτυξη. Κάθε λειτουργία παραμένει δωρεάν σε κάθε περίπτωση.",
+    "Φτιάχνω το Airhop στον ελεύθερο χρόνο μου. Δεν υπάρχουν επενδυτές ούτε διαφημίσεις. Αν σας είναι χρήσιμο, μια συνεισφορά με βοηθά να συνεχίσω να δουλεύω πάνω του. Κάθε λειτουργία παραμένει δωρεάν σε κάθε περίπτωση.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Έκδοση",

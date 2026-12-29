@@ -2550,16 +2550,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "კონფიდენციალურობის პოლიტიკის გახსნა",
 
   // ---- Settings: support ----
-  "settings.support.card": "ბარათი ან UPI",
-  "settings.support.card_desc": "ინტერნეტბანკი და საფულეები, მთელ მსოფლიოში",
-  "settings.support.card_a11y":
-    "მხარდაჭერა ბარათით, UPI-ით, ინტერნეტბანკით ან საფულით",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "ყოველთვიურად ან ერთჯერადად, პლატფორმის საკომისიოს გარეშე",
   "settings.support.sponsors_a11y": "მხარდაჭერა GitHub Sponsors-ის მეშვეობით",
   "settings.support.note":
-    "Airhop-ს თავისუფალ დროს ვაკეთებ. არც ინვესტორები არიან და არც რეკლამა. თუ ის შენთვის სასარგებლოა, შენატანი დიდად ეხმარება იმას, რომ განვითარება არ შეწყდეს. ორივე შემთხვევაში ყველა ფუნქცია უფასო რჩება.",
+    "Airhop-ს თავისუფალ დროს ვაკეთებ. არც ინვესტორები არიან და არც რეკლამა. თუ ის შენთვის სასარგებლოა, შენატანი მეხმარება, გავაგრძელო მასზე მუშაობა. ორივე შემთხვევაში ყველა ფუნქცია უფასო რჩება.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "ვერსია",

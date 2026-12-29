@@ -317,7 +317,6 @@ const strings: Strings = {
   "home.contribute.title": "Độc lập, và công khai.",
   "home.contribute.sub":
     "Không có nhà đầu tư, không quảng cáo, không bản trả phí. Mọi tính năng vẫn miễn phí, và công việc được tài trợ bởi những người thấy nó hữu ích.",
-  "home.contribute.sponsor.donate": "Quyên góp một lần",
   "home.contribute.sponsor.github": "Tài trợ trên GitHub",
 
   "page.architecture.eyebrow": "Tài liệu",

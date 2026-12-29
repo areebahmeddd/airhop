@@ -2557,15 +2557,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Polîtîkaya nepeniyê veke",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kart an UPI",
-  "settings.support.card_desc": "Netbanking û berîk, li seranserê cîhanê",
-  "settings.support.card_a11y":
-    "Bi kart, UPI, netbanking an berîkê piştgirî bide",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "Mehane an yekcarî, bê xerca platformê",
   "settings.support.sponsors_a11y": "Bi rêya GitHub Sponsors piştgirî bide",
   "settings.support.note":
-    "Ez Airhopê di dema xwe ya vala de çêdikim. Ne veberhêner hene, ne jî reklam. Eger ji te re bikêr be, beşdariyek gelek alîkariyê dike ku pêşxistin berdewam bike. Her taybetmendî bi her awayî belaş dimîne.",
+    "Ez Airhopê di dema xwe ya vala de çêdikim. Ne veberhêner hene, ne jî reklam. Eger ji te re bikêr be, beşdariyek alîkariya min dike ku ez xebata li ser wê bidomînim. Her taybetmendî bi her awayî belaş dimîne.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Guherto",

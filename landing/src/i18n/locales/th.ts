@@ -295,7 +295,6 @@ const strings: Strings = {
   "home.contribute.title": "อิสระ และเปิดเผย",
   "home.contribute.sub":
     "ไม่มีนักลงทุน ไม่มีโฆษณา และไม่มีรุ่นเสียเงิน ทุกฟีเจอร์ยังคงฟรีอยู่ดี และงานนี้ได้ทุนจากผู้ที่เห็นว่ามันมีประโยชน์",
-  "home.contribute.sponsor.donate": "บริจาคครั้งเดียว",
   "home.contribute.sponsor.github": "สนับสนุนบน GitHub",
 
   "page.architecture.eyebrow": "เอกสาร",

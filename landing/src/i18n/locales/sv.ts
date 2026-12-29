@@ -315,7 +315,6 @@ const strings: Strings = {
   "home.contribute.title": "Oberoende, och i öppen dager.",
   "home.contribute.sub":
     "Det finns inga investerare, ingen reklam och ingen betalversion. Alla funktioner förblir gratis ändå, och arbetet finansieras av de som har nytta av det.",
-  "home.contribute.sponsor.donate": "Donera en gång",
   "home.contribute.sponsor.github": "Sponsra på GitHub",
 
   "page.architecture.eyebrow": "Dokumentation",

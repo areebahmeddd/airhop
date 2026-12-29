@@ -312,7 +312,6 @@ const strings: Strings = {
   "home.contribute.title": "خپلواک، او په ښکاره.",
   "home.contribute.sub":
     "نه پانګه اچوونکي شته، نه تبلیغات، نه پیسې لرونکې کچه. هره ځانګړتیا په هر حال وړیا پاتې کېږي، او دا کار هغه خلک تمویلوي چې ګټور یې ګڼي.",
-  "home.contribute.sponsor.donate": "یو ځل مرسته وکړئ",
   "home.contribute.sponsor.github": "په GitHub ملاتړ وکړئ",
 
   "page.architecture.eyebrow": "اسناد",

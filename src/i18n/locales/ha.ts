@@ -2562,16 +2562,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Buɗe Manufar tsare sirri",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kati ko UPI",
-  "settings.support.card_desc": "Bankin intanet da walat, a duk duniya",
-  "settings.support.card_a11y":
-    "Tallafa da kati, UPI, bankin intanet, ko walat",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Kowane wata ko sau ɗaya, babu kuɗin dandali",
   "settings.support.sponsors_a11y": "Tallafa ta GitHub Sponsors",
   "settings.support.note":
-    "Ina gina Airhop a lokacin hutuna. Babu masu zuba jari, kuma babu tallace-tallace. Idan yana da amfani a gare ku, gudummawa tana taimakawa sosai wajen ci gaba da haɓaka shi. Ko ta yaya, kowane fasali zai ci gaba da kasancewa kyauta.",
+    "Ina gina Airhop a lokacin hutuna. Babu masu zuba jari, kuma babu tallace-tallace. Idan yana da amfani a gare ku, gudummawa tana taimaka mini in ci gaba da aiki a kansa. Ko ta yaya, kowane fasali zai ci gaba da kasancewa kyauta.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Siga",

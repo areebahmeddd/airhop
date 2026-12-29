@@ -2556,16 +2556,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Открыть политику конфиденциальности",
 
   // ---- Settings: support ----
-  "settings.support.card": "Карта или UPI",
-  "settings.support.card_desc": "Интернет-банк и кошельки, по всему миру",
-  "settings.support.card_a11y":
-    "Поддержать картой, UPI, через интернет-банк или кошелёк",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Ежемесячно или разово, без комиссии платформы",
   "settings.support.sponsors_a11y": "Поддержать через GitHub Sponsors",
   "settings.support.note":
-    "Я делаю Airhop в свободное время. Ни инвесторов, ни рекламы. Если он вам пригодился, взнос очень помогает продолжать разработку. Все функции в любом случае остаются бесплатными.",
+    "Я делаю Airhop в свободное время. Ни инвесторов, ни рекламы. Если он вам пригодился, взнос помогает мне продолжать работу над ним. Все функции в любом случае остаются бесплатными.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Версия",

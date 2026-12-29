@@ -19,13 +19,13 @@ import { base64ToBytes, bytesToBase64 } from "@core/encoding/base64";
 import type { FastestResult } from "@core/mesh/links/link-registry";
 import { LiveVideoCongestionController } from "@core/mesh/video/live-video-congestion";
 import { LiveVideoPacer } from "@core/mesh/video/live-video-pacer";
-import type { LiveVideoReport } from "@core/mesh/video/live-video-report";
 import {
   KEYFRAME_INTERVAL_SECONDS,
   MIN_LIVE_VIDEO_MS,
   type LiveVideoQuality,
   type LiveVideoQualityName,
 } from "@core/mesh/video/live-video-quality";
+import type { LiveVideoReport } from "@core/mesh/video/live-video-report";
 import {
   STREAM_ID_BYTES,
   type LiveVideoConfig,

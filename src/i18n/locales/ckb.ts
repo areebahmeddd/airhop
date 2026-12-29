@@ -2576,15 +2576,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "کردنەوەی سیاسەتی تایبەتێتی",
 
   // ---- Settings: support ----
-  "settings.support.card": "کارت یان UPI",
-  "settings.support.card_desc": "بانکی ئینتەرنێتی و جزدانەکان، لە هەموو جیهان",
-  "settings.support.card_a11y":
-    "پشتگیری بە کارت، UPI، بانکی ئینتەرنێتی یان جزدان",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "مانگانە یان یەکجار، بەبێ کرێی پلاتفۆرم",
   "settings.support.sponsors_a11y": "پشتگیری لە ڕێگەی GitHub Sponsors",
   "settings.support.note":
-    "من Airhop لە کاتی بەتاڵی خۆمدا دروست دەکەم. هیچ وەبەرهێنەر و ڕیکلامێک نییە. ئەگەر سوودی بۆتان هەیە، بەشداریکردنێک زۆر یارمەتیدەرە بۆ بەردەوامبوونی گەشەپێدان. لە هەردوو حاڵەتدا هەموو تایبەتمەندییەک بەخۆڕایی دەمێنێتەوە.",
+    "من Airhop لە کاتی بەتاڵی خۆمدا دروست دەکەم. هیچ وەبەرهێنەر و ڕیکلامێک نییە. ئەگەر سوودی بۆتان هەیە، بەشداریکردنێک یارمەتیم دەدات بەردەوام بم لە کارکردن لەسەری. لە هەردوو حاڵەتدا هەموو تایبەتمەندییەک بەخۆڕایی دەمێنێتەوە.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "وەشان",

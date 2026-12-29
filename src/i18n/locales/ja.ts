@@ -2534,16 +2534,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "プライバシーポリシーを開く",
 
   // ---- Settings: support ----
-  "settings.support.card": "カードまたはUPI",
-  "settings.support.card_desc": "ネットバンキングとウォレット、世界中から",
-  "settings.support.card_a11y":
-    "カード、UPI、ネットバンキング、ウォレットで支援",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "毎月または一回だけ、プラットフォーム手数料なし",
   "settings.support.sponsors_a11y": "GitHub Sponsorsで支援",
   "settings.support.note":
-    "Airhopは空いた時間に作っています。出資者も広告もありません。役に立っているなら、支援は開発を続ける大きな助けになります。どちらにしても、すべての機能は無料のままです。",
+    "Airhopは空いた時間に作っています。出資者も広告もありません。役に立っているなら、支援が開発を続ける力になります。どちらにしても、すべての機能は無料のままです。",
 
   // ---- Settings: about and version ----
   "settings.about.version": "バージョン",

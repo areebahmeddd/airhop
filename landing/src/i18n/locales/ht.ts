@@ -309,7 +309,6 @@ const strings: Strings = {
   "home.contribute.title": "Endepandan, epi devan tout moun.",
   "home.contribute.sub":
     "Pa gen envestisè, pa gen piblisite, pa gen nivo peye. Chak fonksyon rete gratis kèlkeswa sa, epi se moun ki jwenn li itil yo ki finanse travay la.",
-  "home.contribute.sponsor.donate": "Fè yon don",
   "home.contribute.sponsor.github": "Sipòte sou GitHub",
 
   "page.architecture.eyebrow": "Dokimantasyon",

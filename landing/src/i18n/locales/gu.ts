@@ -303,7 +303,6 @@ const strings: Strings = {
   "home.contribute.title": "સ્વતંત્ર, અને ખુલ્લામાં.",
   "home.contribute.sub":
     "કોઈ રોકાણકાર નથી, કોઈ જાહેરાત નથી અને કોઈ પેઇડ પ્લાન નથી. દરેક સુવિધા દરેક સંજોગમાં મફત રહે છે, અને કામનો ખર્ચ તેને ઉપયોગી માનતા લોકો ઉઠાવે છે.",
-  "home.contribute.sponsor.donate": "એક વાર દાન આપો",
   "home.contribute.sponsor.github": "GitHub પર સ્પૉન્સર કરો",
 
   "page.architecture.eyebrow": "દસ્તાવેજીકરણ",

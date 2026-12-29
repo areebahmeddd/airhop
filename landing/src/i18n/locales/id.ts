@@ -316,7 +316,6 @@ const strings: Strings = {
   "home.contribute.title": "Independen, dan terbuka.",
   "home.contribute.sub":
     "Tidak ada investor, tidak ada iklan, dan tidak ada versi berbayar. Semua fitur tetap gratis apa pun yang terjadi, dan pekerjaannya didanai orang-orang yang merasa terbantu.",
-  "home.contribute.sponsor.donate": "Donasi sekali",
   "home.contribute.sponsor.github": "Sponsori di GitHub",
 
   "page.architecture.eyebrow": "Dokumentasi",

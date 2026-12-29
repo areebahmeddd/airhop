@@ -2456,14 +2456,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "गोपनीयता धोरण उघडा",
 
   // ---- Settings: support ----
-  "settings.support.card": "कार्ड किंवा UPI",
-  "settings.support.card_desc": "नेटबँकिंग आणि वॉलेट, जगभरात",
-  "settings.support.card_a11y": "कार्ड, UPI, नेटबँकिंग किंवा वॉलेटद्वारे पाठिंबा द्या",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "मासिक किंवा एकदाच, प्लॅटफॉर्म शुल्क नाही",
   "settings.support.sponsors_a11y": "GitHub Sponsors द्वारे पाठिंबा द्या",
   "settings.support.note":
-    "मी माझ्या मोकळ्या वेळेत Airhop बनवतो. यात कोणतेही गुंतवणूकदार नाहीत आणि जाहिराती नाहीत. ते तुम्हाला उपयुक्त वाटत असल्यास, तुमचे योगदान विकास सुरू ठेवण्यास खूप मदत करते. कसेही असले तरी प्रत्येक वैशिष्ट्य मोफतच राहते.",
+    "मी माझ्या मोकळ्या वेळेत Airhop बनवतो. यात कोणतेही गुंतवणूकदार नाहीत आणि जाहिराती नाहीत. ते तुम्हाला उपयुक्त वाटत असल्यास, तुमचे योगदान मला यावर काम सुरू ठेवण्यास मदत करते. कसेही असले तरी प्रत्येक वैशिष्ट्य मोफतच राहते.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "आवृत्ती",

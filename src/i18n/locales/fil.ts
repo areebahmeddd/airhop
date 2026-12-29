@@ -2614,17 +2614,13 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Buksan ang Patakaran sa Privacy",
 
   // ---- Settings: support ----
-  "settings.support.card": "Card o UPI",
-  "settings.support.card_desc": "Netbanking at mga wallet, sa buong mundo",
-  "settings.support.card_a11y":
-    "Sumuporta sa pamamagitan ng card, UPI, netbanking, o wallet",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Buwanan o minsanan, walang bayad sa platform",
   "settings.support.sponsors_a11y":
     "Sumuporta sa pamamagitan ng GitHub Sponsors",
   "settings.support.note":
-    "Ginagawa ko ang Airhop sa libreng oras ko. Walang mamumuhunan at walang ad. Kung kapaki-pakinabang ito sa iyo, malaki ang naitutulong ng isang ambag para tuloy-tuloy ang pagbuo. Mananatiling libre ang bawat feature anuman ang mangyari.",
+    "Ginagawa ko ang Airhop sa libreng oras ko. Walang mamumuhunan at walang ad. Kung kapaki-pakinabang ito sa iyo, nakakatulong ang isang ambag para maipagpatuloy ko ang paggawa nito. Mananatiling libre ang bawat feature anuman ang mangyari.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Bersyon",

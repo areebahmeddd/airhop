@@ -315,7 +315,6 @@ const strings: Strings = {
   "home.contribute.title": "独立して、開かれたまま。",
   "home.contribute.sub":
     "投資家も広告も有料版もありません。どの機能もいずれにせよ無料のままで、この仕事は役に立つと感じた人たちが支えています。",
-  "home.contribute.sponsor.donate": "一度だけ寄付する",
   "home.contribute.sponsor.github": "GitHub でスポンサーになる",
 
   "page.architecture.eyebrow": "ドキュメント",

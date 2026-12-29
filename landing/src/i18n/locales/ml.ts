@@ -311,7 +311,6 @@ const strings: Strings = {
   "home.contribute.title": "സ്വതന്ത്രം, തുറന്നതും.",
   "home.contribute.sub":
     "നിക്ഷേപകരില്ല, പരസ്യങ്ങളില്ല, പണമടച്ചുള്ള പ്ലാനുമില്ല. എല്ലാ ഫീച്ചറും എപ്പോഴും സൗജന്യമായി തുടരും, ഇത് ഉപകാരപ്രദമെന്ന് കരുതുന്നവരാണ് ഈ പ്രവർത്തനത്തിന് പണം നൽകുന്നത്.",
-  "home.contribute.sponsor.donate": "ഒരിക്കൽ സംഭാവന നൽകുക",
   "home.contribute.sponsor.github": "GitHub വഴി സ്പോൺസർ ചെയ്യുക",
 
   "page.architecture.eyebrow": "ഡോക്യുമെന്റേഷൻ",

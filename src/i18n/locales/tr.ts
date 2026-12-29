@@ -2539,17 +2539,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Gizlilik Politikası'nı aç",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kart ya da UPI",
-  "settings.support.card_desc":
-    "İnternet bankacılığı ve cüzdanlar, dünya genelinde",
-  "settings.support.card_a11y":
-    "Kart, UPI, internet bankacılığı ya da cüzdanla destek ol",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Aylık ya da tek seferlik, platform ücreti yok",
   "settings.support.sponsors_a11y": "GitHub Sponsors üzerinden destek ol",
   "settings.support.note":
-    "Airhop'u boş vaktimde geliştiriyorum. Yatırımcı yok, reklam yok. İşine yarıyorsa bir katkı, geliştirmenin sürmesine çok yardım eder. Her özellik yine de ücretsiz kalır.",
+    "Airhop'u boş vaktimde geliştiriyorum. Yatırımcı yok, reklam yok. İşine yarıyorsa bir katkı, üzerinde çalışmaya devam etmeme yardım eder. Her özellik yine de ücretsiz kalır.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Sürüm",

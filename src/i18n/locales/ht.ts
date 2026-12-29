@@ -2512,17 +2512,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Louvri politik vi prive a",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kat oswa UPI",
-  "settings.support.card_desc":
-    "Bank sou entènèt ak bous dijital, nan tout peyi",
-  "settings.support.card_a11y":
-    "Sipòte ak kat, UPI, bank sou entènèt oswa bous dijital",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Chak mwa oswa yon sèl fwa, san frè platfòm",
   "settings.support.sponsors_a11y": "Sipòte atravè GitHub Sponsors",
   "settings.support.note":
-    "M ap devlope Airhop nan tan lib mwen. Pa gen envestisè, pa gen piblisite. Si li itil ou, yon kontribisyon ap ede anpil pou devlopman an kontinye. Kèlkeswa sa, tout fonksyon yo rete gratis.",
+    "M ap devlope Airhop nan tan lib mwen. Pa gen envestisè, pa gen piblisite. Si li itil ou, yon kontribisyon ap ede m kontinye travay sou li. Kèlkeswa sa, tout fonksyon yo rete gratis.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Vèsyon",

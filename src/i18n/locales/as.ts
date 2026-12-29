@@ -2489,15 +2489,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "গোপনীয়তা নীতি খোলক",
 
   // ---- Settings: support ----
-  "settings.support.card": "কাৰ্ড বা UPI",
-  "settings.support.card_desc": "নেটবেংকিং আৰু ৱালেট, বিশ্বজুৰি",
-  "settings.support.card_a11y": "কাৰ্ড, UPI, নেটবেংকিং বা ৱালেটেৰে সমৰ্থন কৰক",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "মাহেকীয়া বা এবাৰীয়া, কোনো প্লেটফৰ্ম মাচুল নাই",
   "settings.support.sponsors_a11y": "GitHub Sponsors সেৱাৰ জৰিয়তে সমৰ্থন কৰক",
   "settings.support.note":
-    "মই মোৰ অৱসৰ সময়ত Airhop নিৰ্মাণ কৰোঁ। কোনো বিনিয়োগকাৰী নাই আৰু কোনো বিজ্ঞাপন নাই। যদি ই আপোনাৰ কামত আহে, এটা বৰঙণিয়ে উন্নয়নৰ কাম সক্ৰিয় ৰখাত বহুত সহায় কৰে। যিকোনো ক্ষেত্ৰতে প্ৰতিটো সুবিধা বিনামূলীয়া হৈ থাকে।",
+    "মই মোৰ অৱসৰ সময়ত Airhop নিৰ্মাণ কৰোঁ। কোনো বিনিয়োগকাৰী নাই আৰু কোনো বিজ্ঞাপন নাই। যদি ই আপোনাৰ কামত আহে, এটা বৰঙণিয়ে মোক ইয়াৰ কাম চলাই যোৱাত সহায় কৰে। যিকোনো ক্ষেত্ৰতে প্ৰতিটো সুবিধা বিনামূলীয়া হৈ থাকে।",
 
   // ---- Settings: about and version ----
   "settings.about.version": "সংস্কৰণ",

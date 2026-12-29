@@ -2,11 +2,27 @@ Bob is selling tea at a festival. Alice has no cash, and there's no signal.
 
 If she had a banknote, this would take two seconds. She hands it over, she no longer has it, and Bob doesn't need to call a bank to know that.
 
-Can a phone do the same?
+She does have money in the bank, and a phone in her hand. Is that enough to pay him?
+
+## Why the bank has to be online
+
+The money in Alice's account isn't something she holds. It's a number on a list that the bank keeps.
+
+When she taps her card, Bob's card reader asks his payment company, which asks a card network like Visa, which asks Alice's bank. The bank checks that the card is valid, that she has enough money and that nothing looks like fraud. The answer comes back the same way, usually within a few seconds.
+
+Banks do it this way because their list is the only reliable record of what she has left. Her phone may show a balance, but she could have spent that money an hour ago, or be showing Bob a fake screen.
+
+It also means that every step needs a connection. In July 2022, [an outage at Rogers](https://en.wikipedia.org/wiki/2022_Rogers_Communications_outage), one of Canada's largest internet providers, cut off the national debit network. Shops across Canada couldn't take debit cards, even if their own internet came from another company.
+
+The law gives banks more reasons to check first. They have to know who their customers are, keep records and watch for money laundering. In many countries, they also have to refund a payment that the customer never approved.
+
+Some card readers do have an offline mode, but it only moves the risk. [Square's](https://developer.squareup.com/docs/mobile-payments-sdk/ios/offline-payments), for example, can store a payment and send it once the connection is back. If the bank then says no, the shop has already handed over the goods and loses the money. For small amounts, many shops accept that, because turning every customer away would cost them more.
+
+So bank money needs the bank, and reaching the bank takes a signal. The other option is to put the money itself on Alice's phone, the way a banknote sits in her pocket.
 
 ## Files are easy to copy
 
-Sending the data is the easy part. The trouble is that Alice still has it afterward.
+On a phone, that money would have to be data. Sending data is the easy part. The trouble is that Alice still has it afterward.
 
 ![A banknote leaves your hand, a file does not](images/1-note-and-file.png)
 
@@ -14,7 +30,7 @@ If a coin is a file, she can pay Bob with it, then walk over and pay Carol with 
 
 With most data, like messages or edits to a document, you can let both copies exist and merge them later. (That's the subject of [Staying in Sync Without Agreeing](/blog/staying-in-sync-without-agreeing/).) Money doesn't work like that. If two people hold the same coin, one of them has to be told no, so somebody must know which came first.
 
-Banks solve this by keeping the list. They know every balance, and they see every payment you make. The three systems below try to do it with less.
+That's what the bank's list is for. The price is that the bank sees every payment you make. The three systems below try to do it with less.
 
 ## Bitcoin: everyone keeps the list
 

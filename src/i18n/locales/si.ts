@@ -2480,15 +2480,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "පෞද්ගලිකත්ව ප්‍රතිපත්තිය විවෘත කරන්න",
 
   // ---- Settings: support ----
-  "settings.support.card": "කාඩ්පත හෝ UPI",
-  "settings.support.card_desc": "අන්තර්ජාල බැංකුකරණය සහ ඩිජිටල් පසුම්බි, ලොව පුරා",
-  "settings.support.card_a11y":
-    "කාඩ්පත, UPI, අන්තර්ජාල බැංකුකරණය හෝ ඩිජිටල් පසුම්බියක් මඟින් සහාය දෙන්න",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "මාසිකව හෝ එක් වරක්, වේදිකා ගාස්තුවක් නැත",
   "settings.support.sponsors_a11y": "GitHub Sponsors හරහා සහාය දෙන්න",
   "settings.support.note":
-    "මම Airhop සාදන්නේ මගේ නිදහස් කාලයේදීය. ආයෝජකයන් හෝ වෙළඳ දැන්වීම් නැත. එය ඔබට ප්‍රයෝජනවත් නම්, දායකත්වයක් සංවර්ධනය සක්‍රියව පවත්වා ගැනීමට බොහෝ සෙයින් උපකාරී වේ. කෙසේ වුවත් සෑම විශේෂාංගයක්ම නොමිලේ පවතී.",
+    "මම Airhop සාදන්නේ මගේ නිදහස් කාලයේදීය. ආයෝජකයන් හෝ වෙළඳ දැන්වීම් නැත. එය ඔබට ප්‍රයෝජනවත් නම්, දායකත්වයක් මට එය දිගටම සංවර්ධනය කිරීමට උපකාරී වේ. කෙසේ වුවත් සෑම විශේෂාංගයක්ම නොමිලේ පවතී.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "අනුවාදය",

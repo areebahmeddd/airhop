@@ -319,7 +319,6 @@ const strings: Strings = {
   "home.contribute.title": "Huru, na kwa uwazi.",
   "home.contribute.sub":
     "Hakuna wawekezaji, hakuna matangazo, wala toleo la kulipia. Vipengele vyote hubaki bure vyovyote vile, na kazi hii hufadhiliwa na wale wanaoiona ina manufaa.",
-  "home.contribute.sponsor.donate": "Changia mara moja",
   "home.contribute.sponsor.github": "Fadhili kwenye GitHub",
 
   "page.architecture.eyebrow": "Nyaraka",

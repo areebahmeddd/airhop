@@ -77,7 +77,6 @@ export type SettingId =
   | "help-contact"
   | "help-bug"
   | "help-faq"
-  | "support-card"
   | "support-sponsors"
   | "release-notes"
   | "source";
@@ -579,14 +578,6 @@ export const SETTINGS_INDEX = [
   },
 
   // ---- Support ----
-  {
-    key: "support-card",
-    labelKey: "settings.support.card",
-    descriptionKey: "settings.support.card_desc",
-    sectionKey: "settings.section.support",
-    icon: "credit-card",
-    target: { kind: "row", view: "support", id: "support-card" },
-  },
   {
     key: "support-sponsors",
     labelKey: "settings.support.sponsors",

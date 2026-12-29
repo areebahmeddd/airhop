@@ -321,7 +321,6 @@ const strings: Strings = {
   "home.contribute.title": "Mahaleo tena, ary am-pahibemaso.",
   "home.contribute.sub":
     "Tsy misy mpampiasa vola, tsy misy dokambarotra, ary tsy misy karazana andoavam-bola. Maimaim-poana foana ny fiasa rehetra, ary vatsian'ny olona mahita azy ho mahasoa ny asa.",
-  "home.contribute.sponsor.donate": "Manomeza indray mandeha",
   "home.contribute.sponsor.github": "Manohana ao amin'ny GitHub",
 
   "page.architecture.eyebrow": "Antontan-taratasy",

@@ -311,7 +311,6 @@ const strings: Strings = {
   "home.contribute.title": "স্বাধীন, আর সবার সামনে।",
   "home.contribute.sub":
     "কোনো বিনিয়োগকারী নেই, বিজ্ঞাপন নেই, টাকার কোনো স্তরও নেই। যেভাবেই হোক প্রতিটি সুবিধা বিনামূল্যেই থাকে, আর যাঁরা একে কাজের মনে করেন তাঁদের টাকাতেই কাজটা চলে।",
-  "home.contribute.sponsor.donate": "একবার দান করুন",
   "home.contribute.sponsor.github": "GitHub-এ পৃষ্ঠপোষক হোন",
 
   "page.architecture.eyebrow": "নথিপত্র",

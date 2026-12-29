@@ -2565,17 +2565,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Buka Kebijakan Privasi",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kartu atau UPI",
-  "settings.support.card_desc":
-    "Perbankan daring dan dompet digital, di seluruh dunia",
-  "settings.support.card_a11y":
-    "Dukung lewat kartu, UPI, perbankan daring, atau dompet digital",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Bulanan atau sekali saja, tanpa biaya platform",
   "settings.support.sponsors_a11y": "Dukung lewat GitHub Sponsors",
   "settings.support.note":
-    "Saya membangun Airhop di waktu luang. Tidak ada investor dan tidak ada iklan. Kalau ini berguna buatmu, sumbanganmu sangat membantu agar pengembangan terus berjalan. Setiap fitur tetap gratis bagaimanapun juga.",
+    "Saya membangun Airhop di waktu luang. Tidak ada investor dan tidak ada iklan. Kalau ini berguna buatmu, sumbanganmu membantu saya terus mengerjakannya. Setiap fitur tetap gratis bagaimanapun juga.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Versi",

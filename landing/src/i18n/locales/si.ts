@@ -312,7 +312,6 @@ const strings: Strings = {
   "home.contribute.title": "ස්වාධීනව, විවෘතව.",
   "home.contribute.sub":
     "ආයෝජකයන් නැත, වෙළඳ දැන්වීම් නැත, ගෙවිය යුතු මට්ටමක් නැත. කෙසේ වෙතත් සෑම විශේෂාංගයක්ම නොමිලේ පවතින අතර, මෙම කාර්යයට අරමුදල් සපයන්නේ එය ප්‍රයෝජනවත් යැයි දකින අයයි.",
-  "home.contribute.sponsor.donate": "එක් වරක් පරිත්‍යාග කරන්න",
   "home.contribute.sponsor.github": "GitHub හි අනුග්‍රහය දක්වන්න",
 
   "page.architecture.eyebrow": "ලේඛන",

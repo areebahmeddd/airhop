@@ -2582,17 +2582,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Fungua Sera ya Faragha",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kadi au UPI",
-  "settings.support.card_desc":
-    "Benki mtandaoni na pochi za kidijitali, duniani kote",
-  "settings.support.card_a11y":
-    "Saidia kwa kadi, UPI, benki mtandaoni, au pochi ya kidijitali",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Kila mwezi au mara moja, bila ada ya jukwaa",
   "settings.support.sponsors_a11y": "Saidia kupitia GitHub Sponsors",
   "settings.support.note":
-    "Ninajenga Airhop kwa muda wangu wa ziada. Hakuna wawekezaji na hakuna matangazo. Kama inakufaa, mchango husaidia sana kuweka maendeleo yakiendelea. Kila kipengele hubaki bure vyovyote vile.",
+    "Ninajenga Airhop kwa muda wangu wa ziada. Hakuna wawekezaji na hakuna matangazo. Kama inakufaa, mchango hunisaidia kuendelea kuifanyia kazi. Kila kipengele hubaki bure vyovyote vile.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Toleo",

@@ -316,7 +316,6 @@ const strings: Strings = {
   "home.contribute.title": "سەربەخۆ، و بە ئاشکرا.",
   "home.contribute.sub":
     "نە وەبەرهێنەر هەیە، نە ڕیکلام، نە ئاستی پارەدار. هەموو تایبەتمەندییەک لە هەر حاڵەتێکدا بەخۆڕایی دەمێنێتەوە، و پارەی کارەکە ئەو کەسانە دابینی دەکەن کە بە سوودی دەزانن.",
-  "home.contribute.sponsor.donate": "بەخشینی یەکجار",
   "home.contribute.sponsor.github": "پشتگیری لەسەر GitHub",
 
   "page.architecture.eyebrow": "بەڵگەنامەکان",

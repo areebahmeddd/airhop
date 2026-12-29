@@ -316,7 +316,6 @@ const strings: Strings = {
   "home.contribute.title": "Bağımsız ve açıkta.",
   "home.contribute.sub":
     "Yatırımcı yok, reklam yok, ücretli sürüm yok. Tüm özellikler her hâlükârda ücretsiz kalıyor ve bu iş, onu faydalı bulan insanlarca finanse ediliyor.",
-  "home.contribute.sponsor.donate": "Bir kez bağış yap",
   "home.contribute.sponsor.github": "GitHub'da sponsor ol",
 
   "page.architecture.eyebrow": "Belgeler",

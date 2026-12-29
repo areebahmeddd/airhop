@@ -2467,15 +2467,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "গোপনীয়তা নীতি খুলুন",
 
   // ---- Settings: support ----
-  "settings.support.card": "কার্ড বা UPI",
-  "settings.support.card_desc": "নেটব্যাংকিং ও ওয়ালেট, বিশ্বজুড়ে",
-  "settings.support.card_a11y":
-    "কার্ড, UPI, নেটব্যাংকিং বা ওয়ালেট দিয়ে সহায়তা করুন",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "মাসিক বা একবার, প্ল্যাটফর্ম ফি ছাড়াই",
   "settings.support.sponsors_a11y": "GitHub Sponsors-এর মাধ্যমে সহায়তা করুন",
   "settings.support.note":
-    "আমি অবসর সময়ে Airhop বানাই। কোনো বিনিয়োগকারী নেই, বিজ্ঞাপনও নেই। এটি আপনার কাজে লাগলে একটি অবদান উন্নয়ন চালু রাখতে অনেকখানি সাহায্য করে। যেভাবেই হোক প্রতিটি সুবিধা বিনামূল্যেই থাকে।",
+    "আমি অবসর সময়ে Airhop বানাই। কোনো বিনিয়োগকারী নেই, বিজ্ঞাপনও নেই। এটি আপনার কাজে লাগলে একটি অবদান আমাকে এর কাজ চালিয়ে যেতে সাহায্য করে। যেভাবেই হোক প্রতিটি সুবিধা বিনামূল্যেই থাকে।",
 
   // ---- Settings: about and version ----
   "settings.about.version": "সংস্করণ",

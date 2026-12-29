@@ -314,7 +314,6 @@ const strings: Strings = {
   "home.contribute.title": "დამოუკიდებელი და ღიად.",
   "home.contribute.sub":
     "არც ინვესტორებია, არც რეკლამა და არც ფასიანი დონე. ყველა შესაძლებლობა ისედაც უფასო რჩება, სამუშაოს კი ისინი აფინანსებენ, ვისაც ის სასარგებლოდ მიაჩნია.",
-  "home.contribute.sponsor.donate": "ერთჯერადი შემოწირულობა",
   "home.contribute.sponsor.github": "სპონსორობა GitHub-ზე",
 
   "page.architecture.eyebrow": "დოკუმენტაცია",

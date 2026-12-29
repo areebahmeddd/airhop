@@ -313,7 +313,6 @@ const strings: Strings = {
   "home.contribute.title": "Serbixwe û li ber çavan.",
   "home.contribute.sub":
     "Ne veberhêner, ne reklam û ne asteke bi pere heye. Her taybetmendî her tim belaş dimîne, û kar ji aliyê kesên ku wê bikêr dibînin ve tê fînansekirin.",
-  "home.contribute.sponsor.donate": "Carekê bexş bike",
   "home.contribute.sponsor.github": "Li ser GitHubê piştgirî bide",
 
   "page.architecture.eyebrow": "Belgekirin",

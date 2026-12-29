@@ -318,7 +318,6 @@ const strings: Strings = {
   "home.contribute.title": "Malaya, at hayag.",
   "home.contribute.sub":
     "Walang mamumuhunan, walang ads, at walang bayad na bersyon. Nananatiling libre ang lahat ng tampok kahit ano pa, at pinopondohan ang gawain ng mga taong nakikinabang dito.",
-  "home.contribute.sponsor.donate": "Mag-donate nang isang beses",
   "home.contribute.sponsor.github": "Mag-sponsor sa GitHub",
 
   "page.architecture.eyebrow": "Dokumentasyon",

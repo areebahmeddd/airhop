@@ -2517,15 +2517,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "رازداری کی پالیسی کھولیں",
 
   // ---- Settings: support ----
-  "settings.support.card": "کارڈ یا UPI",
-  "settings.support.card_desc": "نیٹ بینکنگ اور بٹوے، دنیا بھر میں",
-  "settings.support.card_a11y": "کارڈ، UPI، نیٹ بینکنگ یا بٹوے سے معاونت کریں",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "ماہانہ یا ایک بار، کوئی پلیٹ فارم فیس نہیں",
   "settings.support.sponsors_a11y": "GitHub Sponsors کے ذریعے معاونت کریں",
   "settings.support.note":
-    "میں Airhop اپنے فارغ وقت میں بناتا ہوں۔ نہ کوئی سرمایہ کار ہے نہ اشتہار۔ اگر یہ آپ کے کام آتا ہے تو ایک تعاون ترقی جاری رکھنے میں بہت مدد دیتا ہے۔ ہر خصوصیت بہرحال مفت رہتی ہے۔",
+    "میں Airhop اپنے فارغ وقت میں بناتا ہوں۔ نہ کوئی سرمایہ کار ہے نہ اشتہار۔ اگر یہ آپ کے کام آتا ہے تو آپ کا تعاون مجھے اس پر کام جاری رکھنے میں مدد دیتا ہے۔ ہر خصوصیت بہرحال مفت رہتی ہے۔",
 
   // ---- Settings: about and version ----
   "settings.about.version": "ورژن",

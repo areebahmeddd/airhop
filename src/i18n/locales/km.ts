@@ -2425,14 +2425,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "បើកគោលការណ៍ឯកជនភាព",
 
   // ---- Settings: support ----
-  "settings.support.card": "កាត ឬ UPI",
-  "settings.support.card_desc": "ធនាគារតាមអ៊ីនធឺណិត និងកាបូបអេឡិចត្រូនិក ទូទាំងពិភពលោក",
-  "settings.support.card_a11y": "គាំទ្រតាមកាត UPI ធនាគារតាមអ៊ីនធឺណិត ឬកាបូបអេឡិចត្រូនិក",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "ប្រចាំខែ ឬម្ដង គ្មានកម្រៃវេទិកា",
   "settings.support.sponsors_a11y": "គាំទ្រតាមរយៈ GitHub Sponsors",
   "settings.support.note":
-    "ខ្ញុំបង្កើត Airhop ក្នុងពេលទំនេររបស់ខ្ញុំ។ គ្មានវិនិយោគិន និងគ្មានការផ្សាយពាណិជ្ជកម្មទេ។ បើវាមានប្រយោជន៍សម្រាប់អ្នក ការរួមចំណែករបស់អ្នកជួយបានច្រើនក្នុងការរក្សាការអភិវឌ្ឍឱ្យបន្តដំណើរការ។ ទោះយ៉ាងណាក៏ដោយ មុខងារទាំងអស់នៅតែឥតគិតថ្លៃ។",
+    "ខ្ញុំបង្កើត Airhop ក្នុងពេលទំនេររបស់ខ្ញុំ។ គ្មានវិនិយោគិន និងគ្មានការផ្សាយពាណិជ្ជកម្មទេ។ បើវាមានប្រយោជន៍សម្រាប់អ្នក ការរួមចំណែករបស់អ្នកជួយខ្ញុំឱ្យបន្តធ្វើការលើវា។ ទោះយ៉ាងណាក៏ដោយ មុខងារទាំងអស់នៅតែឥតគិតថ្លៃ។",
 
   // ---- Settings: about and version ----
   "settings.about.version": "កំណែ",

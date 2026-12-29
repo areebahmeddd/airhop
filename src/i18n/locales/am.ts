@@ -2372,14 +2372,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "የግላዊነት መመሪያን ክፈት",
 
   // ---- Settings: support ----
-  "settings.support.card": "ካርድ ወይም UPI",
-  "settings.support.card_desc": "የኔትባንኪንግና የቦርሳ ክፍያዎች፣ በዓለም ዙሪያ",
-  "settings.support.card_a11y": "በካርድ፣ በUPI፣ በኔትባንኪንግ ወይም በቦርሳ ደግፍ",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "ወርሃዊ ወይም አንድ ጊዜ፤ የመድረክ ክፍያ የለም",
   "settings.support.sponsors_a11y": "በGitHub Sponsors በኩል ደግፍ",
   "settings.support.note":
-    "Airhop ን የምሠራው በትርፍ ጊዜዬ ነው። ባለሀብቶችም ማስታወቂያዎችም የሉም። ለአንተ ጠቃሚ ከሆነ፣ የምታደርገው አስተዋጽኦ ልማቱ እንዲቀጥል ብዙ ይረዳል። በሁለቱም መንገድ እያንዳንዱ ባህሪ ነፃ ሆኖ ይቀጥላል።",
+    "Airhop ን የምሠራው በትርፍ ጊዜዬ ነው። ባለሀብቶችም ማስታወቂያዎችም የሉም። ለአንተ ጠቃሚ ከሆነ፣ የምታደርገው አስተዋጽኦ በእሱ ላይ መሥራቴን እንድቀጥል ይረዳኛል። በሁለቱም መንገድ እያንዳንዱ ባህሪ ነፃ ሆኖ ይቀጥላል።",
 
   // ---- Settings: about and version ----
   "settings.about.version": "ስሪት",

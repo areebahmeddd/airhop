@@ -315,7 +315,6 @@ const strings: Strings = {
   "home.contribute.title": "Indipendente, e alla luce del sole.",
   "home.contribute.sub":
     "Non ci sono investitori, né pubblicità, né una versione a pagamento. Tutte le funzioni restano gratuite comunque, e il lavoro è finanziato da chi lo trova utile.",
-  "home.contribute.sponsor.donate": "Dona una volta",
   "home.contribute.sponsor.github": "Sponsorizza su GitHub",
 
   "page.architecture.eyebrow": "Documentazione",

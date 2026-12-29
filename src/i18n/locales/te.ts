@@ -2425,14 +2425,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "గోప్యతా విధానం తెరువు",
 
   // ---- Settings: support ----
-  "settings.support.card": "కార్డ్ లేదా UPI",
-  "settings.support.card_desc": "నెట్‌బ్యాంకింగ్, వాలెట్‌లు, ప్రపంచవ్యాప్తంగా",
-  "settings.support.card_a11y": "కార్డ్, UPI, నెట్‌బ్యాంకింగ్ లేదా వాలెట్ ద్వారా మద్దతు ఇవ్వు",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "నెలవారీ లేదా ఒకసారి, ప్లాట్‌ఫామ్ రుసుము లేదు",
   "settings.support.sponsors_a11y": "GitHub Sponsors ద్వారా మద్దతు ఇవ్వు",
   "settings.support.note":
-    "నేను నా ఖాళీ సమయంలో Airhop ను రూపొందిస్తున్నాను. పెట్టుబడిదారులు లేరు, ప్రకటనలు లేవు. ఇది మీకు ఉపయోగకరంగా ఉంటే, మీ సహకారం అభివృద్ధిని కొనసాగించడానికి ఎంతో తోడ్పడుతుంది. ఏదేమైనా ప్రతి ఫీచర్ ఉచితంగానే ఉంటుంది.",
+    "నేను నా ఖాళీ సమయంలో Airhop ను రూపొందిస్తున్నాను. పెట్టుబడిదారులు లేరు, ప్రకటనలు లేవు. ఇది మీకు ఉపయోగకరంగా ఉంటే, మీ సహకారం దీనిపై పని కొనసాగించడానికి నాకు తోడ్పడుతుంది. ఏదేమైనా ప్రతి ఫీచర్ ఉచితంగానే ఉంటుంది.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "వెర్షన్",

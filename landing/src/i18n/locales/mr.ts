@@ -309,7 +309,6 @@ const strings: Strings = {
   "home.contribute.title": "स्वतंत्र, आणि सर्वांसमोर.",
   "home.contribute.sub":
     "कोणतेही गुंतवणूकदार नाहीत, जाहिराती नाहीत, आणि सशुल्क योजना नाही. प्रत्येक सुविधा कोणत्याही परिस्थितीत मोफत राहते, आणि हे काम ज्यांना ते उपयुक्त वाटते त्या लोकांच्या पाठिंब्यावर चालते.",
-  "home.contribute.sponsor.donate": "एकदाच देणगी द्या",
   "home.contribute.sponsor.github": "GitHub वर प्रायोजक व्हा",
 
   "page.architecture.eyebrow": "दस्तऐवजीकरण",

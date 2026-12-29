@@ -2523,15 +2523,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "د محرمیت تګلاره پرانیزئ",
 
   // ---- Settings: support ----
-  "settings.support.card": "کارت یا UPI",
-  "settings.support.card_desc": "آنلاین بانکداري او بټوې، په ټوله نړۍ کې",
-  "settings.support.card_a11y":
-    "د کارت، UPI، آنلاین بانکدارۍ یا بټوې له لارې ملاتړ وکړئ",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "میاشتنی یا یو ځلي، د پلاتفورم فیس نشته",
   "settings.support.sponsors_a11y": "د GitHub Sponsors له لارې ملاتړ وکړئ",
   "settings.support.note":
-    "زه Airhop په خپل وزګار وخت کې جوړوم. نه پانګوال شته او نه تبلیغات. که دا ستاسو لپاره ګټور وي، ستاسو مرسته د پراختیا په روان ساتلو کې ډېره اغېزمنه ده. هره ځانګړتیا په هر حال وړیا پاتې کېږي.",
+    "زه Airhop په خپل وزګار وخت کې جوړوم. نه پانګوال شته او نه تبلیغات. که دا ستاسو لپاره ګټور وي، ستاسو ونډه له ما سره مرسته کوي چې پرې کار ته دوام ورکړم. هره ځانګړتیا په هر حال وړیا پاتې کېږي.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "نسخه",

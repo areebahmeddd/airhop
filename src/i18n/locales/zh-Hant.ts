@@ -2373,14 +2373,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "開啟隱私權政策",
 
   // ---- Settings: support ----
-  "settings.support.card": "信用卡或 UPI",
-  "settings.support.card_desc": "網路銀行和電子錢包，全球適用",
-  "settings.support.card_a11y": "用信用卡、UPI、網路銀行或電子錢包支持",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "每月或單次，平台不抽成",
   "settings.support.sponsors_a11y": "透過 GitHub Sponsors 支持",
   "settings.support.note":
-    "我利用空閒時間開發 Airhop。沒有投資人，也沒有廣告。如果它對你有用，一份贊助能讓開發持續下去。不管怎樣，每一項功能都會一直免費。",
+    "我利用空閒時間開發 Airhop。沒有投資人，也沒有廣告。如果它對你有用，你的贊助能幫助我繼續開發下去。不管怎樣，每一項功能都會一直免費。",
 
   // ---- Settings: about and version ----
   "settings.about.version": "版本",

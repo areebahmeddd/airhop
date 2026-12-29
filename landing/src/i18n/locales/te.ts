@@ -303,7 +303,6 @@ const strings: Strings = {
   "home.contribute.title": "స్వతంత్రం, బహిరంగం.",
   "home.contribute.sub":
     "పెట్టుబడిదారులు లేరు, ప్రకటనలు లేవు, చెల్లింపు ప్లాన్ లేదు. ఏదేమైనా ప్రతి ఫీచర్ ఉచితంగానే ఉంటుంది, దీన్ని ఉపయోగకరంగా భావించే వ్యక్తులే ఈ పనికి నిధులు అందిస్తారు.",
-  "home.contribute.sponsor.donate": "ఒకసారి విరాళం ఇవ్వు",
   "home.contribute.sponsor.github": "GitHub లో స్పాన్సర్ చేయి",
 
   "page.architecture.eyebrow": "డాక్యుమెంటేషన్",

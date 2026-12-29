@@ -306,7 +306,6 @@ const strings: Strings = {
   "home.contribute.title": "स्वतन्त्र, र खुला रूपमा।",
   "home.contribute.sub":
     "कुनै लगानीकर्ता छैनन्, विज्ञापन छैन, सशुल्क संस्करण छैन। जे भए पनि सबै सुविधा निःशुल्कै रहन्छन्, र यो काम यसलाई उपयोगी ठान्नेहरूले नै धानेका छन्।",
-  "home.contribute.sponsor.donate": "एकपटक सहयोग गर्नुहोस्",
   "home.contribute.sponsor.github": "GitHub मा प्रायोजन गर्नुहोस्",
 
   "page.architecture.eyebrow": "कागजात",

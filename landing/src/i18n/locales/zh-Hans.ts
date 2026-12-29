@@ -295,7 +295,6 @@ const strings: Strings = {
   "home.contribute.title": "独立，且公开。",
   "home.contribute.sub":
     "没有投资人，没有广告，也没有付费版。所有功能无论如何都保持免费，这份工作由觉得它有用的人资助。",
-  "home.contribute.sponsor.donate": "捐赠一次",
   "home.contribute.sponsor.github": "在 GitHub 上赞助",
 
   "page.architecture.eyebrow": "文档",

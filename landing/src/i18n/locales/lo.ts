@@ -294,7 +294,6 @@ const strings: Strings = {
   "home.contribute.title": "ອິດສະຫຼະ ແລະ ເປີດເຜີຍ",
   "home.contribute.sub":
     "ບໍ່ມີນັກລົງທຶນ, ບໍ່ມີໂຄສະນາ ແລະ ບໍ່ມີແພັກເກດແບບເສຍເງິນ ທຸກຄຸນສົມບັດຍັງຟຣີເໝືອນເດີມ ແລະ ວຽກນີ້ໄດ້ທຶນຈາກຜູ້ທີ່ເຫັນວ່າມັນມີປະໂຫຍດ",
-  "home.contribute.sponsor.donate": "ບໍລິຈາກຄັ້ງດຽວ",
   "home.contribute.sponsor.github": "ສະໜັບສະໜູນໃນ GitHub",
 
   "page.architecture.eyebrow": "ເອກະສານ",

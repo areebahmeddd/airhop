@@ -315,7 +315,6 @@ const strings: Strings = {
   "home.contribute.title": "Незалежно й відкрито.",
   "home.contribute.sub":
     "Немає інвесторів, реклами й платного тарифу. Усі можливості й так лишаються безкоштовними, а роботу оплачують ті, кому вона стала в пригоді.",
-  "home.contribute.sponsor.donate": "Пожертвувати один раз",
   "home.contribute.sponsor.github": "Підтримати на GitHub",
 
   "page.architecture.eyebrow": "Документація",

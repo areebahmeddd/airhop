@@ -311,7 +311,6 @@ const strings: Strings = {
   "home.contribute.title": "স্বাধীন, আৰু মুকলিকৈ।",
   "home.contribute.sub":
     "কোনো বিনিয়োগকাৰী নাই, বিজ্ঞাপন নাই, আৰু কোনো মাচুলযুক্ত স্তৰ নাই। যিয়েই নহওক প্ৰতিটো সুবিধা বিনামূলীয়া হৈ থাকে, আৰু এই কামৰ পুঁজি যোগায় ইয়াক উপযোগী বুলি পোৱা লোকসকলে।",
-  "home.contribute.sponsor.donate": "এবাৰ দান কৰক",
   "home.contribute.sponsor.github": "GitHub পৃষ্ঠাত স্পন্সৰ কৰক",
 
   "page.architecture.eyebrow": "নথিপত্ৰ",

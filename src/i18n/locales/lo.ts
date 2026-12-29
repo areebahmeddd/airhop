@@ -2343,14 +2343,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "ເປີດນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ",
 
   // ---- Settings: support ----
-  "settings.support.card": "ບັດ ຫຼື UPI",
-  "settings.support.card_desc": "ອິນເຕີເນັດແບັງກິ້ງ ແລະ ກະເປົາເງິນ, ທົ່ວໂລກ",
-  "settings.support.card_a11y": "ສະໜັບສະໜູນດ້ວຍບັດ, UPI, ອິນເຕີເນັດແບັງກິ້ງ ຫຼື ກະເປົາເງິນ",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "ລາຍເດືອນ ຫຼື ຄັ້ງດຽວ, ບໍ່ມີຄ່າທຳນຽມແພລດຟອມ",
   "settings.support.sponsors_a11y": "ສະໜັບສະໜູນຜ່ານ GitHub Sponsors",
   "settings.support.note":
-    "ຂ້ອຍສ້າງ Airhop ໃນເວລາວ່າງ ບໍ່ມີນັກລົງທຶນ ແລະ ບໍ່ມີໂຄສະນາ ຖ້າມັນເປັນປະໂຫຍດຕໍ່ທ່ານ ການປະກອບສ່ວນຈະຊ່ວຍໄດ້ຫຼາຍໃນການໃຫ້ການພັດທະນາດຳເນີນຕໍ່ໄປ ທຸກຄຸນສົມບັດຍັງຟຣີບໍ່ວ່າທາງໃດ",
+    "ຂ້ອຍສ້າງ Airhop ໃນເວລາວ່າງ ບໍ່ມີນັກລົງທຶນ ແລະ ບໍ່ມີໂຄສະນາ ຖ້າມັນເປັນປະໂຫຍດຕໍ່ທ່ານ ການປະກອບສ່ວນຈະຊ່ວຍໃຫ້ຂ້ອຍສືບຕໍ່ພັດທະນາມັນ ທຸກຄຸນສົມບັດຍັງຟຣີບໍ່ວ່າທາງໃດ",
 
   // ---- Settings: about and version ----
   "settings.about.version": "ເວີຊັນ",
