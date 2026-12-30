@@ -904,7 +904,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Seules les personnes que tu invites via le lien peuvent le lire. Il reste caché à tous les autres, même aux pairs proches.",
   "chat.info.public_privacy":
-    "Quiconque rejoint peut lire chaque message. Utilise un message direct pour parler en privé ; les messages directs sont chiffrés de bout en bout.",
+    "Quiconque rejoint peut lire chaque message. Utilise un message direct pour parler en privé. Les messages directs sont chiffrés de bout en bout.",
   "chat.info.remove_member": "Retirer le membre",
   "chat.info.remove_member_body":
     "Retirer {name} du groupe ? La clé du groupe tourne, il ne pourra donc plus lire les nouveaux messages.",
@@ -1261,7 +1261,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Construit hors ligne à partir d’ecash que tu possèdes déjà. Rien ne quitte ton solde définitivement tant que tu n’as pas confirmé que le jeton est arrivé.",
   "wallet.send.fee_note":
-    "{spend} {unit} quittent ton solde ; les {fee} supplémentaires couvrent les frais du mint qu’ils auraient payés sinon",
+    "{spend} {unit} quittent ton solde. Les {fee} supplémentaires couvrent les frais du mint qu’ils auraient payés sinon.",
   "wallet.send.qr_too_big":
     "Ce jeton est réparti sur trop de pièces pour tenir dans un code QR. Partage-le ou copie-le, ou actualise auprès du mint pour le consolider.",
   "wallet.send.bearer_note":
@@ -1323,12 +1323,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Impossible de recevoir",
   "wallet.receive.title": "Recevoir des ecash",
   "wallet.receive.body":
-    "Colle un jeton Cashu. En ligne, il est encaissé auprès du mint tout de suite ; hors ligne, il est stocké et confirmé automatiquement auprès du mint dès que tu es de nouveau en ligne.",
+    "Colle un jeton Cashu. En ligne, il est encaissé auprès du mint tout de suite. Hors ligne, il est stocké et confirmé automatiquement auprès du mint dès que tu es de nouveau en ligne.",
   "wallet.receive.scan": "Scanner un code QR ecash",
   "wallet.receive.receiving": "Réception…",
   "wallet.receive.paste": "Coller depuis le presse-papiers",
   "wallet.receive.trust_mint_body":
-    "N’ajoute {mint} que si tu fais confiance à qui le gère : un mint détient le Bitcoin qui garantit tes ecash. L’ajout demande internet une seule fois ; ensuite, ses jetons peuvent être reçus hors ligne.",
+    "N’ajoute {mint} que si tu fais confiance à qui le gère : un mint détient le Bitcoin qui garantit tes ecash. L’ajout demande internet une seule fois. Ensuite, ses jetons peuvent être reçus hors ligne.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1415,7 +1415,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "En attente du paiement · expire dans {countdown}",
   "wallet.ln.withdraw_body":
-    "Colle une facture bolt11 et le mint la paie avec tes ecash. La réserve de routage t’est annoncée d’abord ; tout ce que le routage n’utilise pas revient à ton solde.",
+    "Colle une facture bolt11 et le mint la paie avec tes ecash. La réserve de routage t’est annoncée d’abord. Tout ce que le routage n’utilise pas revient à ton solde.",
   "wallet.ln.up_to": "jusqu’à {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Payer {amount} {unit}",
@@ -1671,7 +1671,7 @@ export const strings: Strings = {
     "Impossible de démarrer la caméra. Ferme les autres apps qui l’utilisent et réessaie.",
   "wallet.scan.close": "Fermer le scanner",
   "wallet.scan.on_device":
-    "C’est lu sur cet appareil ; rien n’est envoyé nulle part.",
+    "C’est lu sur cet appareil. Rien n’est envoyé nulle part.",
   "wallet.scan.aim_token": "Vise un code QR ecash.",
   "wallet.scan.aim_invoice": "Vise le code QR d’une facture Lightning.",
   "wallet.scan.title_token": "Scanner des ecash",
@@ -1816,7 +1816,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Cette facture a expiré.",
   "wallet.svc.invoice_unpaid": "La facture n’a pas encore été payée.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Statut du paiement inconnu ; vérifié à nouveau à la prochaine actualisation.",
+    "{reason} Statut du paiement inconnu. Vérifié à nouveau à la prochaine actualisation.",
   "wallet.svc.melt_change_pending": "Ta facture a été payée.",
   "wallet.svc.melt_change_pending_body":
     "Le mint n’a pas encore rendu les frais de routage non utilisés. Ils sont encaissés automatiquement à la prochaine actualisation, et rien n’est perdu entre-temps.",
@@ -1860,7 +1860,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Ce paiement désigne un mint que tu n’utilises pas.",
   "wallet.svc.unknown_mint_body":
-    "Ajoute-le toi-même si tu lui fais confiance ; rien n’est encaissé auprès d’un mint que tu n’as pas choisi.",
+    "Ajoute-le toi-même si tu lui fais confiance. Rien n’est encaissé auprès d’un mint que tu n’as pas choisi.",
   "wallet.svc.locked_undelivered":
     "Verrouillé sur leur clé mais pas encore remis. Partage le jeton de cette transaction pour l’achever.",
   "wallet.svc.swap_lost":
@@ -2268,7 +2268,7 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Le routage par Tor n’est pas disponible dans cette version.",
   "settings.conn.tor_timeout":
-    "Tor n’est pas encore connecté. Il reste actif et continue d’essayer ; l’onglet Maillage indiquera quand il route, ou si ce réseau le bloque.",
+    "Tor n’est pas encore connecté. Il reste actif et continue d’essayer. L’onglet Maillage indiquera quand il route, ou si ce réseau le bloque.",
   "settings.conn.tor_failed":
     "Impossible de démarrer Tor. Réessaie dans un instant.",
   "settings.conn.tor_bad_bridges":
@@ -2297,7 +2297,7 @@ export const strings: Strings = {
   "settings.conn.mint_clearnet":
     "Autoriser le trafic vers le mint sur le réseau en clair",
   "settings.conn.mint_clearnet_desc":
-    "Sur iOS, Tor ne couvre que Nostr. Laisse ceci désactivé pour bloquer les requêtes au mint ; dans tous les cas, l’ecash sur le maillage continue de fonctionner.",
+    "Sur iOS, Tor ne couvre que Nostr. Laisse ceci désactivé pour bloquer les requêtes au mint. Dans tous les cas, l’ecash sur le maillage continue de fonctionner.",
   "settings.conn.gateway": "Passerelle internet",
   "settings.conn.gateway_desc":
     "Prête ta connexion à un téléphone proche sans réseau pour qu’il puisse quand même atteindre les canaux de localisation",

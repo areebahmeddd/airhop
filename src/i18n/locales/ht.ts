@@ -875,7 +875,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Se sèlman moun ou envite ak lyen an ki ka li l. Li rete kache pou tout lòt moun, menm moun ki toupre.",
   "chat.info.public_privacy":
-    "Nenpòt moun ki antre ka li chak mesaj. Sèvi ak yon mesaj dirèk pou yon diskisyon prive; mesaj dirèk yo chifre de bout an bout.",
+    "Nenpòt moun ki antre ka li chak mesaj. Sèvi ak yon mesaj dirèk pou yon diskisyon prive. Mesaj dirèk yo chifre de bout an bout.",
   "chat.info.remove_member": "Retire manm nan",
   "chat.info.remove_member_body":
     "Retire {name} nan gwoup la? Kle gwoup la ap chanje pou li pa ka li nouvo mesaj yo ankò.",
@@ -1215,7 +1215,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Kreye san entènèt ak ecash ou deja genyen. Anyen pa soti nèt nan balans ou jiskaske ou konfime jeton an rive.",
   "wallet.send.fee_note":
-    "{spend} {unit} soti nan balans ou; {fee} anplis la kouvri frè fabrik lajan an, pou moun k ap resevwa a pa oblije peye l",
+    "{spend} {unit} soti nan balans ou. {fee} anplis la kouvri frè fabrik lajan an, pou moun k ap resevwa a pa oblije peye l.",
   "wallet.send.qr_too_big":
     "Jeton sa a divize sou twòp pyès pou l antre nan yon kòd QR. Pataje l oswa kopye l pito, oswa rafrechi nan fabrik lajan an pou rasanble pyès yo.",
   "wallet.send.bearer_note":
@@ -1277,12 +1277,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Pa t ka resevwa",
   "wallet.receive.title": "Resevwa ecash",
   "wallet.receive.body":
-    "Kole yon jeton Cashu. Avèk entènèt, li touche nan fabrik lajan an touswit; san entènèt, li anrejistre epi l ap konfime ak fabrik lajan an otomatikman depi ou gen entènèt ankò.",
+    "Kole yon jeton Cashu. Avèk entènèt, li touche nan fabrik lajan an touswit. San entènèt, li anrejistre epi l ap konfime ak fabrik lajan an otomatikman depi ou gen entènèt ankò.",
   "wallet.receive.scan": "Eskane yon kòd QR ecash",
   "wallet.receive.receiving": "Ap resevwa…",
   "wallet.receive.paste": "Kole sa ki kopye a",
   "wallet.receive.trust_mint_body":
-    "Ajoute {mint} sèlman si ou fè moun ki jere l la konfyans: yon fabrik lajan kenbe Bitcoin ki garanti ecash ou. Pou ajoute l, ou bezwen entènèt yon fwa; apre sa, ou ka resevwa jeton li yo san entènèt.",
+    "Ajoute {mint} sèlman si ou fè moun ki jere l la konfyans: yon fabrik lajan kenbe Bitcoin ki garanti ecash ou. Pou ajoute l, ou bezwen entènèt yon fwa. Apre sa, ou ka resevwa jeton li yo san entènèt.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1367,7 +1367,7 @@ export const strings: Strings = {
     "Fakti sa a ekspire. Si ou te deja peye l, balans la ap kredite otomatikman.",
   "wallet.ln.waiting_expires": "Ap tann peman · ekspire nan {countdown}",
   "wallet.ln.withdraw_body":
-    "Kole yon fakti bolt11 epi fabrik lajan an peye l ak ecash ou. Ou wè rezèv frè wout la anvan; sa wout la pa itilize tounen nan balans ou.",
+    "Kole yon fakti bolt11 epi fabrik lajan an peye l ak ecash ou. Ou wè rezèv frè wout la anvan. Sa wout la pa itilize tounen nan balans ou.",
   "wallet.ln.up_to": "jiska {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Peye {amount} {unit}",
@@ -1613,7 +1613,7 @@ export const strings: Strings = {
   "wallet.scan.camera_failed":
     "Kamera a pa t louvri. Fèmen lòt aplikasyon kamera yo epi eseye ankò.",
   "wallet.scan.close": "Fèmen eskanè a",
-  "wallet.scan.on_device": "Se aparèy sa a ki li l; anyen pa ale okenn kote.",
+  "wallet.scan.on_device": "Se aparèy sa a ki li l. Anyen pa ale okenn kote.",
   "wallet.scan.aim_token": "Vize yon kòd QR ecash.",
   "wallet.scan.aim_invoice": "Vize kòd QR yon fakti Lightning.",
   "wallet.scan.title_token": "Eskane ecash",
@@ -1747,7 +1747,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Fakti sa a ekspire.",
   "wallet.svc.invoice_unpaid": "Fakti a poko peye.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Estati peman an enkoni; l ap verifye ankò nan pwochen rafrechisman an.",
+    "{reason} Estati peman an enkoni. L ap verifye ankò nan pwochen rafrechisman an.",
   "wallet.svc.melt_change_pending": "Fakti ou a peye.",
   "wallet.svc.melt_change_pending_body":
     "Fabrik lajan an poko remèt frè wout ki pa t itilize a. L ap ranmase otomatikman nan pwochen rafrechisman an, e anyen pa pèdi pandan tan sa a.",
@@ -1790,7 +1790,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Peman sa a nonmen yon fabrik lajan ou pa itilize.",
   "wallet.svc.unknown_mint_body":
-    "Ajoute fabrik lajan an ou menm anvan si ou fè l konfyans; anyen pa touche nan yon fabrik lajan ou pa chwazi.",
+    "Ajoute fabrik lajan an ou menm anvan si ou fè l konfyans. Anyen pa touche nan yon fabrik lajan ou pa chwazi.",
   "wallet.svc.locked_undelivered":
     "Kadnase sou kle li men poko livre. Pataje jeton tranzaksyon sa a pou fini l.",
   "wallet.svc.swap_lost":
@@ -2180,7 +2180,7 @@ export const strings: Strings = {
     "Trafik Nostr retounen sou koneksyon nòmal ou, kidonk sèvè yo wè adrès IP ou ankò. Nan toude ka yo, sa pa afekte Bluetooth.",
   "settings.conn.tor_unavailable": "Wout Tor pa disponib nan vèsyon sa a.",
   "settings.conn.tor_timeout":
-    "Tor poko konekte. Li rete limen epi l kontinye eseye; paj Mesh ap di lè l ap mache, oswa si rezo sa a ap bloke l.",
+    "Tor poko konekte. Li rete limen epi l kontinye eseye. Paj Mesh ap di lè l ap mache, oswa si rezo sa a ap bloke l.",
   "settings.conn.tor_failed":
     "Tor pa t ka demare. Eseye ankò nan yon ti moman.",
   "settings.conn.tor_bad_bridges":
@@ -2207,7 +2207,7 @@ export const strings: Strings = {
   "settings.tor.retry": "Eseye ankò",
   "settings.conn.mint_clearnet": "Pèmèt trafik fabrik lajan san Tor",
   "settings.conn.mint_clearnet_desc":
-    "Sou iOS, Tor kouvri Nostr sèlman. Kite l etenn pou bloke demann bay fabrik lajan yo; ecash sou mesh la kontinye mache kèlkeswa sa.",
+    "Sou iOS, Tor kouvri Nostr sèlman. Kite l etenn pou bloke demann bay fabrik lajan yo. Ecash sou mesh la kontinye mache kèlkeswa sa.",
   "settings.conn.gateway": "Pòtay entènèt",
   "settings.conn.gateway_desc":
     "Prete koneksyon ou bay yon telefòn toupre ki san entènèt pou l ka toujou jwenn chanèl zòn yo",

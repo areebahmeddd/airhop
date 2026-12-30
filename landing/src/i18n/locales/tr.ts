@@ -65,13 +65,13 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "iletim protokolü",
   "home.about.link.security_model": "güvenlik modelini",
   "home.about.body.built":
-    "Airhop, {mesh} üzerinden özel eşler arası mesajlaşma için açık kaynaklı, platformlar arası bir uygulamadır. {bitchat} temeli üzerine kurulmuştur; onun {wire_protocol} ve {security_model} yeniden kullanır. Hiçbir internet bağlantısı olmadan çalışır ve mesajlar yakındaki cihazlar arasında otomatik olarak iletilir (iç mekânda sekme başına yaklaşık 30 ila 50 metre, açık alanda daha fazla), 7 sekmeye kadar.",
+    "Airhop, {mesh} üzerinden özel eşler arası mesajlaşma için açık kaynaklı, platformlar arası bir uygulamadır. {bitchat} temeli üzerine kurulmuştur, onun {wire_protocol} ve {security_model} yeniden kullanır. Hiçbir internet bağlantısı olmadan çalışır ve mesajlar yakındaki cihazlar arasında otomatik olarak iletilir (iç mekânda sekme başına yaklaşık 30 ila 50 metre, açık alanda daha fazla), 7 sekmeye kadar.",
   "home.about.body.identity":
-    "Kimliğiniz, cihazınızda üretilen ve {ios_keychain} ya da {android_keystore} içinde saklanan bir {ed25519} anahtar çiftidir. Hesap yok, kayıt yok ve herhangi bir sunucuya dokunan hiçbir şey yok; yani uygulama silindikten sonra size geri götürecek hiçbir iz kalmaz.",
+    "Kimliğiniz, cihazınızda üretilen ve {ios_keychain} ya da {android_keystore} içinde saklanan bir {ed25519} anahtar çiftidir. Hesap yok, kayıt yok ve herhangi bir sunucuya dokunan hiçbir şey yok, yani uygulama silindikten sonra size geri götürecek hiçbir iz kalmaz.",
   "home.about.body.crypto":
-    "Her oturum, kimliği doğrulanmış bir el sıkışma için {noise} protokolünü kullanır. Canlı doğrudan mesajlar {ratchet} algoritmasını kullanır; yani daha sonra sızan bir anahtar, önceden gönderilmiş mesajları açamaz. Acil silme, tüm anahtarları ve mesajları bir saniyeden kısa sürede yok eder.",
+    "Her oturum, kimliği doğrulanmış bir el sıkışma için {noise} protokolünü kullanır. Canlı doğrudan mesajlar {ratchet} algoritmasını kullanır, yani daha sonra sızan bir anahtar, önceden gönderilmiş mesajları açamaz. Acil silme, tüm anahtarları ve mesajları bir saniyeden kısa sürede yok eder.",
   "home.about.body.internet":
-    "Siz ve bir kişiniz Bluetooth menzilinin dışındayken {nostr} röleleri internet üzerinden köprü görevi görür; {nip17} biçiminde paketlenmiş doğrudan mesajlar kullanılır, böylece ikiniz de çevrimiçi olduğunuzda mesh ağı dünya geneline uzanır. {tor} desteği hem iOS'ta hem de Android'de {arti} ile mevcuttur; Tor’u engelleyen ağlar için {obfs4}, {snowflake} ve {webtunnel} köprüleri de var.",
+    "Siz ve bir kişiniz Bluetooth menzilinin dışındayken {nostr} röleleri internet üzerinden köprü görevi görür. {nip17} biçiminde paketlenmiş doğrudan mesajlar kullanılır, böylece ikiniz de çevrimiçi olduğunuzda mesh ağı dünya geneline uzanır. {tor} desteği hem iOS'ta hem de Android'de {arti} ile mevcuttur. Tor’u engelleyen ağlar için {obfs4}, {snowflake} ve {webtunnel} köprüleri de var.",
   "home.about.optional.title":
     "Airhop'ta açabileceğiniz isteğe bağlı özellikler var:",
   "home.about.optional.payments.label": "Çevrimdışı ödemeler:",
@@ -105,7 +105,7 @@ const strings: Strings = {
   "home.showcase.mesh.caption":
     "Menzildeki herkes, ne kadar yakın olduklarına göre yerleştirilmiş. Kimseyi önceden eklemek gerekmiyor.",
   "home.showcase.mesh.alt":
-    "Airhop uygulamasının Mesh ekranı; yakındaki dört eş, sinyal gücüne göre bir radar üzerinde dizilmiş.",
+    "Airhop uygulamasının Mesh ekranı: yakındaki dört eş, sinyal gücüne göre bir radar üzerinde dizilmiş.",
   "home.showcase.chats.title": "Sohbetler",
   "home.showcase.chats.caption":
     "Sıradan konuşmalar. Her mesajı ileten telefonlar onu açamaz.",
@@ -115,22 +115,22 @@ const strings: Strings = {
   "home.showcase.channels.caption":
     "Bir sokak kadar küçük ya da bir bölge kadar geniş açık odalar, orada olan herkese açık.",
   "home.showcase.channels.alt":
-    "Airhop uygulamasının sohbet ekranı; sokak, mahalle, şehir ve bölge ile sınırlı açık kanalları listeliyor.",
+    "Airhop uygulamasının sohbet ekranı: sokak, mahalle, şehir ve bölge ile sınırlı açık kanalları listeliyor.",
   "home.showcase.wallet.title": "Cüzdan",
   "home.showcase.wallet.caption":
     "Yanınızdaki kişiye Bluetooth ile ecash verin, iki telefon da çevrimdışıyken.",
   "home.showcase.wallet.alt":
-    "Airhop uygulamasının cüzdan ekranı; Bluetooth ile gönderilebilen bir ecash bakiyesi gösteriliyor.",
+    "Airhop uygulamasının cüzdan ekranı: Bluetooth ile gönderilebilen bir ecash bakiyesi gösteriliyor.",
   "home.showcase.identity.title": "Kimlik",
   "home.showcase.identity.caption":
     "Kayıt yok, telefon numarası yok, e-posta yok. Yalnızca telefonunuzda duran bir anahtar.",
   "home.showcase.identity.alt":
-    "Airhop uygulamasının profil ekranı; cihazda üretilmiş, hesapsız bir kimlik gösteriliyor.",
+    "Airhop uygulamasının profil ekranı: cihazda üretilmiş, hesapsız bir kimlik gösteriliyor.",
 
   "home.how.eyebrow": "Nasıl çalışır",
   "home.how.title": "Mesh ağı kendiliğinden kurulur.",
   "home.how.sub":
-    "Yakındaki düğümler Bluetooth üzerinden kendini onaran bir mesh ağı kurar. İnternet olduğunda Nostr röleleri bunu genişletir; kimsenin denetlediği bir altyapı olmadan.",
+    "Yakındaki düğümler Bluetooth üzerinden kendini onaran bir mesh ağı kurar. İnternet olduğunda Nostr röleleri bunu genişletir, kimsenin denetlediği bir altyapı olmadan.",
   "home.how.discover.title": "Keşif",
   "home.how.discover.line":
     "Airhop ya da bitchat çalıştıran telefonlar Bluetooth üzerinden birbirini otomatik bulur. Eşleştirme yok, kurulum yok.",
@@ -214,7 +214,7 @@ const strings: Strings = {
   "home.features.networking.summary": "Telefonların kendisi ağdır.",
   "home.features.networking.mesh.name": "Bluetooth mesh",
   "home.features.networking.mesh.line":
-    "İnternet yok, yönlendirici yok; insanların zaten sahip olduğu telefonlarda.",
+    "İnternet yok, yönlendirici yok, insanların zaten sahip olduğu telefonlarda.",
   "home.features.networking.hops.name": "Çok atlamalı aktarma",
   "home.features.networking.hops.line":
     "Her telefon mesajları iletir, en fazla yedi atlama.",
@@ -291,7 +291,7 @@ const strings: Strings = {
   "home.explore.audit.headline":
     "Airhop henüz dış bir güvenlik denetiminden geçmedi.",
   "home.explore.audit.body":
-    "{headline} Tüm kod bizzat gözden geçirilir ve yayımlanmadan önce bir {review} üzerinden geçirilir; kullandığı kriptografi kütüphanesi de Cure53 tarafından denetlenmiştir, ancak bu, uygulamanın kendisinin resmi denetiminin yerini tutmaz. {version} için bir denetim planlanıyor. O zamana kadar hassas kullanımlar için buna güvenmeyin.",
+    "{headline} Tüm kod bizzat gözden geçirilir ve yayımlanmadan önce bir {review} üzerinden geçirilir. Kullandığı kriptografi kütüphanesi de Cure53 tarafından denetlenmiştir, ancak bu, uygulamanın kendisinin resmi denetiminin yerini tutmaz. {version} için bir denetim planlanıyor. O zamana kadar hassas kullanımlar için buna güvenmeyin.",
   "home.explore.audit.link.review": "güvenlik incelemesi aracı",
   "home.explore.source.title": "Kaynak kodu",
   "home.explore.source.desc":

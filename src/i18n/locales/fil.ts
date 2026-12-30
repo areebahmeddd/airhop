@@ -912,7 +912,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Ang mga taong iniimbita mo sa link lang ang makakabasa nito. Nananatili itong nakatago sa iba, pati na sa mga peer sa malapit.",
   "chat.info.public_privacy":
-    "Mababasa ng sinumang sumali ang bawat mensahe. Gumamit ng direktang mensahe para sa pribadong usapan; naka-encrypt nang dulo-sa-dulo ang mga direktang mensahe.",
+    "Mababasa ng sinumang sumali ang bawat mensahe. Gumamit ng direktang mensahe para sa pribadong usapan. Naka-encrypt nang dulo-sa-dulo ang mga direktang mensahe.",
   "chat.info.remove_member": "Alisin ang miyembro",
   "chat.info.remove_member_body":
     "Alisin si {name} sa grupo? Papalitan ang susi ng grupo kaya hindi na nila mababasa ang mga bagong mensahe.",
@@ -1273,7 +1273,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Binuo nang offline mula sa ecash na hawak mo na. Walang tuluyang umaalis sa balanse mo hangga't hindi mo kinukumpirmang naihatid ang token.",
   "wallet.send.fee_note":
-    "{spend} {unit} ang aalis sa balanse mo; sinasagot ng dagdag na {fee} ang bayarin sa mint na sila sana ang magbabayad",
+    "{spend} {unit} ang aalis sa balanse mo. Sinasagot ng dagdag na {fee} ang bayarin sa mint na sila sana ang magbabayad.",
   "wallet.send.qr_too_big":
     "Nahahati ang token na ito sa napakaraming barya kaya hindi ito kasya sa QR code. Ibahagi o kopyahin na lang ito, o mag-refresh sa mint para pagsamahin ang mga ito.",
   "wallet.send.bearer_note":
@@ -1335,12 +1335,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Hindi natanggap",
   "wallet.receive.title": "Tumanggap ng ecash",
   "wallet.receive.body":
-    "Idikit ang isang token ng Cashu. Kapag online, agad itong tinutubos sa mint; kapag offline, iniimbak ito at awtomatikong kinukumpirma sa mint pagbalik mo online.",
+    "Idikit ang isang token ng Cashu. Kapag online, agad itong tinutubos sa mint. Kapag offline, iniimbak ito at awtomatikong kinukumpirma sa mint pagbalik mo online.",
   "wallet.receive.scan": "Mag-scan ng QR code ng ecash",
   "wallet.receive.receiving": "Tumatanggap…",
   "wallet.receive.paste": "Idikit mula sa clipboard",
   "wallet.receive.trust_mint_body":
-    "Idagdag lang ang {mint} kung pinagkakatiwalaan mo ang nagpapatakbo nito: hawak ng mint ang Bitcoin na sumusuporta sa ecash mo. Kailangan ng internet nang isang beses para maidagdag ito; pagkatapos, matatanggap ang mga token nito kahit offline.",
+    "Idagdag lang ang {mint} kung pinagkakatiwalaan mo ang nagpapatakbo nito: hawak ng mint ang Bitcoin na sumusuporta sa ecash mo. Kailangan ng internet nang isang beses para maidagdag ito. Pagkatapos, matatanggap ang mga token nito kahit offline.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1427,7 +1427,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "Naghihintay ng bayad · mag-e-expire sa loob ng {countdown}",
   "wallet.ln.withdraw_body":
-    "Idikit ang isang invoice na bolt11 at babayaran ito ng mint mula sa ecash mo. Sasabihin muna sa iyo ang reserba sa pagruruta; babalik sa balanse mo ang hindi nagamit ng pagruruta.",
+    "Idikit ang isang invoice na bolt11 at babayaran ito ng mint mula sa ecash mo. Sasabihin muna sa iyo ang reserba sa pagruruta. Babalik sa balanse mo ang hindi nagamit ng pagruruta.",
   "wallet.ln.up_to": "hanggang {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Magbayad ng {amount} {unit}",
@@ -1684,7 +1684,7 @@ export const strings: Strings = {
     "Hindi nasimulan ang camera. Isara ang ibang app ng camera at subukan ulit.",
   "wallet.scan.close": "Isara ang scanner",
   "wallet.scan.on_device":
-    "Binabasa ito sa device na ito; walang ipinapadala kahit saan.",
+    "Binabasa ito sa device na ito. Walang ipinapadala kahit saan.",
   "wallet.scan.aim_token": "Itutok sa isang QR code ng ecash.",
   "wallet.scan.aim_invoice": "Itutok sa isang QR code ng invoice ng Lightning.",
   "wallet.scan.title_token": "Mag-scan ng ecash",
@@ -1829,7 +1829,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Nag-expire ang invoice na iyon.",
   "wallet.svc.invoice_unpaid": "Hindi pa nababayaran ang invoice.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Hindi alam ang status ng bayad; susuriin ulit sa susunod na pag-refresh.",
+    "{reason} Hindi alam ang status ng bayad. Susuriin ulit sa susunod na pag-refresh.",
   "wallet.svc.melt_change_pending": "Nabayaran ang invoice mo.",
   "wallet.svc.melt_change_pending_body":
     "Hindi pa ibinabalik ng mint ang hindi nagamit na bayarin sa pagruruta. Kusa itong nakukuha sa susunod na pag-refresh, at walang nawawala samantala.",
@@ -1874,7 +1874,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Tumutukoy ang bayad na iyon sa mintong hindi mo ginagamit.",
   "wallet.svc.unknown_mint_body":
-    "Idagdag mo mismo ang mint kung pinagkakatiwalaan mo ito; walang tinutubos mula sa mintong hindi mo pinili.",
+    "Idagdag mo mismo ang mint kung pinagkakatiwalaan mo ito. Walang tinutubos mula sa mintong hindi mo pinili.",
   "wallet.svc.locked_undelivered":
     "Nakakandado sa susi nila pero hindi pa naihahatid. Ibahagi ang token mula sa transaksyong ito para makumpleto ito.",
   "wallet.svc.swap_lost":
@@ -2278,7 +2278,7 @@ export const strings: Strings = {
     "Babalik ang trapiko ng Nostr sa karaniwan mong koneksyon, kaya makikita ulit ng mga relay ang IP address mo. Hindi apektado ang Bluetooth sa dalawang paraan.",
   "settings.conn.tor_unavailable": "Walang pagruruta sa Tor sa build na ito.",
   "settings.conn.tor_timeout":
-    "Hindi pa nakakakonekta ang Tor. Mananatili itong naka-on at patuloy na susubok; sasabihin ng tab na Mesh kung kailan ito nagruruta, o kung hinaharangan ito ng network na ito.",
+    "Hindi pa nakakakonekta ang Tor. Mananatili itong naka-on at patuloy na susubok. Sasabihin ng tab na Mesh kung kailan ito nagruruta, o kung hinaharangan ito ng network na ito.",
   "settings.conn.tor_failed":
     "Hindi masimulan ang Tor. Subukan ulit maya-maya.",
   "settings.conn.tor_bad_bridges":
@@ -2305,7 +2305,7 @@ export const strings: Strings = {
   "settings.tor.retry": "Subukan ulit",
   "settings.conn.mint_clearnet": "Payagan ang trapiko ng mint sa bukas na net",
   "settings.conn.mint_clearnet_desc":
-    "Nostr lang ang sakop ng Tor sa iOS. Iwang naka-off para harangan ang mga hiling sa mint; gumagana pa rin ang ecash sa mesh.",
+    "Nostr lang ang sakop ng Tor sa iOS. Iwang naka-off para harangan ang mga hiling sa mint. Gumagana pa rin ang ecash sa mesh.",
   "settings.conn.gateway": "Internet gateway",
   "settings.conn.gateway_desc":
     "Ipahiram ang koneksyon mo sa isang offline na teleponong malapit para maabot pa rin nito ang mga channel ng lokasyon",

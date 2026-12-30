@@ -886,7 +886,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Tenê kesên ku tu bi lînkê vexwînî dikarin wê bixwînin. Ji hemû kesên din veşartî dimîne, heta ji kesên li nêzîk jî.",
   "chat.info.public_privacy":
-    "Her kesê ku tevlî bibe dikare hemû peyaman bixwîne. Ji bo axaftina taybet peyama rasterast bikar bîne; peyamên rasterast ji serî heta dawî şîfrekirî ne.",
+    "Her kesê ku tevlî bibe dikare hemû peyaman bixwîne. Ji bo axaftina taybet peyama rasterast bikar bîne. Peyamên rasterast ji serî heta dawî şîfrekirî ne.",
   "chat.info.remove_member": "Endam rake",
   "chat.info.remove_member_body":
     "{name} ji komê rake? Mifteya komê tê guhertin, ji ber vê ew êdî nikare peyamên nû bixwîne.",
@@ -1233,7 +1233,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Bê înternet ji ecasha ku jixwe li cem te ye tê çêkirin. Heta ku tu nepejirînî ku token gihîştiye, tiştek bi temamî ji bermayiya te dernakeve.",
   "wallet.send.fee_note":
-    "{spend} {unit} ji bermayiya te derdikeve; {fee} ya zêde xerca darbxaneyê dide, da ku wergir wê nede",
+    "{spend} {unit} ji bermayiya te derdikeve. {fee} ya zêde xerca darbxaneyê dide, da ku wergir wê nede.",
   "wallet.send.qr_too_big":
     "Ev token li ser gelek diravan belav bûye û di koda QR de cih nabe. Li şûna wê parve bike an kopî bike, an jî ji bo komkirinê li darbxaneyê nû bike.",
   "wallet.send.bearer_note":
@@ -1294,12 +1294,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Nehat wergirtin",
   "wallet.receive.title": "Ecash wergire",
   "wallet.receive.body":
-    "Tokeneke Cashu bizeliqîne. Bi înternetê re yekser li darbxaneyê tê pere kirin; bê înternet tê tomarkirin û gava tu dîsa bigihîjî înternetê, bi darbxaneyê re bixweber tê pejirandin.",
+    "Tokeneke Cashu bizeliqîne. Bi înternetê re yekser li darbxaneyê tê pere kirin. Bê înternet tê tomarkirin û gava tu dîsa bigihîjî înternetê, bi darbxaneyê re bixweber tê pejirandin.",
   "wallet.receive.scan": "Koda QR ya ecashê skan bike",
   "wallet.receive.receiving": "Tê wergirtin…",
   "wallet.receive.paste": "Tiştê kopîkirî bizeliqîne",
   "wallet.receive.trust_mint_body":
-    "{mint} tenê zêde bike eger tu bi kesê ku wê birêve dibe bawer dikî: darbxane Bitcoina ku piştgiriya ecasha te dike digire. Zêdekirina wê carekê înternetê dixwaze; piştî wê, tokenên wê bê înternet dikarin werin wergirtin.",
+    "{mint} tenê zêde bike eger tu bi kesê ku wê birêve dibe bawer dikî: darbxane Bitcoina ku piştgiriya ecasha te dike digire. Zêdekirina wê carekê înternetê dixwaze. Piştî wê, tokenên wê bê înternet dikarin werin wergirtin.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1385,7 +1385,7 @@ export const strings: Strings = {
     "Dema vê fatûreyê qediya. Eger te berê ew dabe, bermayî bixweber tê zêdekirin.",
   "wallet.ln.waiting_expires": "Li benda dravdanê · di {countdown} de diqede",
   "wallet.ln.withdraw_body":
-    "Fatûreyeke bolt11 bizeliqîne û darbxane wê ji ecasha te dide. Pêşî bihayê rezerva rêkirinê ji te re tê nîşandan; çi ku rêkirin bi kar neyne vedigere bermayiya te.",
+    "Fatûreyeke bolt11 bizeliqîne û darbxane wê ji ecasha te dide. Pêşî bihayê rezerva rêkirinê ji te re tê nîşandan. Çi ku rêkirin bi kar neyne vedigere bermayiya te.",
   "wallet.ln.up_to": "heta {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "{amount} {unit} bide",
@@ -1638,7 +1638,7 @@ export const strings: Strings = {
   "wallet.scan.camera_failed":
     "Kamera nehat destpêkirin. Sepanên din ên kamerayê bigire û dîsa biceribîne.",
   "wallet.scan.close": "Skanerê bigire",
-  "wallet.scan.on_device": "Li ser vê amûrê tê xwendin; tiştek naçe tu derê.",
+  "wallet.scan.on_device": "Li ser vê amûrê tê xwendin. Tiştek naçe tu derê.",
   "wallet.scan.aim_token": "Kamerayê ber bi koda QR ya ecashê ve bigire.",
   "wallet.scan.aim_invoice":
     "Kamerayê ber bi koda QR ya fatûreya Lightning ve bigire.",
@@ -1779,7 +1779,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Dema wê fatûreyê qediya.",
   "wallet.svc.invoice_unpaid": "Fatûre hîn nehatiye dayîn.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Rewşa dravdanê nenas e; di nûkirina pêş de dîsa tê kontrolkirin.",
+    "{reason} Rewşa dravdanê nenas e. Di nûkirina pêş de dîsa tê kontrolkirin.",
   "wallet.svc.melt_change_pending": "Fatûreya te hat dayîn.",
   "wallet.svc.melt_change_pending_body":
     "Darbxaneyê hîn xerca rêkirinê ya bikarnehatî venegerandiye. Di nûkirina pêş de bixweber tê standin, û di vê navberê de tiştek winda nabe.",
@@ -1824,7 +1824,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Ew dravdan navê darbxaneyeke ku tu bi kar naynî dibe.",
   "wallet.svc.unknown_mint_body":
-    "Eger tu pê bawer dikî, pêşî darbxaneyê bi xwe zêde bike; ji darbxaneyeke ku te hilnebijartiye tiştek nayê pere kirin.",
+    "Eger tu pê bawer dikî, pêşî darbxaneyê bi xwe zêde bike. Ji darbxaneyeke ku te hilnebijartiye tiştek nayê pere kirin.",
   "wallet.svc.locked_undelivered":
     "Bi mifteya wergir ve hat kilîtkirin lê hîn nehatiye radestkirin. Ji bo temamkirinê tokenê ji vê danûstandinê parve bike.",
   "wallet.svc.swap_lost":
@@ -1839,7 +1839,7 @@ export const strings: Strings = {
   "wallet.svc.send_spent_by_swap":
     "Berî ku ev token were standin, ev dirav bi guhertinê vegeriyan berîka te, loma êdî nayê standin. Nirx di bermayiya te de ye.",
   "wallet.svc.payment_in_doubt_body":
-    "Heta darbxane encamê bipejirîne dirav têne girtin; ev di nûkirina pêş de dîsa tê kontrolkirin. Heta wê demê vê fatûreyê dîsa nede.",
+    "Heta darbxane encamê bipejirîne dirav têne girtin. Ev di nûkirina pêş de dîsa tê kontrolkirin. Heta wê demê vê fatûreyê dîsa nede.",
   "wallet.svc.mint_removed": "Te ev darbxane rakir, loma ev êdî nayê şopandin.",
 
   // ---- Contacts: add and share ----
@@ -2219,7 +2219,7 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Rêkirina bi Torê di vê avakirina sepanê de berdest nîne.",
   "settings.conn.tor_timeout":
-    "Tor hîn nehatiye girêdan. Ew vekirî dimîne û hewldanê didomîne; beşa “Tevn” dê nîşan bide kengî trafîkê rê dike, an jî eger ev şebeke wê asteng dike.",
+    "Tor hîn nehatiye girêdan. Ew vekirî dimîne û hewldanê didomîne. Beşa “Tevn” dê nîşan bide kengî trafîkê rê dike, an jî eger ev şebeke wê asteng dike.",
   "settings.conn.tor_failed":
     "Tor nehat destpêkirin. Piştî demekê dîsa biceribîne.",
   "settings.conn.tor_bad_bridges":
@@ -2248,7 +2248,7 @@ export const strings: Strings = {
   "settings.tor.retry": "Dîsa biceribîne",
   "settings.conn.mint_clearnet": "Destûrê bide trafîka darbxaneyê bêyî Torê",
   "settings.conn.mint_clearnet_desc":
-    "Li ser iOSê, Tor tenê Nostrê vedigire. Ji bo astengkirina daxwazên darbxaneyê girtî bihêle; ecash li ser tevnê bi her awayî dixebite.",
+    "Li ser iOSê, Tor tenê Nostrê vedigire. Ji bo astengkirina daxwazên darbxaneyê girtî bihêle. Ecash li ser tevnê bi her awayî dixebite.",
   "settings.conn.gateway": "Dergeha înternetê",
   "settings.conn.gateway_desc":
     "Girêdana xwe bi deyn bide telefoneke nêzîk a bê înternet, da ku ew jî bigihîje kanalên deverê",

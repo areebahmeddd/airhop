@@ -150,7 +150,7 @@ export const strings: Strings = {
   // ---- Onboarding: the author's note ----
   "onboarding.hello.title": "Baga gara Airhop dhufte!",
   "onboarding.hello.p1":
-    "Airhop pirojektii cinaa walabaa fi madda banaa ta'ee bitchat irratti ijaarame. Pirojektii bitchat waliin hidhata hin qabu, isaan irraas deeggarsa hin arganne, akkasumas appii ykn tajaajila jiru kamiyyuu fakkeessuu miti; waan ani ijaaruu fi hawaasa waliin qooduu jaalladhu qofa.",
+    "Airhop pirojektii cinaa walabaa fi madda banaa ta'ee bitchat irratti ijaarame. Pirojektii bitchat waliin hidhata hin qabu, isaan irraas deeggarsa hin arganne, akkasumas appii ykn tajaajila jiru kamiyyuu fakkeessuu miti, waan ani ijaaruu fi hawaasa waliin qooduu jaalladhu qofa.",
   "onboarding.hello.p2":
     "Kun gadhiisa iOS fi Android isa jalqabaati, kanaaf hiriyoota waliin yoon qore illee, dogoggora muraasa ni argatta ta'a. Yoo argatte, ykn yaada amala haaraa yoo qabaatte, sirraa dhagahuu nan jaalladha. {github} irratti issue bani ykn {email} irratti imeelii naaf ergi.",
   "onboarding.hello.p3":
@@ -681,7 +681,7 @@ export const strings: Strings = {
   "chat.attach.send_anyway": "Ta'us ergi",
   "chat.attach.bitchat_unopenable": "Tarii isaan kana banuu hin danda'an",
   "chat.attach.bitchat_unopenable_body":
-    "{name} bitchat irra jira; bitchat suuraa fi ergaa sagalee ni agarsiisa, kan biraa garuu akka faayilii banuu hin dandeenyeetti tarreessa. Ni ga'a, garuu tarii isaan ilaaluu hin danda'an.",
+    "{name} bitchat irra jira. Bitchat suuraa fi ergaa sagalee ni agarsiisa, kan biraa garuu akka faayilii banuu hin dandeenyeetti tarreessa. Ni ga'a, garuu tarii isaan ilaaluu hin danda'an.",
   "chat.attach.file": "Faayilii dabali",
   "chat.attach.unavailable": "Asitti dabalata erguun hin danda'amu",
   "chat.attach.not_sent": "Dabalanni hin ergamne",
@@ -749,9 +749,9 @@ export const strings: Strings = {
   "media.blocked.nostr_only":
     "Nama kana karaa riileeyii qofa beekta. Barreeffama qofatu jira. Suuraa, faayilii fi ergaawwan sagalee Bluetooth barbaadu.",
   "media.blocked.private_channel":
-    "Dabalanni hundaaf ergamu ni mallatteeffama, garuu iccitiin hin eegamu; kanaaf chaanaalii dhuunfaatti erguun, barreeffamni asii iccitiin eegamaa osoo jiruu, dabalata sana ifatti baasa.",
+    "Dabalanni hundaaf ergamu ni mallatteeffama, garuu iccitiin hin eegamu. Kanaaf chaanaalii dhuunfaatti erguun, barreeffamni asii iccitiin eegamaa osoo jiruu, dabalata sana ifatti baasa.",
   "media.blocked.private_group":
-    "Dabalanni hundaaf ergamu ni mallatteeffama, garuu iccitiin hin eegamu; kanaaf garee dhuunfaatti erguun, barreeffamni asii iccitiin eegamaa osoo jiruu, dabalata sana ifatti baasa.",
+    "Dabalanni hundaaf ergamu ni mallatteeffama, garuu iccitiin hin eegamu. Kanaaf garee dhuunfaatti erguun, barreeffamni asii iccitiin eegamaa osoo jiruu, dabalata sana ifatti baasa.",
   "media.blocked.group_voice":
     "Sagaleen battalaa miseensota garee daangaa Bluetooth keessa jiran bira ga'a. Amma garee kana keessaa namni daangaa keessa jiru hin jiru. Ergaan sagalee gareef ergamu interneetii barbaada.",
   "media.blocked.group_voice_tor":
@@ -908,7 +908,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Namoota ati liinkiidhaan affeerte qofatu dubbisuu danda'a. Nama biraa hundumaa irraa, namoota dhiyoo jiranis dabalatee, dhokataa ta'ee hafa.",
   "chat.info.public_privacy":
-    "Namni itti makamu kamiyyuu ergaa hunda dubbisuu danda'a. Haasawa dhuunfaaf ergaa kallattii fayyadami; ergaawwan kallattii jalqabaa hanga dhumaatti iccitiin eegamu.",
+    "Namni itti makamu kamiyyuu ergaa hunda dubbisuu danda'a. Haasawa dhuunfaaf ergaa kallattii fayyadami. Ergaawwan kallattii jalqabaa hanga dhumaatti iccitiin eegamu.",
   "chat.info.remove_member": "Miseensa baasi",
   "chat.info.remove_member_body":
     "{name} garee keessaa baastaa? Furtuun garee ni jijjiirama, kanaaf ergaawwan haaraa dubbisuu hin danda'an.",
@@ -1075,7 +1075,7 @@ export const strings: Strings = {
   "chat.forward.too_long_for_dm":
     "Ergaa kallattiif baay'ee dheeraa dha. Kanaa mannaa chaanaalii ykn gareetti ergi.",
   "chat.forward.too_long_for_public":
-    "Iddoo haasawaa uummataaf baay'ee dheeraa dha; achitti akka ispaamiitti dhokfama. Kanaa mannaa gareetti ergi.",
+    "Iddoo haasawaa uummataaf baay'ee dheeraa dha. Achitti akka ispaamiitti dhokfama. Kanaa mannaa gareetti ergi.",
   "chat.forward.channels": "Chaanaaliiwwan",
   "chat.forward.groups": "Gareewwan",
   "chat.forward.locations": "Iddoowwan",
@@ -1217,7 +1217,7 @@ export const strings: Strings = {
   "wallet.balance.unit_hint": "Saatoshii fi bitcoin gidduu jijjiira",
   "wallet.balance.a11y": "Haftee {value} {unit}",
   "wallet.balance.locked":
-    "Kuusaan boorsaa cufaa dha. Airhop ecash kee faayilii iccitiin eegame keessa kaa'a; furtuun faayilii sanaa kuusaa furtuu meeshaa keessa jira, faayiliin sun garuu banamuu hin dandeenye. Meeshaa kee bani, achiis Airhop irra deebi'ii bani.",
+    "Kuusaan boorsaa cufaa dha. Airhop ecash kee faayilii iccitiin eegame keessa kaa'a. Furtuun faayilii sanaa kuusaa furtuu meeshaa keessa jira, faayiliin sun garuu banamuu hin dandeenye. Meeshaa kee bani, achiis Airhop irra deebi'ii bani.",
   "wallet.balance.tor_blocked":
     "Tor banaa waan ta'eef, gaaffiiwwan warshaa maallaqaa dhorkamaniiru: karaa interneetii idilee ba'anii IP kee ecash kee waliin walqabsiisu turan. Erguu fi fudhachuun karaa mesh ammallee ni hojjeta. Ta'us warshaalee maallaqaa qaqqabuuf, Qindaa'ina keessatti {setting} bani.",
   "wallet.balance.offline":
@@ -1264,7 +1264,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Interneetii malee ecash ati duraan qabdu irraa uumama. Hanga tookeniin akka ga'e raggaasistutti, homtuu haftee kee irraa bara baraan hin hir'atu.",
   "wallet.send.fee_note":
-    "{spend} {unit} haftee kee irraa hir'ata; {fee} dabalataan kaffaltii tajaajilaa warshaa maallaqaa kan isaan kaffaluu qaban ture haguuga",
+    "{spend} {unit} haftee kee irraa hir'ata. {fee} dabalataan kaffaltii tajaajilaa warshaa maallaqaa kan isaan kaffaluu qaban ture haguuga.",
   "wallet.send.qr_too_big":
     "Tookeniin kun qarshii baay'ee irratti qoodamee waan jiruuf koodii QR keessa hin galu. Kanaa mannaa qoodi ykn garagalchi, ykn walitti qabuuf warshaa maallaqaa irratti haaromsi.",
   "wallet.send.bearer_note":
@@ -1326,12 +1326,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Fudhachuun hin danda'amne",
   "wallet.receive.title": "Ecash fudhadhu",
   "wallet.receive.body":
-    "Tookenii Cashu maxxansi. Sarara irra yoo jirte, battaluma warshaa maallaqaa irratti kaasatama; sarara ala yoo jirte, ni kuufama, yeroo deebitee sarara irra jirtus warshaa maallaqaa biratti ofumaan raggaasifama.",
+    "Tookenii Cashu maxxansi. Sarara irra yoo jirte, battaluma warshaa maallaqaa irratti kaasatama. Sarara ala yoo jirte, ni kuufama, yeroo deebitee sarara irra jirtus warshaa maallaqaa biratti ofumaan raggaasifama.",
   "wallet.receive.scan": "Koodii QR ecash sakatta'i",
   "wallet.receive.receiving": "Fudhachaa jira…",
   "wallet.receive.paste": "Kilippiboordii irraa maxxansi",
   "wallet.receive.trust_mint_body":
-    "{mint} kan dabaltu yoo nama isa hojjechiisu amanatte qofa: warshaan maallaqaa Bitcoin ecash kee deeggaru qaba. Isa dabaluuf al tokko interneetii barbaachisa; sana booda tookeniiwwan isaa interneetii malee fudhatamuu danda'u.",
+    "{mint} kan dabaltu yoo nama isa hojjechiisu amanatte qofa: warshaan maallaqaa Bitcoin ecash kee deeggaru qaba. Isa dabaluuf al tokko interneetii barbaachisa. Sana booda tookeniiwwan isaa interneetii malee fudhatamuu danda'u.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1345,7 +1345,7 @@ export const strings: Strings = {
     "npub1… ykn furtuu uummataa Nostr hex qubee 64 qabu galchi.",
   "wallet.zap.sent": "Nutzap ergame",
   "wallet.zap.body":
-    "Yoo isaan odeeffannoo nutzap NIP-61 Nostr irratti maxxansan, ecash kun furtuu isaaniitti hidhama; kanaaf namni biraa itti fayyadamuu hin danda'u, deebifatamuus hin danda'u. Yoo hin maxxansin, kanaa mannaa akka tookenii deebifatamuu danda'uutti deema. Kam akka ta'e sitti himama.",
+    "Yoo isaan odeeffannoo nutzap NIP-61 Nostr irratti maxxansan, ecash kun furtuu isaaniitti hidhama. Kanaaf namni biraa itti fayyadamuu hin danda'u, deebifatamuus hin danda'u. Yoo hin maxxansin, kanaa mannaa akka tookenii deebifatamuu danda'uutti deema. Kam akka ta'e sitti himama.",
   "wallet.zap.contact": "Gara {name} zap ergi",
   "wallet.zap.pubkey_placeholder": "npub1… ykn hex qubee 64",
   "wallet.zap.sending": "Ergaa jira…",
@@ -1391,7 +1391,7 @@ export const strings: Strings = {
   "wallet.mint.nothing_moved": "Homtuu hin sochoofamne",
   "wallet.mint.move_pending": "Karaa irra jira",
   "wallet.mint.deposit_pending":
-    "{amount} {unit} {mint} irraa ka'ee gara {target} deemaa jira. Yeroo kaasatamu ni ga'a; boorsaan kana irra deebi'ee yaaluu itti fufa.",
+    "{amount} {unit} {mint} irraa ka'ee gara {target} deemaa jira. Yeroo kaasatamu ni ga'a. Boorsaan kana irra deebi'ee yaaluu itti fufa.",
   "wallet.mint.destination": "· bakka itti geessu",
   "wallet.mint.will_move": "· ni sochoofama",
   "wallet.mint.issued_by": "Kan baase",
@@ -1419,7 +1419,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "Kaffaltii eegaa jira · yeroon isaa {countdown} keessatti darba",
   "wallet.ln.withdraw_body":
-    "Gaaffii kaffaltii bolt11 maxxansi, warshaan maallaqaa ecash kee irraa ni kaffala. Dura qabiinsi daandii siif himama; kan daandiin itti hin fayyadamne haftee keetti deebi'a.",
+    "Gaaffii kaffaltii bolt11 maxxansi, warshaan maallaqaa ecash kee irraa ni kaffala. Dura qabiinsi daandii siif himama. Kan daandiin itti hin fayyadamne haftee keetti deebi'a.",
   "wallet.ln.up_to": "hamma {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "{amount} {unit} kaffali",
@@ -1446,16 +1446,16 @@ export const strings: Strings = {
   "wallet.backup.setup_failed": "Olkaa'insa qopheessuun hin danda'amne",
   "wallet.backup.on": "Olkaa'insi banaa dha",
   "wallet.backup.on_body":
-    "Hafteen kee amma jechoota kudha lamaan sanaan deebi'ee ijaaramuu danda'a.\n\nWanti nama biraa irraa siif kenname hanga warshaa maallaqaa irratti haaromsitutti gaalee kanaan hin haguugamu, deebisuun immoo tarree warshaalee maallaqaa kee barbaada; kanaaf tarree sana jechoota bira barreessii kaa'i.",
+    "Hafteen kee amma jechoota kudha lamaan sanaan deebi'ee ijaaramuu danda'a.\n\nWanti nama biraa irraa siif kenname hanga warshaa maallaqaa irratti haaromsitutti gaalee kanaan hin haguugamu, deebisuun immoo tarree warshaalee maallaqaa kee barbaada. Kanaaf tarree sana jechoota bira barreessii kaa'i.",
   "wallet.backup.no_phrase": "Gaaleen kuufame hin jiru",
   "wallet.backup.no_phrase_body":
     "Gaaleen deebisaa kuusaa furtuu meeshaa irraa dubbifamuu hin dandeenye. Meeshaa bani, irra deebi'ii yaali.",
   "wallet.backup.replace_title": "Gaalee kee amma jiru bakka buustaa?",
   "wallet.backup.replace_body":
-    "Duraanuu gaalee deebisaa qabda. Kan biraa deebisuun isa bakka buusa. Qarshiin gaalee duraaniitiin haguugame meeshaa kana irratti ammallee itti fayyadamamuu danda'a, garuu kana booda deebifamuu hin danda'u; kanaaf osoo itti hin fufin dura jechoonni duraanii akka barreeffaman of eeggadhu.",
+    "Duraanuu gaalee deebisaa qabda. Kan biraa deebisuun isa bakka buusa. Qarshiin gaalee duraaniitiin haguugame meeshaa kana irratti ammallee itti fayyadamamuu danda'a, garuu kana booda deebifamuu hin danda'u. Kanaaf osoo itti hin fufin dura jechoonni duraanii akka barreeffaman of eeggadhu.",
   "wallet.backup.replace": "Bakka buusi",
   "wallet.backup.replace_unseen_body":
-    "Boorsaan kun duraanuu gaalee deebisaa qaba; yeroo qophaa'e siif uumame, qarshiin kees isa jalatti uumame. Gaalee biraa deebisuun bara baraan isa bakka buusa. Qarshiin meeshaa kana irratti itti fayyadamamuu danda'a, yeroo itti aanu warshaan maallaqaa tokkoon tokkoon haaromfamutti gaalee haaraa jala gala.",
+    "Boorsaan kun duraanuu gaalee deebisaa qaba, yeroo qophaa'e siif uumame, qarshiin kees isa jalatti uumame. Gaalee biraa deebisuun bara baraan isa bakka buusa. Qarshiin meeshaa kana irratti itti fayyadamamuu danda'a, yeroo itti aanu warshaan maallaqaa tokkoon tokkoon haaromfamutti gaalee haaraa jala gala.",
   "wallet.backup.invalid_phrase": "Gaaleen sun sirrii miti",
   "wallet.backup.invalid_phrase_body":
     "Gaaleen kun lakkoofsa to'annoo of keessaa qaba, kun garuu qorannoo sana hin darbu. Jecha dogoggoraan barreeffame, hafe ykn bakka wal jijjiire ilaali.",
@@ -1484,7 +1484,7 @@ export const strings: Strings = {
   "wallet.backup.on_body_short":
     "Hafteen kee jechoota kee kudha lamaaniin meeshaa haaraa irratti deebi'ee ijaaramuu danda'a.",
   "wallet.backup.unconfirmed_body":
-    "Garagalcha barreeffame gonkumaa hin raggaasisne. Amma jechoonni bilbila kana qofa irra jiru; olkaa'insi garuu bilbilli kun yoo bade illee akka jiraatuuf kan qophaa'u dha. Gaalee ilaaliitii barreessi.",
+    "Garagalcha barreeffame gonkumaa hin raggaasisne. Amma jechoonni bilbila kana qofa irra jiru. Olkaa'insi garuu bilbilli kun yoo bade illee akka jiraatuuf kan qophaa'u dha. Gaalee ilaaliitii barreessi.",
   "wallet.backup.not_covered":
     "{amount} ammallee hin haguugamne. Qarshiin siif kenname iccitii nama erge qaba, kanaaf erga jijjiiramee booda qofa gaalee kee jala gala. Isa eeguuf warshaa maallaqaa haaromsi.",
   "wallet.backup.off_body":
@@ -1498,7 +1498,7 @@ export const strings: Strings = {
   "wallet.backup.verify_mismatch":
     "Sun wal hin simu. Garagalcha barreeffame kee ilaali.",
   "wallet.backup.restore_body":
-    "Jechoota kudha lamaan galchi. Airhop qarshii kee irra deebi'ee uuma, warshaa maallaqaa tokkoon tokkoon isaan keessaa kam akka mallatteesse gaafata; kanaaf hafteen ragaalee warshaan maallaqaa qabu irraa deebi'a.",
+    "Jechoota kudha lamaan galchi. Airhop qarshii kee irra deebi'ee uuma, warshaa maallaqaa tokkoon tokkoon isaan keessaa kam akka mallatteesse gaafata. Kanaaf hafteen ragaalee warshaan maallaqaa qabu irraa deebi'a.",
   "wallet.backup.warn_secret":
     "Namni isaan dubbisu kamiyyuu haftee kee fudhachuu danda'a. Suuraa iskiriinii hin kaasin, bilbila kana irrattis hin kuusin.",
   "wallet.backup.warn_paper":
@@ -1675,7 +1675,7 @@ export const strings: Strings = {
     "Kaameraa jalqabsiisuun hin danda'amne. Appiiwwan kaameraa biroo cufiitii irra deebi'ii yaali.",
   "wallet.scan.close": "Sakatta'iinsa cufi",
   "wallet.scan.on_device":
-    "Meeshaa kana irratti dubbifama; homtuu bakka kamittuu hin ergamu.",
+    "Meeshaa kana irratti dubbifama. Homtuu bakka kamittuu hin ergamu.",
   "wallet.scan.aim_token": "Kaameraa koodii QR ecash irratti qabi.",
   "wallet.scan.aim_invoice":
     "Kaameraa koodii QR gaaffii kaffaltii Lightning irratti qabi.",
@@ -1696,7 +1696,7 @@ export const strings: Strings = {
   // ---- Wallet: what is Cashu ----
   "wallet.explain.title": "Cashu maali?",
   "wallet.explain.intro":
-    "Cashu ecash Bitcoin irratti hundaa'e dha. Tookeniin barreeffama nama isa qabuuf maallaqa ta'u dha; warshaan maallaqaa eenyu maal akka itti fayyadame akka hin beekneef dhoksaan mallatteessa. Herregni hin jiru, seensi hin jiru. Airhop gonkumaa maallaqa kee hin qabatu: qarshiin kee bilbila kana irra jiraata, warshaaleen maallaqaa ati filattu immoo isa baasu.",
+    "Cashu ecash Bitcoin irratti hundaa'e dha. Tookeniin barreeffama nama isa qabuuf maallaqa ta'u dha. Warshaan maallaqaa eenyu maal akka itti fayyadame akka hin beekneef dhoksaan mallatteessa. Herregni hin jiru, seensi hin jiru. Airhop gonkumaa maallaqa kee hin qabatu: qarshiin kee bilbila kana irra jiraata, warshaaleen maallaqaa ati filattu immoo isa baasu.",
   "wallet.explain.send": "Ergi",
   "wallet.explain.send_desc":
     "Hanga tokko gara tookenii jijjiira, kan karaa Bluetooth nama dhiyoo jiruuf kennitu ykn akka barreeffamaatti qooddu. Interneetii malee hojjeta. Hanga ga'uu isaa raggaasistutti qarshiin qabamee tura.",
@@ -1711,7 +1711,7 @@ export const strings: Strings = {
     "Warshaa maallaqaa ecash kee baasuu fi deebisee fudhatu olkaa'a, akka tookeniiwwan isaa interneetii malee qoratamuu danda'aniif furtuuwwan uummataa isaa kuusa. Warshaa maallaqaa haftee achitti kaa'attu itti amanattu filadhu.",
   "wallet.explain.phrase": "Gaalee deebisaa",
   "wallet.explain.phrase_desc":
-    "Qarshiin kee jechoota kudha lama kan boorsaan jalqaba irratti uumu irraa argama; kanaaf bilbilli haaraa warshaalee maallaqaa kee qarshii kam akka mallatteessan gaafachuun haftee deebisee ijaaruu danda'a. Hanga ati ilaaltee barreessitutti, jechoonni kun bilbila kana qofa irra jiru.",
+    "Qarshiin kee jechoota kudha lama kan boorsaan jalqaba irratti uumu irraa argama. Kanaaf bilbilli haaraa warshaalee maallaqaa kee qarshii kam akka mallatteessan gaafachuun haftee deebisee ijaaruu danda'a. Hanga ati ilaaltee barreessitutti, jechoonni kun bilbila kana qofa irra jiru.",
 
   // ---- Wallet: failures ----
   "wallet.err.locked": "Boorsaan cufaa dha",
@@ -1754,7 +1754,7 @@ export const strings: Strings = {
   "wallet.svc.restored": "Gaalee deebisaa irraa deebifame",
   "wallet.svc.storage_locked": "Kuusaan boorsaa cufaa dha.",
   "wallet.svc.storage_locked_body":
-    "Airhop ecash kee faayilii iccitiin eegame keessa kaa'a; furtuun faayilii sanaa kuusaa furtuu meeshaa keessa jira. Meeshaa bani, appii irra deebi'ii bani.",
+    "Airhop ecash kee faayilii iccitiin eegame keessa kaa'a. Furtuun faayilii sanaa kuusaa furtuu meeshaa keessa jira. Meeshaa bani, appii irra deebi'ii bani.",
   "wallet.svc.bad_url": "Sun URL sirrii miti.",
   "wallet.svc.needs_https":
     "Jalqabni URL warshaa maallaqaa https:// ta'uu qaba.",
@@ -1824,7 +1824,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Yeroon gaaffii kaffaltii sanaa darbe.",
   "wallet.svc.invoice_unpaid": "Gaaffiin kaffaltii ammallee hin kaffalamne.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Haalli kaffaltii hin beekamu; haaromsa itti aanu irratti irra deebi'ee qorama.",
+    "{reason} Haalli kaffaltii hin beekamu. Haaromsa itti aanu irratti irra deebi'ee qorama.",
   "wallet.svc.melt_change_pending": "Gaaffiin kaffaltii kee kaffalameera.",
   "wallet.svc.melt_change_pending_body":
     "Warshaan maallaqaa kaffaltii daandii hin fayyadamne ammallee hin deebisne. Haaromsa itti aanu irratti ofumaan kaasatama, yeroo sanattis homtuu hin badu.",
@@ -1869,7 +1869,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Kaffaltiin sun warshaa maallaqaa ati itti hin fayyadamne maqaa dhaha.",
   "wallet.svc.unknown_mint_body":
-    "Yoo itti amanatte, dura warshaa maallaqaa sana mataa keetiin dabali; warshaa maallaqaa ati hin filanne irraa homtuu hin kaasatamu.",
+    "Yoo itti amanatte, dura warshaa maallaqaa sana mataa keetiin dabali. Warshaa maallaqaa ati hin filanne irraa homtuu hin kaasatamu.",
   "wallet.svc.locked_undelivered":
     "Furtuu isaaniitti hidhame garuu ammallee hin geenye. Xumuruuf tookenii kaffaltii kanaa qoodi.",
   "wallet.svc.swap_lost":
@@ -1885,7 +1885,7 @@ export const strings: Strings = {
   "wallet.svc.send_spent_by_swap":
     "Qarshiin kun osoo tookeniin kun hin kaasatamin boorsaa keetti deebi'ee jijjiirame, kanaaf kana booda kaasatamuu hin danda'u. Gatiin isaa haftee kee keessa jira.",
   "wallet.svc.payment_in_doubt_body":
-    "Qarshiin hanga warshaan maallaqaa bu'aa isaa raggaasisutti qabamee tura; kunis haaromsa itti aanu irratti irra deebi'ee qorama. Hanga sanatti gaaffii kaffaltii kana irra deebitee hin kaffalin.",
+    "Qarshiin hanga warshaan maallaqaa bu'aa isaa raggaasisutti qabamee tura. Kunis haaromsa itti aanu irratti irra deebi'ee qorama. Hanga sanatti gaaffii kaffaltii kana irra deebitee hin kaffalin.",
   "wallet.svc.mint_removed":
     "Warshaa maallaqaa kana baaste, kanaaf kun kana booda hin hordofamu.",
 
@@ -2271,7 +2271,7 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Karaan Tor vershinii kana keessatti hin argamu.",
   "settings.conn.tor_timeout":
-    "Tor ammayyuu hin hidhanne. Banaa ta'ee yaaluu itti fufa; fuulli Mesh yeroo inni hojii jalqabu, ykn yoo neetworkiin kun isa dhorkaa jiraate si beeksisa.",
+    "Tor ammayyuu hin hidhanne. Banaa ta'ee yaaluu itti fufa. Fuulli Mesh yeroo inni hojii jalqabu, ykn yoo neetworkiin kun isa dhorkaa jiraate si beeksisa.",
   "settings.conn.tor_failed":
     "Tor jalqabsiisuun hin danda'amne. Yeroo muraasa booda irra deebi'ii yaali.",
   "settings.conn.tor_bad_bridges":
@@ -2301,7 +2301,7 @@ export const strings: Strings = {
   "settings.conn.mint_clearnet":
     "Daataa warshaa maallaqaa karaa interneetii idilee hayyami",
   "settings.conn.mint_clearnet_desc":
-    "iOS irratti Tor kan uwwisu Nostr qofa. Gaaffiiwwan warshaa maallaqaa dhorkuuf cufaa dhiisi; ecash karaa mesh haala lamaaniinuu hojii itti fufa.",
+    "iOS irratti Tor kan uwwisu Nostr qofa. Gaaffiiwwan warshaa maallaqaa dhorkuuf cufaa dhiisi. Ecash karaa mesh haala lamaaniinuu hojii itti fufa.",
   "settings.conn.gateway": "Karra interneetii",
   "settings.conn.gateway_desc":
     "Bilbila dhiyoo interneetii hin qabneef hidhata kee ergisi, akka inni chaanaaliiwwan iddoo ga'uu danda'uuf",

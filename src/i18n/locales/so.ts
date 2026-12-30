@@ -909,7 +909,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Dadka aad ku casuunto linkiga oo keliya ayaa akhrin kara. Wuu ka qarsoon yahay dadka kale oo dhan, xitaa dadka u dhow.",
   "chat.info.public_privacy":
-    "Qof kasta oo ku biira wuu akhrin karaa fariin kasta. Wadahadal gaar ah, isticmaal fariin toos ah; fariimaha tooska ah waa laga sireeyay dhinac ilaa dhinac.",
+    "Qof kasta oo ku biira wuu akhrin karaa fariin kasta. Wadahadal gaar ah, isticmaal fariin toos ah. Fariimaha tooska ah waa laga sireeyay dhinac ilaa dhinac.",
   "chat.info.remove_member": "Ka saar xubinta",
   "chat.info.remove_member_body":
     "Ma ka saartaa {name} kooxda? Furaha kooxda waa la beddelayaa si aysan u akhrin karin fariimaha cusub.",
@@ -1265,7 +1265,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Internet la'aan ayaa laga sameeyaa ecash aad horay u haysato. Waxba haraagaaga gebi ahaanba kama baxaan ilaa aad ansixiso in token-ka la gaarsiiyay.",
   "wallet.send.fee_note":
-    "{spend} {unit} ayaa ka baxaya haraagaaga; {fee} oo dheeraad ah ayaa bixinaysa khidmadda madbacadda oo haddii kale iyagu bixin lahaayeen",
+    "{spend} {unit} ayaa ka baxaya haraagaaga. {fee} oo dheeraad ah ayaa bixinaysa khidmadda madbacadda oo haddii kale iyagu bixin lahaayeen.",
   "wallet.send.qr_too_big":
     "Token-kan wuxuu u kala qaybsan yahay qadaadiic aad u badan, koodh QR kuma eka. Taa beddelkeeda la wadaag ama koobiyee, ama madbacadda ka cusbooneysii si aad qadaadiicda isugu geyso.",
   "wallet.send.bearer_note":
@@ -1327,12 +1327,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Lama heli karin",
   "wallet.receive.title": "Hel ecash",
   "wallet.receive.body":
-    "Dheji token Cashu. Marka internet jiro isla markiiba madbacadda ayaa lagu sarrifaa; internet la'aanta waa la kaydiyaa, madbacaddana si toos ah ayaa loogu ansixiyaa marka aad internet dib u hesho.",
+    "Dheji token Cashu. Marka internet jiro isla markiiba madbacadda ayaa lagu sarrifaa. Internet la'aanta waa la kaydiyaa, madbacaddana si toos ah ayaa loogu ansixiyaa marka aad internet dib u hesho.",
   "wallet.receive.scan": "Akhri koodh QR ecash",
   "wallet.receive.receiving": "Waa la helayaa…",
   "wallet.receive.paste": "Ka dheji sabuuradda",
   "wallet.receive.trust_mint_body":
-    "Ku dar {mint} oo keliya haddii aad aaminsan tahay qofka maamula: madbacaddu waxay haysaa Bitcoin ee ka dambeeya ecash-kaaga. Ku daristeedu hal mar ayay internet u baahan tahay; intaas kadib, token-nadeeda waa la heli karaa internet la'aan.",
+    "Ku dar {mint} oo keliya haddii aad aaminsan tahay qofka maamula: madbacaddu waxay haysaa Bitcoin ee ka dambeeya ecash-kaaga. Ku daristeedu hal mar ayay internet u baahan tahay. Intaas kadib, token-nadeeda waa la heli karaa internet la'aan.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1419,7 +1419,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "Lacag bixinta ayaa la sugayaa · waxay dhacaysaa {countdown} kadib",
   "wallet.ln.withdraw_body":
-    "Dheji qaansheeg bolt11, madbacadduna waxay ka bixinaysaa ecash-kaaga. Marka hore waxaa laguu sheegayaa lacagta loo reebayo gudbinta; wixii gudbintu aanay isticmaalin waxay ku soo noqonayaan haraagaaga.",
+    "Dheji qaansheeg bolt11, madbacadduna waxay ka bixinaysaa ecash-kaaga. Marka hore waxaa laguu sheegayaa lacagta loo reebayo gudbinta. Wixii gudbintu aanay isticmaalin waxay ku soo noqonayaan haraagaaga.",
   "wallet.ln.up_to": "ilaa {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Bixi {amount} {unit}",
@@ -1673,7 +1673,7 @@ export const strings: Strings = {
     "Kamaradda lama furi karin. Xir app-yada kale ee kamaradda oo isku day mar kale.",
   "wallet.scan.close": "Xir akhriyaha",
   "wallet.scan.on_device":
-    "Qalabkan ayaa lagu akhriyaa; waxba meelna looma diro.",
+    "Qalabkan ayaa lagu akhriyaa. Waxba meelna looma diro.",
   "wallet.scan.aim_token": "Kamaradda u jeedi koodh QR ecash.",
   "wallet.scan.aim_invoice": "Kamaradda u jeedi koodh QR qaansheeg Lightning.",
   "wallet.scan.title_token": "Akhri ecash",
@@ -1815,7 +1815,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Qaansheegtaas way dhacday.",
   "wallet.svc.invoice_unpaid": "Qaansheegta weli lama bixin.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Xaaladda lacag bixinta lama yaqaan; mar kale ayaa la hubin doonaa cusbooneysiinta xigta.",
+    "{reason} Xaaladda lacag bixinta lama yaqaan. Mar kale ayaa la hubin doonaa cusbooneysiinta xigta.",
   "wallet.svc.melt_change_pending": "Qaansheegtaada waa la bixiyay.",
   "wallet.svc.melt_change_pending_body":
     "Madbacaddu weli ma soo celin khidmadda gudbinta ee aan la isticmaalin. Si toos ah ayaa loo qaadanayaa cusbooneysiinta xigta, waxbana ma lumayaan inta u dhaxaysa.",
@@ -1859,7 +1859,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Lacag bixintaas waxay magacaabaysaa madbacad aadan isticmaalin.",
   "wallet.svc.unknown_mint_body":
-    "Haddii aad aaminsan tahay, marka hore adigu ku dar madbacadda; waxba lagama sarrifo madbacad aadan dooran.",
+    "Haddii aad aaminsan tahay, marka hore adigu ku dar madbacadda. Waxba lagama sarrifo madbacad aadan dooran.",
   "wallet.svc.locked_undelivered":
     "Waxaa lagu xiray furahooda laakiin weli lama gaarsiin. Ka wadaag token-ka macaamilkan si aad u dhammaystirto.",
   "wallet.svc.swap_lost":
@@ -2268,7 +2268,7 @@ export const strings: Strings = {
     "Isku socodka Nostr wuxuu dib ugu noqdaa isku xirkaaga caadiga ah, sidaa darteed xarumaha Nostr mar kale way arkaan cinwaankaaga IP. Si kastaba, Bluetooth saameyn kuma yeelanayo.",
   "settings.conn.tor_unavailable": "Marinta Tor kuma jirto noocan app-ka.",
   "settings.conn.tor_timeout":
-    "Tor weli lama isku xirin. Wuu shidnaanayaa oo isku dayayaa; qaybta “Shabag” ayaa sheegi doonta marka uu Tor wax mariyo, ama haddii shabakaddani xannibayso.",
+    "Tor weli lama isku xirin. Wuu shidnaanayaa oo isku dayayaa. Qaybta “Shabag” ayaa sheegi doonta marka uu Tor wax mariyo, ama haddii shabakaddani xannibayso.",
   "settings.conn.tor_failed":
     "Tor lama bilaabi karin. Isku day mar kale wax yar kadib.",
   "settings.conn.tor_bad_bridges":
@@ -2297,7 +2297,7 @@ export const strings: Strings = {
   "settings.conn.mint_clearnet":
     "Oggolow isku socodka madbacadda ee aan Tor marin",
   "settings.conn.mint_clearnet_desc":
-    "Tor ee iOS wuxuu daboolaa Nostr oo keliya. Dansan u daa si aad u xannibto codsiyada madbacadda; ecash-ka shabagga si kastaba wuu shaqeeyaa.",
+    "Tor ee iOS wuxuu daboolaa Nostr oo keliya. Dansan u daa si aad u xannibto codsiyada madbacadda. Ecash-ka shabagga si kastaba wuu shaqeeyaa.",
   "settings.conn.gateway": "Iridda internetka",
   "settings.conn.gateway_desc":
     "Isku xirkaaga u amaahi taleefan u dhow oo internet la'aan ah si uu weli u gaaro kanaalada deegaanka",

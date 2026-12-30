@@ -894,7 +894,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Ni watu unaowaalika kupitia kiungo pekee wanaoweza kukisoma. Hubaki kimefichwa kwa wengine wote, hata peer walio karibu.",
   "chat.info.public_privacy":
-    "Yeyote anayejiunga anaweza kusoma kila ujumbe. Tumia ujumbe wa moja kwa moja kwa mazungumzo ya faragha; jumbe za moja kwa moja zimesimbwa mwanzo hadi mwisho.",
+    "Yeyote anayejiunga anaweza kusoma kila ujumbe. Tumia ujumbe wa moja kwa moja kwa mazungumzo ya faragha. Jumbe za moja kwa moja zimesimbwa mwanzo hadi mwisho.",
   "chat.info.remove_member": "Ondoa mwanachama",
   "chat.info.remove_member_body":
     "Umwondoe {name} kwenye kikundi? Ufunguo wa kikundi hubadilishwa ili asiweze tena kusoma jumbe mpya.",
@@ -1241,7 +1241,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Imetengenezwa nje ya mtandao kutoka ecash uliyo nayo tayari. Hakuna kinachoondoka kwenye salio lako kabisa hadi uthibitishe kuwa tokeni imefika.",
   "wallet.send.fee_note":
-    "{spend} {unit} zitaondoka kwenye salio lako; {fee} za ziada hulipia ada ya mint ambayo wangeilipa wao",
+    "{spend} {unit} zitaondoka kwenye salio lako. {fee} za ziada hulipia ada ya mint ambayo wangeilipa wao.",
   "wallet.send.qr_too_big":
     "Tokeni hii imegawanywa kwenye sarafu nyingi mno kiasi kwamba haiwezi kutoshea kwenye msimbo wa QR. Ishiriki au inakili badala yake, au sasisha kwenye mint ili kuziunganisha.",
   "wallet.send.bearer_note":
@@ -1303,12 +1303,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Haikuweza kupokelewa",
   "wallet.receive.title": "Pokea ecash",
   "wallet.receive.body":
-    "Bandika tokeni ya Cashu. Ukiwa mtandaoni hukombolewa kwenye mint papo hapo; nje ya mtandao huhifadhiwa na kuthibitishwa na mint kiotomatiki utakaporudi mtandaoni.",
+    "Bandika tokeni ya Cashu. Ukiwa mtandaoni hukombolewa kwenye mint papo hapo. Nje ya mtandao huhifadhiwa na kuthibitishwa na mint kiotomatiki utakaporudi mtandaoni.",
   "wallet.receive.scan": "Changanua msimbo wa QR wa ecash",
   "wallet.receive.receiving": "Inapokea…",
   "wallet.receive.paste": "Bandika kutoka ubao wa kunakili",
   "wallet.receive.trust_mint_body":
-    "Ongeza {mint} tu ikiwa unamwamini anayeiendesha: mint hushikilia Bitcoin inayoshikilia thamani ya ecash yako. Kuiongeza kunahitaji intaneti mara moja; baada ya hapo, tokeni zake zinaweza kupokelewa bila intaneti.",
+    "Ongeza {mint} tu ikiwa unamwamini anayeiendesha: mint hushikilia Bitcoin inayoshikilia thamani ya ecash yako. Kuiongeza kunahitaji intaneti mara moja. Baada ya hapo, tokeni zake zinaweza kupokelewa bila intaneti.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1395,7 +1395,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "Inasubiri malipo · itakwisha muda baada ya {countdown}",
   "wallet.ln.withdraw_body":
-    "Bandika ankara ya bolt11 na mint itailipa kutoka ecash yako. Utaambiwa akiba ya uelekezaji kwanza; kile ambacho uelekezaji hautumii hurudi kwenye salio lako.",
+    "Bandika ankara ya bolt11 na mint itailipa kutoka ecash yako. Utaambiwa akiba ya uelekezaji kwanza. Kile ambacho uelekezaji hautumii hurudi kwenye salio lako.",
   "wallet.ln.up_to": "hadi {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Lipa {amount} {unit}",
@@ -1654,7 +1654,7 @@ export const strings: Strings = {
     "Kamera haikuweza kuanza. Funga programu nyingine za kamera kisha ujaribu tena.",
   "wallet.scan.close": "Funga kichanganuzi",
   "wallet.scan.on_device":
-    "Husomwa kwenye kifaa hiki; hakuna kinachotumwa popote.",
+    "Husomwa kwenye kifaa hiki. Hakuna kinachotumwa popote.",
   "wallet.scan.aim_token": "Elekeza kwenye msimbo wa QR wa ecash.",
   "wallet.scan.aim_invoice":
     "Elekeza kwenye msimbo wa QR wa ankara ya Lightning.",
@@ -1797,7 +1797,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Ankara hiyo imekwisha muda.",
   "wallet.svc.invoice_unpaid": "Ankara bado haijalipwa.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Hali ya malipo haijulikani; itakaguliwa tena wakati wa kusasisha kunakofuata.",
+    "{reason} Hali ya malipo haijulikani. Itakaguliwa tena wakati wa kusasisha kunakofuata.",
   "wallet.svc.melt_change_pending": "Ankara yako imelipwa.",
   "wallet.svc.melt_change_pending_body":
     "Mint bado hairudishi ada ya uelekezaji isiyotumika. Hudaiwa yenyewe wakati wa kusasisha kunakofuata, na hakuna kinachopotea wakati huo.",
@@ -1840,7 +1840,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "Mint haitangazi NUT-{nut}.",
   "wallet.svc.unknown_mint": "Malipo hayo yanataja mint usiyoitumia.",
   "wallet.svc.unknown_mint_body":
-    "Iongeze mint mwenyewe kama unaiamini; hakuna kinachokombolewa kutoka mint ambayo hujaichagua.",
+    "Iongeze mint mwenyewe kama unaiamini. Hakuna kinachokombolewa kutoka mint ambayo hujaichagua.",
   "wallet.svc.locked_undelivered":
     "Imefungwa kwenye ufunguo wao lakini bado haijafikishwa. Shiriki tokeni kutoka muamala huu ili kuikamilisha.",
   "wallet.svc.swap_lost":
@@ -2242,7 +2242,7 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Uelekezaji wa Tor haupatikani kwenye toleo hili.",
   "settings.conn.tor_timeout":
-    "Tor bado haijaunganishwa. Inabaki imewashwa na inaendelea kujaribu; kichupo cha Mesh kitasema itakapokuwa inaelekeza, au kama mtandao huu unaizuia.",
+    "Tor bado haijaunganishwa. Inabaki imewashwa na inaendelea kujaribu. Kichupo cha Mesh kitasema itakapokuwa inaelekeza, au kama mtandao huu unaizuia.",
   "settings.conn.tor_failed":
     "Imeshindwa kuanzisha Tor. Jaribu tena baada ya muda mfupi.",
   "settings.conn.tor_bad_bridges":
@@ -2270,7 +2270,7 @@ export const strings: Strings = {
   "settings.tor.retry": "Jaribu tena",
   "settings.conn.mint_clearnet": "Ruhusu trafiki ya mint kupitia mtandao wazi",
   "settings.conn.mint_clearnet_desc":
-    "Tor kwenye iOS hufunika Nostr pekee. Iache imezimwa ili kuzuia maombi ya mint; ecash kupitia mesh huendelea kufanya kazi vyovyote vile.",
+    "Tor kwenye iOS hufunika Nostr pekee. Iache imezimwa ili kuzuia maombi ya mint. Ecash kupitia mesh huendelea kufanya kazi vyovyote vile.",
   "settings.conn.gateway": "Lango la intaneti",
   "settings.conn.gateway_desc":
     "Azima muunganisho wako kwa simu iliyo karibu isiyo na mtandao ili bado iweze kufikia vituo vya mahali",

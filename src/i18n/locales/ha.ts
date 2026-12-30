@@ -885,7 +885,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Mutanen da kuka gayyata ta mahaɗin ne kaɗai ke iya karanta ta. Tana ɓoye ga kowa, har da mutanen da ke kusa.",
   "chat.info.public_privacy":
-    "Duk wanda ya shiga zai iya karanta kowane saƙo. Yi amfani da keɓaɓɓen saƙo don hira ta sirri; keɓaɓɓun saƙonni na da rufin sirri daga farko zuwa ƙarshe.",
+    "Duk wanda ya shiga zai iya karanta kowane saƙo. Yi amfani da keɓaɓɓen saƙo don hira ta sirri. Keɓaɓɓun saƙonni na da rufin sirri daga farko zuwa ƙarshe.",
   "chat.info.remove_member": "Cire mamba",
   "chat.info.remove_member_body":
     "A cire {name} daga ƙungiyar? Za a sauya maɓallin ƙungiyar don kada su ƙara karanta sabbin saƙonni.",
@@ -1230,7 +1230,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Ana haɗa shi ba tare da intanet ba daga ecash ɗin da kuke da shi tuni. Babu abin da zai bar ragowar kuɗinku dindindin sai kun tabbatar an isar da token ɗin.",
   "wallet.send.fee_note":
-    "{spend} {unit} zai fita daga ragowar kuɗinku; ƙarin {fee} na rufe kuɗin aikin mai buga ecash, wanda in ba haka ba mai karɓa ne zai biya",
+    "{spend} {unit} zai fita daga ragowar kuɗinku. Ƙarin {fee} na rufe kuɗin aikin mai buga ecash, wanda in ba haka ba mai karɓa ne zai biya.",
   "wallet.send.qr_too_big":
     "An raba wannan token cikin tsabar kuɗi da yawa da ba za su shiga lambar QR ba. Maimakon haka, raba shi ko kwafe shi, ko sabunta a wurin mai buga ecash don haɗa su wuri ɗaya.",
   "wallet.send.bearer_note":
@@ -1292,12 +1292,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "An kasa karɓa",
   "wallet.receive.title": "Karɓi ecash",
   "wallet.receive.body":
-    "Liƙa token na Cashu. Idan akwai intanet, ana musanya shi a wurin mai buga ecash nan take; idan babu, ana ajiye shi kuma a tabbatar da shi a wurin mai buga ecash da kansa da zarar kun samu intanet.",
+    "Liƙa token na Cashu. Idan akwai intanet, ana musanya shi a wurin mai buga ecash nan take. Idan babu, ana ajiye shi kuma a tabbatar da shi a wurin mai buga ecash da kansa da zarar kun samu intanet.",
   "wallet.receive.scan": "Sikana lambar QR ta ecash",
   "wallet.receive.receiving": "Ana karɓa…",
   "wallet.receive.paste": "Liƙa daga allon kwafi",
   "wallet.receive.trust_mint_body":
-    "Ƙara {mint} ne kawai idan kun amince da wanda ke gudanar da shi: mai buga ecash ne ke riƙe da Bitcoin da ke goyon bayan ecash ɗinku. Ƙara shi na buƙatar intanet sau ɗaya; bayan haka, za a iya karɓar token ɗinsa ba tare da intanet ba.",
+    "Ƙara {mint} ne kawai idan kun amince da wanda ke gudanar da shi: mai buga ecash ne ke riƙe da Bitcoin da ke goyon bayan ecash ɗinku. Ƙara shi na buƙatar intanet sau ɗaya. Bayan haka, za a iya karɓar token ɗinsa ba tare da intanet ba.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1384,7 +1384,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "Ana jiran biya · lokaci zai ƙare cikin {countdown}",
   "wallet.ln.withdraw_body":
-    "Liƙa buƙatar biya ta bolt11, kuma mai buga ecash zai cika ta daga ecash ɗinku. Za a fara faɗa muku ajiyar kuɗin hanya; duk abin da hanyar ba ta yi amfani da shi ba zai dawo cikin ragowar kuɗinku.",
+    "Liƙa buƙatar biya ta bolt11, kuma mai buga ecash zai cika ta daga ecash ɗinku. Za a fara faɗa muku ajiyar kuɗin hanya. Duk abin da hanyar ba ta yi amfani da shi ba zai dawo cikin ragowar kuɗinku.",
   "wallet.ln.up_to": "har zuwa {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Biya {amount} {unit}",
@@ -1639,7 +1639,7 @@ export const strings: Strings = {
     "An kasa buɗe kyamara. Rufe sauran manhajojin kyamara, sannan sake gwadawa.",
   "wallet.scan.close": "Rufe sikanin",
   "wallet.scan.on_device":
-    "Ana karanta shi a wannan na'urar; ba a aika komai ko'ina ba.",
+    "Ana karanta shi a wannan na'urar. Ba a aika komai ko'ina ba.",
   "wallet.scan.aim_token": "Nuna kyamara ga lambar QR ta ecash.",
   "wallet.scan.aim_invoice":
     "Nuna kyamara ga lambar QR ta buƙatar biya ta Lightning.",
@@ -1786,7 +1786,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Lokacin wannan buƙatar biya ya ƙare.",
   "wallet.svc.invoice_unpaid": "Ba a cika buƙatar biya ba tukuna.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Ba a san matsayin biyan ba; za a sake dubawa a sabuntawa ta gaba.",
+    "{reason} Ba a san matsayin biyan ba. Za a sake dubawa a sabuntawa ta gaba.",
   "wallet.svc.melt_change_pending": "An cika buƙatar biyanku.",
   "wallet.svc.melt_change_pending_body":
     "Mai buga ecash bai mayar da ragowar kuɗin hanya ba tukuna. Za a ɗauke su da kansa a sabuntawa ta gaba, kuma babu abin da zai ɓace a halin yanzu.",
@@ -1832,7 +1832,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Wannan biya ya ambaci mai buga ecash da ba ku amfani da shi.",
   "wallet.svc.unknown_mint_body":
-    "Ƙara mai buga ecash ɗin da kanku da farko idan kun amince da shi; ba a musanya komai daga mai buga ecash da ba ku zaɓa ba.",
+    "Ƙara mai buga ecash ɗin da kanku da farko idan kun amince da shi. Ba a musanya komai daga mai buga ecash da ba ku zaɓa ba.",
   "wallet.svc.locked_undelivered":
     "An kulle shi ga maɓallinsu amma ba a isar da shi ba tukuna. Raba token ɗin daga wannan hada-hada don kammala shi.",
   "wallet.svc.swap_lost":
@@ -2229,7 +2229,7 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Babu bin hanyar Tor a wannan ginin manhajar.",
   "settings.conn.tor_timeout":
-    "Tor bai haɗu ba tukuna. Yana nan a kunne kuma yana ci gaba da ƙoƙari; shafin Raga zai nuna lokacin da yake aiki, ko idan wannan hanyar sadarwar tana toshe shi.",
+    "Tor bai haɗu ba tukuna. Yana nan a kunne kuma yana ci gaba da ƙoƙari. Shafin Raga zai nuna lokacin da yake aiki, ko idan wannan hanyar sadarwar tana toshe shi.",
   "settings.conn.tor_failed":
     "An kasa fara Tor. Sake gwadawa nan ba da jimawa ba.",
   "settings.conn.tor_bad_bridges":
@@ -2257,7 +2257,7 @@ export const strings: Strings = {
   "settings.conn.mint_clearnet":
     "Bar masu buga ecash su bi intanet ba ta Tor ba",
   "settings.conn.mint_clearnet_desc":
-    "A iOS, Tor na rufe Nostr ne kawai. Bar shi a kashe don toshe haɗi da masu buga ecash; ecash ta raga na ci gaba da aiki ko ta yaya.",
+    "A iOS, Tor na rufe Nostr ne kawai. Bar shi a kashe don toshe haɗi da masu buga ecash. Ecash ta raga na ci gaba da aiki ko ta yaya.",
   "settings.conn.gateway": "Ƙofar intanet",
   "settings.conn.gateway_desc":
     "Ara haɗinku ga wayar kusa da babu intanet domin ta iya shiga tashoshin wuri",

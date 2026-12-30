@@ -1459,7 +1459,7 @@ export default function ArchitecturePage() {
                 Low starts lower and reaches a sendable file in one pass, so it
                 gets moving sooner on a weak link. High starts high, keeps more
                 detail, and may take a pass or two to fit. There is a floor
-                below which JPEG artifacts show on a phone screen; past that
+                below which JPEG artifacts show on a phone screen. Past that
                 point the resolution comes down instead.
               </Note>
 
@@ -2271,7 +2271,7 @@ export default function ArchitecturePage() {
                   ["Protocol version", <C>2</C>],
                   [
                     "Peer ID in advert",
-                    "Android only, in scan-response service data; iOS advertises the service UUID alone",
+                    "Android only, in scan-response service data. iOS advertises the service UUID alone",
                   ],
                 ]}
               />
@@ -2281,7 +2281,7 @@ export default function ArchitecturePage() {
                 puts the first 8 bytes in scan-response service data.
                 CoreBluetooth has no service-data API, so an iPhone advertises
                 only the service UUID. Only an Android phone scanning another
-                Android phone learns the peer ID from the advert; every link
+                Android phone learns the peer ID from the advert. Every link
                 involving an iPhone identifies the peer from its first ANNOUNCE.
               </p>
 

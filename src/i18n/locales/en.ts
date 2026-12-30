@@ -14,8 +14,8 @@
 // Never claim, which are the reviewer's:
 //
 //   Punctuation      Having started a second sentence, finish it. Titles,
-//                    buttons and one-line row subtitles take no full stop;
-//                    modal bodies and anything reaching two sentences take one
+//                    buttons and one-line row subtitles take no full stop.
+//                    Modal bodies and anything reaching two sentences take one
 //                    on every sentence. Every catalog follows this in its own
 //                    script's punctuation.
 //   Placeholders     Named (`{count}`), never positional. Anything inside them
@@ -914,7 +914,7 @@ export const strings = {
   "chat.info.invite_privacy":
     "Only people you invite via the link can read it. It stays hidden from everyone else, even peers nearby.",
   "chat.info.public_privacy":
-    "Anyone who joins can read every message. Use a direct message for private conversation; DMs are end-to-end encrypted.",
+    "Anyone who joins can read every message. Use a direct message for private conversation. DMs are end-to-end encrypted.",
   "chat.info.remove_member": "Remove member",
   "chat.info.remove_member_body":
     "Remove {name} from the group? The group key rotates so they can no longer read new messages.",
@@ -1249,7 +1249,7 @@ export const strings = {
   "wallet.send.body":
     "Built offline from ecash you already hold. Nothing leaves your balance for good until you confirm the token was delivered.",
   "wallet.send.fee_note":
-    "{spend} {unit} leaves your balance; the extra {fee} covers the mint fee they would otherwise pay",
+    "{spend} {unit} leaves your balance. The extra {fee} covers the mint fee they would otherwise pay.",
   "wallet.send.qr_too_big":
     "This token is split across too many coins to fit in a QR code. Share or copy it instead, or refresh at the mint to consolidate.",
   "wallet.send.bearer_note":
@@ -1311,12 +1311,12 @@ export const strings = {
   "wallet.receive.failed": "Could not receive",
   "wallet.receive.title": "Receive ecash",
   "wallet.receive.body":
-    "Paste a Cashu token. Online it is redeemed at the mint straight away; offline it is stored and confirmed with the mint automatically once you are back online.",
+    "Paste a Cashu token. Online, it is redeemed at the mint straight away. Offline, it is stored and confirmed with the mint automatically once you are back online.",
   "wallet.receive.scan": "Scan an ecash QR code",
   "wallet.receive.receiving": "Receiving…",
   "wallet.receive.paste": "Paste from clipboard",
   "wallet.receive.trust_mint_body":
-    "Add {mint} only if you trust whoever runs it: a mint holds the Bitcoin backing your ecash. Adding it needs internet once; after that, its tokens can be received offline.",
+    "Add {mint} only if you trust whoever runs it: a mint holds the Bitcoin backing your ecash. Adding it needs internet once. After that, its tokens can be received offline.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1401,7 +1401,7 @@ export const strings = {
     "This invoice expired. If you already paid it, the balance is credited automatically.",
   "wallet.ln.waiting_expires": "Waiting for payment · expires in {countdown}",
   "wallet.ln.withdraw_body":
-    "Paste a bolt11 invoice and the mint pays it from your ecash. You are quoted the routing reserve first; whatever routing does not use comes back to your balance.",
+    "Paste a bolt11 invoice and the mint pays it from your ecash. You are quoted the routing reserve first. Whatever routing does not use comes back to your balance.",
   "wallet.ln.up_to": "up to {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Pay {amount} {unit}",
@@ -1651,7 +1651,7 @@ export const strings = {
     "Couldn’t start the camera. Close other camera apps and try again.",
   "wallet.scan.close": "Close scanner",
   "wallet.scan.on_device":
-    "It is read on this device; nothing is sent anywhere.",
+    "It is read on this device. Nothing is sent anywhere.",
   "wallet.scan.aim_token": "Point at an ecash QR code.",
   "wallet.scan.aim_invoice": "Point at a Lightning invoice QR code.",
   "wallet.scan.title_token": "Scan ecash",
@@ -1674,7 +1674,7 @@ export const strings = {
     "Turns an amount into a token you can hand to a nearby peer over Bluetooth, or share as text. Works with no internet. The coins stay reserved until you confirm it landed.",
   "wallet.explain.receive": "Receive",
   "wallet.explain.receive_desc":
-    "Paste a token to add it. Online it is swapped at the mint immediately, which makes it provably yours. Offline it is stored unconfirmed and confirmed with the mint automatically once you are back online.",
+    "Paste a token to add it. Online it is swapped at the mint immediately, which makes it provably yours. Offline, it is stored unconfirmed and confirmed with the mint automatically once you are back online.",
   "wallet.explain.zap": "Zap",
   "wallet.explain.zap_desc":
     "Pays a Nostr identity. If they publish NIP-61 nutzap info, the ecash is locked to their key so only they can spend it. Otherwise it falls back to an encrypted DM. Needs internet.",
@@ -1784,7 +1784,7 @@ export const strings = {
   "wallet.svc.invoice_expired": "That invoice expired.",
   "wallet.svc.invoice_unpaid": "The invoice has not been paid yet.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Payment status unknown; checked again on next refresh.",
+    "{reason} Payment status unknown. Checked again on next refresh.",
   "wallet.svc.melt_change_pending": "Your invoice was paid.",
   "wallet.svc.melt_change_pending_body":
     "The mint has not returned the unused routing fee yet. It is claimed automatically on the next refresh, and nothing is lost in the meantime.",
@@ -1826,7 +1826,7 @@ export const strings = {
   "wallet.svc.no_nut": "The mint does not advertise NUT-{nut}.",
   "wallet.svc.unknown_mint": "That payment names a mint you do not use.",
   "wallet.svc.unknown_mint_body":
-    "Add the mint yourself first if you trust it; nothing is redeemed from a mint you have not chosen.",
+    "Add the mint yourself first if you trust it. Nothing is redeemed from a mint you have not chosen.",
   "wallet.svc.locked_undelivered":
     "Locked to their key but not yet delivered. Share the token from this transaction to complete it.",
   "wallet.svc.swap_lost":
@@ -2210,7 +2210,7 @@ export const strings = {
   "settings.conn.tor_unavailable":
     "Tor routing is not available in this build.",
   "settings.conn.tor_timeout":
-    "Tor has not connected yet. It stays on and keeps trying; the Mesh tab will say when it is routing, or if this network is blocking it.",
+    "Tor has not connected yet. It stays on and keeps trying. The Mesh tab will say when it is routing, or if this network is blocking it.",
   "settings.conn.tor_failed": "Could not start Tor. Try again in a moment.",
   "settings.conn.tor_bad_bridges":
     "Tor could not use these bridge lines. Check them, or choose another connection.",
@@ -2236,7 +2236,7 @@ export const strings = {
   "settings.tor.retry": "Try again",
   "settings.conn.mint_clearnet": "Allow mint traffic over clear net",
   "settings.conn.mint_clearnet_desc":
-    "Tor on iOS only covers Nostr. Leave off to block mint requests; ecash over the mesh keeps working either way.",
+    "Tor on iOS only covers Nostr. Leave off to block mint requests. Ecash over the mesh keeps working either way.",
   "settings.conn.gateway": "Internet gateway",
   "settings.conn.gateway_desc":
     "Lend your connection to a nearby offline phone so it can still reach the location channels",

@@ -876,7 +876,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Chỉ những người bạn mời qua liên kết mới đọc được. Kênh vẫn ẩn với tất cả những người khác, kể cả các nút mạng ở gần.",
   "chat.info.public_privacy":
-    "Ai tham gia cũng đọc được mọi tin nhắn. Hãy dùng tin nhắn riêng cho chuyện riêng tư; tin nhắn riêng được mã hóa đầu cuối.",
+    "Ai tham gia cũng đọc được mọi tin nhắn. Hãy dùng tin nhắn riêng cho chuyện riêng tư. Tin nhắn riêng được mã hóa đầu cuối.",
   "chat.info.remove_member": "Gỡ thành viên",
   "chat.info.remove_member_body":
     "Gỡ {name} khỏi nhóm? Khóa nhóm sẽ được xoay vòng nên họ không đọc được tin nhắn mới nữa.",
@@ -1225,7 +1225,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Được dựng ngoại tuyến từ ecash bạn đã có. Không có gì rời số dư của bạn vĩnh viễn cho tới khi bạn xác nhận token đã tới nơi.",
   "wallet.send.fee_note":
-    "{spend} {unit} rời số dư của bạn; phần {fee} thêm vào bù cho khoản phí nhà đúc mà họ lẽ ra phải trả",
+    "{spend} {unit} rời số dư của bạn. Phần {fee} thêm vào bù cho khoản phí nhà đúc mà họ lẽ ra phải trả.",
   "wallet.send.qr_too_big":
     "Token này bị chia thành quá nhiều đồng để vừa một mã QR. Hãy chia sẻ hoặc sao chép nó, hoặc làm mới ở nhà đúc để gộp lại.",
   "wallet.send.bearer_note":
@@ -1286,12 +1286,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Không nhận được",
   "wallet.receive.title": "Nhận ecash",
   "wallet.receive.body":
-    "Dán một token Cashu. Khi có mạng, nó được đổi ngay tại nhà đúc; khi ngoại tuyến, nó được lưu lại và tự động xác nhận với nhà đúc khi bạn có mạng trở lại.",
+    "Dán một token Cashu. Khi có mạng, nó được đổi ngay tại nhà đúc. Khi ngoại tuyến, nó được lưu lại và tự động xác nhận với nhà đúc khi bạn có mạng trở lại.",
   "wallet.receive.scan": "Quét một mã QR ecash",
   "wallet.receive.receiving": "Đang nhận…",
   "wallet.receive.paste": "Dán từ bảng nhớ tạm",
   "wallet.receive.trust_mint_body":
-    "Chỉ thêm {mint} nếu bạn tin người vận hành nó: nhà đúc giữ số Bitcoin bảo chứng cho ecash của bạn. Thêm nó cần mạng một lần; sau đó, token từ nó có thể nhận được cả khi không có mạng.",
+    "Chỉ thêm {mint} nếu bạn tin người vận hành nó: nhà đúc giữ số Bitcoin bảo chứng cho ecash của bạn. Thêm nó cần mạng một lần. Sau đó, token từ nó có thể nhận được cả khi không có mạng.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1377,7 +1377,7 @@ export const strings: Strings = {
     "Hóa đơn này đã hết hạn. Nếu bạn đã trả rồi, số dư sẽ được cộng tự động.",
   "wallet.ln.waiting_expires": "Đang đợi thanh toán · hết hạn sau {countdown}",
   "wallet.ln.withdraw_body":
-    "Dán một hóa đơn bolt11 và nhà đúc trả nó bằng ecash của bạn. Bạn được báo giá phần dự phòng định tuyến trước; phần định tuyến không dùng tới sẽ quay về số dư của bạn.",
+    "Dán một hóa đơn bolt11 và nhà đúc trả nó bằng ecash của bạn. Bạn được báo giá phần dự phòng định tuyến trước. Phần định tuyến không dùng tới sẽ quay về số dư của bạn.",
   "wallet.ln.up_to": "tối đa {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Trả {amount} {unit}",
@@ -1629,7 +1629,7 @@ export const strings: Strings = {
     "Không khởi động được máy ảnh. Hãy đóng các ứng dụng máy ảnh khác rồi thử lại.",
   "wallet.scan.close": "Đóng trình quét",
   "wallet.scan.on_device":
-    "Nó được đọc ngay trên thiết bị này; không có gì được gửi đi đâu cả.",
+    "Nó được đọc ngay trên thiết bị này. Không có gì được gửi đi đâu cả.",
   "wallet.scan.aim_token": "Hãy hướng vào một mã QR ecash.",
   "wallet.scan.aim_invoice": "Hãy hướng vào mã QR của một hóa đơn Lightning.",
   "wallet.scan.title_token": "Quét ecash",
@@ -1765,7 +1765,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Hóa đơn đó đã hết hạn.",
   "wallet.svc.invoice_unpaid": "Hóa đơn này chưa được trả.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Không rõ trạng thái thanh toán; sẽ kiểm tra lại vào lần làm mới sau.",
+    "{reason} Không rõ trạng thái thanh toán. Sẽ kiểm tra lại vào lần làm mới sau.",
   "wallet.svc.melt_change_pending": "Hóa đơn của bạn đã được trả.",
   "wallet.svc.melt_change_pending_body":
     "Nhà đúc chưa trả lại phần phí định tuyến không dùng tới. Nó được nhận tự động vào lần làm mới sau, và trong lúc đó không mất mát gì.",
@@ -1807,7 +1807,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Khoản thanh toán đó nêu tên một nhà đúc bạn không dùng.",
   "wallet.svc.unknown_mint_body":
-    "Hãy tự thêm nhà đúc đó trước nếu bạn tin nó; không có gì được đổi từ một nhà đúc bạn chưa chọn.",
+    "Hãy tự thêm nhà đúc đó trước nếu bạn tin nó. Không có gì được đổi từ một nhà đúc bạn chưa chọn.",
   "wallet.svc.locked_undelivered":
     "Đã khóa vào khóa của họ nhưng chưa chuyển tới. Hãy chia sẻ token từ giao dịch này để hoàn tất.",
   "wallet.svc.swap_lost":
@@ -2203,7 +2203,7 @@ export const strings: Strings = {
     "Lưu lượng Nostr quay về đường kết nối thông thường của bạn, nên các bộ chuyển tiếp lại thấy địa chỉ IP của bạn. Dù thế nào Bluetooth cũng không bị ảnh hưởng.",
   "settings.conn.tor_unavailable": "Bản dựng này không có định tuyến qua Tor.",
   "settings.conn.tor_timeout":
-    "Tor vẫn chưa kết nối được. Nó vẫn bật và tiếp tục thử; thẻ Mạng lưới sẽ báo khi nó bắt đầu định tuyến, hoặc khi mạng này đang chặn nó.",
+    "Tor vẫn chưa kết nối được. Nó vẫn bật và tiếp tục thử. Thẻ Mạng lưới sẽ báo khi nó bắt đầu định tuyến, hoặc khi mạng này đang chặn nó.",
   "settings.conn.tor_failed":
     "Không thể khởi động Tor. Hãy thử lại sau giây lát.",
   "settings.conn.tor_bad_bridges":
@@ -2230,7 +2230,7 @@ export const strings: Strings = {
   "settings.tor.retry": "Thử lại",
   "settings.conn.mint_clearnet": "Cho phép lưu lượng nhà đúc qua mạng trần",
   "settings.conn.mint_clearnet_desc":
-    "Tor trên iOS chỉ bao được Nostr. Hãy để tắt để chặn các yêu cầu tới nhà đúc; dù thế nào ecash qua mạng lưới vẫn chạy.",
+    "Tor trên iOS chỉ bao được Nostr. Hãy để tắt để chặn các yêu cầu tới nhà đúc. Dù thế nào ecash qua mạng lưới vẫn chạy.",
   "settings.conn.gateway": "Cổng kết nối Internet",
   "settings.conn.gateway_desc":
     "Cho một chiếc điện thoại ngoại tuyến ở gần mượn kết nối của bạn để nó vẫn tới được các kênh vị trí",

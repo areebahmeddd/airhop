@@ -894,7 +894,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Hanya orang yang anda jemput melalui pautan boleh membacanya. Ia kekal tersembunyi daripada semua orang lain, malah daripada rakan berdekatan.",
   "chat.info.public_privacy":
-    "Sesiapa yang menyertainya boleh membaca setiap mesej. Guna mesej terus untuk perbualan peribadi; mesej terus disulitkan hujung ke hujung.",
+    "Sesiapa yang menyertainya boleh membaca setiap mesej. Guna mesej terus untuk perbualan peribadi. Mesej terus disulitkan hujung ke hujung.",
   "chat.info.remove_member": "Keluarkan ahli",
   "chat.info.remove_member_body":
     "Keluarkan {name} daripada kumpulan? Kunci kumpulan itu diputar supaya mereka tidak lagi boleh membaca mesej baharu.",
@@ -1249,7 +1249,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Dibina luar talian daripada ecash yang sudah anda pegang. Tiada apa-apa meninggalkan baki anda buat selamanya sehingga anda mengesahkan token itu sampai.",
   "wallet.send.fee_note":
-    "{spend} {unit} keluar daripada baki anda; tambahan {fee} menampung yuran mint yang sepatutnya mereka bayar",
+    "{spend} {unit} keluar daripada baki anda. Tambahan {fee} menampung yuran mint yang sepatutnya mereka bayar.",
   "wallet.send.qr_too_big":
     "Token ini terbelah kepada terlalu banyak syiling untuk muat dalam kod QR. Kongsi atau salin sahaja, atau segar semula di mint untuk menyatukannya.",
   "wallet.send.bearer_note":
@@ -1310,12 +1310,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Tidak dapat menerima",
   "wallet.receive.title": "Terima ecash",
   "wallet.receive.body":
-    "Tampal satu token Cashu. Dalam talian ia ditebus di mint serta-merta; luar talian ia disimpan dan disahkan dengan mint secara automatik sebaik anda kembali dalam talian.",
+    "Tampal satu token Cashu. Dalam talian ia ditebus di mint serta-merta. Luar talian ia disimpan dan disahkan dengan mint secara automatik sebaik anda kembali dalam talian.",
   "wallet.receive.scan": "Imbas kod QR ecash",
   "wallet.receive.receiving": "Menerima…",
   "wallet.receive.paste": "Tampal daripada papan keratan",
   "wallet.receive.trust_mint_body":
-    "Tambah {mint} hanya jika anda mempercayai pengendalinya: mint memegang Bitcoin yang menyokong ecash anda. Menambahnya memerlukan internet sekali; selepas itu, tokennya boleh diterima tanpa internet.",
+    "Tambah {mint} hanya jika anda mempercayai pengendalinya: mint memegang Bitcoin yang menyokong ecash anda. Menambahnya memerlukan internet sekali. Selepas itu, tokennya boleh diterima tanpa internet.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1400,7 +1400,7 @@ export const strings: Strings = {
     "Invois ini sudah luput. Kalau anda sudah membayarnya, bakinya dikreditkan secara automatik.",
   "wallet.ln.waiting_expires": "Menunggu bayaran · luput dalam {countdown}",
   "wallet.ln.withdraw_body":
-    "Tampal satu invois bolt11 dan mint akan membayarnya daripada ecash anda. Rizab penghalaan diberitahu kepada anda dahulu; apa yang tidak digunakan penghalaan kembali ke baki anda.",
+    "Tampal satu invois bolt11 dan mint akan membayarnya daripada ecash anda. Rizab penghalaan diberitahu kepada anda dahulu. Apa yang tidak digunakan penghalaan kembali ke baki anda.",
   "wallet.ln.up_to": "sehingga {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Bayar {amount} {unit}",
@@ -1656,7 +1656,7 @@ export const strings: Strings = {
     "Kamera tidak dapat dihidupkan. Tutup aplikasi kamera lain dan cuba lagi.",
   "wallet.scan.close": "Tutup pengimbas",
   "wallet.scan.on_device":
-    "Ia dibaca pada peranti ini; tiada apa-apa dihantar ke mana-mana.",
+    "Ia dibaca pada peranti ini. Tiada apa-apa dihantar ke mana-mana.",
   "wallet.scan.aim_token": "Halakan ke kod QR ecash.",
   "wallet.scan.aim_invoice": "Halakan ke kod QR invois Lightning.",
   "wallet.scan.title_token": "Imbas ecash",
@@ -1796,7 +1796,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Invois itu sudah luput.",
   "wallet.svc.invoice_unpaid": "Invois itu belum dibayar.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Status bayaran tidak diketahui; disemak semula pada penyegaran berikutnya.",
+    "{reason} Status bayaran tidak diketahui. Disemak semula pada penyegaran berikutnya.",
   "wallet.svc.melt_change_pending": "Invois anda sudah dibayar.",
   "wallet.svc.melt_change_pending_body":
     "Mint belum memulangkan yuran penghalaan yang tidak digunakan. Ia dituntut secara automatik pada penyegaran berikutnya, dan tiada apa-apa hilang sementara itu.",
@@ -1840,7 +1840,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Bayaran itu menamakan mint yang anda tidak gunakan.",
   "wallet.svc.unknown_mint_body":
-    "Tambah mint itu sendiri kalau anda mempercayainya; tiada apa-apa ditebus daripada mint yang anda tidak pilih.",
+    "Tambah mint itu sendiri kalau anda mempercayainya. Tiada apa-apa ditebus daripada mint yang anda tidak pilih.",
   "wallet.svc.locked_undelivered":
     "Dikunci kepada kunci mereka tetapi belum dihantar. Kongsikan token daripada urus niaga ini untuk melengkapkannya.",
   "wallet.svc.swap_lost":
@@ -2242,7 +2242,7 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Penghalaan Tor tidak tersedia dalam binaan ini.",
   "settings.conn.tor_timeout":
-    "Tor belum bersambung. Ia kekal hidup dan terus mencuba; tab Mesh akan memberitahu bila ia mula menghala, atau kalau rangkaian ini menyekatnya.",
+    "Tor belum bersambung. Ia kekal hidup dan terus mencuba. Tab Mesh akan memberitahu bila ia mula menghala, atau kalau rangkaian ini menyekatnya.",
   "settings.conn.tor_failed":
     "Tor tidak dapat dimulakan. Cuba lagi sebentar lagi.",
   "settings.conn.tor_bad_bridges":
@@ -2271,7 +2271,7 @@ export const strings: Strings = {
   "settings.conn.mint_clearnet":
     "Benarkan trafik mint melalui rangkaian terbuka",
   "settings.conn.mint_clearnet_desc":
-    "Tor pada iOS hanya meliputi Nostr. Biarkan mati untuk menyekat permintaan mint; ecash melalui mesh tetap berfungsi.",
+    "Tor pada iOS hanya meliputi Nostr. Biarkan mati untuk menyekat permintaan mint. Ecash melalui mesh tetap berfungsi.",
   "settings.conn.gateway": "Get internet",
   "settings.conn.gateway_desc":
     "Pinjamkan sambungan anda kepada telefon luar talian berdekatan supaya ia tetap boleh mencapai saluran lokasi",

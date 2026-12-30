@@ -825,7 +825,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "ማንበብ የሚችሉት በአገናኙ የጋበዝካቸው ሰዎች ብቻ ናቸው። ከሌሎች ሁሉ ተደብቆ ይቆያል፤ በአቅራቢያ ካሉ አቻዎችም እንኳ።",
   "chat.info.public_privacy":
-    "የሚቀላቀል ማንኛውም ሰው እያንዳንዱን መልእክት ማንበብ ይችላል። ለግል ውይይት ቀጥተኛ መልእክት ተጠቀም፤ ቀጥተኛ መልእክቶች ከጫፍ እስከ ጫፍ የተመሰጠሩ ናቸው።",
+    "የሚቀላቀል ማንኛውም ሰው እያንዳንዱን መልእክት ማንበብ ይችላል። ለግል ውይይት ቀጥተኛ መልእክት ተጠቀም። ቀጥተኛ መልእክቶች ከጫፍ እስከ ጫፍ የተመሰጠሩ ናቸው።",
   "chat.info.remove_member": "አባል አስወግድ",
   "chat.info.remove_member_body":
     "{name} ከቡድኑ ይወገድ? የቡድኑ ቁልፍ ስለሚቀየር አዲስ መልእክቶችን ማንበብ አይችሉም።",
@@ -1143,7 +1143,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "አስቀድሞ ካለህ ecash ከመስመር ውጭ ተገንብቷል። ቶከኑ መድረሱን እስክታረጋግጥ ድረስ ከቀሪ ሂሳብህ ለዘለቄታው የሚወጣ ምንም ነገር የለም።",
   "wallet.send.fee_note":
-    "{spend} {unit} ከቀሪ ሂሳብህ ይወጣል፤ ተጨማሪው {fee} እነሱ ሊከፍሉት የነበረውን የሚንት ክፍያ ይሸፍናል",
+    "{spend} {unit} ከቀሪ ሂሳብህ ይወጣል። ተጨማሪው {fee} እነሱ ሊከፍሉት የነበረውን የሚንት ክፍያ ይሸፍናል።",
   "wallet.send.qr_too_big":
     "ይህ ቶከን በጣም በብዙ ሳንቲሞች ተከፋፍሎ በQR ኮድ ውስጥ አይገባም። በምትኩ አጋራው ወይም ቅዳው፤ ወይም አንድ ላይ ለማድረግ በሚንቱ ላይ አድስ።",
   "wallet.send.bearer_note":
@@ -1204,12 +1204,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "መቀበል አልተቻለም",
   "wallet.receive.title": "ecash ተቀበል",
   "wallet.receive.body":
-    "የCashu ቶከን ለጥፍ። በመስመር ላይ ስትሆን ወዲያውኑ በሚንቱ ይመነዘራል፤ ከመስመር ውጭ ሲሆን ደግሞ ተከማችቶ ወደ መስመር ስትመለስ ከሚንቱ ጋር በራሱ ይረጋገጣል።",
+    "የCashu ቶከን ለጥፍ። በመስመር ላይ ስትሆን ወዲያውኑ በሚንቱ ይመነዘራል። ከመስመር ውጭ ሲሆን ደግሞ ተከማችቶ ወደ መስመር ስትመለስ ከሚንቱ ጋር በራሱ ይረጋገጣል።",
   "wallet.receive.scan": "የecash QR ኮድ ቃኝ",
   "wallet.receive.receiving": "እየተቀበለ…",
   "wallet.receive.paste": "ከቅንጥብ ሰሌዳ ለጥፍ",
   "wallet.receive.trust_mint_body":
-    "{mint}ን የምታምነው ከሆነ ብቻ ጨምረው፤ ሚንት የecash ህን የሚደግፈውን Bitcoin ይይዛል። መጨመሩ አንድ ጊዜ ኢንተርኔት ይፈልጋል፤ ከዚያ በኋላ ቶከኖቹን ያለ ኢንተርኔት መቀበል ትችላለህ።",
+    "{mint}ን የምታምነው ከሆነ ብቻ ጨምረው። ሚንት የecash ህን የሚደግፈውን Bitcoin ይይዛል። መጨመሩ አንድ ጊዜ ኢንተርኔት ይፈልጋል። ከዚያ በኋላ ቶከኖቹን ያለ ኢንተርኔት መቀበል ትችላለህ።",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1293,7 +1293,7 @@ export const strings: Strings = {
     "የዚህ ደረሰኝ ጊዜ አልፎበታል። አስቀድመህ ከፍለኸው ከሆነ ቀሪ ሂሳቡ በራስ-ሰር ይጨመራል።",
   "wallet.ln.waiting_expires": "ክፍያ በመጠባበቅ ላይ · በ{countdown} ውስጥ ጊዜው ያልፋል",
   "wallet.ln.withdraw_body":
-    "የbolt11 ደረሰኝ ለጥፍና ሚንቱ ከecash ህ ይከፍለዋል። መጀመሪያ የመተላለፊያ መጠባበቂያው ይነገርሃል፤ መተላለፊያው ያልተጠቀመበት ሁሉ ወደ ቀሪ ሂሳብህ ይመለሳል።",
+    "የbolt11 ደረሰኝ ለጥፍና ሚንቱ ከecash ህ ይከፍለዋል። መጀመሪያ የመተላለፊያ መጠባበቂያው ይነገርሃል። መተላለፊያው ያልተጠቀመበት ሁሉ ወደ ቀሪ ሂሳብህ ይመለሳል።",
   "wallet.ln.up_to": "እስከ {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "{amount} {unit} ክፈል",
@@ -1529,7 +1529,7 @@ export const strings: Strings = {
   "wallet.scan.camera_failed":
     "ካሜራው ሊጀመር አልቻለም። ሌሎች የካሜራ መተግበሪያዎችን ዝጋና እንደገና ሞክር።",
   "wallet.scan.close": "ቃኚውን ዝጋ",
-  "wallet.scan.on_device": "በዚህ መሣሪያ ላይ ይነበባል፤ ምንም ወደ የትም አይላክም።",
+  "wallet.scan.on_device": "በዚህ መሣሪያ ላይ ይነበባል። ምንም ወደ የትም አይላክም።",
   "wallet.scan.aim_token": "ወደ የecash QR ኮድ አነጣጥር።",
   "wallet.scan.aim_invoice": "ወደ የLightning ደረሰኝ QR ኮድ አነጣጥር።",
   "wallet.scan.title_token": "ecash ቃኝ",
@@ -1653,7 +1653,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "የዚያ ደረሰኝ ጊዜ አልፎበታል።",
   "wallet.svc.invoice_unpaid": "ደረሰኙ ገና አልተከፈለም።",
   "wallet.svc.payment_unknown_after":
-    "{reason} የክፍያው ሁኔታ አይታወቅም፤ በሚቀጥለው ማደስ ጊዜ እንደገና ይመረመራል።",
+    "{reason} የክፍያው ሁኔታ አይታወቅም። በሚቀጥለው ማደስ ጊዜ እንደገና ይመረመራል።",
   "wallet.svc.melt_change_pending": "ደረሰኝህ ተከፍሏል።",
   "wallet.svc.melt_change_pending_body":
     "ሚንቱ ያልተጠቀመበትን የመተላለፊያ ክፍያ ገና አልመለሰም። በሚቀጥለው ማደስ ጊዜ በራስ-ሰር ይጠየቃል፤ በዚህ መካከልም ምንም አይጠፋም።",
@@ -1690,7 +1690,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "ሚንቱ NUT-{nut} ን እንደሚደግፍ አላስታወቀም።",
   "wallet.svc.unknown_mint": "ያ ክፍያ አንተ የማትጠቀምበትን ሚንት ይጠቅሳል።",
   "wallet.svc.unknown_mint_body":
-    "የምታምነው ከሆነ መጀመሪያ ራስህ ጨምረው፤ ካልመረጥከው ሚንት ምንም አይመነዘርም።",
+    "የምታምነው ከሆነ መጀመሪያ ራስህ ጨምረው። ካልመረጥከው ሚንት ምንም አይመነዘርም።",
   "wallet.svc.locked_undelivered":
     "በቁልፋቸው ተቆልፏል ግን ገና አልደረሰም። ለማጠናቀቅ የዚህን ግብይት ቶከን አጋራ።",
   "wallet.svc.swap_lost":
@@ -2061,7 +2061,7 @@ export const strings: Strings = {
     "የNostr ትራፊክ ወደ ተራው ግንኙነትህ ይመለሳል፤ ስለዚህ አስተላላፊዎች እንደገና የIP አድራሻህን ያያሉ። በሁለቱም መንገድ ብሉቱዝ አይነካም።",
   "settings.conn.tor_unavailable": "በዚህ ስሪት ውስጥ የTor አቅጣጫ አይገኝም።",
   "settings.conn.tor_timeout":
-    "Tor ገና አልተገናኘም። በርቶ ይቀጥላል፤ መሞከሩንም ይቀጥላል፤ የሜሽ ትሩ መቼ እያመራ እንደሆነ ወይም ይህ አውታረ መረብ እያገደው እንደሆነ ይነግርሃል።",
+    "Tor ገና አልተገናኘም። በርቶ ይቀጥላል፣ መሞከሩንም ይቀጥላል። የሜሽ ትሩ መቼ እያመራ እንደሆነ ወይም ይህ አውታረ መረብ እያገደው እንደሆነ ይነግርሃል።",
   "settings.conn.tor_failed": "Tor ማስጀመር አልተቻለም። ከጥቂት ጊዜ በኋላ እንደገና ሞክር።",
   "settings.conn.tor_bad_bridges":
     "Tor እነዚህን የድልድይ መስመሮች መጠቀም አልቻለም። አረጋግጣቸው፣ ወይም ሌላ ግንኙነት ምረጥ።",
@@ -2087,7 +2087,7 @@ export const strings: Strings = {
   "settings.tor.retry": "እንደገና ሞክር",
   "settings.conn.mint_clearnet": "የሚንት ትራፊክ በክፍት አውታረ መረብ ላይ ይፈቀድ",
   "settings.conn.mint_clearnet_desc":
-    "በiOS ላይ Tor የሚሸፍነው Nostr ን ብቻ ነው። የሚንት ጥያቄዎችን ለማገድ አጥፍተህ ተወው፤ በሁለቱም መንገድ በሜሽ ላይ ecash መሥራቱን ይቀጥላል።",
+    "በiOS ላይ Tor የሚሸፍነው Nostr ን ብቻ ነው። የሚንት ጥያቄዎችን ለማገድ አጥፍተህ ተወው። በሁለቱም መንገድ በሜሽ ላይ ecash መሥራቱን ይቀጥላል።",
   "settings.conn.gateway": "የኢንተርኔት መተላለፊያ",
   "settings.conn.gateway_desc":
     "በአቅራቢያ ላለ ከመስመር ውጭ ስልክ ግንኙነትህን አበድር፤ የአካባቢ ሰርጦችን መድረስ እንዲችል",

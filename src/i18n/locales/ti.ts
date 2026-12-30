@@ -143,7 +143,7 @@ export const strings: Strings = {
   // ---- Onboarding: the author's note ----
   "onboarding.hello.title": "እንቋዕ ናብ Airhop ብደሓን መጻእኩም!",
   "onboarding.hello.p1":
-    "Airhop ኣብ ልዕሊ bitchat ዝተሃንጸ፣ ናጻን ክፉት ምንጭን ዝኾነ ጎድናዊ ፕሮጀክት እዩ። ምስ ፕሮጀክት bitchat ዝተኣሳሰረ ወይ ብኡ ዝተደገፈ ኣይኮነን፣ ናይ ዝኾነ ዘሎ ኣፕ ወይ ኣገልግሎት ምምሳል እውን ኣይኮነን፤ ኣነ ክሰርሖን ምስ ማሕበረሰብ ከካፍሎን ዝሕጐሰሉ ነገር ጥራይ እዩ።",
+    "Airhop ኣብ ልዕሊ bitchat ዝተሃንጸ፣ ናጻን ክፉት ምንጭን ዝኾነ ጎድናዊ ፕሮጀክት እዩ። ምስ ፕሮጀክት bitchat ዝተኣሳሰረ ወይ ብኡ ዝተደገፈ ኣይኮነን፣ ናይ ዝኾነ ዘሎ ኣፕ ወይ ኣገልግሎት ምምሳል እውን ኣይኮነን። ኣነ ክሰርሖን ምስ ማሕበረሰብ ከካፍሎን ዝሕጐሰሉ ነገር ጥራይ እዩ።",
   "onboarding.hello.p2":
     "እዚ ኣብ iOS ከምኡውን Android ናይ መጀመርታ ዝርጋሐ እዩ፣ ስለዚ ምስ ኣዕሩኽተይ እኳ እንተ ፈተንክዎ፣ ገለ ጌጋታት ክገጥመኩም ይኽእል እዩ። እንተ ገጢሙኩም፣ ወይ ሓሳብ ንሓድሽ ተኽእሎ እንተ ሃልዩኩም፣ ካባኹም ክሰምዕ ደስ ይብለኒ። ኣብ {github} ጸብጻብ ጸገም ክፈቱ ወይ ናብ {email} ኢመይል ስደዱለይ።",
   "onboarding.hello.p3":
@@ -831,7 +831,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "ብሊንክ ዝዓደምኩምዎም ሰባት ጥራይ እዮም ከንብብዎ ዝኽእሉ። ካብ ኩሎም ካልኦት፣ ኣብ ቀረባ ዘለዉ ሰባት እውን፣ ሕቡእ ይጸንሕ።",
   "chat.info.public_privacy":
-    "ዝተጸንበረ ዝኾነ ሰብ ኩሉ መልእኽቲ ከንብብ ይኽእል። ንብሕታዊ ዕላል ቀጥታዊ መልእኽቲ ተጠቐሙ፤ ቀጥታዊ መልእኽትታት ካብ ጫፍ ክሳብ ጫፍ ዝተመስጠሩ እዮም።",
+    "ዝተጸንበረ ዝኾነ ሰብ ኩሉ መልእኽቲ ከንብብ ይኽእል። ንብሕታዊ ዕላል ቀጥታዊ መልእኽቲ ተጠቐሙ። ቀጥታዊ መልእኽትታት ካብ ጫፍ ክሳብ ጫፍ ዝተመስጠሩ እዮም።",
   "chat.info.remove_member": "ኣባል ኣልግስ",
   "chat.info.remove_member_body":
     "{name} ካብ ጉጅለ ይእለዩ? ደጊም ሓደስቲ መልእኽትታት ከንብቡ ከይክእሉ መፍትሕ ጉጅለ ይቕየር።",
@@ -1111,7 +1111,7 @@ export const strings: Strings = {
   "wallet.balance.unit_hint": "ኣብ መንጎ ሳቶሺን ቢትኮይንን የቐያይር",
   "wallet.balance.a11y": "ዘሎ ገንዘብ {value} {unit}",
   "wallet.balance.locked":
-    "መኽዘን ቦርሳ ተቖሊፉ ኣሎ። ecash ናትኩም ኣብ ዝተመስጠረ ፋይል እዩ ዝዕቀብ፣ መፍትሑ ድማ ኣብ መኽዘን መፍትሕታት ናይቲ መሳርሒ ይርከብ፤ እቲ ፋይል ግን ክኽፈት ኣይከኣለን። ቁልፊ መሳርሒኹም ክፈቱ እሞ Airhop ዳግማይ ክፈቱ።",
+    "መኽዘን ቦርሳ ተቖሊፉ ኣሎ። ecash ናትኩም ኣብ ዝተመስጠረ ፋይል እዩ ዝዕቀብ፣ መፍትሑ ድማ ኣብ መኽዘን መፍትሕታት ናይቲ መሳርሒ ይርከብ። እቲ ፋይል ግን ክኽፈት ኣይከኣለን። ቁልፊ መሳርሒኹም ክፈቱ እሞ Airhop ዳግማይ ክፈቱ።",
   "wallet.balance.tor_blocked":
     "Tor በሪሁ ስለ ዘሎ፣ ሕቶታት ናብ ሓተምቲ ገንዘብ ተኣጊዶም ኣለዉ: ብልሙድ ኢንተርነት ወጺኦም IP ኣድራሻኹም ምስ ecash ናትኩም ምኣሳሰሩ። ብመገዲ መርበብ ምስዳድን ምቕባልን ገና ይሰርሕ። ብዝኾነ ናብ ሓተምቲ ገንዘብ ክትበጽሑ እንተ ደሊኹም፣ ኣብ ቅጥዕታት {setting} ኣብርሁ።",
   "wallet.balance.offline":
@@ -1152,7 +1152,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "ካብቲ ድሮ ዘሎኩም ecash ብዘይ ኢንተርነት ይስራሕ። እቲ ቶከን ከም ዝበጽሐ ክሳብ ተጽድቑ፣ ካብ ዘሎኩም ገንዘብ ንሓዋሩ ዝወጽእ የለን።",
   "wallet.send.fee_note":
-    "{spend} {unit} ካብ ዘሎኩም ገንዘብ ይወጽእ፤ እቲ ተወሳኺ {fee} ነቲ ብዘይኡ ንሶም ምኸፈልዎ ክፍሊት ሓታሚ ገንዘብ ይሽፍን",
+    "{spend} {unit} ካብ ዘሎኩም ገንዘብ ይወጽእ። እቲ ተወሳኺ {fee} ነቲ ብዘይኡ ንሶም ምኸፈልዎ ክፍሊት ሓታሚ ገንዘብ ይሽፍን።",
   "wallet.send.qr_too_big":
     "እዚ ቶከን ናብ ኣዝዮም ብዙሓት ሳናቲም ስለ ዝተኸፋፈለ ኣብ QR ኮድ ክኣቱ ኣይክእልን። ኣብ ክንድኡ ኣካፍልዎ ወይ ቅድሕዎ፣ ወይ ንምእካብ ኣብ ሓታሚ ገንዘብ ኣሐድሱ።",
   "wallet.send.bearer_note":
@@ -1213,12 +1213,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "ምቕባል ኣይተኻእለን",
   "wallet.receive.title": "ecash ምቕባል",
   "wallet.receive.body":
-    "ናይ Cashu ቶከን ለጥፉ። ኢንተርነት እንተሎ ብቐጥታ ኣብ ሓታሚ ገንዘብ ይልወጥ፤ ኢንተርነት እንተ ዘየለ ይዕቀብ፣ ኢንተርነት ምስ ረኸብኩም ድማ ብሓታሚ ገንዘብ ባዕሉ ይጸድቕ።",
+    "ናይ Cashu ቶከን ለጥፉ። ኢንተርነት እንተሎ ብቐጥታ ኣብ ሓታሚ ገንዘብ ይልወጥ። ኢንተርነት እንተ ዘየለ ይዕቀብ፣ ኢንተርነት ምስ ረኸብኩም ድማ ብሓታሚ ገንዘብ ባዕሉ ይጸድቕ።",
   "wallet.receive.scan": "ናይ ecash QR ኮድ ኣንብብ",
   "wallet.receive.receiving": "ይቕበል ኣሎ…",
   "wallet.receive.paste": "ካብ ክሊፕቦርድ ለጥፍ",
   "wallet.receive.trust_mint_body":
-    "ነቲ ዘካይዶ ኣካል እንተ ኣሚንኩም ጥራይ {mint} ወስኹ: ሓታሚ ገንዘብ ነቲ ecash ናትኩም ዝድግፍ ቢትኮይን ይሕዝ። ንምውሳኹ ሓደ ግዜ ኢንተርነት የድሊ፤ ድሕሪኡ ቶከናቱ ብዘይ ኢንተርነት ክትቕበልዎም ትኽእሉ።",
+    "ነቲ ዘካይዶ ኣካል እንተ ኣሚንኩም ጥራይ {mint} ወስኹ: ሓታሚ ገንዘብ ነቲ ecash ናትኩም ዝድግፍ ቢትኮይን ይሕዝ። ንምውሳኹ ሓደ ግዜ ኢንተርነት የድሊ። ድሕሪኡ ቶከናቱ ብዘይ ኢንተርነት ክትቕበልዎም ትኽእሉ።",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1302,7 +1302,7 @@ export const strings: Strings = {
     "ግዜ ናይዚ ሕቶ ክፍሊት ሓሊፉ። ድሮ ከፊልኩምዎ እንተ ኴንኩም፣ እቲ ገንዘብ ባዕሉ ናብ ቦርሳኹም ይኣቱ።",
   "wallet.ln.waiting_expires": "ክፍሊት ይጽበ ኣሎ · ኣብ ውሽጢ {countdown} ግዜኡ ይሓልፍ",
   "wallet.ln.withdraw_body":
-    "ናይ bolt11 ሕቶ ክፍሊት ለጥፉ፣ ሓታሚ ገንዘብ ድማ ካብ ecash ናትኩም ይኸፍሎ። መጀመርታ ንክፍሊት መስመር ዝዕቀብ መጠን ይሕበረኩም፤ እቲ መስመር ዘይተጠቐመሉ ዝኾነ ናብ ዘሎኩም ገንዘብ ይምለስ።",
+    "ናይ bolt11 ሕቶ ክፍሊት ለጥፉ፣ ሓታሚ ገንዘብ ድማ ካብ ecash ናትኩም ይኸፍሎ። መጀመርታ ንክፍሊት መስመር ዝዕቀብ መጠን ይሕበረኩም። እቲ መስመር ዘይተጠቐመሉ ዝኾነ ናብ ዘሎኩም ገንዘብ ይምለስ።",
   "wallet.ln.up_to": "ክሳብ {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "{amount} {unit} ክፈል",
@@ -1539,7 +1539,7 @@ export const strings: Strings = {
   "wallet.scan.camera_failed":
     "ካሜራ ክኽፈት ኣይከኣለን። ካልኦት ኣፕታት ካሜራ ዕጸዉ እሞ ዳግማይ ፈትኑ።",
   "wallet.scan.close": "መንበቢ ዕጸው",
-  "wallet.scan.on_device": "ኣብዚ መሳርሒ እዩ ዝንበብ፤ ናብ ዝኾነ ቦታ ዝስደድ የለን።",
+  "wallet.scan.on_device": "ኣብዚ መሳርሒ እዩ ዝንበብ። ናብ ዝኾነ ቦታ ዝስደድ የለን።",
   "wallet.scan.aim_token": "ናብ ናይ ecash QR ኮድ ኣቕንዑ።",
   "wallet.scan.aim_invoice": "ናብ QR ኮድ ሕቶ ክፍሊት Lightning ኣቕንዑ።",
   "wallet.scan.title_token": "ecash ምንባብ",
@@ -1665,7 +1665,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "ግዜ ናይቲ ሕቶ ክፍሊት ሓሊፉ።",
   "wallet.svc.invoice_unpaid": "እቲ ሕቶ ክፍሊት ገና ኣይተኸፍለን።",
   "wallet.svc.payment_unknown_after":
-    "{reason} ኩነታት ክፍሊት ኣይፍለጥን፤ ኣብ ዝቕጽል ምሕዳስ ደጊሙ ክፍተሽ እዩ።",
+    "{reason} ኩነታት ክፍሊት ኣይፍለጥን። ኣብ ዝቕጽል ምሕዳስ ደጊሙ ክፍተሽ እዩ።",
   "wallet.svc.melt_change_pending": "ሕቶ ክፍሊትኩም ተኸፊሉ።",
   "wallet.svc.melt_change_pending_body":
     "ሓታሚ ገንዘብ ነቲ ዘይተጠቐመሉ ክፍሊት መስመር ገና ኣይመለሶን። ኣብ ዝቕጽል ምሕዳስ ባዕሉ ክውሰድ እዩ፣ ክሳብ ሽዑ ድማ ዝጠፍእ የለን።",
@@ -1703,7 +1703,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "ሓታሚ ገንዘብ NUT-{nut} ከም ዝድግፍ ኣይሕብርን።",
   "wallet.svc.unknown_mint": "እዚ ክፍሊት ዘይትጥቀሙሉ ሓታሚ ገንዘብ ይጠቅስ።",
   "wallet.svc.unknown_mint_body":
-    "እንተ ኣሚንኩምዎ፣ መጀመርታ ባዕልኹም ነቲ ሓታሚ ገንዘብ ወስኹዎ፤ ካብ ዘይመረጽኩምዎ ሓታሚ ገንዘብ ዝልወጥ የለን።",
+    "እንተ ኣሚንኩምዎ፣ መጀመርታ ባዕልኹም ነቲ ሓታሚ ገንዘብ ወስኹዎ። ካብ ዘይመረጽኩምዎ ሓታሚ ገንዘብ ዝልወጥ የለን።",
   "wallet.svc.locked_undelivered":
     "ኣብ መፍትሖም ተቖሊፉ፣ ግን ገና ኣይበጽሐን። ንምዝዛሙ ካብዚ ክፍሊት ነቲ ቶከን ኣካፍሉ።",
   "wallet.svc.swap_lost": "ሓታሚ ገንዘብ ነዚ ምቕያር ፈጺሙ ስለ ዘይዛዘሞ፣ ብእኡ ዝተሓትመ የለን።",
@@ -2073,7 +2073,7 @@ export const strings: Strings = {
     "ናይ Nostr ትራፊክ ደጊሙ ብልሙድ ምትእስሳርኩም ይሓልፍ፣ ስለዚ ሪለያት ናይ IP ኣድራሻኹም ደጊሞም ይርእዩ። ብዝኾነ ብሉቱዝ ኣይትንከፍን።",
   "settings.conn.tor_unavailable": "ኣብዚ ሕታም ብመገዲ Tor ምሕላፍ ኣይርከብን።",
   "settings.conn.tor_timeout":
-    "Tor ገና ኣይተራኸበን። በሪሁ ይጸንሕ ምፍታን ድማ ይቕጽል፤ ብመገዲ Tor ምሕላፍ ምስ ጀመረ፣ ወይ እዚ ኔትዎርክ እንተ ዓጊትዎ፣ ገጽ «መርበብ» ክሕብር እዩ።",
+    "Tor ገና ኣይተራኸበን። በሪሁ ይጸንሕ ምፍታን ድማ ይቕጽል። ብመገዲ Tor ምሕላፍ ምስ ጀመረ፣ ወይ እዚ ኔትዎርክ እንተ ዓጊትዎ፣ ገጽ «መርበብ» ክሕብር እዩ።",
   "settings.conn.tor_failed": "Tor ክጅምር ኣይከኣለን። ድሕሪ ቁሩብ ዳግማይ ፈትኑ።",
   "settings.conn.tor_bad_bridges":
     "Tor ነዞም መስመራት ድልድል ክጥቀመሎም ኣይከኣለን። ፈትሽዎም፣ ወይ ካልእ ምትእስሳር ምረጹ።",
@@ -2099,7 +2099,7 @@ export const strings: Strings = {
   "settings.tor.retry": "ዳግማይ ፈትን",
   "settings.conn.mint_clearnet": "ትራፊክ ሓታሚ ገንዘብ ብልሙድ ኢንተርነት ፍቐድ",
   "settings.conn.mint_clearnet_desc":
-    "ኣብ iOS Tor ዝሽፍኖ Nostr ጥራይ እዩ። ሕቶታት ሓታሚ ገንዘብ ንምዕጋት ጠፊኡ ግደፍዎ፤ ecash ብመገዲ መርበብ ብዝኾነ ምስራሑ ይቕጽል።",
+    "ኣብ iOS Tor ዝሽፍኖ Nostr ጥራይ እዩ። ሕቶታት ሓታሚ ገንዘብ ንምዕጋት ጠፊኡ ግደፍዎ። Ecash ብመገዲ መርበብ ብዝኾነ ምስራሑ ይቕጽል።",
   "settings.conn.gateway": "ኣፍደገ ኢንተርነት",
   "settings.conn.gateway_desc":
     "ኣብ ቀረባ ዘሎ ኢንተርነት ዘይብሉ ስልኪ ናብ ቻነላት ቦታ ክበጽሕ ምእንቲ፣ ምትእስሳርኩም ኣልቅሑ",

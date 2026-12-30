@@ -385,7 +385,7 @@ export const strings: Strings = {
   "chat.timer.peer_set_30": "{name} 將限時訊息設為 30 天",
   "chat.timer.peer_off": "{name} 關閉了限時訊息",
   "chat.timer.sheet_shared":
-    "適用於從現在起傳送的訊息，兩支手機都會執行。在傳送方的手機上，每則訊息從傳送時開始計時；在另一支手機上，從首次閱讀時開始計時。無法阻止截圖。",
+    "適用於從現在起傳送的訊息，兩支手機都會執行。在傳送方的手機上，每則訊息從傳送時開始計時。在另一支手機上，從首次閱讀時開始計時。無法阻止截圖。",
   "chat.timer.sheet_pending":
     "已在此手機上設定。下次你們連線時會同步給 {name}，之後在兩支手機上生效。",
   "chat.timer.sheet_bitchat": "僅此手機。{name} 的應用程式不支援共用計時。",
@@ -829,7 +829,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "只有你用連結邀請的人讀得到。它對其他所有人都是隱藏的，附近的節點也一樣。",
   "chat.info.public_privacy":
-    "任何加入的人都讀得到每一則訊息。私下交談請用私訊；私訊是端對端加密的。",
+    "任何加入的人都讀得到每一則訊息。私下交談請用私訊。私訊是端對端加密的。",
   "chat.info.remove_member": "移除成員",
   "chat.info.remove_member_body":
     "把 {name} 移出群組？群組金鑰會輪替，對方將無法再讀到新訊息。",
@@ -1145,7 +1145,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "用你手上已有的 ecash 離線建立。在你確認代幣已送達之前，餘額不會被永久扣掉。",
   "wallet.send.fee_note":
-    "{spend} {unit} 會從你的餘額扣掉；多出的 {fee} 用來抵掉對方本來要付的鑄幣廠手續費",
+    "{spend} {unit} 會從你的餘額扣掉。多出的 {fee} 用來抵掉對方本來要付的鑄幣廠手續費。",
   "wallet.send.qr_too_big":
     "這個代幣拆成的幣太多，塞不進一個 QR 碼。請改用分享或複製，或者到鑄幣廠重新整理以合併。",
   "wallet.send.bearer_note":
@@ -1206,7 +1206,7 @@ export const strings: Strings = {
   "wallet.receive.failed": "無法接收",
   "wallet.receive.title": "接收 ecash",
   "wallet.receive.body":
-    "貼上一個 Cashu 代幣。連上網路時它會立刻在鑄幣廠兌付；離線時它會被存起來，等你重新連上網路後自動向鑄幣廠確認。",
+    "貼上一個 Cashu 代幣。連上網路時它會立刻在鑄幣廠兌付。離線時它會被存起來，等你重新連上網路後自動向鑄幣廠確認。",
   "wallet.receive.scan": "掃描 ecash QR 碼",
   "wallet.receive.receiving": "接收中…",
   "wallet.receive.paste": "從剪貼簿貼上",
@@ -1296,7 +1296,7 @@ export const strings: Strings = {
     "這張發票已過期。如果你已經付過了，餘額會自動入帳。",
   "wallet.ln.waiting_expires": "等待付款 · {countdown} 後過期",
   "wallet.ln.withdraw_body":
-    "貼上一張 bolt11 發票，鑄幣廠會用你的 ecash 去付。系統會先報出路由保留額；路由沒用掉的部分會退回你的餘額。",
+    "貼上一張 bolt11 發票，鑄幣廠會用你的 ecash 去付。系統會先報出路由保留額。路由沒用掉的部分會退回你的餘額。",
   "wallet.ln.up_to": "最多 {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "付 {amount} {unit}",
@@ -1480,7 +1480,7 @@ export const strings: Strings = {
   "wallet.xfer.route_queued":
     "現在還聯絡不上對方。它已排隊，等對方觸及得到時馬上送出。",
   "wallet.xfer.route_too_large_airhop":
-    "太大了，無法透過網路或由其他裝置捎帶送出。對方回到範圍內時會透過藍牙送出；也可以從動態分享代幣，現在就付給對方。",
+    "太大了，無法透過網路或由其他裝置捎帶送出。對方回到範圍內時會透過藍牙送出，也可以從動態分享代幣，現在就付給對方。",
   "wallet.xfer.route_too_large":
     "太大了，沒有任何路徑能送到對方：這麼大的代幣只能透過藍牙送到裝有 Airhop 的手機。請從動態分享它來付給對方。",
   "wallet.xfer.mesh_offline_body":
@@ -1530,7 +1530,7 @@ export const strings: Strings = {
   "wallet.scan.unreadable": "無法讀取那張圖。",
   "wallet.scan.camera_failed": "無法啟動相機。請關掉其他相機 App 後再試一次。",
   "wallet.scan.close": "關閉掃描器",
-  "wallet.scan.on_device": "它是在這台裝置上讀的；任何內容都不會送往別處。",
+  "wallet.scan.on_device": "它是在這台裝置上讀的。任何內容都不會送往別處。",
   "wallet.scan.aim_token": "對準一個 ecash QR 碼。",
   "wallet.scan.aim_invoice": "對準一個 Lightning 發票 QR 碼。",
   "wallet.scan.title_token": "掃描 ecash",
@@ -1654,7 +1654,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "那張發票已過期。",
   "wallet.svc.invoice_unpaid": "這張發票還沒有被付掉。",
   "wallet.svc.payment_unknown_after":
-    "{reason} 付款狀態未知；下次重新整理時會再查一遍。",
+    "{reason} 付款狀態未知。下次重新整理時會再查一遍。",
   "wallet.svc.melt_change_pending": "你的發票已付款。",
   "wallet.svc.melt_change_pending_body":
     "鑄幣廠還沒退回沒用掉的路由費。它會在下次重新整理時自動領回，這期間不會有任何損失。",
@@ -1691,7 +1691,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "該鑄幣廠沒有宣告支援 NUT-{nut}。",
   "wallet.svc.unknown_mint": "那筆付款指名的鑄幣廠你並沒有在用。",
   "wallet.svc.unknown_mint_body":
-    "如果你信任它，請先自己把這個鑄幣廠加上；不會從你沒有選過的鑄幣廠兌付任何東西。",
+    "如果你信任它，請先自己把這個鑄幣廠加上。不會從你沒有選過的鑄幣廠兌付任何東西。",
   "wallet.svc.locked_undelivered":
     "已鎖到對方的金鑰但尚未送達。從這筆交易分享代幣就能完成。",
   "wallet.svc.swap_lost":
@@ -2061,7 +2061,7 @@ export const strings: Strings = {
     "Nostr 流量會回到你原本的連線上，中繼又看得到你的 IP 位址了。不管哪一種，藍牙都不受影響。",
   "settings.conn.tor_unavailable": "這個版本不支援 Tor 路由。",
   "settings.conn.tor_timeout":
-    "Tor 還沒有連上。它會保持開啟並繼續嘗試；網狀網路分頁會告訴你它何時開始轉送，或者這個網路是不是在擋它。",
+    "Tor 還沒有連上。它會保持開啟並繼續嘗試。網狀網路分頁會告訴你它何時開始轉送，或者這個網路是不是在擋它。",
   "settings.conn.tor_failed": "無法啟動 Tor。請稍後再試。",
   "settings.conn.tor_bad_bridges":
     "Tor 無法使用這些橋接。請檢查一下，或者選擇其他連線方式。",
@@ -2087,7 +2087,7 @@ export const strings: Strings = {
   "settings.tor.retry": "再試一次",
   "settings.conn.mint_clearnet": "允許鑄幣廠流量走明網",
   "settings.conn.mint_clearnet_desc":
-    "iOS 上的 Tor 只涵蓋 Nostr。保持關閉就能擋下鑄幣廠請求；不管怎樣，透過網狀網路收付 ecash 都照常可用。",
+    "iOS 上的 Tor 只涵蓋 Nostr。保持關閉就能擋下鑄幣廠請求。不管怎樣，透過網狀網路收付 ecash 都照常可用。",
   "settings.conn.gateway": "網路閘道",
   "settings.conn.gateway_desc":
     "把你的連線借給附近離線的手機，讓它仍然連得上位置頻道",
