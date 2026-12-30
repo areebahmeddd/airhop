@@ -118,7 +118,10 @@ import {
   type AssemblyInfo,
   type FragmentProgress,
 } from "@core/mesh/routing/fragment-manager";
-import { HandshakeRateLimiter } from "@core/mesh/routing/handshake-rate-limiter";
+import {
+  HandshakeRateLimiter,
+  handshakeSource,
+} from "@core/mesh/routing/handshake-rate-limiter";
 import { originTtl } from "@core/mesh/routing/origin-ttl";
 import { SlidingWindowLimiter } from "@core/mesh/routing/sliding-window-limiter";
 import { nextHopFor } from "@core/mesh/routing/source-route";
@@ -3707,6 +3710,7 @@ export class MeshService {
 
     // Relay nodes see these packets too, via flood routing.
     if (bytesToHex(packet.recipientID) !== this.identity.peerID) return;
+    const source = handshakeSource(linkID, this.links.peerOf(linkID), senderID);
 
     // A 32-byte payload is a fresh msg1 (the remote ephemeral key). Answer it
     // as responder REGARDLESS of any handshake already in flight with this
@@ -3738,9 +3742,7 @@ export class MeshService {
       }
       // Before any key work: every msg1 costs two DH operations, a stored
       // attempt and a reply flooded at TTL 7.
-      if (!this.handshakeLimiter.allowInboundInitiation(senderID, Date.now())) {
-        return;
-      }
+      if (!this.handshakeLimiter.allowInitiation(source, Date.now())) return;
       try {
         const hs = NoiseHandshake.createResponder(
           this.identity.noiseStaticPrivKey,
@@ -3775,7 +3777,7 @@ export class MeshService {
     if (!pending) return;
     const expected = pending.role === "initiator" ? 96 : 64;
     if (packet.payload.length !== expected) return;
-    if (!this.handshakeLimiter.allow(senderID, Date.now())) return;
+    if (!this.handshakeLimiter.allowReply(source, Date.now())) return;
     const hs = pending.handshake.clone();
 
     if (pending.role === "initiator") {
@@ -3787,13 +3789,17 @@ export class MeshService {
         msg3 = hs.writeMsg3(); // 64 bytes
         session = hs.split();
       } catch {
+        this.handshakeLimiter.noteFailedReply(source, Date.now());
         return;
       }
       // Identity binding: the completed session's static key MUST derive to the
       // claimed senderID. Otherwise a peer that answered under someone else's
       // ID could bind a session to an identity it does not own. Abort without
       // sending msg3 or touching state.
-      if (!this.sessionBindsTo(session, senderID)) return;
+      if (!this.sessionBindsTo(session, senderID)) {
+        this.handshakeLimiter.noteFailedReply(source, Date.now());
+        return;
+      }
       this.pendingHandshakes.delete(senderID);
       // A timed rekey of a session both sides still hold: keep sending under
       // that one until the peer shows it holds this one (stageSwitch). Only
@@ -3846,12 +3852,16 @@ export class MeshService {
       hs.readMsg3(packet.payload);
       session = hs.split();
     } catch {
+      this.handshakeLimiter.noteFailedReply(source, Date.now());
       return;
     }
     // Identity binding, as on the initiator path: a forged msg1 claiming a
     // victim's peerID cannot complete with the attacker's own key and evict
     // the victim's real session.
-    if (!this.sessionBindsTo(session, senderID)) return;
+    if (!this.sessionBindsTo(session, senderID)) {
+      this.handshakeLimiter.noteFailedReply(source, Date.now());
+      return;
+    }
     this.pendingHandshakes.delete(senderID);
     // msg3 proves the initiator holds this session, so it is sent under at
     // once; any session it replaces keeps decrypting for a minute.
@@ -4111,7 +4121,7 @@ export class MeshService {
     // can send at all (a location pin, an owed group state) have no other way
     // to open one.
     if (this.links.size() === 0) return;
-    if (!this.handshakeLimiter.allow(peerID, Date.now())) return;
+    if (!this.handshakeLimiter.allowStart(peerID, Date.now())) return;
     try {
       const hs = NoiseHandshake.createInitiator(
         this.identity.noiseStaticPrivKey,
@@ -9040,7 +9050,7 @@ export class MeshService {
     if (peer !== undefined && peer.session === undefined && canReachMesh) {
       if (
         this.activeHandshake(recipientPeerID) === undefined &&
-        this.handshakeLimiter.allow(recipientPeerID, Date.now())
+        this.handshakeLimiter.allowStart(recipientPeerID, Date.now())
       ) {
         const hs = NoiseHandshake.createInitiator(
           this.identity.noiseStaticPrivKey,

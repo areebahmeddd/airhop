@@ -949,12 +949,12 @@ function decodeWrite(dataBase64: string): Packet | null {
   return decodePacket(base64ToBytes(dataBase64));
 }
 
-// How many inbound msg1 a minute the limiter lets through, read off the limiter
-// itself so the scenario follows the constant.
+// How many inbound msg1 a minute the limiter lets through from one link, read
+// off the limiter itself so the scenario follows the constant.
 function inboundInitiationBudget(): number {
   const limiter = new HandshakeRateLimiter();
   let n = 0;
-  while (limiter.allowInboundInitiation(`budget-${String(n)}`, 0)) n++;
+  while (limiter.allowInitiation("one link", 0)) n++;
   return n;
 }
 
@@ -1057,22 +1057,21 @@ test("C12 a msg1 flood under random IDs stays bounded and first contact still co
   );
   s.check("bob's own first-contact DM completes during the flood", outbound);
 
-  // An inbound first contact waits out the minute, then completes from the
-  // outbox without anyone doing anything.
+  // Nor does the flood spend anyone else's: carol comes in over her own link.
   carol.send(`dm:${bob.peerID}`, "carol, first contact");
   const inbound = await waitFor(
     s.world,
     () => bob.texts(`dm:${carol.peerID}`).includes("carol, first contact"),
-    180_000,
+    10_000,
   );
   s.check(
-    "an inbound first-contact DM still lands once the window slides",
+    "an inbound first-contact DM lands during the flood too",
     inbound,
     `landed after ${String(s.world.now - floodStart)} ms`,
   );
   s.check(
     "expired handshakes do not accumulate",
-    pendingHandshakes(bob).size <= budget + 1,
+    pendingHandshakes(bob).size <= budget,
     `pending = ${String(pendingHandshakes(bob).size)}`,
   );
 
