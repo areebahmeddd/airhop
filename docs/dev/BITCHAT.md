@@ -204,7 +204,7 @@ Private messages use a 3-layer wrapping scheme:
 
 The event names the recipient but not the sender, and reveals none of the content. bitchat publishes gift wraps on a connection of their own that carries no subscription, since the connection that asks for an inbox would name the sender.
 
-The cipher inside each layer is bitchat's legacy `v2:` construction ([PROTOCOLS.md section 7.1](../spec/PROTOCOLS.md#71-the-nostr-dm-construction-is-not-the-published-nip-44)). bitchat also speaks the published NIP-44 v2 and plain NIP-17 to standard Nostr clients, and learns each npub's mode from what that npub sends it: an npub that sends a legacy `bitchat1:` DM gets legacy back, and one that sends content without the `bitchat1:` prefix is answered in NIP-44 v2 from then on.
+The cipher inside each layer is bitchat's own `v2:` construction ([PROTOCOLS.md section 7.1](../spec/PROTOCOLS.md#71-the-nostr-dm-construction-is-not-the-published-nip-44)). bitchat also speaks the published NIP-44 v2 and plain NIP-17 to standard Nostr clients, and learns each npub's mode from what that npub sends it: an npub that sends a `bitchat1:` DM gets the same back, and one that sends content without the `bitchat1:` prefix is answered in NIP-44 v2 from then on.
 
 ### 4.3 Tor Integration
 
@@ -506,7 +506,7 @@ The whitepaper's "Future Work" list (section 9):
 
 1. **Couriered media beyond the 16 KiB text cap.**
 2. **Probabilistic relay and edge-of-network TTL boosting**: for very dense and very sparse graphs.
-3. **Multi-hop courier routing informed by encounter history**: today envelopes spread under a copy budget alone.
+3. **Multi-hop courier routing informed by encounter history**, beyond the copy budget.
 4. **Rotating on-air identity**: epoch-rotating peer IDs, with static keys disclosed only inside the handshake.
 5. **Padding for non-Noise packet types**, beyond the 256-byte Noise stride.
 6. **An optional neighbor list** in announcements, or one restricted to authenticated links.
