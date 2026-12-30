@@ -5,7 +5,7 @@
 // because an unbounded set on a long-running mesh is a leak.
 import { Deduplicator } from "../deduplicator";
 
-function packetId(first: number): Uint8Array {
+function seenKey(first: number): Uint8Array {
   const n = new Uint8Array(16);
   n[0] = first;
   return n;
@@ -19,41 +19,41 @@ describe("Deduplicator", () => {
   });
 
   describe("basic operations", () => {
-    it("has() returns false for an unseen packetID", () => {
-      expect(dedup.has(packetId(0x01))).toBe(false);
+    it("has() returns false for an unseen key", () => {
+      expect(dedup.has(seenKey(0x01))).toBe(false);
     });
 
     it("add() then has() returns true", () => {
-      dedup.add(packetId(0x01));
-      expect(dedup.has(packetId(0x01))).toBe(true);
+      dedup.add(seenKey(0x01));
+      expect(dedup.has(seenKey(0x01))).toBe(true);
     });
 
-    it("delete() forgets one ID and leaves the rest", () => {
-      dedup.add(packetId(0x01));
-      dedup.add(packetId(0x02));
-      dedup.delete(packetId(0x01));
-      expect(dedup.has(packetId(0x01))).toBe(false);
-      expect(dedup.has(packetId(0x02))).toBe(true);
+    it("delete() forgets one key and leaves the rest", () => {
+      dedup.add(seenKey(0x01));
+      dedup.add(seenKey(0x02));
+      dedup.delete(seenKey(0x01));
+      expect(dedup.has(seenKey(0x01))).toBe(false);
+      expect(dedup.has(seenKey(0x02))).toBe(true);
     });
 
-    it("different packetIDs are tracked independently", () => {
-      dedup.add(packetId(0x01));
-      expect(dedup.has(packetId(0x01))).toBe(true);
-      expect(dedup.has(packetId(0x02))).toBe(false);
+    it("different keys are tracked independently", () => {
+      dedup.add(seenKey(0x01));
+      expect(dedup.has(seenKey(0x01))).toBe(true);
+      expect(dedup.has(seenKey(0x02))).toBe(false);
     });
 
     it("size reflects the number of tracked entries", () => {
       expect(dedup.size).toBe(0);
-      dedup.add(packetId(0x01));
-      dedup.add(packetId(0x02));
+      dedup.add(seenKey(0x01));
+      dedup.add(seenKey(0x02));
       expect(dedup.size).toBe(2);
     });
 
     it("reset() clears all entries", () => {
-      dedup.add(packetId(0x01));
+      dedup.add(seenKey(0x01));
       dedup.reset();
       expect(dedup.size).toBe(0);
-      expect(dedup.has(packetId(0x01))).toBe(false);
+      expect(dedup.has(seenKey(0x01))).toBe(false);
     });
   });
 
@@ -67,7 +67,7 @@ describe("Deduplicator", () => {
       }
       expect(dedup.size).toBe(1000);
 
-      dedup.add(packetId(0xff));
+      dedup.add(seenKey(0xff));
       expect(dedup.size).toBe(1000);
 
       // The very first entry (i=0, bytes [0,0,...]) should be evicted
@@ -75,22 +75,22 @@ describe("Deduplicator", () => {
       expect(dedup.has(oldest)).toBe(false);
     });
 
-    it("re-adding a packetID refreshes its position (not double-counted)", () => {
+    it("re-adding a key refreshes its position (not double-counted)", () => {
       const filler = (i: number): Uint8Array => {
-        const n = packetId(0x02);
+        const n = seenKey(0x02);
         n[1] = (i >> 8) & 0xff;
         n[2] = i & 0xff;
         return n;
       };
-      dedup.add(packetId(0x01));
+      dedup.add(seenKey(0x01));
       for (let i = 0; i < 999; i++) dedup.add(filler(i));
-      dedup.add(packetId(0x01)); // re-add: now the newest, not the oldest
+      dedup.add(seenKey(0x01)); // re-add: now the newest, not the oldest
       expect(dedup.size).toBe(1000);
 
       // At capacity the next add evicts the oldest, which is now the first
-      // filler rather than the re-added ID.
-      dedup.add(packetId(0x03));
-      expect(dedup.has(packetId(0x01))).toBe(true);
+      // filler rather than the re-added key.
+      dedup.add(seenKey(0x03));
+      expect(dedup.has(seenKey(0x01))).toBe(true);
       expect(dedup.has(filler(0))).toBe(false);
     });
   });
@@ -105,18 +105,18 @@ describe("Deduplicator", () => {
     });
 
     it("has() returns false and removes an expired entry", () => {
-      dedup.add(packetId(0x01));
-      expect(dedup.has(packetId(0x01))).toBe(true);
+      dedup.add(seenKey(0x01));
+      expect(dedup.has(seenKey(0x01))).toBe(true);
 
       jest.advanceTimersByTime(5 * 60 * 1000 + 1);
 
-      expect(dedup.has(packetId(0x01))).toBe(false);
+      expect(dedup.has(seenKey(0x01))).toBe(false);
       expect(dedup.size).toBe(0);
     });
 
     it("purgeExpired() removes entries older than 5 minutes", () => {
-      dedup.add(packetId(0x01));
-      dedup.add(packetId(0x02));
+      dedup.add(seenKey(0x01));
+      dedup.add(seenKey(0x02));
 
       jest.advanceTimersByTime(5 * 60 * 1000 + 1);
 
@@ -125,9 +125,9 @@ describe("Deduplicator", () => {
     });
 
     it("fresh entries survive purgeExpired()", () => {
-      dedup.add(packetId(0x01));
+      dedup.add(seenKey(0x01));
       jest.advanceTimersByTime(1000);
-      dedup.add(packetId(0x02));
+      dedup.add(seenKey(0x02));
 
       dedup.purgeExpired();
       expect(dedup.size).toBe(2);

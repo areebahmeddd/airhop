@@ -1,6 +1,6 @@
 // What a phone does with packets arriving in an awkward order or at an awkward
 // time: its own fragments echoed back, voice from a clock running ahead, a
-// handshake that never answers.
+// handshake that never answers, an altered copy ahead of the genuine packet.
 
 jest.mock("react-native/Libraries/EventEmitter/RCTDeviceEventEmitter", () =>
   // Every phone needs its own listener set. See harness/event-router.ts.
@@ -33,6 +33,7 @@ import {
   Capability,
   encodeAnnouncePayload,
 } from "@core/mesh/discovery/announce-manager";
+import { fragmentPacket } from "@core/mesh/routing/fragment-manager";
 import {
   encodeBurstData,
   encodeBurstEnd,
@@ -545,5 +546,72 @@ test("MI08 a DM queued behind a message too long for bitchat still goes", async 
     `outbox=${String(alice.outboxSize())}`,
   );
   s.expectNone("process health", noCrashes([alice, bob]));
+  s.assert();
+});
+
+test("MI09 a sealed packet for someone else is relayed after an altered or wrapped copy", async () => {
+  // Bob cannot check a sealed packet passing through him, so a copy that got
+  // to him first must not make the genuine one look like a duplicate.
+  const s = (scenario = new Scenario({
+    id: "MI09",
+    title: "altered copy ahead of a relayed DM",
+    seed: 99,
+  }));
+  const { radio, alice, bob } = await pair(s);
+  const carol = SimDevice.create(s.world, android("carol", 33));
+  radio.add(carol);
+  s.track(carol);
+  carol.launch();
+  const met = await waitFor(
+    s.world,
+    () => bob.peers().includes(carol.peerID),
+    20_000,
+  );
+  s.check("bob met carol", met, "precondition");
+
+  const sealedFor = (recipientID: Uint8Array): Packet => ({
+    type: PacketType.NOISE_ENCRYPTED,
+    ttl: 6,
+    flags: Flags.HAS_RECIPIENT,
+    senderID: hexToBytes(stranger(61).peerID),
+    recipientID,
+    timestamp: s.world.wallClock(),
+    signature: new Uint8Array(64),
+    payload: randomBytes(600),
+  });
+  const absent = hexToBytes(stranger(63).peerID);
+  const relayed: string[] = [];
+  radio.tapWrites((fromID, _linkID, dataBase64) => {
+    if (fromID !== bob.id) return;
+    const p = decodePacket(base64ToBytes(dataBase64));
+    if (p?.type === PacketType.FRAGMENT) relayed.push(bytesToHex(p.senderID));
+  });
+  const deliver = (packet: Packet): void => {
+    radio.injectTo(bob.id, alice.id, bytesToBase64(encodePacket(packet)));
+  };
+
+  const readdressed = sealedFor(absent);
+  // Addressed to bob, so he keeps it and relays nothing.
+  deliver({ ...readdressed, recipientID: hexToBytes(bob.peerID) });
+  await s.world.advance(1_000);
+  s.check("the altered copy goes no further", relayed.length === 0);
+  deliver(readdressed);
+  await s.world.advance(1_000);
+  s.check("the genuine packet is relayed after it", relayed.length > 0);
+
+  relayed.length = 0;
+  const wrapped = sealedFor(absent);
+  for (const fragment of fragmentPacket(wrapped, {
+    peerID: bytesToHex(wrapped.senderID),
+  })) {
+    deliver({ ...fragment, recipientID: hexToBytes(bob.peerID) });
+  }
+  await s.world.advance(1_000);
+  s.check("fragments addressed to bob go no further", relayed.length === 0);
+  deliver(wrapped);
+  await s.world.advance(1_000);
+  s.check("the packet they held is relayed when it comes", relayed.length > 0);
+
+  s.expectNone("process health", noCrashes([alice, bob, carol]));
   s.assert();
 });

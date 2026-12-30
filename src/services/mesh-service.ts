@@ -2110,7 +2110,7 @@ export class MeshService {
   //
   // The announce is sent on the new link every time, so a new neighbor always
   // learns us immediately, but how often a NEW one is minted is throttled
-  // (0.15 s, gating even forced announces). The packet ID covers the
+  // (0.15 s, gating even forced announces). The dedup key covers the
   // timestamp, so every freshly minted announce is a distinct packet every
   // relay floods at TTL 7, and a room of phones meeting at once would saturate
   // the air. Inside the window the SAME bytes go out, so every relay's
@@ -2306,16 +2306,11 @@ export class MeshService {
       return;
     }
 
-    // Before the duplicate filter, which a stray copy would otherwise poison:
-    // a sender asks each neighbor in the same millisecond with the same
-    // filter, so its requests share one packet ID whoever they are for.
-    if (this.isRequestSyncForAnother(packet)) return;
-
     // Peek, check, then record. A copy already seen is dropped before its
     // signature is checked: with several relaying neighbors every live frame
     // arrives once from each, and an Ed25519 verify in JavaScript is the
-    // costliest thing done per packet. The ID is recorded only by receive,
-    // after mayRelay passed, so a forged first copy still cannot take it.
+    // costliest thing done per packet. It is recorded only by receive, after
+    // mayRelay passed, so forgeries never push genuine packets out of the set.
     if (this.floodRouter.seen(packet)) {
       this.bindSecondLink(packet, linkID);
       return;
@@ -2338,8 +2333,8 @@ export class MeshService {
     this.routePacket(packet, linkID);
   }
 
-  // The checks a packet must pass before it is relayed, and so before its ID
-  // is recorded: ingress peeks at the duplicate set, checks here, then records.
+  // The checks a packet must pass before it is relayed, and so before it is
+  // recorded: ingress peeks at the duplicate set, checks here, then records.
   //
   // Relaying first and checking in the handler is the default: a relay carries
   // traffic for peers whose keys it has never seen, and demanding one before
@@ -2350,9 +2345,7 @@ export class MeshService {
   // would be cut into thousands of Bluetooth fragments. A prekey bundle and
   // the fragment completing a reassembly are not gated, unlike on bitchat: a
   // bundle is relayed while it is held for its owner's proof, which gating
-  // would stop, and a fragment is relayed as it arrives. Checking before the ID
-  // is recorded also stops a forged copy arriving first from taking the packet
-  // ID, which leaves the signature out, and shadowing the genuine one.
+  // would stop, and a fragment is relayed as it arrives.
   //
   // A packet failing here is dropped whole, since each check is also a
   // precondition of its handler. The cost is a genuine one whose author's
@@ -2723,6 +2716,14 @@ export class MeshService {
     // Not relayed, but held to the same gate: each check in it is also a
     // precondition of its handler, and onVoiceFrame relies on that.
     if (!this.mayRelay(inner)) return;
+    // Somebody else's: its fragments carry it on. Recorded as seen, the same
+    // packet arriving whole would then be dropped here instead of relayed.
+    if (
+      !isBroadcast(inner) &&
+      !isForMe(inner, hexToBytes(this.identity.peerID))
+    ) {
+      return;
+    }
     // The same packet may also arrive whole over another radio, or as a second
     // fragment stream from another relay. Or from the same neighbor down its
     // second link: a greeting is cut for each link it goes down, so a
@@ -5966,8 +5967,8 @@ export class MeshService {
     // Sync replies refused for want of this key sit in the declined list, whose
     // IDs go into our filters, so no peer would offer that history again for
     // the 6 h window, not even its author. Dropping them lets the next round
-    // backfill it, under the same packet IDs, so the flood router must forget
-    // them too.
+    // backfill it, as the same packets, so the flood router must forget them
+    // too.
     if (firstPin) {
       this.floodRouter.forget(this.gossip.forgetDeclinedFrom(peerID));
     }
@@ -6034,7 +6035,16 @@ export class MeshService {
   // request before verifying the far side's announce, which is what binds the
   // link, so this refuses nothing either sends.
   private onRequestSync(packet: Packet, linkID: string): void {
-    if (packet.ttl !== 0 || this.isRequestSyncForAnother(packet)) return;
+    if (packet.ttl !== 0) return;
+    // Addressed to another phone. bitchat sends one down every link when it
+    // holds none to its addressee, and answering it would replay a whole store
+    // to a peer that asked someone else.
+    if (
+      !isBroadcast(packet) &&
+      !isForMe(packet, hexToBytes(this.identity.peerID))
+    ) {
+      return;
+    }
     const senderID = bytesToHex(packet.senderID);
     const linkPeer = this.links.peerOf(linkID);
     if (linkPeer !== senderID) return;
@@ -6050,18 +6060,6 @@ export class MeshService {
     // and the requester reassembles it under the same solicitation (see
     // onReassembled).
     for (const pkt of missing) void this.sendPacketOnLink(linkID, pkt);
-  }
-
-  // A sync request addressed to another phone. bitchat sends one down
-  // every link when it holds none to its addressee, and answering it would
-  // replay a whole store to a peer that asked someone else. A request for
-  // everyone stays everyone's.
-  private isRequestSyncForAnother(packet: Packet): boolean {
-    return (
-      packet.type === PacketType.REQUEST_SYNC &&
-      !isBroadcast(packet) &&
-      !isForMe(packet, hexToBytes(this.identity.peerID))
-    );
   }
 
   // ---- Courier: store-and-forward for peers we can't reach directly ----
@@ -7551,14 +7549,13 @@ export class MeshService {
 
   // The prekey bundle packet we are currently advertising.
   //
-  // Held rather than rebuilt per send: a packet ID is SHA-256 over (type |
-  // senderID | timestamp | payload), so re-minting the same bundle with a fresh
+  // Held rather than rebuilt per send: re-minting the same bundle with a fresh
   // timestamp produces a packet every relay treats as new and floods again.
   private prekeyBundlePacket: { packet: Packet; builtAtMs: number } | null =
     null;
 
   // How long one bundle packet stays current. Long enough that a room forming
-  // shares a single packet ID, short enough that the dedup window (5 minutes)
+  // shares a single packet, short enough that the dedup window (5 minutes)
   // never expires underneath it and lets an old copy re-flood.
   private static readonly PREKEY_BUNDLE_TTL_MS = 60_000;
 
@@ -7598,7 +7595,7 @@ export class MeshService {
   //
   // Callers that have INVALIDATED the current bundle (a one-time key was spent
   // and senders must stop using it) pass `refresh`, which is the only case
-  // that needs a new packet ID on the wire.
+  // that needs a new packet on the wire.
   private emitPrekeyBundle(refresh = false): void {
     if (refresh) this.prekeyBundlePacket = null;
     const packet = this.currentPrekeyBundlePacket();

@@ -7,6 +7,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import {
   computePacketId,
+  computeSeenKey,
   decodePacket,
   encodePacket,
   Flags,
@@ -747,9 +748,9 @@ describe("GossipSync: replies not kept", () => {
       );
     expect(offered()).toHaveLength(0);
 
-    // The IDs come back for the caller's deduplicator, which still holds them.
+    // The keys come back for the caller's deduplicator, which still holds them.
     const forgotten = requester.forgetDeclinedFrom(bytesToHex(absent.senderID));
-    expect(forgotten).toEqual([computePacketId({ ...absent, ttl: 0 })]);
+    expect(forgotten).toEqual([computeSeenKey({ ...absent, ttl: 0 })]);
 
     expect(offered().map((p) => p.payload)).toEqual([Uint8Array.of(1)]);
   });

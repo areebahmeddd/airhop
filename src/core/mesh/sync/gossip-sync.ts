@@ -35,6 +35,7 @@ import { bytesToHex, concatBytes, hexToBytes } from "@noble/hashes/utils.js";
 import { SlidingWindowLimiter } from "../routing/sliding-window-limiter";
 import {
   computePacketId,
+  computeSeenKey,
   Flags,
   isBroadcast,
   PacketType,
@@ -747,6 +748,7 @@ export class GossipSync {
       timestamp: packet.timestamp,
       id,
       sender: bytesToHex(packet.senderID),
+      seenKey: computeSeenKey(packet),
     });
     for (const oldest of this.declined.keys()) {
       if (this.declined.size <= DECLINED_CAPACITY) break;
@@ -757,15 +759,15 @@ export class GossipSync {
   // This author's key was just pinned, so the replies refused for want of it
   // would now verify. Off our filters, peers offer them again on the next
   // round; left on, the author's history stays hidden for the whole window,
-  // even from the author. Returns the forgotten packet IDs, which the caller's
-  // deduplicator still holds: left there, the copies peers offer again are
-  // dropped as already seen and noted as declined all over again.
+  // even from the author. Returns the forgotten packets' seen keys, which the
+  // caller's deduplicator still holds: left there, the copies peers offer again
+  // are dropped as already seen and noted as declined all over again.
   forgetDeclinedFrom(peerID: string): Uint8Array[] {
     const forgotten: Uint8Array[] = [];
     for (const [key, entry] of this.declined) {
       if (entry.sender !== peerID) continue;
       this.declined.delete(key);
-      forgotten.push(entry.id);
+      forgotten.push(entry.seenKey);
     }
     return forgotten;
   }
@@ -907,7 +909,9 @@ interface FilterEntry {
   id: Uint8Array;
 }
 
-// Plus who wrote it, so their entries can go once their key is known.
+// Plus who wrote it, so their entries can go once their key is known, and the
+// key the flood router holds the packet under, so it can be let in again.
 interface DeclinedEntry extends FilterEntry {
   sender: string;
+  seenKey: Uint8Array;
 }

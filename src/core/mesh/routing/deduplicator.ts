@@ -1,11 +1,11 @@
 // LRU seen-set for packet deduplication.
 //
-// Tracks 16-byte packet IDs. A packet whose ID has been seen within the last
+// Tracks 16-byte packet keys. A packet whose key has been seen within the last
 // 5 minutes is a duplicate and must be dropped before relay or display.
 // The cache is bounded to 1000 entries; oldest entries are evicted on overflow.
 // Both limits are per PROTOCOLS.md section 4, and are the defaults: a set for
-// one class of traffic (live media) can be sized to that class. The ID is
-// packet-codec.computePacketId.
+// one class of traffic (live media) can be sized to that class. The key is
+// packet-codec.computeSeenKey.
 
 import { bytesToHex } from "@noble/hashes/utils.js";
 
@@ -21,9 +21,9 @@ export class Deduplicator {
     private readonly expiryMs: number = EXPIRY_MS,
   ) {}
 
-  // Return true if the packetID has been seen within the expiry window.
-  has(packetId: Uint8Array): boolean {
-    const key = bytesToHex(packetId);
+  // Return true if the key has been seen within the expiry window.
+  has(seenKey: Uint8Array): boolean {
+    const key = bytesToHex(seenKey);
     const ts = this.seen.get(key);
     if (ts === undefined) return false;
     if (Date.now() - ts > this.expiryMs) {
@@ -33,9 +33,9 @@ export class Deduplicator {
     return true;
   }
 
-  // Record a packetID as seen. Evicts the oldest entry if the cache is full.
-  add(packetId: Uint8Array): void {
-    const key = bytesToHex(packetId);
+  // Record a key as seen. Evicts the oldest entry if the cache is full.
+  add(seenKey: Uint8Array): void {
+    const key = bytesToHex(seenKey);
     if (this.seen.has(key)) {
       // Refresh timestamp by deleting and re-inserting (maintains LRU order).
       this.seen.delete(key);
@@ -48,9 +48,9 @@ export class Deduplicator {
     this.seen.set(key, Date.now());
   }
 
-  // Forget one ID, so the next copy of that packet is handled as new.
-  delete(packetId: Uint8Array): void {
-    this.seen.delete(bytesToHex(packetId));
+  // Forget one key, so the next copy of that packet is handled as new.
+  delete(seenKey: Uint8Array): void {
+    this.seen.delete(bytesToHex(seenKey));
   }
 
   // Number of currently tracked entries (including potentially expired ones).

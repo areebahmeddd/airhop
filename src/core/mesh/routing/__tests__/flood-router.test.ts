@@ -5,7 +5,9 @@
 // duplicate check are what bound how far and how long a packet travels.
 import { encodeBoardWire, signBoardPost } from "../../wire/board-packet";
 import {
-  computePacketId,
+  computeSeenKey,
+  decodePacket,
+  encodePacket,
   Flags,
   PacketType,
   type Packet,
@@ -14,7 +16,7 @@ import { FloodRouter, relayDecision, relayLimit } from "../flood-router";
 
 const LOCAL = new Uint8Array(8).fill(0xaa);
 
-// The nonce byte is the payload, so two nonces are two distinct packet IDs.
+// The nonce byte is the payload, so two nonces are two distinct packets.
 function makePacket(nonceByte: number = 0x01, ttl: number = 7): Packet {
   return {
     type: PacketType.ANNOUNCE,
@@ -25,6 +27,15 @@ function makePacket(nonceByte: number = 0x01, ttl: number = 7): Packet {
     timestamp: Date.now(),
     signature: new Uint8Array(64),
     payload: new Uint8Array([nonceByte]),
+  };
+}
+
+// A packet built here, long and repetitive enough that the encoder compresses.
+function compressible(flags: number): Packet {
+  return {
+    ...makePacket(0x01),
+    flags,
+    payload: new Uint8Array(300).fill(0x61),
   };
 }
 
@@ -54,14 +65,73 @@ describe("FloodRouter", () => {
       expect(router.receive(packet, (p) => sent.push(p))).toBe(false);
     });
 
+    // The set is asked before anything is authenticated, so a copy that a
+    // check would refuse must not stand in for the genuine packet.
+    it("takes the genuine packet after a copy altered in transit", () => {
+      const hop = new Uint8Array(8).fill(0x33);
+      const genuine: Packet = {
+        ...makePacket(0x01),
+        type: PacketType.NOISE_ENCRYPTED,
+        recipientID: new Uint8Array(8).fill(0x22),
+        route: [hop],
+      };
+      const altered: Partial<Packet>[] = [
+        { recipientID: hop },
+        { recipientID: new Uint8Array(8) },
+        { route: undefined },
+        { route: [hop, hop] },
+        { signature: new Uint8Array(64).fill(0x5a) },
+      ];
+      for (const change of altered) {
+        router.receive({ ...genuine, ...change }, () => undefined);
+      }
+      expect(router.seen(genuine)).toBe(false);
+      expect(router.receive(genuine, () => undefined)).toBe(true);
+    });
+
+    // A signature covers the version and the compressed bytes, so a copy that
+    // decodes the same but was encoded another way no longer verifies.
+    it("takes the genuine signed packet after a re-encoded copy", () => {
+      const genuine = decodePacket(encodePacket(compressible(Flags.SIGNED)))!;
+      expect(genuine.wirePayload?.compressed).toBe(true);
+      const plain = {
+        bytes: genuine.payload,
+        compressed: false,
+        forPayload: genuine.payload,
+      };
+      for (const change of [{ version: 1 }, { wirePayload: plain }]) {
+        const copy = decodePacket(encodePacket({ ...genuine, ...change }))!;
+        expect(copy.payload).toEqual(genuine.payload);
+        router.receive(copy, () => undefined);
+      }
+      expect(router.receive(genuine, () => undefined)).toBe(true);
+    });
+
+    it("knows our own packet when it echoes back compressed", () => {
+      for (const flags of [Flags.SIGNED, 0]) {
+        const own = compressible(flags);
+        router.originate(own);
+        const echo = decodePacket(encodePacket({ ...own, ttl: 6 }))!;
+        expect(echo.wirePayload?.compressed).toBe(true);
+        expect(router.seen(echo)).toBe(true);
+      }
+    });
+
+    it("knows a packet again whatever a relay changed", () => {
+      const packet = makePacket(0x01, 7);
+      router.receive(packet, () => undefined);
+      expect(router.seen({ ...packet, ttl: 3 })).toBe(true);
+      expect(router.seen({ ...packet, ttl: 0, isRSR: true })).toBe(true);
+    });
+
     // A sync reply refused for want of its author's key is offered again
-    // under the same ID once the key is pinned.
+    // unchanged once the key is pinned.
     it("takes a forgotten packet as new again, and only that one", () => {
       const forgotten = makePacket(0x01);
       const kept = makePacket(0x02);
       router.receive(forgotten, () => undefined);
       router.receive(kept, () => undefined);
-      router.forget([computePacketId(forgotten)]);
+      router.forget([computeSeenKey(forgotten)]);
       expect(router.receive(forgotten, () => undefined)).toBe(true);
       expect(router.receive(kept, () => undefined)).toBe(false);
     });

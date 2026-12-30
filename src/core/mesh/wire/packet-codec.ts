@@ -178,6 +178,36 @@ export function padsBLEFrame(type: PacketType): boolean {
   }
 }
 
+// The payload bytes a packet travels as: compressed when that pays, with the
+// original size beside them so the receiver can restore it.
+//
+// A decoded packet carries its wire form, reused so that re-encoding
+// reproduces the originator's bytes exactly (see WirePayload). It is trusted
+// only while it still describes `payload`, so a caller that swapped the payload
+// out falls back to compressing rather than emitting a mismatched frame.
+function wireForm(p: Packet): { bytes: Uint8Array; compressed: boolean } {
+  const plain = { bytes: p.payload, compressed: false };
+  // The originalSize field is version-sized, so a size this version cannot
+  // express goes uncompressed rather than truncated. Reachable with a wire form
+  // only if a caller re-encodes a v2 frame as v1, which nothing does.
+  const fits =
+    p.payload.length <= ((p.version ?? 2) === 2 ? 0xffffffff : 0xffff);
+  const wire = p.wirePayload;
+  if (wire !== undefined && wire.forPayload === p.payload) {
+    // Not compressed on the wire: do NOT consult shouldCompress. The
+    // originator decided not to compress, and re-deriving that decision with a
+    // different encoder can disagree at the size check.
+    if (!wire.compressed) return plain;
+    if (fits) return { bytes: wire.bytes, compressed: true };
+  }
+  if (!fits || !shouldCompress(p.payload)) return plain;
+  const c = compress(p.payload);
+  if (c === null || p.payload.length > c.length * maxDeflateRatio(p.type)) {
+    return plain;
+  }
+  return { bytes: c, compressed: true };
+}
+
 // Encode a packet to the binary wire format.
 //
 // `padding` defaults to the per-type wire policy above and, when on, pads to
@@ -191,43 +221,8 @@ export function encodePacket(
   const lengthFieldBytes = version === 2 ? 4 : 2;
   const headerSize = version === 2 ? V2_HEADER_SIZE : V1_HEADER_SIZE;
 
-  // Compress the payload when it pays, keeping the original size so the
-  // receiver can restore it. Route bytes are never compressed.
-  let payload = p.payload;
-  let isCompressed = false;
-  let originalSize = 0;
-  // A decoded packet carries its wire form. Reuse it so re-encoding reproduces
-  // the originator's bytes exactly (see WirePayload). Only trust it when it
-  // still describes `payload`, so a caller that swapped the payload out falls
-  // back to compressing rather than emitting a mismatched frame.
-  const maxRepresentable = version === 2 ? 0xffffffff : 0xffff;
-  const wire = p.wirePayload;
-  // The originalSize field is version-sized, so refuse a wire form whose size
-  // this version cannot express rather than truncating it. Only reachable if a
-  // caller re-encodes a v2 frame as v1, which nothing does.
-  const canReuseWire =
-    wire !== undefined &&
-    wire.forPayload === p.payload &&
-    (!wire.compressed || p.payload.length <= maxRepresentable);
-  if (canReuseWire) {
-    if (wire!.compressed) {
-      payload = wire!.bytes;
-      originalSize = p.payload.length;
-      isCompressed = true;
-    }
-    // Not compressed on the wire: leave `payload` as-is and do NOT consult
-    // shouldCompress. The originator decided not to compress, and re-deriving
-    // that decision with a different encoder can disagree at the size check.
-  } else if (shouldCompress(payload)) {
-    if (payload.length <= maxRepresentable) {
-      const c = compress(payload);
-      if (c !== null && payload.length <= c.length * maxDeflateRatio(p.type)) {
-        originalSize = payload.length;
-        payload = c;
-        isCompressed = true;
-      }
-    }
-  }
+  const { bytes: payload, compressed: isCompressed } = wireForm(p);
+  const originalSize = p.payload.length;
 
   const isBcast = p.recipientID.every((b) => b === 0);
   const hasRecipient = !isBcast;
@@ -460,7 +455,7 @@ export function verifyPacket(p: Packet, signingPubKey: Uint8Array): boolean {
   }
 }
 
-// Compute the 16-byte packet ID used for GCS gossip-sync and deduplication.
+// Compute the 16-byte packet ID used for GCS gossip sync.
 // Gossip sync exchanges it, so every client computes it the same way:
 //   SHA-256(type[1] | senderID[8] | timestamp_u64_BE[8] | payload)[0:16]
 export function computePacketId(p: Packet): Uint8Array {
@@ -472,6 +467,45 @@ export function computePacketId(p: Packet): Uint8Array {
       p.senderID.slice(0, 8),
       tsBuf,
       p.payload,
+    ),
+  ).slice(0, 16);
+}
+
+// The 16-byte key the flood router deduplicates on. Local, never on the wire:
+//   SHA-256(version[1] | type[1] | senderID[8] | timestamp_u64_BE[8] |
+//           recipientID[8] | hopCount[1] | route | signature[64] |
+//           compressed[1] | payload)[0:16]
+//
+// Everything a relay leaves unchanged, because the duplicate set runs before
+// any check, and nothing at all checks a sealed packet passing through. Keyed
+// on less, a copy with another recipient, a stripped signature or another
+// encoding would take the genuine packet's place, and the genuine one would be
+// dropped here instead of relayed. TTL and IS_RSR stay out, since relays change
+// them.
+//
+// A signature covers the payload as it travels, so a signed packet hashes that
+// form, the same one for our own packet as for its echo. Nothing vouches for
+// the encoding of an unsigned one, so it hashes the decoded payload and two
+// encodings of it stay one packet.
+export function computeSeenKey(p: Packet): Uint8Array {
+  const tsBuf = new Uint8Array(8);
+  writeU64BE(new DataView(tsBuf.buffer), 0, p.timestamp);
+  const route = p.route ?? [];
+  const { bytes, compressed } =
+    (p.flags & Flags.SIGNED) !== 0
+      ? wireForm(p)
+      : { bytes: p.payload, compressed: false };
+  return sha256(
+    concatBytes(
+      new Uint8Array([p.version ?? 2, p.type]),
+      p.senderID.slice(0, 8),
+      tsBuf,
+      p.recipientID.slice(0, 8),
+      new Uint8Array([route.length]),
+      ...route,
+      p.signature,
+      new Uint8Array([compressed ? 1 : 0]),
+      bytes,
     ),
   ).slice(0, 16);
 }
