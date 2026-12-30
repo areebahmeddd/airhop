@@ -49,7 +49,7 @@ describe("Noise XX handshake", () => {
   test("transport round-trips a run of messages as the nonce increments", () => {
     // Both sides derive matching transport keys and advance their nonces in
     // step. Both run this code, so it cannot catch a split that disagrees with
-    // bitchat's; the published vector below does.
+    // bitchat's. The published vector below does.
     const iKeys = makeKeypair();
     const rKeys = makeKeypair();
 
@@ -130,10 +130,10 @@ describe("Noise XX handshake", () => {
 });
 
 // The first Noise_XX_25519_ChaChaPoly_SHA256 vector of the cacophony set,
-// which bitchat tests against too. Its handshake messages carry payloads,
-// which this handshake never sends, so they cannot be compared; the split
-// depends only on the keys and the DH results, so the transport messages pin
-// the key schedule, which key each side sends with, and the nonce layout.
+// which bitchat tests against too. Its handshake messages carry payloads, which
+// this handshake never sends, so they cannot be compared. The split depends
+// only on the keys and the DH results, so the transport messages pin the key
+// schedule, which key each side sends with, and the nonce layout.
 describe("published vector", () => {
   const VECTOR = {
     prologue: "4a6f686e2047616c74",
@@ -168,7 +168,7 @@ describe("published vector", () => {
   };
 
   // A handshake message draws its ephemeral key with the first 32-byte
-  // getRandomValues call it makes; later draws (the curve library's own
+  // getRandomValues call it makes. Later draws (the curve library's own
   // blinding) stay random.
   function withEphemeral<T>(key: string, run: () => T): T {
     let pending: Uint8Array | null = hexToBytes(key);
@@ -309,7 +309,7 @@ describe("replay window", () => {
 // any property below silently breaks or weakens every Airhop-to-Airhop DM.
 //
 // `handshakeHash` looks like a seed, since Noise XX mixes both parties'
-// ephemerals into it. But it mixes the ephemeral PUBLIC keys, via mixHash; the
+// ephemerals into it. But it mixes the ephemeral PUBLIC keys, via mixHash. The
 // secret DH outputs go into the chaining key, via mixKey. A seed taken from it
 // would let an observer who captured the handshake recompute the root key.
 describe("Double Ratchet seeding", () => {

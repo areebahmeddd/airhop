@@ -3,7 +3,7 @@
 //
 // Everything below 0x50 matches bitchat's message types. bitchat allocates
 // forward, so the values just past its newest are theirs to take, not ours.
-// Airhop's own types live at 0x50 and up; see the note there before adding one.
+// Airhop's own types live at 0x50 and up. See the note there before adding one.
 export const enum PacketType {
   ANNOUNCE = 0x01, // "I'm here" with nickname
   CHANNEL_MSG = 0x02, // #bluetooth message, bare UTF-8

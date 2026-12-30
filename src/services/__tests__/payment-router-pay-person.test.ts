@@ -569,8 +569,8 @@ describe("payPerson asks before money moves", () => {
 
 describe("a lock whose answer went missing", () => {
   it("stops the ladder rather than paying again as a token", async () => {
-    // The mint may have locked the coins to them. A token now would pay twice;
-    // reconcile settles the first.
+    // The mint may have locked the coins to them. A token now would pay twice,
+    // so the first is left for reconcile to settle.
     useMesh({ directLink: false, peerNostrPubkey: PUBKEY, route: "sent" });
     mockedLock.mockRejectedValue(
       Object.assign(new WalletError("offline", "in doubt"), { inDoubt: true }),

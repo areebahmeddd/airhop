@@ -286,14 +286,14 @@ describe("settling a reclaim", () => {
     await recipient.loadMint();
     await recipient.receive(send.token);
 
-    // Reclaimed with nothing asked of the mint, as offline; the refresh
-    // learns the rest.
+    // Reclaimed with nothing asked of the mint, as it would be offline. The
+    // refresh learns the rest.
     expect(reclaimSend(send.txId)).toBe(true);
     await refreshAccount(fabric.url, UNIT);
 
     expect(row(send.txId)?.status).toBe("completed");
     expect(sum(held())).toBe(0);
-    // The send is the debit; a second "spent proofs removed" would count it
+    // The send is the debit, so a second "spent proofs removed" would count it
     // twice.
     expect(
       useWalletStore.getState().history.some((t) => t.spentRemoved === true),

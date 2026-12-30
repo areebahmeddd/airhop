@@ -1,7 +1,7 @@
 //! Airhop's embedded Tor client.
 //!
 //! One Rust crate, two FFI faces. iOS links it as a static library and calls the
-//! C ABI in `ffi_c`; Android loads it as a shared object and calls the JNI surface
+//! C ABI in `ffi_c`. Android loads it as a shared object and calls the JNI surface
 //! in `ffi_jni`. Everything above those two files is identical on both
 //! platforms, so "Tor is on" means the same thing on an iPhone and on a Pixel,
 //! and there is one place to fix when it does not.
@@ -22,7 +22,7 @@
 //!
 //! **The listener binds before bootstrap.** `start` returns only once the port
 //! is accepting, so a caller that gets `AIRHOP_TOR_OK` may dial immediately. A dial made
-//! during bootstrap waits for a circuit; a dial made after a bootstrap that
+//! during bootstrap waits for a circuit. A dial made after a bootstrap that
 //! never completed fails. Binding after bootstrap instead would leave the app
 //! unable to tell "starting" from "broken" for the whole bootstrap, and leave
 //! callers probing the port to find out.
@@ -480,8 +480,8 @@ pub fn stop() -> i32 {
     // it takes. Holding the lock makes that start wait for the teardown instead,
     // bounded by the timeout below.
     //
-    // Android serializes these calls on one thread anyway; iOS does not, which
-    // is why the lock is held here rather than in either app.
+    // Android serializes these calls on one thread anyway, but iOS does not,
+    // which is why the lock is held here rather than in either app.
     let mut guard = match state().lock() {
         Ok(g) => g,
         Err(_) => return AIRHOP_TOR_ERR_RUNTIME,
@@ -582,7 +582,7 @@ mod test {
     use super::*;
 
     /// The lifecycle the app drives. The build's other gates read the finished
-    /// library; this one calls it, which is where a missing crypto provider or
+    /// library. This one calls it, which is where a missing crypto provider or
     /// an unusable state directory surfaces. No network needed.
     #[test]
     fn the_client_starts_and_stops() {

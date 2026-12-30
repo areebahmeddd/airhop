@@ -30,7 +30,7 @@
 //   AirhopLAN.availabilityChanged { available }
 //
 // `availabilityChanged` tells the reconciler to forget it is started, the same
-// contract AirhopWiFi has. Android carries both edges off the network callback;
+// contract AirhopWiFi has. Android carries both edges off the network callback.
 // iOS reports the falling edge only, so the controller answers a drop with its
 // retry ladder rather than waiting to be told the network came back.
 import type { TurboModule } from "react-native";
@@ -44,13 +44,13 @@ export interface Spec extends TurboModule {
   //   LAN_UNSUPPORTED     no mDNS stack. Permanent.
   //   LAN_UNAVAILABLE     no network, or not on Wi-Fi. Clears on its own.
   //   PERMISSION_DENIED   local network access refused. Android asks at
-  //                       runtime; on iOS the prompt is raised by browsing, and
+  //                       runtime. On iOS the prompt is raised by browsing, and
   //                       a refusal is only reversible in Settings.
   //   LAN_LISTEN_FAILED   anything else.
   //
   // `instanceName` is chosen by TypeScript and MUST NOT be the peer ID. See
   // services/lan-controller.ts for what an mDNS record exposes and why the name
-  // rotates; identity is proven in the ANNOUNCE once the link is up.
+  // rotates. Identity is proven in the ANNOUNCE once the link is up.
   startLAN(instanceName: string): Promise<void>;
 
   // Stop publishing and browsing, close every link, release the listener.
@@ -59,7 +59,7 @@ export interface Spec extends TurboModule {
   // Open a link to a peer reported by `peerDiscovered`.
   //
   // Named by its service name: Bonjour on iOS resolves lazily at connect time,
-  // and Android keeps the address it resolved. Resolves once the socket is up;
+  // and Android keeps the address it resolved. Resolves once the socket is up.
   // `linkConnected` follows with the link ID.
   //
   // Idempotent: a peer already linked resolves without opening a second socket.
@@ -83,11 +83,11 @@ export interface Spec extends TurboModule {
   // taken.
   connectToAddress(host: string, port: number, linkID: string): Promise<void>;
 
-  // Close one mesh link; `linkDisconnected` follows. A link that is gone, or
-  // is a transfer connection, is left alone.
+  // Close one mesh link. `linkDisconnected` follows. A link that is gone, or is
+  // a transfer connection, is left alone.
   closeLANLink(linkID: string): Promise<void>;
 
-  // Base64 bytes to an active link; native frames them with a 4-byte big-endian
+  // Base64 bytes to an active link. Native frames them with a 4-byte big-endian
   // length prefix, byte-identical to AirhopWiFi. Rejects with UNKNOWN_LINK,
   // INVALID_DATA, FRAME_TOO_LARGE, WRITE_FAILED or LINK_CLOSED.
   writeToLANLink(linkID: string, dataBase64: string): Promise<void>;
@@ -112,7 +112,7 @@ export interface Spec extends TurboModule {
   startMoveListener(): Promise<{ port: number; hosts: string[] }>;
   // The IPv4 address and prefix length of every interface startMoveListener
   // would list, read afresh on each call. The old phone dials a code's address
-  // only when one of these subnets holds it; that rule lives in TypeScript.
+  // only when one of these subnets holds it. That rule lives in TypeScript.
   localSubnets(): Promise<{ address: string; prefixLength: number }[]>;
   // Close the listener and every move connection.
   stopMove(): Promise<void>;

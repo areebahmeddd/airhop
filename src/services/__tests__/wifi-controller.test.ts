@@ -265,8 +265,8 @@ describe("stopping", () => {
 
   test("going Away mid-attach releases the session native did open", async () => {
     // The attach is in flight when the user chooses Away. Native completes it
-    // regardless, so the handle exists and something has to hand it back;
-    // returning early on the flipped intent would leave a live Wi-Fi Aware
+    // regardless, so the handle exists and something has to hand it back.
+    // Returning early on the flipped intent would leave a live Wi-Fi Aware
     // session over a mesh the user just stopped.
     let finishAttach: () => void = () => undefined;
     mockStartWiFi.mockImplementation(
@@ -555,7 +555,7 @@ describe("the pairing gate", () => {
 });
 
 describe("the user's switch", () => {
-  test("off releases the transport and reports off; on brings it back", async () => {
+  test("off releases the transport and reports off, and on brings it back", async () => {
     mockStartWiFi.mockResolvedValue(undefined);
     const seen: string[] = [];
     const wifi = new WiFiController((state) => seen.push(state));

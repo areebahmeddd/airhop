@@ -144,7 +144,7 @@ export function isPendingRefusal(err: unknown): boolean {
 
 // 11003: an output reuses a counter this phrase has already had signed (a
 // restore that missed a keyset or unit, the phrase in use on another phone).
-// Nothing moved, and the inputs are good; the cure is to catch the counters up
+// Nothing moved, and the inputs are good. The cure is to catch the counters up
 // and try again, never to refuse the coins or settle a nutzap.
 export function isReusedCounter(err: unknown): boolean {
   return (
@@ -164,7 +164,7 @@ export function isRestoreMissing(err: unknown): boolean {
 
 // cashu-ts retries lost requests on NUT-19 mints, so "already spent" may be our
 // own earlier attempt succeeding. It means "the mint has taken these inputs",
-// never "the operation failed"; callers must ask the mint which.
+// never "the operation failed", so callers must ask the mint which.
 //
 // By code where sent: 11003 (outputs already signed) also says "already" but
 // means a reused counter, and reading it as spent drops inputs the mint never
@@ -180,9 +180,9 @@ export function isAlreadySpentError(err: WalletError): boolean {
 // Whether a failure is the radio rather than the mint, read from the whole
 // cause chain. An operation meeting an unseen keyset id refreshes first, and a
 // failed refresh surfaces as `UnknownKeysetError: ... mint refresh failed` with
-// the transport error as `cause`; the top line never says network. The receive
-// path branches on this, and misreading a dead zone as a mint refusal refuses a
-// good token that should have been stored offline.
+// the transport error as `cause`, and the top line never says network. The
+// receive path branches on this, and misreading a dead zone as a mint refusal
+// refuses a good token that should have been stored offline.
 function isNetworkFailure(err: unknown): boolean {
   // Bounded so a cycle in `cause` cannot hang the error path.
   let current: unknown = err;
@@ -204,7 +204,7 @@ function isNetworkFailure(err: unknown): boolean {
 // radio, a rate limit or a server error (an HTTP failure that is not a NUT
 // error), or a keyset the mint was never successfully asked about. Coins are
 // refused for good only on a NUT error or a local check the mint's own keys
-// disprove; after anything else they wait for the next try.
+// disprove. After anything else they wait for the next try.
 export function isMintSilent(err: unknown): boolean {
   let current: unknown = err;
   // Bounded so a cycle in `cause` cannot hang the error path.
@@ -252,7 +252,7 @@ export function asWalletError(
     return new WalletError("offline", { key: "wallet.svc.mint_unreachable" });
   }
   // A server error, a rate limit or a proxy's page in the mint's place. The
-  // body can be a whole HTML page, so it is not shown; the status says enough.
+  // body can be a whole HTML page, so it is not shown. The status says enough.
   if (
     err instanceof HttpResponseError &&
     (err.status >= 500 || err.status === 429)

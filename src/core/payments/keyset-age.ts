@@ -1,6 +1,6 @@
 // How long a mint's cached keysets, and the input fees they carry, are trusted.
 
-// Mints rotate rarely; a day keeps fees and keys current without a round trip
+// Mints rotate rarely. A day keeps fees and keys current without a round trip
 // per send.
 export const KEYSET_TTL_MS = 24 * 60 * 60 * 1000;
 

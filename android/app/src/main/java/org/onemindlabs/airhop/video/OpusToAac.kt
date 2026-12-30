@@ -3,7 +3,7 @@
 //
 // One unbroken run of sound. Every packet handed in counts as exactly 20 ms,
 // and TypeScript works out which moment a frame belongs to from that alone.
-// Not thread safe; every call blocks while the codecs work.
+// Not thread safe. Every call blocks while the codecs work.
 package org.onemindlabs.airhop.video
 
 import android.media.MediaCodec

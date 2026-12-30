@@ -217,8 +217,8 @@ describe("decompress input validation", () => {
 });
 
 describe("payload ceiling", () => {
-  // The decoder caps each packet type well below it; this is decompress()'s
-  // own backstop.
+  // The decoder caps each packet type well below it. This is decompress()'s own
+  // backstop.
   it("is 10 MiB", () => {
     expect(MAX_PAYLOAD_BYTES).toBe(10 * 1024 * 1024);
   });

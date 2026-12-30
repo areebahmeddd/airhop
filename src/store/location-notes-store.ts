@@ -5,7 +5,7 @@
 // subscribe per active geo cell (geohash-channel-service) and drop the results
 // here. Not persisted: these are re-fetched from relays on every subscribe, and
 // NIP-40 expiries are enforced client-side because relays are not required to.
-// The board's own signed posts live in board-store; the UI merges the two,
+// The board's own signed posts live in board-store. The UI merges the two,
 // preferring the board copy of a bridged note.
 //
 // A geohash notice exists twice, and the two copies are retracted by different

@@ -63,7 +63,7 @@ describe("sortConversationsByActivity", () => {
       messages,
       ["dm:aaa"],
     );
-    // dm:aaa is the least recent but pinned, so it leads; the rest follow by
+    // dm:aaa is the least recent but pinned, so it leads. The rest follow by
     // recency.
     expect(order).toEqual(["dm:aaa", "dm:bbb", "dm:ccc"]);
   });

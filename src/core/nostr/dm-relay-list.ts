@@ -3,7 +3,7 @@
 // NIP-17 has a sender skip anyone without one, so a standard client never
 // writes to an account that has not published it. The event is signed by the
 // account key, with empty content, a `relay` tag for each wss:// relay, at most
-// 8. Location identities publish none; only bitchat writes to them, and it
+// 8. Location identities publish none: only bitchat writes to them, and it
 // needs no list.
 
 import { sha256 } from "@noble/hashes/sha2.js";

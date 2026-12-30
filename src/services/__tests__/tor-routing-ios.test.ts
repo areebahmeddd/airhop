@@ -245,7 +245,7 @@ describe("enabling Tor on iOS", () => {
     expect(useMeshStateStore.getState().torActive).toBe(true);
   });
 
-  // The socket stays the capped one; only its route changes.
+  // The socket stays the capped one, and only its route changes.
   it("puts the direct route back when Tor is turned off", async () => {
     await setTorRouting(true);
     expect(nextSocketViaTor()).toBe(true);

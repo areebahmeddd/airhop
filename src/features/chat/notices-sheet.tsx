@@ -97,7 +97,7 @@ interface NoticeRow {
 }
 
 // Merge board posts and location notes for one cell. A note that looks like the
-// bridged copy of a board post is dropped; the board copy wins, because it
+// bridged copy of a board post is dropped. The board copy wins, because it
 // carries urgency and can be deleted.
 //
 // The match runs through the shared `matchesBridged`. The board store applies

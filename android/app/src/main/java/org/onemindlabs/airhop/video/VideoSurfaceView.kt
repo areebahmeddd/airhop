@@ -25,7 +25,7 @@ internal object VideoSurfaces : SurfaceRegistry<VideoSurfaceView>()
 internal class VideoSurfaceView(context: Context) :
     TextureView(context), TextureView.SurfaceTextureListener {
     private companion object {
-        // Larger than any preset; the decoder takes the real size from the SPS.
+        // Larger than any preset. The decoder takes the real size from the SPS.
         const val MAX_WIDTH = 480
         const val MAX_HEIGHT = 640
         const val INPUT_WAIT_US = 10_000L

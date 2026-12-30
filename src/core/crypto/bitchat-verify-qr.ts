@@ -19,7 +19,7 @@
 //                   [&npub=<bech32>]
 //
 // The signature is Ed25519 over canonicalBytes() below, made with the key in
-// `sign`. It proves whoever built the QR held that private key; the timestamp
+// `sign`. It proves whoever built the QR held that private key. The timestamp
 // bounds how long that proof is worth anything.
 
 import { ed25519 } from "@noble/curves/ed25519.js";

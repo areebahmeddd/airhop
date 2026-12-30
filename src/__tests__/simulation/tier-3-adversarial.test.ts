@@ -1357,7 +1357,7 @@ test("C14 after a restart, whoever announces first as a saved contact speaks for
     20_000,
   );
   s.check("bob saved alice with her proven signing key", saved);
-  s.world.say("TOPOLOGY_CHANGE", "alice leaves; bob restarts beside mallory");
+  s.world.say("TOPOLOGY_CHANGE", "alice leaves, bob restarts beside mallory");
   radio.setTopology([["bob", "mallory"]]);
   bob.relaunch();
   bob.joinChannel(channel);
@@ -1613,7 +1613,7 @@ test("C14b a contact key from a forged link card gives way to a session proof", 
 test("C14c a session proof does not move a key a human verified", async () => {
   // C14b's other half. Bob scanned a card in person, so its key is his to
   // replace and nobody else's, even when a session proves possession of the
-  // Noise key it names. Here the scanned card was the forged one; the real
+  // Noise key it names. Here the scanned card was the forged one. The real
   // alice opens a session and proves hers, and bob keeps what he verified.
   const s = (scenario = new Scenario({
     id: "C14c",
@@ -1864,7 +1864,7 @@ test("C11b a genuine ratchet message replayed past dedup does not evict the sess
   for (const d of cast) d.launch();
   await waitFor(s.world, () => bob.peers().includes(alice.peerID), 20_000);
 
-  // The first message opens the session and rides plain Noise; the ratchet is
+  // The first message opens the session and rides plain Noise. The ratchet is
   // seeded once each side has proven itself inside it, so the next one is a
   // ratchet message worth replaying.
   alice.send(`dm:${bob.peerID}`, "zero");
@@ -2186,7 +2186,7 @@ test("C16 a copied message ID cannot displace a room message", async () => {
 
 test("C15 a stranger in a location DM cannot hand over a friend's card", async () => {
   // Every field of alice's card is public. A stranger, known to bob only by a
-  // per-cell pseudonym, forwards it; bob has already shared his own, so an
+  // per-cell pseudonym, forwards it. Bob has already shared his own, so an
   // accepted card would fold the stranger's thread into alice's and every
   // later word from the pseudonym would read as hers. The card must carry
   // alice's own proof over this very conversation.
@@ -2419,7 +2419,7 @@ test("C18 a replayed announce on a silent link takes no carried mail", async () 
     await waitFor(s.world, () => bag.size > 0, 60_000),
   );
 
-  // Bob is across town, heard only by the ear; the pole is beside the carrier.
+  // Bob is across town, heard only by the ear. The pole is beside the carrier.
   radio.setTopology([
     ["carrier", "pole"],
     ["bob", "ear"],

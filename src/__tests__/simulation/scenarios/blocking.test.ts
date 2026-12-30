@@ -795,7 +795,7 @@ test("BL10 a block made while the mesh was stopped still drops the mail queued f
   await s.world.advance(5_000);
   s.check("the second DM waits in the outbox", alice.outboxSize() === 1);
 
-  // Away stops the mesh; the block lands while nothing is subscribed.
+  // Away stops the mesh, so the block lands while nothing is subscribed.
   const mesh = alice.mesh as unknown as {
     stop: () => void;
     start: (nickname: string) => void;

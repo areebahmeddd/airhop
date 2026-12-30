@@ -14,8 +14,8 @@ import { getMeshService } from "./mesh-service";
 import { revalidateTorRouting } from "./tor-routing";
 import { mintNetworkBlock, reconcile, reconcileIfDue } from "./wallet-service";
 
-// A Wi-Fi to cellular handoff reports several states inside a second; a change
-// counts once it has held this long.
+// A Wi-Fi to cellular handoff reports several states inside a second, so a
+// change counts once it has held this long.
 const SETTLE_MS = 2_500;
 
 interface Reading {
@@ -67,7 +67,8 @@ function commit(next: Reading): void {
   if (!networkReplaced && !validated) return;
   void revalidateTorRouting();
   getMeshService()?.onNetworkChanged(networkReplaced);
-  // Throttled inside; a paid Lightning invoice waits on a mint round trip.
+  // Throttled inside. It runs here because a paid Lightning invoice waits on a
+  // mint round trip.
   reconcileIfDue();
 }
 

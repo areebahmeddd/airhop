@@ -85,7 +85,7 @@ function editPersisted(
 }
 
 const PARTITIONS: Record<StoreId, MovedPartition | null> = {
-  // Rooms and their keys always move; without history their threads are empty.
+  // Rooms and their keys always move. Without history their threads are empty.
   "chat-store": {
     carry: "always",
     edit: (key, value, history) => {
@@ -135,7 +135,7 @@ const PARTITIONS: Record<StoreId, MovedPartition | null> = {
   // Private prekeys never leave their phone. The new one publishes a fresh
   // batch, and senders' outboxes retry mail sealed to the old ones.
   "prekey-store": null,
-  // Other people's mail; other carriers hold copies.
+  // Other people's mail, of which other carriers hold copies.
   "courier-store": null,
   "group-store": {
     carry: "always",
@@ -175,7 +175,7 @@ const SECRETS: Record<SecretName, "move" | "regenerate"> = {
   // Nutzaps already locked to it, and kind 10019 still names it.
   walletP2pkKey: "move",
   walletRecoveryPhrase: "move",
-  // One-time keys never leave their phone; the new one mints its own batch.
+  // One-time keys never leave their phone, so the new one mints its own batch.
   localPrekeys: "regenerate",
   // Never leave their phone, as courier prekeys do not: contacts sealing to
   // the old ones are answered with a fresh batch and their outboxes reseal.
@@ -326,7 +326,7 @@ async function writeAndVerify(
   }
 }
 
-// `senderNoiseKey` is the static key the old phone proved in the handshake; the
+// `senderNoiseKey` is the static key the old phone proved in the handshake. The
 // identity must be its private half. Throws MoveApplyError, leaving whatever it
 // wrote under the "receiving" marker for the caller to wipe.
 export async function applyMove(

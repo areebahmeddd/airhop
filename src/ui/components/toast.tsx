@@ -83,7 +83,7 @@ export default function Toast({
 
   useEffect(() => {
     if (message === null) return;
-    // accessibilityLiveRegion below is Android's; VoiceOver needs telling.
+    // accessibilityLiveRegion below is Android's, so VoiceOver needs telling.
     if (Platform.OS === "ios") {
       AccessibilityInfo.announceForAccessibility(message);
     }

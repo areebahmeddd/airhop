@@ -66,7 +66,7 @@ export function bitchatNip44Encrypt(
   const priv = normalizeSecretKeyEvenY(senderPriv);
   const key = conversationKey(priv, recipientXOnly, 0x02);
   const nonce = crypto.getRandomValues(new Uint8Array(NONCE_SIZE));
-  // noble returns ciphertext ++ tag concatenated; that is exactly the wire form.
+  // noble returns ciphertext ++ tag, which is exactly the wire form.
   const ctTag = xchacha20poly1305(key, nonce).encrypt(
     new TextEncoder().encode(plaintext),
   );
@@ -100,7 +100,7 @@ export function bitchatNip44Decrypt(
       const pt = xchacha20poly1305(key, nonce).decrypt(ctTag);
       return new TextDecoder().decode(pt);
     } catch {
-      // wrong parity or auth failure; try the next
+      // wrong parity or auth failure, so try the next
     }
   }
   return null;

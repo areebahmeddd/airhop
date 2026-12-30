@@ -2,7 +2,7 @@
 //
 // Tracks 16-byte packet keys. A packet whose key has been seen within the last
 // 5 minutes is a duplicate and must be dropped before relay or display.
-// The cache is bounded to 1000 entries; oldest entries are evicted on overflow.
+// The cache is bounded to 1000 entries, and the oldest are evicted on overflow.
 // Both limits are per PROTOCOLS.md section 4, and are the defaults: a set for
 // one class of traffic (live media) can be sized to that class. The key is
 // packet-codec.computeSeenKey.

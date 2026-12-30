@@ -8,7 +8,7 @@
 //               catches a font never asked for a diacritic and a line height
 //               computed from the ascender of a bare "a".
 //   Boundaries  Every string wrapped in brackets. A missing bracket on screen
-//               means the string was truncated; two opening brackets in one
+//               means the string was truncated. Two opening brackets in one
 //               sentence mean two translations were concatenated.
 //
 // Placeholders, protocol tokens and proper nouns pass through untouched, and

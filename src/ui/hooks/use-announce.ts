@@ -3,7 +3,7 @@
 // `accessibilityLiveRegion` is Android only, so a state that changes with no
 // navigation (a failure replacing a spinner, Bluetooth going off, a transfer
 // moving on) reaches TalkBack and leaves VoiceOver silent. Each site keeps its
-// live region for Android and calls this beside it; announcing on Android too
+// live region for Android and calls this beside it. Announcing on Android too
 // would make TalkBack say everything twice.
 //
 // Contract: on iOS, `message` is announced each time `trigger` (the message

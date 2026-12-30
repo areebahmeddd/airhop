@@ -161,7 +161,7 @@ mod test {
         let mut buf = [0 as c_char; 8];
         let written = unsafe { airhop_tor_summary(buf.as_mut_ptr(), buf.len() as c_int) };
 
-        // Two whole characters fit in seven bytes; the third does not.
+        // Two whole characters fit in seven bytes. The third does not.
         assert_eq!(written, 6);
         let bytes =
             unsafe { std::slice::from_raw_parts(buf.as_ptr().cast::<u8>(), written as usize) };

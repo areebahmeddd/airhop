@@ -42,8 +42,8 @@ export interface PowerInputs {
 
 // Which band a level falls in, given the band we are already in.
 //
-// `previous` is what makes this sticky. Crossing down happens at the threshold;
-// crossing back up needs the threshold plus HYSTERESIS_PERCENT.
+// `previous` is what makes this sticky. Crossing down happens at the threshold,
+// but crossing back up needs the threshold plus HYSTERESIS_PERCENT.
 export function bandFor(
   batteryPercent: number | null,
   previous: BatteryBand | null,
@@ -105,8 +105,8 @@ export function modeFor(
 }
 
 // Remembers the band across calls so the hysteresis above has something to be
-// sticky against. Owned by RadioController; separate from it only so the policy
-// can be exercised without a radio.
+// sticky against. Owned by RadioController, and separate from it only so the
+// policy can be exercised without a radio.
 export class PowerPolicy {
   private band: BatteryBand | null = null;
   private mode: PowerMode | null = null;

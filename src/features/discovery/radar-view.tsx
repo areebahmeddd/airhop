@@ -501,7 +501,7 @@ function PeerNode({
     <Pressable
       style={[styles.peerNode, { top, left }]}
       onPress={onPress}
-      // The node draws at 34pt so a dial full of peers stays readable; the slop
+      // The node draws at 34pt so a dial full of peers stays readable. The slop
       // brings the target to the 44pt floor without moving anything.
       hitSlop={hitSlopFor(AVATAR_SIZE)}
       accessibilityRole="button"

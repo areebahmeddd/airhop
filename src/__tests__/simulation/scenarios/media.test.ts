@@ -268,7 +268,7 @@ test("M17 a photo reaches neighbors on narrow links, cut once for the narrowest"
   // The narrow phones only dial out (no peripheral role), so every link to
   // them is one they dialed and everything sent down it is a notification.
   // Fragments cut for a full 512-byte frame would reach only the 512
-  // neighbor; one set cut for 182 reaches all three, and the 20-byte one must
+  // neighbor. One set cut for 182 reaches all three, and the 20-byte one must
   // not shrink it to nothing.
   const s = (scenario = new Scenario({
     id: "M17",
@@ -395,7 +395,7 @@ test("M18 a relay cuts a long packet for its narrow link but never re-cuts a fra
   await waitFor(s.world, () => old.peers().includes(sender.peerID), 60_000);
   const long =
     "Water point by the old mill is dry, so we moved north past the quarry. " +
-    "Bring spare batteries and a paper map; the ridge trail forks twice " +
+    "Bring spare batteries and a paper map. The ridge trail forks twice " +
     "after the bridge, take the left both times. Medic tent opens at dawn " +
     "near the bus depot, ask for Lena or Tomas if the gate is locked. " +
     "Radios on channel six, check in every hour on the hour.";
@@ -431,7 +431,7 @@ test("M18 a relay cuts a long packet for its narrow link but never re-cuts a fra
 
 test("M19 live DM voice crosses a link too narrow for one sealed frame", async () => {
   // A sealed live frame is padded past what a 182-byte notification carries.
-  // Written whole it is refused at the link and the burst is silent; cut into
+  // Written whole it is refused at the link and the burst is silent. Cut into
   // fragments, every frame arrives.
   const s = (scenario = new Scenario({
     id: "M19",
@@ -1098,7 +1098,7 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
   // A fresh burst under alice's ID signed by a stranger's key, padded past one
   // frame so it arrives as fragments. Nobody fragments a real burst, and a
   // reassembled packet is never relayed, so this is a way around the relay
-  // gate; it must meet the same check there.
+  // gate. It must meet the same check there.
   const strangerKey = ed25519.utils.randomSecretKey();
   const forgedBurst = randomBytes(8);
   const forgeFrame = (payload: Uint8Array): void => {

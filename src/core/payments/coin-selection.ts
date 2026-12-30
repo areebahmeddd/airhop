@@ -39,7 +39,7 @@ export async function verifiedFirstAsync<T>(
 }
 
 // By secret, so a reservation removes exactly the rows cashu-ts chose. Drops
-// what it cannot find; callers check the count.
+// what it cannot find, so callers check the count.
 export function matchStored(
   stored: StoredProof[],
   chosen: Proof[],

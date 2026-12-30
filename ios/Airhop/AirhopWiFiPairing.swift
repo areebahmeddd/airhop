@@ -18,8 +18,9 @@
 //
 // Unpairing is absent because Apple exposes no API for it, only Settings.
 
-// DevicePicker and DevicePairingView come from DeviceDiscoveryUI; WiFiAware
-// supplies the service types their criteria name. Both imports are load-bearing.
+// DevicePicker and DevicePairingView come from DeviceDiscoveryUI, and WiFiAware
+// supplies the service types their criteria name. Both imports are
+// load-bearing.
 import DeviceDiscoveryUI
 import Foundation
 import React
@@ -191,7 +192,7 @@ final class AirhopWiFiPairing: RCTEventEmitter {
   /// not confirmed exist.
   static var pairedDeviceCount: Int { pairedCountLock.withLock { pairedCount } }
 
-  // The watcher writes the count on the main actor; the bridge queue and the
+  // The watcher writes the count on the main actor. The bridge queue and the
   // Wi-Fi transport read it.
   private static let pairedCountLock = NSLock()
   private nonisolated(unsafe) static var pairedCount = 0

@@ -19,7 +19,7 @@ data class ArtiStatus(
     // 0 to 100, Arti's own estimate.
     val progress: Int,
     // Circuits run through a bridge rather than a public relay. Decoded so the
-    // class mirrors the whole status word; the app does not read it.
+    // class mirrors the whole status word. The app does not read it.
     val bridged: Boolean,
     // The SOCKS listener's loopback port, 0 while nothing is running.
     val port: Int,
@@ -87,7 +87,7 @@ object ArtiNative {
     const val ERR_BRIDGE_LINE = -7
     const val ERR_BRIDGE_TRANSPORT = -8
     // Caught at the FFI boundary rather than aborting the process. The reason is
-    // in summary(); the app treats it as any other start failure.
+    // in summary(), and the app treats it as any other start failure.
     const val ERR_PANIC = -9
     const val ERR_SOCKS_SECRET = -10
 
@@ -108,10 +108,10 @@ object ArtiNative {
     // circuit exists. Blocks while the client is built and the port bound, so
     // callers keep it off the main thread. status() then has the port.
     //
-    // Bridges are passed here rather than set separately; see start in
-    // native/arti/src/lib.rs for why. A transport port of 0 says that transport
-    // is not running, and a line naming it is refused rather than started
-    // without it.
+    // Bridges are passed here rather than set separately (see start in
+    // native/arti/src/lib.rs for why). A transport port of 0 says that
+    // transport is not running, and a line naming it is refused rather than
+    // started without it.
     @JvmStatic
     fun start(
         dataDir: String,

@@ -231,8 +231,8 @@ test("F02 a bulletin notice outlives the conversation and reaches a latecomer", 
       .join(" | ")}]`,
   );
 
-  // Now the latecomer walks in. Nobody re-posts anything; gossip sync is what
-  // has to carry it.
+  // Now the latecomer walks in. Nobody re-posts anything, so gossip sync is
+  // what has to carry it.
   radio.setTopology([
     ["alice", "bob"],
     ["bob", "latecomer"],
@@ -508,7 +508,7 @@ test("F07 a group you left, or declined, stays left through the creator's next r
       carol.acceptGroupInvite(groupID),
   );
 
-  // Bob leaves after joining; erin declines, which the invite bar does by
+  // Bob leaves after joining. Erin declines, which the invite bar does by
   // leaving.
   for (const d of [bob, erin]) {
     (d.store("groupStore").getState().leave as (groupIDHex: string) => void)(

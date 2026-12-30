@@ -391,7 +391,7 @@ export class SimDevice {
   }
 
   // Wire this phone into a Wi-Fi fabric. Writes go out through the shim's
-  // installed module; inbound events are raised on this device's own emitter,
+  // installed module. Inbound events are raised on this device's own emitter,
   // which exercises the listener wiring production uses.
   attachWifiPort(port: WifiPort): void {
     const emitter = this.inner.emitter as {
@@ -500,14 +500,14 @@ export class SimDevice {
   foreground(): void {
     this.inner.os.appForeground = true;
     this.inner.os.log("user", "APP_ACTIVE");
-    // Unconditional on resume, as in the app; the controller reads the device
+    // Unconditional on resume, as in the app. The controller reads the device
     // itself.
     this.mesh?.retryRadios();
     this.inner.native.radioPort?.radiosChanged();
   }
 
-  // The OS reclaims the process. Everything in memory is gone; MMKV survives,
-  // as it would on a real phone.
+  // The OS reclaims the process. Everything in memory is gone, but MMKV
+  // survives, as it would on a real phone.
   kill(): void {
     this.inner.os.log("user", "PROCESS_KILLED");
     this.inner.mesh.destroyMeshService();
@@ -603,7 +603,7 @@ export class SimDevice {
   // undo window off. Calling the service directly would never render the
   // sender's own message or settle a status, so every unread, badge and
   // delivery-tick assertion would be vacuous. Returns the status the row has
-  // once the send returns; a relay's later answer can still move it.
+  // once the send returns, though a relay's later answer can still move it.
   send(channel: string, text: string, nearbyOnly = false): string {
     const id = `${this.peerID}-${this.world.now}-${this.msgSeq++}`;
     this.log("SEND", `${channel}: ${text}`);
@@ -718,7 +718,7 @@ export class SimDevice {
   }
 
   // What this device holds about a peer's relay role, as its newest announce
-  // set it; null when the peer is not held at all.
+  // set it. Null when the peer is not held at all.
   relayRole(
     peerID: string,
   ): { isRelay: boolean; firmwareVersion: number | undefined } | null {
@@ -1498,7 +1498,7 @@ export class SimDevice {
   // Announce how to nutzap this phone (kind 10019) and start redeeming what
   // arrives.
   //
-  // The app does both of these on launch; the harness does not run it, so a
+  // The app does both of these on launch. The harness does not run it, so a
   // scenario that wants the receive half has to ask for it. Returns false when
   // there is no Nostr client, as on an offline device.
   async startNutzapReceiving(): Promise<boolean> {
@@ -1802,7 +1802,7 @@ function buildSandbox(
       };
       voice = voiceMod.default?.__record ?? null;
       // Bind the fake microphone to this phone's event emitter, the one
-      // voice-audio-backend.ts subscribes on; see media-fabric.ts.
+      // voice-audio-backend.ts subscribes on (see media-fabric.ts).
       const rn = require("react-native") as {
         DeviceEventEmitter: {
           emit: (event: string, body: Record<string, unknown>) => void;

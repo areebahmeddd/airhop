@@ -27,8 +27,8 @@
 #
 # Nearly all d/v logs come from bundled libraries (React Native, Expo, Fresco),
 # and they would otherwise fill the shared buffer on release devices. Minification
-# alone keeps Log calls; this needs the optimizing ProGuard config. The calls go,
-# though string building around them may remain.
+# alone keeps Log calls, so this needs the optimizing ProGuard config. The calls
+# go, though string building around them may remain.
 -assumenosideeffects class android.util.Log {
     public static int d(...);
     public static int v(...);

@@ -77,7 +77,7 @@ import {
 const AVATAR_TAP_SIZE = 32;
 
 // Drawn size of a delivery tick. The failed one is a retry button, grown to the
-// touch floor by slop; the timestamp beside it is plain text.
+// touch floor by slop. The timestamp beside it is plain text.
 const TICK_SIZE = 13;
 
 // Links offered as screen-reader actions, in reading order. A message pasted
@@ -107,7 +107,7 @@ export interface BubbleAction extends ScreenReaderAction {
 // re-render every bubble on each keyboard, scroll or state tick, which trips
 // React Native's "VirtualizedList slow to update" warning. A message
 // object is replaced whenever it changes (immutable store updates), so a
-// reference check on `item` is enough; `tokens` is skipped because it derives
+// reference check on `item` is enough. `tokens` is skipped because it derives
 // from `item.text`, and the plain callbacks are behaviorally stable (they act
 // on the item passed to them). The two render props are not: they draw on the
 // thread's interactive state, which `renderState` exposes. The bubble still
@@ -138,8 +138,8 @@ interface Props {
   onTap?: (item: ChatMessage, event: GestureResponderEvent) => void;
   // Tapping the failed tick on one of your own messages resends it.
   onRetry?: (item: ChatMessage) => void;
-  // Tapping the avatar or name opens that sender's profile; in a DM, the same
-  // card the header opens.
+  // Tapping the avatar or name opens that sender's profile. In a DM, that is
+  // the same card the header opens.
   onPressSender?: (item: ChatMessage) => void;
   // Briefly true right after navigating here from a search result. A border
   // ring rather than a background wash, so it reads the same on both the light
@@ -270,7 +270,7 @@ function MessageBubble({
       ? undefined
       : () => onPressSender(item);
 
-  // Outside selection the retry tick is the one tappable mark; inside it the
+  // Outside selection the retry tick is the one tappable mark. Inside it the
   // whole row toggles, and a tap on the tick must not resend instead.
   const retry =
     item.isMine &&
@@ -463,8 +463,8 @@ function MessageBubble({
           onLongPress={handleLongPress}
           delayLongPress={LONG_PRESS_MS}
           // A live stream's two controls, the picture and its sound, are their
-          // own nodes and name the sender themselves; as one node with the
-          // bubble neither could be reached.
+          // own nodes and name the sender themselves. As one node with the
+          // bubble, neither could be reached.
           accessible={selecting === true || item.liveVideo === undefined}
           accessibilityRole={selecting === true ? "checkbox" : "button"}
           accessibilityState={
@@ -695,7 +695,7 @@ function MessageBubble({
 // Splits on *bold*, _italic_, ~strike~ and `code` first (see message-format.ts
 // for the delimiter rules), then runs the mention/link pass below over each
 // span's own text. Formatting spans do not nest, so a second marker inside a
-// span is left as plain characters; code skips the mention/link pass, since its
+// span is left as plain characters. Code skips the mention/link pass, since its
 // content is verbatim. A message with no delimiters takes the fast path.
 function renderMessageText(
   text: string,
@@ -759,10 +759,10 @@ function renderMessageText(
 const MENTION_SUFFIX_STYLE: TextStyle = { fontWeight: FontWeight.regular };
 
 // Message text with @mentions emphasized and URLs tappable. A mention is an "@"
-// at a word start followed by nickname characters; anything else (an email's
+// at a word start followed by nickname characters. Anything else (an email's
 // "@", a lone "@") is left plain. Highlighting is syntactic, so it does not
-// need the roster. A link opens in the system browser (see openMessageLink);
-// it keeps the bubble's long-press so a message that is nothing but a link can
+// need the roster. A link opens in the system browser (see openMessageLink). It
+// keeps the bubble's long-press so a message that is nothing but a link can
 // still reach the action sheet.
 function renderInlineTokens(
   text: string,

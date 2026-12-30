@@ -1,11 +1,11 @@
 // Urgent board notices as a line in the chat they belong to, so someone who
-// never opens Notices still sees one. The bell already logs every notice; this
+// never opens Notices still sees one. The bell already logs every notice. This
 // is the louder path, reserved for the urgent flag.
 //
 // A burst is one line, not one per post: arrivals wait a few seconds and are
 // then written together, a single notice with its author and text or a count
 // pointing at Notices. The mesh and Nostr ingest paths call in after their own
-// own-post and recency gates; the handled set covers a resubscribe replaying a
+// own-post and recency gates. The handled set covers a resubscribe replaying a
 // note that is still inside that window.
 
 import { useChatStore } from "@store/chat-store";
@@ -94,7 +94,7 @@ export function retractUrgentNotices(postIDs: readonly string[]): void {
   }
 }
 
-// The line is a pointer, not the post; Notices has the rest.
+// The line is a pointer, not the post. Notices has the rest.
 function clip(content: string): string {
   const flat = content.replace(/\s+/g, " ").trim();
   const cut = truncateToCodePoints(flat, CONTENT_MAX_CHARS);

@@ -216,9 +216,9 @@ describe("verifyNostrRouteExchange", () => {
     ).toBe(true);
   });
 
-  // The signature binds an npub to the keys inside the string; only the
-  // session says those keys are the sender's. A relayed copy of someone
-  // else's binding must not attach their npub to this peer.
+  // The signature binds an npub to the keys inside the string. Only the session
+  // says those keys are the sender's. A relayed copy of someone else's binding
+  // must not attach their npub to this peer.
   it("refuses a valid binding for another peer's Noise key", () => {
     const sender = makeSender();
     expect(

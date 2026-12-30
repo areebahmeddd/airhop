@@ -6,7 +6,7 @@
 // copies of the post.
 //
 // The caller MUST have verified the wire signature (`verifyBoardWire`) before
-// calling ingest; this store owns the quota, expiry and de-duplication logic,
+// calling ingest. This store owns the quota, expiry and de-duplication logic,
 // which is the single chokepoint for radio, local echo, and disk restore.
 //
 // On-disk format is the raw signed wire bytes (re-encoded from the decoded
@@ -60,7 +60,7 @@ export function isLivePost(post: BoardPost, now: number): boolean {
 interface StoredTombstone {
   tombstone: BoardTombstone;
   retainUntil: number;
-  // True when no matching post was known at ingest; only these count against
+  // True when no matching post was known at ingest. Only these count against
   // the orphan caps.
   isOrphan: boolean;
 }
@@ -152,7 +152,7 @@ export const useBoardStore = create<BoardState>((set, get) => {
     else storage.set(STORAGE_KEY, JSON.stringify(entries));
   }
 
-  // Returns possibly-new arrays; callers set() them. Never mutates in place.
+  // Returns possibly-new arrays, which callers set(). Never mutates in place.
   function pruneArrays(
     posts: BoardPost[],
     tombstones: StoredTombstone[],
@@ -188,7 +188,8 @@ export const useBoardStore = create<BoardState>((set, get) => {
 
     let next = [...posts, post];
 
-    // Per-author cap, then global cap; oldest posts (by createdAt) evicted first.
+    // Per-author cap, then global cap. The oldest posts (by createdAt) are
+    // evicted first.
     const authorHex = bytesToHex(post.authorSigningKey);
     const authorPosts = next.filter(
       (p) => bytesToHex(p.authorSigningKey) === authorHex,
@@ -284,7 +285,7 @@ export const useBoardStore = create<BoardState>((set, get) => {
       retainUntil = Math.min(retainUntilOverride, maxRetain);
       isOrphan = false;
     } else {
-      // Post unknown (tombstone raced ahead); keep it so a late post is
+      // Post unknown (tombstone raced ahead). Keep it so a late post is
       // suppressed if it arrives later.
       retainUntil = maxRetain;
       isOrphan = true;
@@ -303,7 +304,7 @@ export const useBoardStore = create<BoardState>((set, get) => {
   }
 
   // Orphan tombstones reference posts we never saw, so a peer can mint
-  // unlimited valid ones for random IDs; bound per author and globally,
+  // unlimited valid ones for random IDs. Bound them per author and globally,
   // evicting the oldest received first (array order).
   function enforceOrphanCaps(
     tombstones: StoredTombstone[],

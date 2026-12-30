@@ -57,7 +57,7 @@ export function transmitMessage(
     const result = service.sendDm(dmPeerID, msg.text, msg.id);
     // "sent"/"sent-nostr" upgrade to delivered/read via receipts. When no
     // route exists now it is either "carried" (a courier took a sealed copy)
-    // or "queued" (held locally for retry); both surface the queued notice.
+    // or "queued" (held locally for retry). Both surface the queued notice.
     setStatus(
       msgChannel,
       msg.id,

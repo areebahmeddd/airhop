@@ -259,7 +259,7 @@ test("C04 a Sybil flood of fake peers does not evict the real ones", async () =>
   s.check(
     "the real peer is still known after the flood",
     bob.peers().includes(alice.peerID),
-    `bob knows ${bob.peerCount()} peers; alice=${alice.peerID} present=${String(bob.peers().includes(alice.peerID))}`,
+    `bob knows ${bob.peerCount()} peers, alice=${alice.peerID} present=${String(bob.peers().includes(alice.peerID))}`,
   );
   // The list is capped, and the only things allowed above the cap are peers we
   // hold an actual BLE link to, which cannot be invented. The floor is the
@@ -305,7 +305,7 @@ test("C05 a phone killed mid-conversation comes back consistent", async () => {
   );
   const beforeKill = bob.messages(channel).length;
 
-  // The OS reclaims bob's process. MMKV survives; memory does not.
+  // The OS reclaims bob's process. MMKV survives, but memory does not.
   bob.kill();
   await s.world.advance(2_000);
   alice.send(channel, "while bob was dead");
@@ -484,7 +484,7 @@ test("C07 seeded soak: eight phones, hundreds of random events", async () => {
     Array.from({ length: 8 }, (_, i) => android(`p${String(i)}`, 5 + i * 7)),
   );
   // Wi-Fi runs alongside Bluetooth for the whole soak. The scenarios in
-  // wifi.test.ts are deterministic and small; this one flaps Wi-Fi in a crowded
+  // wifi.test.ts are deterministic and small. This one flaps Wi-Fi in a crowded
   // room while people background their phones and the Bluetooth radio is
   // already degraded. The phones are all Android, so any pair can link.
   const wifi = new WifiFabric(s.world);

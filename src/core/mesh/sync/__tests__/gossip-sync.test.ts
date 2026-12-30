@@ -45,7 +45,7 @@ function makeIdentity() {
 
 // Sync candidates are age-bounded per type, so a packet's timestamp has to be
 // relative to now rather than a fixed literal. `ageMs` is how long ago it was
-// sent; 0 means "just now".
+// sent, and 0 means "just now".
 function makePacket(
   type: PacketType,
   ageMs: number,

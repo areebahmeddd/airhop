@@ -70,7 +70,7 @@ interface Props {
   // grays a room that refuses it.
   texts?: readonly string[];
   // Whether any picked message (or caption) holds an ecash token, which is
-  // forwarded nowhere; see forwardRefusal.
+  // forwarded nowhere (see forwardRefusal).
   carriesEcash?: boolean;
   // How many messages are picked. A public room drops a burst past
   // PUBLIC_FORWARD_BURST at every receiver, so a larger one grays it.
@@ -189,7 +189,7 @@ export default function ForwardSheet({
   }
 
   function handlePick(channel: string): void {
-    if (closeTimer.current) return; // Already confirming; ignore a double tap.
+    if (closeTimer.current) return; // Ignore a double tap while confirming.
     const blocked = blockedReason(channel);
     if (blocked !== null) {
       showAlert(t("chat.forward.cant_send_here"), blocked);

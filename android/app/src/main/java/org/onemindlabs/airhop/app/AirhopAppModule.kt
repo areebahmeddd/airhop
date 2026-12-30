@@ -51,7 +51,7 @@ private const val BOOT_PREFS_NAME = "airhop_boot_prefs"
 private const val KEY_AUTO_START = "auto_start_on_boot"
 
 // Only the tags this app writes, plus the crash reporter. An allowlist rather
-// than the whole process log, which React Native fills freely; none of these
+// than the whole process log, which React Native fills freely. None of these
 // tags ever print message content, nicknames or keys.
 private val LOG_TAGS =
     listOf(
@@ -78,8 +78,8 @@ private const val LOG_MAX_LINES = 3000
 private const val APK_SHARE_DIR = "apk-share"
 private const val APK_SHARE_FILE = "Airhop.apk"
 
-// Buzz, pause, buzz, pause, buzz, rest; repeated from index 0. The same
-// triple the ring notification channel uses, so the two read as one signal.
+// Buzz, pause, buzz, pause, buzz, rest, repeated from index 0. The same triple
+// the ring notification channel uses, so the two read as one signal.
 private val RING_VIBRATION = longArrayOf(0, 400, 200, 400, 200, 400, 1200)
 
 // Never loop for longer than this whatever JS asked, so a lost stop (a JS
@@ -238,8 +238,8 @@ class AirhopAppModule(private val reactContext: ReactApplicationContext) :
             val filter =
                 notifications?.currentInterruptionFilter
                     ?: NotificationManager.INTERRUPTION_FILTER_ALL
-            // Anything narrower than "all" is a Do Not Disturb of some shape;
-            // the ring channel declares bypassDnd false, and so does this.
+            // Anything narrower than "all" is a Do Not Disturb of some shape.
+            // The ring channel declares bypassDnd false, and so does this.
             if (
                 filter != NotificationManager.INTERRUPTION_FILTER_ALL &&
                     filter != NotificationManager.INTERRUPTION_FILTER_UNKNOWN
@@ -273,7 +273,7 @@ class AirhopAppModule(private val reactContext: ReactApplicationContext) :
     }
 
     // The default ringtone, looping. A device with no ringtone set (a tablet)
-    // gets the notification sound; one with neither reports false.
+    // gets the notification sound, and one with neither reports false.
     private fun startRingtone(context: Context): Boolean {
         val uri =
             RingtoneManager.getActualDefaultRingtoneUri(context, RingtoneManager.TYPE_RINGTONE)
@@ -325,7 +325,7 @@ class AirhopAppModule(private val reactContext: ReactApplicationContext) :
             try {
                 if (it.isPlaying) it.stop()
             } catch (_: Exception) {
-                // Already stopped or never prepared; release regardless.
+                // Already stopped or never prepared. Release regardless.
             }
             it.release()
         }

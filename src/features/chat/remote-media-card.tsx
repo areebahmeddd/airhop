@@ -1,8 +1,8 @@
 // A file shared through a Blossom server, drawn in place of the marker text
 // that points at it until it is fetched. A photo or voice note loads on a tap,
-// or on sight when the thread trusts the sender; once it lands the row holds it
-// as a received file and the bubble draws that instead. Any other kind is never
-// fetched.
+// or on sight when the thread trusts the sender. Once it lands, the row holds
+// it as a received file and the bubble draws that instead. Any other kind is
+// never fetched.
 
 import type {
   RemoteMediaDescriptor,
@@ -153,7 +153,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       minHeight: MIN_TOUCH,
       paddingVertical: Spacing.xs,
     },
-    // The spinner and the icons differ in size; a fixed box keeps the text
+    // The spinner and the icons differ in size, so a fixed box keeps the text
     // from shifting when one replaces the other.
     icon: { width: 20, alignItems: "center" },
     text: { flexShrink: 1, gap: Spacing["2xs"] },

@@ -383,7 +383,7 @@ describe("parseUnitAmount", () => {
   });
 });
 
-// Output digits are pinned to Latin; input has to accept whatever the keyboard
+// Output digits are pinned to Latin. Input has to accept whatever the keyboard
 // emits, or a Persian or Hindi user's Send button does nothing.
 describe("parseWholeNumber", () => {
   it("reads Latin, Arabic-Indic, Persian, Devanagari, Bengali and fullwidth digits", () => {

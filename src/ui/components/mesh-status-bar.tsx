@@ -45,8 +45,8 @@ interface Props {
   // one, since the settings in question (the Bluetooth switch, the app's own
   // permission page) are not where people think to look.
   onAction?: (kind: BannerAction) => void;
-  // Put an advisory away for good. Only banners marked dismissible offer this;
-  // a real blocker has no x, because hiding it would leave an empty radar with
+  // Put an advisory away for good. Only banners marked dismissible offer this.
+  // A real blocker has no x, because hiding it would leave an empty radar with
   // nothing explaining it.
   onDismiss?: (key: string) => void;
 }
@@ -105,7 +105,7 @@ export default function MeshStatusBar({
   // The accessibility hints below use the module-level `t`, so this is what
   // re-reads them on a language change.
   void useLanguage();
-  // The live region below is Android's; this is VoiceOver's.
+  // The live region below is Android's, and this is VoiceOver's.
   useAnnounce(banners.map((banner) => banner.label).join("\n"));
   if (banners.length === 0) return null;
 
@@ -164,7 +164,7 @@ export default function MeshStatusBar({
             <Pressable
               style={[styles.action, { borderColor: Colors.border }]}
               onPress={() => onAction(banner.action!.kind)}
-              // The pill draws small so the banner stays slim; the slop gets
+              // The pill draws small so the banner stays slim. The slop gets
               // the target to the 44pt floor.
               hitSlop={hitSlopFor(RESUME_PILL_HEIGHT)}
               accessibilityRole="button"

@@ -212,7 +212,7 @@ export default function ChatSearchResults({
 
   // Board notices + Nostr location notes, normalized with their room resolved so
   // a tapped result opens the right board. The mesh board ("") lives on
-  // #bluetooth; a cell resolves to its named channel, else the teleport key. A
+  // #bluetooth. A cell resolves to its named channel, else the teleport key. A
   // note that is the bridged copy of a board post is dropped (the post wins).
   const searchableNotices = useMemo<SearchableNotice[]>(() => {
     const mesh = getMeshService();

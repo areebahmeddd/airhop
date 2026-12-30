@@ -25,7 +25,7 @@ import React
 // MARK: - Constants
 
 private enum VoiceConst {
-  // Fixed by the wire format; changing any of these changes what codec byte
+  // Fixed by the wire format. Changing any of these changes what codec byte
   // 0x01 means and breaks interop with bitchat and other Airhop phones.
   static let sampleRate: Double = 16_000
   static let channels: AVAudioChannelCount = 1
@@ -33,7 +33,8 @@ private enum VoiceConst {
   // One AAC-LC frame is 1024 samples: 64 ms at 16 kHz, which is the gap the
   // receiver fills with silence when a packet goes missing.
   static let samplesPerFrame: AVAudioFrameCount = 1024
-  // Generous ceiling for one encoded frame; ~130 bytes is typical at 16 kbps.
+  // Generous ceiling for one encoded frame. About 130 bytes is typical at 16
+  // kbps.
   static let maxEncodedFrameBytes = 1024
   // About 2 s of audio, counting both what the player node holds and what waits
   // for it. Past that the sender is outrunning the speaker and the oldest audio
@@ -41,8 +42,8 @@ private enum VoiceConst {
   static let maxQueuedFrames = 32
   // How far ahead of the speaker the player node is fed, about 0.5 s. A
   // scheduled buffer cannot be taken back, so only what waits behind this can
-  // be dropped; and the node is topped up as each frame is heard, so this has
-  // to cover a Bluetooth output path's latency or the node runs dry.
+  // be dropped. The node is topped up as each frame is heard, so this has to
+  // cover a Bluetooth output path's latency or the node runs dry.
   static let scheduledAhead = 8
   // How many times one burst may rebuild its playback engine before being given
   // up on. A route that connects and disconnects repeatedly (a car stereo at
@@ -64,7 +65,7 @@ private enum VoiceEvent {
 }
 
 /// Loudness of a buffer of float PCM, 0 (silence) to 1 (clipping). Plain RMS,
-/// deliberately unshaped; NativeAirhopVoice.ts says why the curve is the UI's.
+/// deliberately unshaped. NativeAirhopVoice.ts says why the curve is the UI's.
 private func rmsLevel(of buffer: AVAudioPCMBuffer) -> Double {
   guard let channel = buffer.floatChannelData?[0], buffer.frameLength > 0 else { return 0 }
   let count = Int(buffer.frameLength)
@@ -169,7 +170,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
   private var isPlaying = false
   // Buffers scheduled on the current node that have not yet been heard.
   private var queuedFrames = 0
-  // The burst ended and is playing out its tail; `queuedFrames` reaching zero
+  // The burst ended and is playing out its tail. `queuedFrames` reaching zero
   // releases the speaker. See finishPlayback.
   private var isFinishing = false
   // finishPlayback promises, resolved by the teardown that ends the burst,
@@ -276,7 +277,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
         self.teardownCapture()
         // The codes the contract names on both platforms: a microphone that
         // will not produce anything is busy (another app, a call, a dead
-        // route); anything else failed to start.
+        // route). Anything else failed to start.
         let busy =
           (error as? VoiceError)?.isMicUnavailable == true || Self.isSessionTaken(error)
         reject(busy ? "MIC_BUSY" : "CAPTURE_FAILED", error.localizedDescription, error)
@@ -407,7 +408,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
     let input = captureEngine.inputNode
     let inputFormat = input.outputFormat(forBus: 0)
     // A dead input reports 0 Hz, and on some routes a plausible rate with no
-    // channels; both mean the microphone is not going to produce anything,
+    // channels. Both mean the microphone is not going to produce anything,
     // and failing here as MIC_BUSY tells the caller so, instead of holding a
     // mic that captures silence.
     guard inputFormat.sampleRate > 0, inputFormat.channelCount > 0 else {
@@ -631,7 +632,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
     let center = NotificationCenter.default
     captureObservers.forEach { center.removeObserver($0) }
     captureObservers.removeAll()
-    // Stopped first, so no new buffer arrives; one already in flight still
+    // Stopped first, so no new buffer arrives. One already in flight still
     // belongs to this burst and is encoded ahead of the drain.
     if captureEngineArmed {
       captureEngineArmed = false
@@ -924,7 +925,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
       try startPlaybackEngine(format: pcmFormat)
     } catch {
       // Nothing left to play through. The burst ends here rather than
-      // feeding a node that cannot sound; the next one builds again.
+      // feeding a node that cannot sound. The next one builds again.
       teardownPlayback()
       return
     }
@@ -933,7 +934,7 @@ final class AirhopVoiceModule: RCTEventEmitter {
   }
 
   /// A capture changed the category to play-and-record. An engine built before
-  /// that is rebuilt now; one already rebuilt since, by the
+  /// that is rebuilt here. One already rebuilt since, by the
   /// configuration-change notification, is left alone.
   private func rebuildPlayback(olderThan epoch: UInt64) {
     guard isPlaying, playbackEngineEpoch < epoch else { return }

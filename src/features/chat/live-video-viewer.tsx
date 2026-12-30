@@ -4,7 +4,7 @@
 //
 // The thread mounts it rather than the bubble, because the bubble goes when
 // the stream ends and the viewer stays to say so. The thread gives the stream
-// its sound on opening; closing leaves the sound as it is. The picture is a
+// its sound on opening. Closing leaves the sound as it is. The picture is a
 // second surface on the stream's key, so the bubble keeps playing under this
 // transparent Modal and is live the moment it closes.
 //
@@ -62,7 +62,7 @@ import RingAlertSheet from "./ring-alert-sheet";
 import { useExclusivePlayback } from "./use-exclusive-playback";
 
 const CONTROL_SIZE = MIN_TOUCH;
-// Every live video quality is 3:4; an ended stream keeps the frame it had.
+// Every live video quality is 3:4. An ended stream keeps the frame it had.
 const LIVE_ASPECT = 3 / 4;
 // A pull past a quarter of the screen, or the bottom sheet's flick, closes.
 // Downward only, past the sheet's slop, so a tap stays a tap.
@@ -115,8 +115,8 @@ export default function LiveVideoViewer({
     return () => clearInterval(timer);
   }, [ticking]);
 
-  // The end changes the screen without moving focus, so it is said aloud;
-  // the timer is not, or it would be read out every second.
+  // The end changes the screen without moving focus, so it is said aloud. The
+  // timer is not, or it would be read out every second.
   const ended = state.kind === "ended";
   useEffect(() => {
     if (!ended) return;
@@ -296,7 +296,8 @@ export default function LiveVideoViewer({
           </Animated.View>
         </GestureDetector>
       </GestureHandlerRootView>
-      {/* A ring alert is another Modal; from here it would open behind. */}
+      {/* A ring alert is another Modal. Drawn from the root, it would open
+          behind this one. */}
       <RingAlertSheet />
     </AppModal>
   );
@@ -334,10 +335,10 @@ function Replay({
       contentFit="contain"
       nativeControls
       // Android: a TextureView clips to the frame's corners and moves with the
-      // pull down; the default SurfaceView does neither.
+      // pull down. The default SurfaceView does neither.
       surfaceType="textureView"
-      // Already full screen; a second full-screen player over this Modal
-      // would have nowhere to return to.
+      // Already full screen. A second full-screen player over this Modal would
+      // have nowhere to return to.
       fullscreenOptions={{ enable: false }}
       allowsPictureInPicture={false}
     />

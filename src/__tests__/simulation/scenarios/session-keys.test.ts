@@ -842,7 +842,7 @@ test("SK07 a wipe in the middle of a rekey leaves no session held", async () => 
   s.assert();
 });
 
-test("SK08 a handshake alone earns no Nostr key; a DM exchanged does, and it lands on the contact", async () => {
+test("SK08 a handshake alone earns no Nostr key, but a DM exchanged does, and it lands on the contact", async () => {
   // Anyone in range can complete a handshake and prove the ratchet bit. The
   // npub ties this phone to its internet inbox, so it goes only to a contact
   // or to a peer a DM has passed with.

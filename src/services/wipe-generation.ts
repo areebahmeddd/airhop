@@ -5,7 +5,7 @@
 // startup installs its replacement on the destroyed identity, keeping that
 // identity's Nostr key alive in a closure.
 //
-// Capture before the first await, re-check before acting; both calls are
+// Capture before the first await, re-check before acting. Both calls are
 // synchronous, so nothing interleaves between them.
 //
 // Importless: panic-wipe.ts imports this, so importing back would be a cycle.

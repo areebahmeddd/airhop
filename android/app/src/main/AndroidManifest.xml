@@ -28,7 +28,7 @@
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
-  <!-- Off by default; AirhopBootReceiver checks the user's own
+  <!-- Off by default. AirhopBootReceiver checks the user's own
        preference before doing anything with it. -->
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
   <!-- A few seconds only, while AirhopBootService gets the JS runtime up. -->
@@ -108,7 +108,7 @@
          AudioPlayer.setActiveForLockScreen(), which Airhop never calls, and
          each foreground-service type declared costs a separate Play review.
          If lock-screen controls are ever wanted, the permission and the service
-         come back together; one without the other crashes on Android 14+. -->
+         come back together. One without the other crashes on Android 14+. -->
     <activity android:name=".MainActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode|smallestScreenSize|assetsPaths" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.App.SplashScreen" android:exported="true" android:screenOrientation="portrait">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
@@ -138,7 +138,7 @@
       android:name="org.onemindlabs.airhop.service.AirhopBootService"
       android:foregroundServiceType="connectedDevice"
       android:exported="false"/>
-    <!-- A panic request from the watch. exported=true for Google Play services;
+    <!-- A panic request from the watch. exported=true for Google Play services.
          WearableListenerService refuses any other caller. -->
     <service
       android:name="org.onemindlabs.airhop.watch.AirhopWatchListenerService"
@@ -160,7 +160,7 @@
       </intent-filter>
     </receiver>
     <!-- The home screen widget. exported=true because the system widget host
-         delivers APPWIDGET_UPDATE from outside the app; the other three are
+         delivers APPWIDGET_UPDATE from outside the app. The other three are
          protected broadcasts, so nothing but the system can send them. -->
     <receiver
       android:name="org.onemindlabs.airhop.widget.AirhopMeshWidget"

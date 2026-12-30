@@ -34,7 +34,7 @@ class DeviceEventRouter {
   // deviceID -> event name -> listeners
   private readonly byDevice = new Map<string, Map<string, Set<Listener>>>();
   // Anything subscribed outside a device context. Nothing in the simulation
-  // should land here; kept so a stray subscriber cannot throw.
+  // should land here, but it is kept so a stray subscriber cannot throw.
   private readonly unowned = new Map<string, Set<Listener>>();
   private current: string | null = null;
 

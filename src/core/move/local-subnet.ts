@@ -11,7 +11,7 @@ export interface LocalSubnet {
   prefixLength: number;
 }
 
-// Wider than any LAN; a prefix this short is a route, not a network.
+// Wider than any LAN. A prefix this short is a route, not a network.
 const MIN_PREFIX = 8;
 const IPV4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/;
 

@@ -4,7 +4,7 @@
 // Whether a contact may ring at all lives on the contact record
 // (contacts-store's allowRing). This store holds only what changes on its own
 // clock: cooldowns, snoozes, and what became of the last ring we sent.
-// Enforcement is in mesh-service.ts and notification-policy.ts; this file
+// Enforcement is in mesh-service.ts and notification-policy.ts, and this file
 // imports neither.
 
 import type { RingRefusalReasonValue } from "@core/mesh/wire/ring-payload";
@@ -48,14 +48,14 @@ interface RingState {
   ) => void;
   recordReceived: (peerID: string, nowMs: number) => void;
   snooze: (peerID: string, untilMs: number) => void;
-  // For the panic wipe. The "ring-store" MMKV partition is cleared
-  // separately (panic-wipe.ts MMKV_STORE_IDS); this only resets live state.
+  // For the panic wipe. The "ring-store" MMKV partition is cleared separately
+  // (panic-wipe.ts MMKV_STORE_IDS). This only resets live state.
   clearAll: () => void;
 
   // Whether our ring to this peer is unanswered and inside the alert window,
   // so the other phone may still be ringing.
   isSending: (peerID: string, nowMs: number) => boolean;
-  // Milliseconds until this peer may be rung again; 0 when they may be now.
+  // Milliseconds until this peer may be rung again, or 0 when they may be now.
   cooldownRemainingMs: (peerID: string, nowMs: number) => number;
   // Why the last ring was refused, if it was and nothing was sent since.
   lastRefusal: (peerID: string) => RingRefusalReasonValue | null;

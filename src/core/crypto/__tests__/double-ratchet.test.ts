@@ -14,8 +14,8 @@ import {
   type RatchetState,
 } from "../double-ratchet";
 
-// A fixed root key. In the app it is the Noise XX exporter secret; there is no
-// X3DH step.
+// A fixed root key. In the app it is the Noise XX exporter secret, with no X3DH
+// step.
 function makeRootKey(): Uint8Array {
   const key = new Uint8Array(32);
   for (let i = 0; i < 32; i++) key[i] = i + 1;
@@ -193,7 +193,7 @@ describe("Double Ratchet: a failed decrypt changes nothing", () => {
     const { alice, bob } = makeAliceBob();
     const late = ratchetEncrypt(alice, encode("late"));
     ratchetDecrypt(bob, ratchetEncrypt(alice, encode("early")));
-    // Message 0 is now a skipped key; a forgery with its header spends nothing.
+    // Message 0 is now a skipped key. A forgery with its header spends nothing.
     const forged = late.slice();
     forged[forged.length - 1] ^= 0xff;
     expect(() => ratchetDecrypt(bob, forged)).toThrow();

@@ -3,10 +3,10 @@
 //
 // Strictly FIFO: a write never passes one queued before it on the same link,
 // which keeps a fragmented packet's pieces in order. A write may carry a time to
-// live, which TypeScript sets for live media; one that reaches the head past it
+// live, which TypeScript sets for live media. One that reaches the head past it
 // is dropped unsent, since a stale live frame only costs airtime. Native never
 // reads the bytes to decide this. Each hand-off checks only the head, so it
-// costs one comparison; an append sweeps the whole queue, so an expired frame
+// costs one comparison. An append sweeps the whole queue, so an expired frame
 // stuck behind a live one never holds a slot. Dropping keeps the survivors'
 // order.
 //

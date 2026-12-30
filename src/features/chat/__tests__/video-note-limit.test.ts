@@ -1,5 +1,5 @@
-// A video note that stops on its own is sent only when it stopped at a limit;
-// an interruption short of both is a discard, not a "Time's up".
+// A video note that stops on its own is sent only when it stopped at a limit.
+// An interruption short of both is a discard, not a "Time's up".
 
 import { MAX_FILE_BYTES, MAX_VIDEO_SECONDS } from "@core/mesh/wire/file-packet";
 import { PROGRESS_INTERVAL_S, videoNoteAtLimit } from "../video-note-limit";

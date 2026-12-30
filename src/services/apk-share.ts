@@ -2,7 +2,7 @@
 // nearby phone with no Airhop yet can get it directly: Quick Share, Nearby
 // Share, Bluetooth and the rest show up on their own.
 //
-// Android only; the native module rejects on iOS.
+// Android only. The native module rejects on iOS.
 
 import NativeAirhopApp from "@bridge/NativeAirhopApp";
 import { t } from "@i18n";
@@ -25,8 +25,8 @@ export async function shareApk(): Promise<ApkShareResult> {
     });
     return { ok: true };
   } catch (e) {
-    // SPLIT_INSTALL is the one failure worth surfacing; everything else
-    // stays silent, matching the rest of the app's share failures.
+    // SPLIT_INSTALL is the one failure worth surfacing. Everything else stays
+    // silent, matching the rest of the app's share failures.
     const unsupported =
       (e as { code?: string } | undefined)?.code === "SPLIT_INSTALL";
     return { ok: false, reason: unsupported ? "unsupported" : "failed" };

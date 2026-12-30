@@ -18,8 +18,8 @@ describe("peerIDToUsername", () => {
 
   // A Nostr id fed into the byte math would index the word lists with NaN and
   // render "undefined-undefined-nost", so it gets the npub-style label instead.
-  // Screens name a geohash pseudonym `anon#<last4>` through resolveDisplayName;
-  // this is only the safety net beneath it.
+  // Screens name a geohash pseudonym `anon#<last4>` through resolveDisplayName.
+  // This is only the safety net beneath it.
   test("Nostr id resolves to an npub-style label, never 'undefined'", () => {
     const nostrID =
       "nostr_53624313fcb11263cdb2562c440e0f5f0356a653ae9d449d09bc8c349c5ea763";

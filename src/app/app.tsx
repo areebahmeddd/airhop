@@ -580,7 +580,7 @@ function AppContent(): React.JSX.Element {
   }, [keysUnreadable]);
 
   // Aggregate unread for the badges, muted conversations excluded (their
-  // per-row count still shows; they just do not shout at the app level). Split
+  // per-row count still shows, but they do not shout at the app level). Split
   // by chatListOf so the Channels/Direct segments show which side the activity
   // is on, from one source of truth.
   const chatsUnread = sumUnread(unreadCounts, mutedChannels);
@@ -811,7 +811,7 @@ function AppContent(): React.JSX.Element {
 
   // Where a tapped notification lands. The listeners that raise notifications
   // live in services/notification-pipeline, started with the mesh, since they
-  // must keep running with no screen; only the routing needs this tree.
+  // must keep running with no screen. Only the routing needs this tree.
   //
   // Deferred until past onboarding, so a tap cannot open a thread under the
   // welcome screen. The appReady guard matters: onboardingStep starts as null
@@ -918,7 +918,7 @@ function AppContent(): React.JSX.Element {
     // So returning to list view lands on whichever sub-tab this channel
     // actually belongs to. That matters when opened from search, which spans
     // both, and for a group made from the + sheet on Channels, which lists it
-    // under Direct; a no-op when opened from the list itself.
+    // under Direct. It changes nothing when opened from the list itself.
     setChatSubTab(chatListOf(channel));
     // The thread render is gated on `tab === "chats"`, so setting the view
     // without the tab would open nothing. `false` because navigateToTab would
@@ -1031,8 +1031,8 @@ function AppContent(): React.JSX.Element {
     setChatView({ kind: "thread", channel });
   }
 
-  // Somewhere to go back to within the current tab, and how to get there.
-  // Chats holds threads and search, Profile holds its settings sections; from
+  // Somewhere to go back to within the current tab, and how to get there. Chats
+  // holds threads and search, and Profile holds its settings sections. From
   // inside one of those, stepping to the next tab loses the reader's place.
   const canGoBackInTab =
     isInThread || isSearching || (tab === "profile" && profileCanGoBack);
@@ -1306,8 +1306,8 @@ function AppContent(): React.JSX.Element {
                       <Text
                         style={styles.headerTitle}
                         numberOfLines={1}
-                        // Screen readers offer heading navigation; with nothing
-                        // marked as a heading that gesture goes nowhere.
+                        // Screen readers offer heading navigation. With nothing
+                        // marked as a heading, that gesture goes nowhere.
                         accessibilityRole="header"
                       >
                         {T("nav.tab.chats")}
@@ -1585,7 +1585,7 @@ function AppContent(): React.JSX.Element {
                       </Text>
                       <View style={styles.headerControls}>
                         {/* The wallet's actions are labeled on the screen
-                            itself; the header only explains what ecash is. */}
+                            itself. The header only explains what ecash is. */}
                         <Pressable
                           style={({ pressed }) => [
                             styles.newChannelPill,
@@ -1786,7 +1786,7 @@ function AppContent(): React.JSX.Element {
                         setTransferRecovery("sender")
                       }
                       onResumeMesh={() => {
-                        // Starting the mesh restores only Invisible; keep an
+                        // Starting the mesh restores only Invisible, so keep an
                         // earlier Away.
                         const presence =
                           useMeshStateStore.getState().presenceStatus;
@@ -2018,8 +2018,9 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       color: Colors.textPrimary,
       letterSpacing: -0.2,
       // The Chats header puts the Channels/Direct control and two pills beside
-      // this title. Grow, so space-between leaves no gap beside a short title;
-      // shrink 2 against the controls' 1, so a long translation costs the title.
+      // this title. Grow, so space-between leaves no gap beside a short title.
+      // Shrink 2 against the controls' 1, so a long translation costs the
+      // title.
       flexGrow: 1,
       flexShrink: 2,
       marginEnd: Spacing.sm,

@@ -10,7 +10,7 @@
 //     to by, that single author pubkey. It is unguessable without the key and
 //     unlinkable to anyone's real Nostr identity.
 //   - The event content is the SAME sealed blob broadcast over BLE, base64'd.
-//     A relay stores opaque ciphertext; only key-holders can open it.
+//     A relay stores opaque ciphertext that only key-holders can open.
 //   - The sender-assigned message id is shared with the BLE copy, so a member
 //     on both transports collapses the two into one bubble.
 //
@@ -39,8 +39,8 @@ import { finalizeEvent } from "nostr-tools";
 // chat, 20001 = presence, 20002 = private channel).
 const KIND_PRIVATE_CHANNEL = 20002;
 
-// Replay recent history on join so a channel is not empty on arrival; cap the
-// burst. Mirrors the geohash channel lookback.
+// Replay recent history on join so a channel is not empty on arrival, and cap
+// the burst. Mirrors the geohash channel lookback.
 const LOOKBACK_SECONDS = 3600;
 const INITIAL_LIMIT = 200;
 

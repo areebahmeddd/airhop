@@ -65,8 +65,8 @@ describe("unconfirmedSince", () => {
     expect(unconfirmedSince(messages, NOW)).toBeNull();
   });
 
-  // So is a reply. Someone reading and not answering is a normal conversation;
-  // what matters is whether anything reaches them.
+  // So is a reply. Someone reading and not answering is a normal conversation.
+  // What matters is whether anything reaches them.
   it("restarts from an inbound message", () => {
     const messages = [
       mine({ timestampMs: NOW - 30 * DAY }),

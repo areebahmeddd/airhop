@@ -180,8 +180,8 @@ describe("LiveVideoPacer", () => {
     );
     let sent = 0;
     for (let now = 0; now <= 1_000; now += 10) pacer.drain(now, () => sent++);
-    // A second of Low is 30 kbps with parity and headroom, about 30 packets
-    // of airtime; the 24-packet budget and the burst allowance cap it first.
+    // A second of Low is 30 kbps with parity and headroom, about 30 packets of
+    // airtime. The 24-packet budget and the burst allowance cap it first.
     expect(sent).toBeLessThanOrEqual(BLE_PACKET_BUDGET + 6);
     expect(sent).toBeGreaterThan(10);
   });

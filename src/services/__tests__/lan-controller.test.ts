@@ -278,7 +278,7 @@ describe("dialing", () => {
     await settle(SETTLED);
     expect(mockConnectToPeer).toHaveBeenCalledTimes(1);
 
-    // The peer never leaves mDNS; only the review comes round again (16 s).
+    // The peer never leaves mDNS. Only the review comes round again (16 s).
     await settle(2_000);
 
     expect(mockConnectToPeer).toHaveBeenCalledTimes(2);

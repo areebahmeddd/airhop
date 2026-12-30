@@ -265,7 +265,7 @@ test("MI02 a prekey bundle is kept only once its owner proves their key", async 
   s.assert();
 });
 
-test("MI03 live voice from a clock running ahead is heard; too far ahead or too old is not", async () => {
+test("MI03 live voice from a clock running ahead is heard, but too far ahead or too old is not", async () => {
   // bitchat bounds only the past for live frames (30 s) and leaves the
   // future to its 2-minute ingress guard. Bounding the future at 30 s here
   // would cut a fast-clocked talker off at every Airhop hop while bitchat
@@ -501,8 +501,8 @@ test("MI07 a neighbor that goes quiet on a held link is still reached over the r
 test("MI08 a DM queued behind a message too long for bitchat still goes", async () => {
   // Bob plays a bitchat phone: a session and a proof, without the ratchet bit.
   // A token over 255 bytes has no form bitchat reads (no Noise message, no
-  // relay envelope, no courier seal), so it waits; the short DM queued after
-  // it must not wait with it once bob is back.
+  // relay envelope, no courier seal), so it waits. The short DM queued after it
+  // must not wait with it once bob is back.
   const s = (scenario = new Scenario({
     id: "MI08",
     title: "short DM behind an unsendable one",

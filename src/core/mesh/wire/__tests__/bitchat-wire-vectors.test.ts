@@ -201,7 +201,7 @@ describe("should_compress", () => {
 describe("compress", () => {
   // DEFLATE output is not canonical, so what this pins is that each side inflates
   // the other's stream and agrees on whether to compress at all. Airhop's relay
-  // path never recompresses (WirePayload); bitchat's does (PROTOCOLS.md
+  // path never recompresses (WirePayload), while bitchat's does (PROTOCOLS.md
   // section 2.2).
   replay<{ payload: Hex }, { compressed: Hex | null }>(
     "compress",

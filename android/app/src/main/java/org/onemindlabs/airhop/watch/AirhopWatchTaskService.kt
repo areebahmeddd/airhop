@@ -16,7 +16,7 @@ private const val TAG = "AirhopWatchTaskService"
 // Must match TASK_KEY in src/services/watch-link.ts.
 private const val TASK_KEY = "Airhop.WatchPanic"
 
-// Counted from when JS is up; a wipe still running by then has stalled.
+// Counted from when JS is up. A wipe still running by then has stalled.
 private const val TASK_TIMEOUT_MS = 60_000L
 
 class AirhopWatchTaskService : HeadlessJsTaskService() {

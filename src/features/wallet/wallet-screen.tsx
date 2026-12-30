@@ -2,10 +2,10 @@
 // recovery phrase row, Activity, and the sheets those open.
 //
 // Presentation only. `services/wallet-service` owns proof selection,
-// reservations and mint calls; no proof arithmetic happens here, because the
-// DM thread and contact sheet run the same logic and must not drift. Rules:
-//   * Value the mint has not confirmed unspent gets an "unconfirmed" line,
-//     never folded into the headline.
+// reservations and mint calls. No proof arithmetic happens here, because the DM
+// thread and contact sheet run the same logic and must not drift. Rules:
+//   * Value the mint has not confirmed unspent counts in the headline, and an
+//     "unconfirmed" line names how much of it there is.
 //   * A built token stays reserved and listed in Activity, to re-share or
 //     reclaim, until the user says it landed.
 //   * An action that needs the internet says why when it cannot run.
@@ -197,7 +197,7 @@ const SCANNER_EXIT_MS = 260;
 // paid: the payment's swap and request must reach the mint while it holds.
 const MELT_QUOTE_MARGIN_MS = 30_000;
 
-// Three rows answer "did that go through"; the rest waits for a tap.
+// Three rows answer "did that go through". The rest waits for a tap.
 const ACTIVITY_COLLAPSED_COUNT = 3;
 
 // Each "Show more" adds this many rows. The history keeps hundreds, every one
@@ -275,10 +275,10 @@ export default function WalletScreen({
   const [showConsolidate, setShowConsolidate] = useState(false);
   const [scannerTarget, setScannerTarget] = useState<ScanTarget | null>(null);
   // Whether a dismissed scanner hands back to the sheet that opened it. Only a
-  // sheet's own Scan does; the Receive chooser and the card's Scan open the
+  // sheet's own Scan does. The Receive chooser and the card's Scan open the
   // scanner from nothing, so dismissing it must land on nothing.
   const scannerReturnsRef = useRef(false);
-  // Receive and Send open a chooser first; Lightning and Zap live behind it.
+  // Receive and Send open a chooser first. Lightning and Zap live behind it.
   const [chooser, setChooser] = useState<"receive" | "send" | null>(null);
   const [showMints, setShowMints] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
@@ -432,7 +432,7 @@ export default function WalletScreen({
 
   const mintList = useMemo(() => Object.values(mints), [mints]);
 
-  // Test mints hand out fake sats; a balance that cannot be cashed out must
+  // Test mints hand out fake sats. A balance that cannot be cashed out must
   // never look like one that can.
   const holdsTestMoney = useMemo(
     () =>
@@ -540,7 +540,7 @@ export default function WalletScreen({
       }
       const where = hostOf(result.mintUrl);
       if (result.outcome === "swapped") {
-        // The mint confirmed it, which takes a network round trip; an offline
+        // The mint confirmed it, which takes a network round trip. An offline
         // claim below is only stored, so it gets no success buzz.
         succeeded();
         showAlert(
@@ -553,7 +553,7 @@ export default function WalletScreen({
       } else {
         showAlert(
           `+${formatUnitAmount(result.amount, result.unit)}`,
-          // Separate keys so translators can reword each; the joining space
+          // Separate keys so translators can reword each. The joining space
           // lives here, not in the copy.
           [
             t("wallet.receive.stored_unconfirmed", {
@@ -634,7 +634,7 @@ export default function WalletScreen({
   }
 
   // A scan fills the field rather than acting. The sheet shows what is about
-  // to happen; claiming or paying whatever the camera saw would remove the last
+  // to happen. Claiming or paying whatever the camera saw would remove the last
   // chance to check it.
   function handleScanned(value: string): void {
     if (scannerTarget === null) return;
@@ -680,7 +680,7 @@ export default function WalletScreen({
             unit: primary.unit,
             memo: sendMemo.trim() || undefined,
             allowInexact,
-            // The alert named this spend; a re-quote taking more is refused.
+            // The alert named this spend, so a re-quote taking more is refused.
             ...(allowInexact ? { maxSpend: quote.spend } : {}),
           });
           setShowSend(false);
@@ -750,7 +750,7 @@ export default function WalletScreen({
     );
   }
 
-  // Instant, even offline; the mint's half follows in settleReclaim.
+  // Instant, even offline. The mint's half follows in settleReclaim.
   function handleReclaim(tx: WalletTx | PreparedSend): void {
     // WalletTx `id` and PreparedSend `txId` are the same value.
     const txId = "txId" in tx ? tx.txId : tx.id;
@@ -960,7 +960,7 @@ export default function WalletScreen({
   }
 
   // Settles anything left hanging, then refreshes every funded account. Silent
-  // on success; trouble is reported once, not per mint.
+  // on success. Trouble is reported once, not per mint.
   async function handlePullRefresh(): Promise<void> {
     // Empty accounts exist only because the mint advertises the unit.
     const funded = accounts.filter((a) => a.proofCount > 0 || a.reserved > 0);
@@ -973,7 +973,7 @@ export default function WalletScreen({
       try {
         await reconcile();
       } catch {
-        // Best effort; the refresh is still worth attempting.
+        // Best effort. The refresh is still worth attempting.
       }
       const results = await Promise.allSettled(
         funded.map((a) => refreshAccount(a.mintUrl, a.unit)),
@@ -1184,7 +1184,7 @@ export default function WalletScreen({
 
   function closeBackupSheet(): void {
     setBackupStep(null);
-    // The phrase is the money; never leave it in state.
+    // The phrase is the money. Never leave it in state.
     setPhrase("");
     setVerifyAnswers({});
     setVerifyError(false);
@@ -1411,7 +1411,7 @@ export default function WalletScreen({
     lightningBlockedReason ??
     (mintList.length === 0 ? T("wallet.choose.needs_mint") : null);
 
-  // The phrase exists from wallet creation; what backup adds is twelve words
+  // The phrase exists from wallet creation. What backup adds is twelve words
   // written down and kept. So it reads safe only once verified: an unconfirmed
   // phrase implies a safety net that is not there.
   const backupSafe = backupEnabled && backupVerified;
@@ -1421,7 +1421,7 @@ export default function WalletScreen({
       : T("wallet.backup.state_unconfirmed")
     : T("wallet.backup.state_off");
 
-  // Status in plain words; detail and actions live in the sheet it opens.
+  // Status in plain words. Detail and actions live in the sheet it opens.
   const backupRow = (
     <Pressable
       style={({ pressed }) => [
@@ -1680,7 +1680,7 @@ export default function WalletScreen({
         </Pressable>
 
         {/* Unconfirmed coins are spendable, so the headline counts them and
-            this names them; what is not spendable is never folded in. */}
+            this names them. What is not spendable is never folded in. */}
         {primary.unverified > 0 && (
           <View style={styles.balanceNote}>
             <Feather name="clock" size={12} color={Colors.textInverse} />
@@ -1787,7 +1787,7 @@ export default function WalletScreen({
         {/* Unclaimed sends lead: their proofs are reserved, not spent, and
             this card is the only way back to that value. */}
         {pendingSends.map((tx) => {
-          // Only a plain send can be taken back or settled by hand; a nutzap is
+          // Only a plain send can be taken back or settled by hand. A nutzap is
           // the recipient's, and reconcile closes it.
           const reclaimable =
             tx.kind === "send" && reserved[tx.id] !== undefined;
@@ -2226,7 +2226,7 @@ export default function WalletScreen({
             </View>
           )}
 
-          {/* Two mints' ecash can never form one token; Lightning is the
+          {/* Two mints' ecash can never form one token, so Lightning is the
               only way to merge them. */}
           {splitAccounts.length > 1 && (
             <ChoiceList
@@ -3285,8 +3285,9 @@ function QuoteRow({
 
 // ---- Wallet handoff ----
 
-// `cashu:` is NUT-00's scheme. The handoff and the QR wear it; Share passes the
-// bare token, which every wallet reads. `bareToken` prevents `cashu:cashu:`.
+// `cashu:` is NUT-00's scheme. The handoff and the QR carry it, while Share
+// passes the bare token, which every wallet reads. `bareToken` prevents
+// `cashu:cashu:`.
 function openTokenInWallet(token: string): Promise<void> {
   return handOffToWallet(`cashu:${bareToken(token) ?? token}`);
 }

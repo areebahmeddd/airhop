@@ -63,7 +63,7 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
     }
 
     // Both cross threads. `pollTask` is written by the scheduler thread as it
-    // reschedules itself and by the JS thread when a stop cancels it;
+    // reschedules itself and by the JS thread when a stop cancels it, and
     // `listenerCount` is written by the JS thread and read by the scheduler
     // thread before every emit.
     @Volatile private var pollTask: ScheduledFuture<*>? = null
@@ -81,7 +81,7 @@ class AirhopTorModule(private val reactContext: ReactApplicationContext) :
 
     // ---- JS-callable methods ----
 
-    // Resolves once startup has been initiated, not once Tor is usable; use
+    // Resolves once startup has been initiated, not once Tor is usable. Use
     // awaitTorReady for that.
     //
     // Traffic is held before the client is built and routed to the port only

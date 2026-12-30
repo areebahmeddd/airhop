@@ -1,7 +1,7 @@
 // FileTransferService sending a file: how it is paced onto the radio, the
 // BitchatFilePacket it sends, and a send that cannot finish. Receiving is
-// file-transfer-service-receive.test.ts; retention and the cache clears are
-// attachment-cache-retention.test.ts.
+// covered in file-transfer-service-receive.test.ts, and retention and the cache
+// clears in attachment-cache-retention.test.ts.
 //
 // Dispatching every fragment in a tight loop works on one device (the callbacks
 // all fire) and only fails on a real radio, where the transport silently drops
@@ -327,7 +327,7 @@ describe("wire format (BitchatFilePacket)", () => {
     expect(fp.fileName).toBe("pic.png");
     expect(fp.mimeType).toBe("image/png");
     expect(Array.from(fp.content)).toEqual(Array.from(PNG));
-    // A DM carries no channel tag; it is routed by the recipient ID.
+    // A DM carries no channel tag, since it is routed by the recipient ID.
     expect(fp.channel).toBeUndefined();
   });
 

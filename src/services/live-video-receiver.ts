@@ -10,12 +10,12 @@
 // screen only while the chat is open, and sound only for the one stream the
 // user unmuted, never over live voice.
 //
-// A stream quiet for 4 s shows as reconnecting and keeps its row; a quiet one
+// A stream quiet for 4 s shows as reconnecting and keeps its row. A quiet one
 // whose END arrived finishes, and one with no END closes after 90 s. Every end
 // leaves the recording rebuilt here in the row, and the sender's own file
 // (video_<id>.mp4), if it arrives, takes the row over. Packets after a silence
 // close open a row for the new segment, since joining two recordings needs a
-// remux; the sender's file, being the whole stream, replaces both.
+// remux. The sender's file, being the whole stream, replaces both.
 //
 // The sender hears back how its stream arrives (live-video-report.ts). It sets
 // its pace by that, and sends a keyframe when one is asked for: they come 8 s
@@ -130,9 +130,9 @@ interface Stream {
   // Packets, base64, for the next call, and the call native is working on.
   opusWaiting: string[];
   soundWork: Promise<void> | null;
-  // Whether the row is in the chat; it is added with the first picture.
+  // Whether the row is in the chat, which it joins with the first picture.
   rowAdded: boolean;
-  // Video went undecoded while nobody watched; decoding resumes at a keyframe.
+  // Video went undecoded while nobody watched. Decoding resumes at a keyframe.
   decodeStale: boolean;
   // A surface appeared mid-stream and shows nothing until a keyframe.
   surfaceWaiting: boolean;
@@ -164,7 +164,7 @@ export interface LiveVideoReceiverDeps {
     channel: string,
     payload: Uint8Array,
   ) => void;
-  // A stream opened, closed, went quiet or resumed; `streamCount` and
+  // A stream opened, closed, went quiet or resumed. `streamCount` and
   // `liveCount` have the new numbers.
   onStreamsChanged?: () => void;
   // Monotonic milliseconds.
@@ -346,9 +346,9 @@ export class LiveVideoReceiver {
 
   // ---- Internals ----
 
-  // A stream with a row ends as its recording; one that never showed a
-  // picture just goes, its recording with it. A reopenable one takes a new row
-  // if its packets come back, as they do once a stopped mesh restarts.
+  // A stream with a row ends as its recording. One that never showed a picture
+  // just goes, its recording with it. A reopenable one takes a new row if its
+  // packets come back, as they do once a stopped mesh restarts.
   private end(stream: Stream, reopenable: boolean): void {
     if (stream.rowAdded) {
       const over = !reopenable || stream.endsAtMs !== null;
@@ -510,7 +510,8 @@ export class LiveVideoReceiver {
     stream.config = config;
     if (!first) {
       // A new START mid-stream: a new size the row should take. The recording
-      // keeps the first format; a decoder reconfigures on its next keyframe.
+      // keeps the first format, and a decoder reconfigures on its next
+      // keyframe.
       this.updateRow(stream);
       return;
     }
@@ -875,7 +876,7 @@ function deleteFile(uri: string): void {
     const file = new FileSystem.File(uri);
     if (file.exists) file.delete();
   } catch {
-    // Already gone; the retention sweep takes whatever a failure leaves.
+    // Already gone. The retention sweep takes whatever a failure leaves.
   }
 }
 
@@ -900,10 +901,10 @@ function dropOrphanCaptures(): void {
       try {
         entry.delete();
       } catch {
-        // Open elsewhere, or already gone; retention takes it later.
+        // Open elsewhere, or already gone. Retention takes it later.
       }
     }
   } catch {
-    // An unreadable cache directory; the retention sweep tries again.
+    // An unreadable cache directory. The retention sweep tries again.
   }
 }

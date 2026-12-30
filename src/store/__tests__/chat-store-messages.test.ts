@@ -389,7 +389,7 @@ describe("failStaleSending", () => {
 });
 
 // Disappearing messages count from when a row reached this phone, so the store
-// stamps it on the way in; the sender's clock is not a substitute.
+// stamps it on the way in. The sender's clock is not a substitute.
 describe("receivedAtMs", () => {
   afterEach(() => jest.useRealTimers());
 

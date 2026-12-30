@@ -107,7 +107,7 @@ beforeEach(async () => {
 
 describe("Tor switched on while a pass is running (iOS)", () => {
   it("lets no further mint request out once the gate closes", async () => {
-    // The gate that refuses a clear-net mint call applies on iOS only; the
+    // The gate that refuses a clear-net mint call applies on iOS only, and the
     // test environment reports iOS.
     expect(Platform.OS).toBe("ios");
 
@@ -133,7 +133,7 @@ describe("Tor switched on while a pass is running (iOS)", () => {
       watch.stop();
     }
 
-    // The replay already on the wire lands and is written; nothing follows.
+    // The replay already on the wire lands and is written, and nothing follows.
     expect(gateClosedAt).toBeGreaterThan(0);
     expect(watch.paths.length).toBe(gateClosedAt);
     expect(pendingPreviews()).toBe(1);
@@ -158,7 +158,7 @@ describe("Tor switched on while a pass is running (iOS)", () => {
       watch.stop();
     }
 
-    // The oldest receipt's swap was already on the wire; the other two wait.
+    // The oldest receipt's swap was already on the wire. The other two wait.
     expect(gateClosedAt).toBeGreaterThan(0);
     expect(watch.paths.length).toBe(gateClosedAt);
     expect(unverifiedAt(fabric.url)).toBe(48);

@@ -18,7 +18,7 @@ import type {
 
 export interface ScreenReaderAction {
   // Unique among the actions on one view. "longpress" maps to Android's long
-  // click; any other name is a custom action.
+  // click. Any other name is a custom action.
   name: string;
   // Spoken, so translated.
   label: string;

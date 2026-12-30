@@ -378,7 +378,7 @@ test("R05 a private message survives a relay it cannot read", async () => {
 // ---- What an Airhop phone refuses to forward ----
 
 // Everything one phone puts on the air, decoded. What a phone chose to relay
-// shows only here; its own state cannot say.
+// shows only here, since its own state cannot say.
 function watchAir(radio: RadioFabric, fromID: string): Packet[] {
   const packets: Packet[] = [];
   radio.tapWrites((who, _linkID, dataBase64) => {
@@ -441,7 +441,7 @@ const sentBy = (p: Packet, d: SimDevice): boolean =>
 test("R08 a forged board post, file, voice or video frame is relayed by no one", async () => {
   // These are checked before relaying, and relayed only once the handler
   // accepted them. Carried unchecked, each costs its forger nothing and
-  // every relay the airtime; a file arriving whole is cut into hundreds of
+  // every relay the airtime. A file arriving whole is cut into hundreds of
   // Bluetooth fragments per neighbor.
   const s = (scenario = new Scenario({
     id: "R08",
@@ -683,7 +683,7 @@ test("R09 a message addressed to a phone is not forwarded by that phone", async 
 test("R10 a packet under a phone's own ID is not relayed by it, and still warns it", async () => {
   // Two phones on one identity: each hears the other's announces under its
   // own peer ID. Forwarding one would carry that identity's packets onward as
-  // if we had sent them; handling it is what raises "in use on another phone".
+  // if we had sent them. Handling it is what raises "in use on another phone".
   const s = (scenario = new Scenario({
     id: "R10",
     title: "our own ID is ours to send, not to forward",

@@ -5,7 +5,7 @@
 // A file offered to the share sheet, never sent on its own, and there is no
 // endpoint to send it to: nothing leaves the phone unasked. Built from a plain
 // snapshot so what goes in is unit-testable. It leaves out message content,
-// nicknames, keys and peer IDs; peers appear only as the counts Diagnostics
+// nicknames, keys and peer IDs. Peers appear only as the counts Diagnostics
 // shows.
 
 import NativeAirhopApp from "@bridge/NativeAirhopApp";
@@ -69,8 +69,8 @@ export interface DiagnosticsSnapshot {
   // platform refused to hand back a log.
   log?: string;
   // The Wi-Fi Aware transport's own live counts. Android folds its recent
-  // log in too (Samsung builds drop logcat info lines); iOS's is already in
-  // the log section above.
+  // log in too (Samsung builds drop logcat info lines). The iOS one is already
+  // in the log section above.
   wifiTransport?: string;
 }
 
@@ -192,7 +192,7 @@ export function timeZoneLabel(offsetMinutes: number): string {
   return `UTC${sign}${String(hours)}${minutes === 0 ? "" : `:${String(minutes).padStart(2, "0")}`}`;
 }
 
-// A packet type names the handler to look at; none means the frame never
+// A packet type names the handler to look at. None means the frame never
 // decoded.
 function ingressFaultLine(count: number, last: IngressFault | null): string {
   if (count === 0 || last === null) return String(count);
@@ -210,8 +210,8 @@ function deviceLabel(): string {
     const model = typeof c.Model === "string" ? c.Model : "";
     return `${make} ${model}`.trim() || "Android device";
   }
-  // No model on iOS without another dependency; the OS version beside it is
-  // the half a report needs.
+  // No model on iOS without another dependency. The OS version beside it is the
+  // half a report needs.
   return typeof c.systemName === "string" ? c.systemName : "iOS device";
 }
 
@@ -309,7 +309,7 @@ export async function getDiagnosticsReport(): Promise<string> {
 }
 
 // Write the report to the cache and hand it to the share sheet. Returns false
-// when the sheet could not be shown at all; a user dismissing it is not a
+// when the sheet could not be shown at all. A user dismissing it is not a
 // failure and reads as true.
 export async function shareDiagnostics(): Promise<boolean> {
   try {

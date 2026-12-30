@@ -32,7 +32,7 @@ import { maxPayloadBytes } from "../wire/payload-limits";
 // payload bytes plus a 16-byte header, an 8-byte senderID and a 64-byte
 // signature encode to 557 bytes, 45 over the limit. Android writes without
 // response, so the stack truncates to MTU-3 and the far side's decoder fails
-// reading a signature whose last bytes never arrive; iOS falls back to a long
+// reading a signature whose last bytes never arrive. iOS falls back to a long
 // write, which cannot exceed 512 either. Every fragment would be discarded
 // before any handler saw it, with no error on either side.
 export const MAX_BLE_FRAME = 512;
@@ -86,7 +86,7 @@ export const MAX_FRAGMENTS = 10_000;
 
 // Data bytes per fragment for a frame budget, sized so the encoded frame lands
 // on the budget. Never above MAX_BLE_FRAME's share, whatever the link claims.
-// bitchat cuts 469 for a 512-byte budget with its smaller v1 header; the chunk
+// bitchat cuts 469 for a 512-byte budget with its smaller v1 header. The chunk
 // size is a sender-side choice that the receiver never has to agree with.
 export function fragmentDataSize(frame: number): number {
   return Math.min(frame, MAX_BLE_FRAME) - FRAME_OVERHEAD;
@@ -136,15 +136,15 @@ const MAX_TOTAL_BYTES = 8 * 1024 * 1024;
 // from the last fragment that arrived, not from the first.
 //
 // A 512 KiB file is about 1,130 fragments, and the sender paces them 25 ms
-// apart to one peer and 30 ms to the room, so it cannot arrive in under ~28 s;
-// a 1 MiB file takes about 56 s at the shorter spacing. A timeout on total
+// apart to one peer and 30 ms to the room, so it cannot arrive in under ~28 s.
+// A 1 MiB file takes about 56 s at the shorter spacing. A timeout on total
 // duration would delete the half-built file mid-transfer, and the fragments
 // still coming in would start a fresh assembly that could never reach its
 // total, losing the file silently.
 const TIMEOUT_MS = 30_000;
 // And a cap on the whole, so a sender trickling one fragment every half-minute
 // cannot hold a slot and its bytes for good. A full-frame 1 MiB file takes
-// about a minute; one cut for a narrow link takes several times that, so
+// about a minute. One cut for a narrow link takes several times that, so
 // senders hold a paced Bluetooth send well inside this (file-transfer-service).
 export const MAX_ASSEMBLY_LIFETIME_MS = 5 * 60_000;
 
@@ -340,7 +340,7 @@ interface Assembly {
   total: number;
   originalType: PacketType;
   fragments: Map<number, Uint8Array>;
-  // When the last fragment landed. Drives the idle timeout; see TIMEOUT_MS.
+  // When the last fragment landed. Drives the idle timeout (see TIMEOUT_MS).
   updatedAt: number;
   startedAt: number;
   origin: string | null;

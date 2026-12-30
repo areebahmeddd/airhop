@@ -9,8 +9,8 @@
 // live-video-*.ts and video-prepare.ts.
 //
 // Units cross the bridge as base64 Annex B with their parameter sets on every
-// keyframe, exactly the LIVE_VIDEO_V1 unit format. Audio is not captured here;
-// the microphone belongs to AirhopVoiceModule, whose frames TypeScript hands
+// keyframe, exactly the LIVE_VIDEO_V1 unit format. Audio is not captured here.
+// The microphone belongs to AirhopVoiceModule, whose frames TypeScript hands
 // back for the recording. A stream's Opus sound becomes such frames in
 // OpusToAAC.
 //
@@ -140,7 +140,7 @@ final class AirhopVideoCamera: NSObject, AVCaptureVideoDataOutputSampleBufferDel
     }
   }
 
-  /// Flushes the encoder; every unit it held is emitted before `completion`.
+  /// Flushes the encoder. Every unit it held is emitted before `completion`.
   func stopEncoding(completion: @escaping () -> Void) {
     frameQueue.async {
       let encoder = self.encoder

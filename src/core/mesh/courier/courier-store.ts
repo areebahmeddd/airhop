@@ -18,8 +18,8 @@
 //   0x01  recipient tag   HMAC-SHA256(recipientNoisePub, dayEpoch)[0:16]
 //   0x02  expiry          Unix milliseconds, u64 BE
 //   0x03  ciphertext      Noise X sealed payload
-//   0x04  copies          spray-and-wait budget, u8; omitted at 1 (carry-only)
-//   0x05  prekey ID       one-time prekey sealed to (v2); absent for a static seal
+//   0x04  copies          spray-and-wait budget, u8, omitted at 1 (carry-only)
+//   0x05  prekey ID       one-time prekey sealed to (v2), absent for a static seal
 
 import { equalBytes } from "@noble/curves/utils.js";
 import { hmac } from "@noble/hashes/hmac.js";
@@ -212,7 +212,7 @@ export function decodeEnvelopePayload(
         if (len > 0 && len <= MAX_ENVELOPE_BYTES) ciphertext = value;
         break;
       case ENV_TLV_COPIES:
-        // Clamped; see MAX_COPIES.
+        // Clamped (see MAX_COPIES).
         if (len === 1) copies = Math.min(Math.max(value[0], 1), MAX_COPIES);
         break;
       case ENV_TLV_PREKEY_ID:
@@ -377,7 +377,7 @@ export class CourierStore {
     //
     // The budget rises only while nothing has been sprayed yet: before a spray
     // a carry-only copy may arrive ahead of the original and the larger is
-    // right; after one, replaying the depositor's packet must never replenish
+    // right. After one, replaying the depositor's packet must never replenish
     // what was spent, or the scheme never terminates.
     const dupe = this.envelopes.find((e) =>
       equalBytes(e.ciphertext, env.ciphertext),
@@ -502,13 +502,13 @@ export class CourierStore {
   }
 
   // Spray: when meeting another courier-eligible peer, offer half the copy
-  // budget. NON-DESTRUCTIVE, like offerHandover; `commitSpray` spends the budget
-  // once the write is accepted, so a refused one leaves this peer eligible to be
-  // sprayed again on the next encounter.
+  // budget. NON-DESTRUCTIVE, like offerHandover: `commitSpray` spends the
+  // budget once the write is accepted, so a refused one leaves this peer
+  // eligible to be sprayed again on the next encounter.
   //
   // Four exclusions:
   //
-  //   copies < 2   nothing to halve; a carry-only copy is the end of its branch
+  //   copies < 2   nothing to halve. A carry-only copy ends its branch.
   //   sprayedTo    once per peer, not once per announce. Announces arrive
   //                continuously, so without it a budget decays 4 -> 2 -> 1
   //                against one neighbor without ever reaching a new carrier.
@@ -592,7 +592,7 @@ export class CourierStore {
   // the INCOMING envelope matters too: a verified arrival may never displace a
   // favorite, because that would let anyone who has merely announced push a
   // contact's mail out of a full pool. A favorite is evicted only when the
-  // incoming envelope is itself a favorite; otherwise the arrival is refused.
+  // incoming envelope is itself a favorite. Otherwise the arrival is refused.
   //
   // Two passes rather than one score over tier and age, which would always find
   // an index in a full pool, so a verified arrival could displace a favorite.

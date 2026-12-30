@@ -114,7 +114,7 @@ export default function TransferInScreen({
 
   // VoiceOver's half of the live regions below: each heading once. The words
   // are the trigger, so a released "done", which reads "Releasing" like the
-  // phase before it, is not said twice; receiving is one phase however its
+  // phase before it, is not said twice. Receiving is one phase, however its
   // percentage moves.
   const heading = phaseHeading(state, T);
   useAnnounce(heading, {

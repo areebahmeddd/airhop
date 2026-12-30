@@ -1,10 +1,10 @@
 // A stream someone is sending, drawn live in their bubble: the picture, a red
 // LIVE badge with how long it has run, and a sound button. Tapping the picture
-// opens the full-screen viewer with sound; the button turns the sound on or off
+// opens the full-screen viewer with sound. The button turns the sound on or off
 // in place. Silent until asked, as a video note is, and a stream sent without
 // sound has no button.
 //
-// The picture comes from the native surface the receiver decodes onto; this
+// The picture comes from the native surface the receiver decodes onto. This
 // only mounts it and says what state the stream is in. It keeps playing under
 // the viewer, which draws the same stream on a surface of its own. Once the
 // stream ends the row carries the recording and draws as an ordinary video.

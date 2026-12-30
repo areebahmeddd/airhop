@@ -1,7 +1,7 @@
 // Receive-side ceilings on a packet's decoded payload, per type.
 //
 // DEFLATE lets ~1 KB on air declare ~1 MB decoded, which dedup and gossip then
-// hold on every node, so only media types get the framed-file ceiling; the rest
+// hold on every node, so only media types get the framed-file ceiling. The rest
 // get twice the largest payload any encoder produces. A new type needing more
 // than a v1 frame must be added here before it ships, or receivers drop it.
 
@@ -23,7 +23,7 @@ const ENVELOPE_BYTES = 64 * 1024; // 16 KiB courier or carrier body plus TLVs
 const TWICE_V1_FRAME_BYTES = 128 * 1024; // a v1 frame's 16-bit length, doubled
 
 // The largest public message shown. Both apps send one as a v1 frame, whose
-// payload tops out here; the decode cap above keeps headroom only so a larger
+// payload tops out here. The decode cap above keeps headroom only so a larger
 // one can still be relayed and synced.
 export const MAX_DELIVERED_PUBLIC_BYTES = 0xffff;
 

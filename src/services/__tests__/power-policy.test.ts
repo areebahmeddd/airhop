@@ -1,5 +1,5 @@
 // The power policy decides how hard the radios run. It is a pure function of
-// four facts, kept in TypeScript so it can be tested here; native has only the
+// four facts, kept in TypeScript so it can be tested here. Native has only the
 // mechanism.
 //
 // Two properties matter more than any individual mapping:

@@ -251,7 +251,7 @@ describe("packet-codec", () => {
     });
   });
 
-  // The wire pads to the next multiple of 256; the signing preimage keeps the
+  // The wire pads to the next multiple of 256. The signing preimage keeps the
   // power-of-two blocks with 16 bytes of headroom. The two disagree at exactly
   // the sizes below, which is where swapping them would show.
   describe("wire padding versus the signing preimage", () => {

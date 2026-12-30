@@ -408,7 +408,7 @@ describe("FloodRouter time-critical relay policy", () => {
     );
 
     jest.advanceTimersByTime(25);
-    expect(sent).toHaveLength(0); // still waiting; ordinary jitter starts at 100
+    expect(sent).toHaveLength(0); // still waiting: ordinary jitter starts at 100
     jest.advanceTimersByTime(220);
     expect(sent).toHaveLength(1);
     router.flush();
@@ -560,7 +560,7 @@ describe("relayDecision", () => {
     },
   );
 
-  // A recipient only makes these types directed; broadcast, they are clamped
+  // A recipient only makes these types directed. Broadcast, they are clamped
   // like anything else, and a recipient on another type changes nothing.
   it("direction is by type as well as recipient", () => {
     expectRelay(pkt(PacketType.NOISE_ENCRYPTED), 10, 4, JITTER.crowded);

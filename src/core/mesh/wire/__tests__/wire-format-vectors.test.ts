@@ -156,8 +156,8 @@ describe("binaryProtocol", () => {
     const p = packetOf(f, hexToBytes(f.payloadHex));
     expect(hex(encodePacket(p, false))).toBe(f.unpaddedHex);
     expect(hex(encodePacket(p, true))).toBe(f.paddedHex);
-    // bitchat pads only Noise frames on the air, and so does Airhop's
-    // default; the vectors pad every frame to pin the codec alone.
+    // bitchat pads only Noise frames on the air, and so does Airhop's default.
+    // The vectors pad every frame to pin the codec alone.
     const noise = f.type === 0x11;
     expect(hex(encodePacket(p))).toBe(noise ? f.paddedHex : f.unpaddedHex);
 
@@ -380,7 +380,7 @@ describe("peerCapabilities", () => {
 describe("peerID", () => {
   const v = vectors.peerID;
 
-  // The fingerprint is bitchat's SHA-256 of the Noise key; Airhop's own
+  // The fingerprint is bitchat's SHA-256 of the Noise key. Airhop's own
   // fingerprint covers both keys, so only the peer ID cut from it is shared.
   test("is the first 8 bytes of the Noise key's SHA-256", () => {
     expect(peerIDFromNoiseKey(hexToBytes(v.publicKeyHex))).toBe(v.shortPeerID);

@@ -42,7 +42,7 @@ class AwareDialTest {
         assertFalse(AwareDial.isFollowUp(msg + byteArrayOf(0), AwareDial.MSG_CONNECT_READY))
     }
 
-    // The epoch is one byte on the wire; the sender wraps it and the reader
+    // The epoch is one byte on the wire. The sender wraps it, and the reader
     // must not sign-extend it.
     @Test
     fun epochIsUnsignedByte() {

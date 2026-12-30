@@ -66,7 +66,7 @@ function frozenTranslations(files) {
   return found;
 }
 
-// `frozenTranslations` catches `t()` at module scope; this catches
+// `frozenTranslations` catches `t()` at module scope. This catches
 // `useMemo(() => ({ label: t("x") }), [Colors])`, which reruns only on a listed
 // dependency and so keeps returning the old language after a switch. The
 // module-level `t` is not a reactive value, so exhaustive-deps cannot ask for
@@ -115,8 +115,8 @@ const SKIP_FILES = [
   "src/utils/username.ts",
   // License texts, quoted verbatim in the original.
   "src/data/licenses.ts",
-  // Legal copy. English is the authoritative version; the reader chrome around
-  // it is translated, the clauses are not. See docs/spec/ARCHITECTURE.md.
+  // Legal copy. English is the authoritative version. The reader chrome around
+  // it is translated, but the clauses are not. See docs/spec/ARCHITECTURE.md.
   "src/features/settings/sections/terms-screen.tsx",
   "src/features/settings/sections/privacy-screen.tsx",
   // Vendored relay directory and release metadata: data, not copy.
@@ -240,7 +240,7 @@ function scanLiterals(line) {
         value += line[i];
         i += 1;
       }
-      // An unterminated literal means a multi-line template; nothing on this
+      // An unterminated literal means a multi-line template. Nothing on this
       // line is a complete literal, so give up rather than guess.
       if (i >= line.length) return { literals, code };
       i += 1;
@@ -347,7 +347,7 @@ function collectAst(file) {
   const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true);
   const hits = [];
   const push = (node, text, { spaced = false } = {}) => {
-    // JSX text carries its own indentation and line breaks; a translator gets
+    // JSX text carries its own indentation and line breaks. A translator gets
     // one sentence, so compare and report the collapsed form.
     const value = text.replace(/\s+/g, " ").trim();
     // The exemption list wins over every rule below, including `spaced`.
@@ -382,7 +382,7 @@ function collectAst(file) {
       push(node, node.text);
     } else if (ts.isTemplateExpression(node)) {
       // A message built for a stack trace is not copy. Only checked here
-      // because that is the shape these take; a one-line Error string is caught
+      // because that is the shape these take. A one-line Error string is caught
       // by the line scanner and belongs in IGNORE.
       if (isDeveloperMessage(node)) {
         ts.forEachChild(node, visit);

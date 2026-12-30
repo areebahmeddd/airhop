@@ -78,7 +78,7 @@ function parsePeerID(raw: string): string | null {
 }
 
 // Result of reading a scanned payload. A full contact card carries the peer's
-// public keys; a bare peer ID identifies them but proves nothing and cannot
+// public keys. A bare peer ID identifies them but proves nothing and cannot
 // seed an encrypted session.
 interface ScanResult {
   peerID: string;

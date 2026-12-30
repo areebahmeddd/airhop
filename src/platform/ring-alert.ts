@@ -1,12 +1,12 @@
 // The phone's own ring: a ringtone and vibration loop, for the Ring alert.
 //
 // Android only. The foreground service holds the process up, so
-// AirhopAppModule can loop the default ringtone the way the telecom stack
-// does for a call. iOS has no such path outside CallKit, which is for calls;
-// there a ring is the notification chain in notification-service.ts, and
-// this module answers false so the caller falls back to haptics. Ringer mode
-// and Do Not Disturb are honored natively, and a loop that could not start
-// for either reason also answers false.
+// AirhopAppModule can loop the default ringtone the way the telecom stack does
+// for a call. iOS has no such path outside CallKit, which is for calls. There a
+// ring is the notification chain in notification-service.ts, and this module
+// answers false so the caller falls back to haptics. Ringer mode and Do Not
+// Disturb are honored natively, and a loop that could not start for either
+// reason also answers false.
 
 import NativeAirhopApp from "@bridge/NativeAirhopApp";
 import { Platform } from "react-native";

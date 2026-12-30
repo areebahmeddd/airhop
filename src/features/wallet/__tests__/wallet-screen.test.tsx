@@ -34,7 +34,7 @@ jest.mock("@services/mesh-service", () => ({
   destroyMeshService: () => {},
 }));
 
-// The mint calls this suite reaches; the rest of the service is real.
+// The mint calls this suite reaches. The rest of the service is real.
 jest.mock("@services/wallet-service", () => ({
   ...jest.requireActual("@services/wallet-service"),
   quoteSend: jest.fn(),
@@ -45,7 +45,7 @@ jest.mock("@services/wallet-service", () => ({
   claimLightningDeposit: jest.fn(() => Promise.resolve(0)),
 }));
 
-// No native half under jest; the banner it drives is not what this suite is
+// No native half under jest. The banner it drives is not what this suite is
 // about.
 jest.mock("expo-network", () => ({
   useNetworkState: () => ({ isConnected: true, isInternetReachable: true }),

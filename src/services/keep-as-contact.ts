@@ -3,7 +3,7 @@
 // the peer list.
 //
 // Never a relay node in range. A saved relay would sit in the contact list as a
-// person and be handed a Noise session on every pass; it is equipment, not
+// person and be handed a Noise session on every pass. It is equipment, not
 // someone to keep (PROTOCOLS section 10.1).
 
 import { useContactsStore } from "@store/contacts-store";

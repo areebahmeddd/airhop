@@ -132,7 +132,7 @@ final class AirhopWatchSession: NSObject, WCSessionDelegate {
 
   func sessionDidBecomeInactive(_ session: WCSession) {}
 
-  // The user switched watches; activating again connects to the new one.
+  // The user switched watches. Activating again connects to the new one.
   func sessionDidDeactivate(_ session: WCSession) {
     WCSession.default.activate()
   }

@@ -79,7 +79,8 @@ import { sweepMediaIfDue } from "./media-retention";
 // Two values, because the cost of a fragment is not the same on both paths: a
 // directed one is a single write, a broadcast one is a write per connected
 // link, so the same timer costs N times the airtime in a room of N peers.
-// Addressed packets get the shorter one; anything under 25 ms loses packets.
+// Addressed packets get the shorter one, but anything under 25 ms loses
+// packets.
 const FRAGMENT_SPACING_DIRECTED_MS = 25;
 export const FRAGMENT_SPACING_MS = 30;
 
@@ -287,13 +288,13 @@ export class FileTransferService {
       sentBytes: number;
       lastPushMs: number;
       // Consecutive refusals from the radio for this transfer's fragments.
-      // Reset by any accepted write; see REFUSAL_LIMIT.
+      // Reset by any accepted write (see REFUSAL_LIMIT).
       refusals: number;
       // Whether its first fragment has reached the radio. See drainOne.
       started: boolean;
       // Bluetooth link to when its last write of ours should have drained.
       drainsBy: Map<string, number>;
-      // A DM rides one link; a room file reaches every neighbor.
+      // A DM rides one link, while a room file reaches every neighbor.
       isDM: boolean;
       // The frame its fragments were cut to (or its one packet's length),
       // which a link has to carry for it to go on.
@@ -326,7 +327,7 @@ export class FileTransferService {
   private readonly bleQueuesFor?: BleQueuesFn;
   private readonly hasFanoutLink?: HasFanoutLinkFn;
   private readonly frameFor?: FrameBudgetFn;
-  // Hands a finished live stream's file to the row the stream left; true when
+  // Hands a finished live stream's file to the row the stream left. True when
   // it took the row. Set by mesh-service once live video is running.
   absorbLiveVideo?: (
     senderPeerID: string,
@@ -441,7 +442,7 @@ export class FileTransferService {
   }
 
   // Send a file as one BitchatFilePacket. DMs unicast to the peer, routed by
-  // recipient ID; channel attachments broadcast and carry the channel in an
+  // recipient ID. Channel attachments broadcast and carry the channel in an
   // Airhop TLV so they land in the right room.
   sendBytes(
     fileBytes: Uint8Array,
@@ -477,7 +478,7 @@ export class FileTransferService {
       mimeType,
       content: fileBytes,
       // A DM is routed by the packet's recipient ID, so it omits the channel
-      // tag; a channel attachment carries it for Airhop routing.
+      // tag. A channel attachment carries it for Airhop routing.
       channel: isDM ? undefined : channel,
       durationMs: meta.durationMs > 0 ? meta.durationMs : undefined,
       caption:
@@ -517,12 +518,12 @@ export class FileTransferService {
       pkt.signature = signPacket(pkt, this.identity.signingPrivKey);
     }
 
-    // One packet becomes many BLE fragments; a small file may fit in one frame.
-    // The floor is the narrowest frame that carries it: whole, or in no more
-    // fragments than a receiver accepts and this path's pacing finishes inside
-    // PACED_SEND_LIMIT_MS. A file whose floor no link clears (a DM's link, or
-    // every neighbor of an all-Bluetooth room) fails here rather than as a
-    // card that never finishes.
+    // One packet becomes many BLE fragments, though a small file may fit in one
+    // frame. The floor is the narrowest frame that carries it: whole, or in no
+    // more fragments than a receiver accepts and this path's pacing finishes
+    // inside PACED_SEND_LIMIT_MS. A file whose floor no link clears (a DM's
+    // link, or every neighbor of an all-Bluetooth room) fails here rather than
+    // as a card that never finishes.
     const encoded = encodePacket(pkt);
     const spacing = this.spacingFor(isDM, recipientPeerID);
     const floor = Math.min(
@@ -578,7 +579,7 @@ export class FileTransferService {
       name: fileName,
       totalBytes: fileBytes.length,
       startedAtMs: Date.now(),
-      // Waits its turn in the FIFO; the stall clock starts when it gets one.
+      // Waits its turn in the FIFO. The stall clock starts when it gets one.
       queued: true,
     });
 
@@ -741,7 +742,7 @@ export class FileTransferService {
         return;
       }
       // Every fragment is queued, so the card can read 100% while the last
-      // of them drain; "sent" waits for them.
+      // of them drain. "sent" waits for them.
       store.advance(transferId, tx.totalBytes);
       tx.settleTimer = setTimeout(() => {
         this.settleSent(transferId);
@@ -973,7 +974,7 @@ export class FileTransferService {
     try {
       // The age bound beside the size bound. A phone left receiving in the
       // background for weeks never comes back to the app, where the sweep
-      // otherwise runs; throttled, so nearly every arrival skips it.
+      // otherwise runs. It is throttled, so nearly every arrival skips it.
       sweepMediaIfDue();
       enforceIncomingQuota(fp.content.length, isDM);
       file.create({ overwrite: true, intermediates: true });

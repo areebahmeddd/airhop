@@ -5,7 +5,7 @@ import { videoNoteName } from "@core/mesh/wire/file-packet";
 import type { ChatMessage } from "@store/chat-store";
 import { videoNoteIds, videoNotePlayback } from "../video-note-playback";
 
-// Two notes move at once; the rest hold still.
+// Two notes move at once, and the rest hold still.
 const LOOPING = 2;
 
 function row(id: string, name?: string): ChatMessage {

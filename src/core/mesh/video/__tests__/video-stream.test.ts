@@ -435,7 +435,7 @@ describe("VideoStreamAssembler edge cases", () => {
       0,
       0,
     );
-    // Unit 1 is lost; unit 2, a delta, waits for it.
+    // Unit 1 is lost. Unit 2, a delta, waits for it.
     assembler.onPacket(dataPacket(1, 2, [unit("video", 2)]), 0, 100);
     expect(videoOf(first)).toHaveLength(1);
     expect(assembler.needsKeyframe).toBe(false);
@@ -531,7 +531,7 @@ describe("VideoStreamAssembler edge cases", () => {
       0,
       0,
     );
-    // Unit 1 never arrives; 193 later units pile up behind it.
+    // Unit 1 never arrives. 193 later units pile up behind it.
     for (let sequence = 2; sequence <= 194; sequence++) {
       outputs.push(
         ...assembler.onPacket(
@@ -670,7 +670,7 @@ describe("VideoStreamAssembler edge cases", () => {
       50,
     );
     // The gap is skipped at once and the deltas after it withheld, as for
-    // packet loss; the stream stays up.
+    // packet loss. The stream stays up.
     expect(over).toEqual(
       Array.from({ length: 5 }, () => ({ kind: "videoSkipped", count: 1 })),
     );
@@ -699,8 +699,8 @@ describe("VideoStreamAssembler edge cases", () => {
         piece("video", 0, 0, 1, 50, true),
         piece("audio", 0, 0, 1, 10),
       ]),
-      // Video unit 1 lost, unit 2 ready behind it; audio unit 1 lost and
-      // units 2 to 5 ready behind it, more than video holds.
+      // Video unit 1 lost, unit 2 ready behind it. Audio unit 1 lost and units
+      // 2 to 5 ready behind it, more than video holds.
       dataPacket(1, 1, [piece("video", 2, 0, 1, 50)]),
       ...[2, 3, 4, 5].map((sequence) =>
         dataPacket(sequence, sequence, [piece("audio", sequence, 0, 1, 240)]),

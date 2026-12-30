@@ -147,7 +147,7 @@ export function JoinLinkSheet({
     const { channel } = outcome;
     // A private channel is identified by its key, not its name, so this invite
     // may be a different channel that happens to share a name with one already
-    // joined. It lands in its own channel; say so, because the name in the list
+    // joined. It lands in its own channel. Say so, because the name in the list
     // will not be the name in the link.
     if (link.kind === "channel" && channel !== link.channel) {
       showAlert(

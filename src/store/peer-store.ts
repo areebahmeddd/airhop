@@ -25,7 +25,7 @@ export interface NearbyPeer {
   firmwareVersion?: number;
   // Whether this peer has proven, inside the Noise session we hold with them,
   // that they currently accept a Ring from us. A projection of the registry's
-  // authenticated capability, so the contact sheet can subscribe to it; the
+  // authenticated capability, so the contact sheet can subscribe to it. The
   // registry decides for sending (mesh-service.sendRing). Refreshed on every
   // announce and the moment a proof lands, and gone with the entry when the
   // peer ages out, which is what "Ring works only nearby" means.
@@ -216,7 +216,7 @@ export const usePeerStore = create<PeerState>()((set, get) => ({
       // one does, so an idle sweep does not re-render the radar.
       let next: Map<string, NearbyPeer> | null = null;
       for (const [id, peer] of state.peers) {
-        // A held link is presence; its drop clears isDirect (setDirect).
+        // A held link is presence. Its drop clears isDirect (setDirect).
         if (peer.isDirect === true || peer.lastSeenMs >= cutoff) continue;
         next ??= new Map(state.peers);
         next.delete(id);

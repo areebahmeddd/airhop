@@ -67,7 +67,7 @@ describe("message-padding", () => {
       expect(padded.length).toBe(256);
       const padLen = 256 - 3;
       expect(padded[padded.length - 1]).toBe(padLen & 0xff);
-      // unpad only strips when padLen <= 255; 253 here, so it round-trips.
+      // unpad strips only when padLen <= 255, and 253 round-trips.
       expect(Array.from(unpad(padded))).toEqual([1, 2, 3]);
     });
 

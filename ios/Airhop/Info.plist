@@ -40,15 +40,15 @@
 
 	     The key asks about NON-EXEMPT encryption. Under the EAR, encryption is
 	     "non-standard cryptography" only when the algorithm is proprietary or
-	     unpublished. Every primitive here is a published standard (X25519,
-	     RFC 7748; Ed25519, RFC 8032; ChaCha20-Poly1305, RFC 8439; SHA-256; HKDF,
-	     RFC 5869; secp256k1 Schnorr, BIP-340) composed by published
+	     unpublished. Every primitive here is a published standard (X25519 in RFC
+	     7748, Ed25519 in RFC 8032, ChaCha20-Poly1305 in RFC 8439, SHA-256, HKDF
+	     in RFC 5869, secp256k1 Schnorr in BIP-340) composed by published
 	     specifications: the Noise Protocol Framework, Signal's Double Ratchet,
 	     and NIP-44.
 
 	     Publicly available encryption source code performing standard
 	     cryptography is not subject to the EAR, and since a 2021 BIS rule it
-	     carries no notification requirement either; that survives only for
+	     carries no notification requirement either. That survives only for
 	     non-standard cryptography. The repository being public under MIT is what
 	     satisfies it, so there is nothing to file and nothing to renew.
 
@@ -60,7 +60,7 @@
 	<false/>
 	<!-- The App Store category. Set here as well as in App Store Connect
 	     so the two cannot disagree. No LSMinimumSystemVersion: it
-	     is a macOS key; the iOS floor is IPHONEOS_DEPLOYMENT_TARGET. -->
+	     is a macOS key. The iOS floor is IPHONEOS_DEPLOYMENT_TARGET. -->
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.social-networking</string>
 	<key>LSRequiresIPhoneOS</key>
@@ -79,7 +79,7 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Airhop uses the local network to connect directly to nearby devices for high-bandwidth transfers (video, large files).</string>
 	<!-- The mDNS service the LAN transport browses for. Declaring it is what
-	     permits the browse; the prompt the string above fills fires on the first
+	     permits the browse. The prompt the string above fills fires on the first
 	     one, not on this key.
 
 	     Not Wi-Fi Aware's `_airhop-mesh-v1._tcp`. Two services, named apart so
@@ -111,7 +111,7 @@
 	<string>Airhop uses Face ID to confirm it is you: to open the app when app lock is on, and before showing your recovery phrase or moving your identity to a new phone.</string>
 	<!-- Location resolves which geohash cell the location channels (#block,
 	     #city, #region, and so on) belong to. Raw coordinates never leave the
-	     device; only the truncated geohash is published. -->
+	     device. Only the truncated geohash is published. -->
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Airhop uses your approximate location to place you in nearby area channels (block, city, region). Your exact position never leaves your device.</string>
 	<key>RCTNewArchEnabled</key>
@@ -173,7 +173,7 @@
 	     name, so one different character means two devices never match.
 
 	     Apple requires DNS-SD form with a name component of at most 15
-	     characters from [A-Za-z0-9-]; an invalid one traps the app on launch
+	     characters from [A-Za-z0-9-]. An invalid one traps the app on launch
 	     rather than failing at use.
 
 	     Both keys present because Airhop is symmetric: every device publishes so

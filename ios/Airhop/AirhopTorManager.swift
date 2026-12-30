@@ -22,7 +22,7 @@ import OSLog
 //
 // Bound by symbol rather than through a bridging header, which keeps the Xcode
 // target free of a modulemap for a handful of functions. A missing symbol is a
-// link error; what the linker cannot catch is one present in a device slice and
+// link error. What the linker cannot catch is one present in a device slice and
 // absent from a simulator slice, which build-apple.sh checks for.
 
 @_silgen_name("airhop_tor_start")
@@ -48,7 +48,7 @@ private func airhop_tor_status() -> Int32
 private func airhop_tor_summary(_ buf: UnsafeMutablePointer<CChar>, _ len: Int32) -> Int32
 
 /// Return codes from the native client, mirroring AIRHOP_TOR_* in
-/// native/arti/src/lib.rs. Only the ones the app distinguishes are named; every
+/// native/arti/src/lib.rs. Only the ones the app distinguishes are named. Every
 /// other failure is reported by its number.
 enum AirhopTorRC {
   static let ok: Int32 = 0
@@ -77,7 +77,7 @@ struct ArtiStatus {
   let ready: Bool
   let blocked: Bool
   /// Circuits run through a bridge rather than a public relay. Decoded so the
-  /// struct mirrors the whole status word; nothing reads it.
+  /// struct mirrors the whole status word, though nothing reads it.
   let bridged: Bool
   let progress: Int
   /// The SOCKS listener's loopback port, 0 while nothing is running.
@@ -280,7 +280,7 @@ public final class AirhopTorManager: ObservableObject {
         // Already running is a success. startIfNeeded reads the
         // status before dispatching, so the JS toggle and the path
         // monitor arriving together both see a stopped client and both
-        // start; the second gets this code back.
+        // start. The second gets this code back.
         guard rc == AirhopTorRC.ok || rc == AirhopTorRC.alreadyRunning else {
           // Arti never started, so no bootstrap will run and no
           // deadline will elapse. Without reporting it here the banner

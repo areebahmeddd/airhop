@@ -46,8 +46,8 @@ class MainApplication : Application(), ReactApplication {
         super.onCreate()
         // Before loadReactNative: a factory installed after React Native has built
         // its first client applies to nothing (see AirhopTorProxy.install).
-        // Installing routes nothing through Tor by itself; the default is a direct
-        // connection.
+        // Installing routes nothing through Tor by itself. The default is a
+        // direct connection.
         AirhopTorProxy.install(this)
         DefaultNewArchitectureEntryPoint.releaseLevel =
             try {

@@ -1,5 +1,5 @@
 // The app lock: the phone's own screen lock in front of Airhop. Decisions live
-// here, state in store/app-lock-store; ARCHITECTURE.md "App lock" has the why.
+// here, state in store/app-lock-store. ARCHITECTURE.md "App lock" has the why.
 //
 //   * Never armed without a screen lock, which would leave nothing to ask.
 //   * Opens, and turns itself off, if the screen lock is removed: that takes
@@ -15,7 +15,7 @@ import { useSettingsStore } from "@store/settings-store";
 import { AppState, Platform } from "react-native";
 
 // Wall time keeps counting while the phone sleeps, which the monotonic clock
-// does not on iOS; the monotonic clock cannot be wound back from Settings,
+// does not on iOS, but the monotonic clock cannot be wound back from Settings,
 // which wall time can. Away is the larger of the two, and either running
 // backwards counts as the delay passed.
 function systemClock(): LockClock {
@@ -30,8 +30,8 @@ export function awayMs(from: LockClock, to: LockClock): number {
 }
 
 // Whether a prompt on screen explains the app reading as away. Only Android's
-// pauses the activity, which arrives as "background"; iOS's leaves the app
-// "inactive". A background on iOS is the user leaving even mid-prompt, and
+// pauses the activity, which arrives as "background". The iOS one leaves the
+// app "inactive". A background on iOS is the user leaving even mid-prompt, and
 // leaving during another prompt (the recovery phrase's) must still lock.
 function promptPausedApp(): boolean {
   return Platform.OS === "android" && isDeviceAuthInFlight();
@@ -151,7 +151,7 @@ export function disableAppLock(): void {
 // from that state rather than assumed false: a lock left "covered" or "locked"
 // in the background still counts the coming return. Already back when it
 // subscribes, a "covered" lock is settled at once, since only noteForeground
-// leaves it and the lock face offers no Unlock there; a "locked" one already
+// leaves it and the lock face offers no Unlock there. A "locked" one already
 // shows Unlock.
 //
 // A lock already turned off is stood down on subscribing: a wipe resumed at

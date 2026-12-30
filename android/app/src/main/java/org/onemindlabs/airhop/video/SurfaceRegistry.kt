@@ -2,7 +2,7 @@
 //
 // Every surface attached under a key gets that key's units, so one stream can
 // show in its chat bubble and in the full-screen viewer at once, each with its
-// own decoder; one leaving never takes the picture from another. Held weakly,
+// own decoder. One leaving never takes the picture from another. Held weakly,
 // since a view React drops without a detach must not be kept alive by its key.
 package org.onemindlabs.airhop.video
 

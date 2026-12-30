@@ -17,7 +17,7 @@ export function isVoided(tx: WalletTx): boolean {
   return tx.status === "failed" && tx.spentRemoved !== true;
 }
 
-// A swap trades coins at the same mint; signing it would read as a payment.
+// A swap trades coins at the same mint. Signing it would read as a payment.
 export function isNeutral(tx: WalletTx): boolean {
   return tx.kind === "swap" && tx.status !== "failed";
 }
@@ -66,7 +66,7 @@ export function txTitle(tx: WalletTx): string {
     case "swap":
       if (tx.spentRemoved === true) return t("wallet.activity.spent_removed");
       if (tx.status === "failed") return t("wallet.refresh.failed");
-      // Persisted before the request, so visible in flight; past tense would
+      // Persisted before the request, so visible in flight. Past tense would
       // claim a reissue the mint has not confirmed.
       return tx.status === "pending"
         ? t("wallet.activity.refreshing")

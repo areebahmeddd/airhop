@@ -128,7 +128,7 @@ jobs:
 
           if [[ -n "$pr_number" ]]; then
             gh pr close "$pr_number" --repo "$GITHUB_REPOSITORY" \
-              --comment "Upstream now matches main; closing this obsolete proposal."
+              --comment "Upstream now matches main, closing this obsolete proposal."
             echo "Closed obsolete [proposal #$pr_number](https://github.com/$GITHUB_REPOSITORY/pull/$pr_number)." >> "$GITHUB_STEP_SUMMARY"
           fi
 

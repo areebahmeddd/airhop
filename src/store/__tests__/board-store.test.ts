@@ -94,7 +94,7 @@ describe("board store", () => {
 
   it("enforces the per-author cap, evicting oldest", () => {
     const a = author();
-    // 6 posts, increasing createdAt; the oldest is evicted (cap 5).
+    // 6 posts, increasing createdAt. The oldest is evicted (cap 5).
     for (let i = 0; i < 6; i++) {
       useBoardStore
         .getState()
@@ -102,7 +102,7 @@ describe("board store", () => {
     }
     const kept = useBoardStore.getState().posts;
     expect(kept).toHaveLength(5);
-    // Six posts at now-10s..now-5s; the single oldest (now-10s) is evicted, so
+    // Six posts at now-10s..now-5s. The single oldest (now-10s) is evicted, so
     // the oldest survivor is now-9s.
     const oldestKept = Math.min(...kept.map((p) => p.createdAt));
     expect(oldestKept).toBe(now - 9 * 1000);
@@ -126,7 +126,7 @@ describe("board store", () => {
     expect(
       useBoardStore.getState().ingest({ kind: "tombstone", tombstone }, now),
     ).toBe("accepted");
-    // The post now shows up late; it must be rejected.
+    // The post now shows up late and must be rejected.
     expect(useBoardStore.getState().ingest(post(p), now)).toBe("rejected");
     expect(useBoardStore.getState().posts).toHaveLength(0);
   });
@@ -316,7 +316,7 @@ describe("bridged retractions", () => {
     expect(
       useBoardStore.getState().queueBridgedDelete(id, p.geohash, p.expiresAt),
     ).toBe("event-1");
-    // The bridged mapping is gone; the retraction is not.
+    // The bridged mapping is gone, but the retraction is not.
     expect(
       useBoardStore.getState().queueBridgedDelete(id, p.geohash, p.expiresAt),
     ).toBeUndefined();

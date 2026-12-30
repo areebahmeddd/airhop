@@ -1,6 +1,6 @@
 // The globe itself: a Skia canvas redrawn from the engine on every frame it
 // moves, and one touch handler for every gesture. Drawing and touches run on
-// the UI thread; React only sees the selected cell, through the picker.
+// the UI thread. React only sees the selected cell, through the picker.
 
 import { stepped } from "@platform/haptics";
 import { FontSize, useThemeColors } from "@ui/theme";
@@ -81,7 +81,7 @@ function makeInk(Colors: ReturnType<typeof useThemeColors>): GlobeInk {
     graticule: paint(Colors.globeGraticule, 1, px),
     limb: paint(Colors.borderStrong, 1, px),
     // Neighbors are textMuted, which clears 3:1 against both water and land
-    // in either theme; the selected cell is the only accent on the globe.
+    // in either theme. The selected cell is the only accent on the globe.
     gridFill: paint(Colors.textMuted, 0.05),
     gridStroke: paint(Colors.textMuted, 1, 1.6 * px),
     selectedFill: paint(Colors.accent, 0.12),
@@ -171,8 +171,8 @@ const GlobeCanvas = React.memo(function GlobeCanvas({
   });
 
   // Raw touches, for the engine's one handler. Nothing in the picker competes
-  // for them, so the gesture is never activated; a manual gesture does not
-  // end on its own either, so it is ended once the last finger is off.
+  // for them, so the gesture is never activated. A manual gesture does not end
+  // on its own either, so it is ended once the last finger is off.
   const gesture = useManualGesture({
     onTouchesDown: (e) => {
       "worklet";

@@ -8,8 +8,8 @@ import type { ChatMessage } from "@store/chat-store";
 import { previewRow } from "./thread-interactions";
 
 // Timestamp of the message a conversation previews, or 0 when it has none. A
-// retracted reaction is not news, so it neither previews nor lifts the thread;
-// the row and its time agree.
+// retracted reaction is not news, so it neither previews nor lifts the thread.
+// The row and its time agree.
 export function lastActivityMs(
   channel: string,
   messages: Record<string, ChatMessage[]>,
@@ -19,7 +19,7 @@ export function lastActivityMs(
   return previewRow(list)?.timestampMs ?? 0;
 }
 
-// Pinned first, then most-recent-activity first. Non-mutating; ties keep their
+// Pinned first, then most-recent-activity first. Non-mutating. Ties keep their
 // incoming relative order (Array.sort is stable since ES2019), so an empty
 // thread stays put rather than jittering around.
 export function sortConversationsByActivity(

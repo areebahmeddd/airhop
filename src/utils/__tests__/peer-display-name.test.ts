@@ -17,7 +17,7 @@ import { peerIDToUsername } from "../username";
 
 const PEER = "0123456789abcdef";
 
-// `nickname` is the name on the card they handed over; `localNickname` is the
+// `nickname` is the name on the card they handed over. `localNickname` is the
 // label this user typed for them. The two resolvers differ only on which wins.
 function addContact(over: { nickname: string; localNickname?: string }): void {
   useContactsStore.getState().addContact({

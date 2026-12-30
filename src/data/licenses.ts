@@ -42,7 +42,7 @@ const CATALOG: {
     name: string;
     license: string;
     repo: string;
-    // Only for entries npm does not install; everything else is looked up.
+    // Only for entries npm does not install. Everything else is looked up.
     version?: string;
   }[];
 }[] = [

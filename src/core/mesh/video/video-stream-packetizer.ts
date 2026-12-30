@@ -5,7 +5,7 @@
 // Small units share one DATA shard and large ones fragment across several, so
 // every packet parses on its own and a loss only damages the units it carried.
 // Consecutive shards form a block, closed by count, by time or ahead of a
-// keyframe, and protected by Reed-Solomon parity. Shards leave at once; parity
+// keyframe, and protected by Reed-Solomon parity. Shards leave at once. Parity
 // costs latency only when a shard is actually lost.
 //
 // Pure: the caller supplies the clock and owns the one queue that drives it.
@@ -93,7 +93,7 @@ export class VideoStreamPacketizer {
   private readonly unitSequence = { video: 0, audio: 0 };
   private readonly unitCount = { video: 0, audio: 0 };
 
-  // Set by congestion control; see parityCount.
+  // Set by congestion control (see parityCount).
   parityScale = 1;
   // Each picture is predicted from the one before, so after one that could not
   // be sent the rest are withheld until a keyframe.

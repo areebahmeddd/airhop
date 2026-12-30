@@ -556,8 +556,8 @@ describe("standard NIP-44 v2 gift wraps", () => {
       expect(attempt(rumor)).toThrow("well-formed DM");
     });
 
-    // NIP-44 v2's ceiling is 65,535 bytes of plaintext. nostr-tools decodes
-    // its extended padding past that; bitchat does not.
+    // NIP-44 v2's ceiling is 65,535 bytes of plaintext. nostr-tools decodes its
+    // extended padding past that, but bitchat does not.
     it("a payload past NIP-44 v2's ceiling", () => {
       const rumor = rumorFrom(sender, recipient.pub, "x".repeat(70_000));
       expect(attempt(rumor)).toThrow("decrypt failed");

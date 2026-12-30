@@ -292,7 +292,7 @@ describe("resolving a send", () => {
 describe("two sends at once", () => {
   it("never puts the same coin into two tokens", async () => {
     // Both are quoted against the same pool before either reserves, so both
-    // hold the same coin. Exactly one may win; the loser retries.
+    // hold the same coin. Exactly one may win, and the loser retries.
     useWalletStore.getState().clearAll();
     useWalletStore.getState().addMint(MINT, { units: [UNIT] });
     useWalletStore.getState().addProofs(MINT, UNIT, proofsOf([8]));
@@ -384,7 +384,7 @@ describe("receiving a token", () => {
 
   it("points a re-scanned own send at reclaim instead of redeeming it", async () => {
     // The user scans their own failed send to "get the money back". Redeeming
-    // would pay a swap fee, file it as income and leave the send pending;
+    // would pay a swap fee, file it as income and leave the send pending, while
     // reclaim does it for free.
     const before = spendable();
     const prepared = await prepareSend({ amount: 10 });

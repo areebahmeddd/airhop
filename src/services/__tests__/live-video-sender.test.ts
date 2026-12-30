@@ -298,7 +298,7 @@ describe("LiveVideoSendSession", () => {
     await stopping;
   });
 
-  // Once writes queue in native, refusals all but stop; the depth the queues
+  // Once writes queue in native, refusals all but stop, so the depth the queues
   // report is the signal.
   test("a deep radio queue drops video until it drains", async () => {
     const { s } = session();

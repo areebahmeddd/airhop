@@ -26,7 +26,7 @@ export type AttachmentFailure =
   // The declared type and the file's leading bytes disagree, so the file is
   // lying about what it is. Refused before anything reaches disk.
   | "type-mismatch"
-  // Decoded and validated fine; the device could not write it.
+  // Decoded and validated fine, but the device could not write it.
   | "storage";
 
 // Which line to show: what happened, without inviting the reader to debug it.

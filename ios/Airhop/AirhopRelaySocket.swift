@@ -222,7 +222,7 @@ final class AirhopRelaySocket: RCTEventEmitter, URLSessionWebSocketDelegate {
         case .string(let text):
           self.emit(id, "message", ["data": text])
         case .data(let data):
-          // Nostr frames are JSON text; a binary frame is unexpected but passes
+          // Nostr frames are JSON text. A binary frame is unexpected but passes
           // through base64-encoded so the JS side can decode if it must.
           self.emit(id, "message", ["data": data.base64EncodedString(), "binary": true])
         @unknown default:

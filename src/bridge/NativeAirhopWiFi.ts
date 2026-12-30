@@ -25,7 +25,7 @@
 // recovers from on its own (a discovery session ending, a peer not answering, a
 // data path dropping), so the links JS holds survive those. Android carries
 // both edges off the framework's state broadcast, and names a drop "radio" or,
-// when the framework ended it under a live radio, "session"; only "session"
+// when the framework ended it under a live radio, "session". Only "session"
 // counts toward the controller's breaker. iOS has no such broadcast and reports
 // only the falling edge, with no reason, which is why the controller answers a
 // drop with a retry ladder.
@@ -48,10 +48,11 @@ export interface Spec extends TurboModule {
   // Stop discovery, close active links, release platform resources.
   stopWiFi(): Promise<void>;
 
-  // Base64 bytes to an active link; native frames them with a 4-byte big-endian
-  // length prefix. Rejects with UNKNOWN_LINK (as the BLE module does for the same
-  // condition), INVALID_DATA, FRAME_TOO_LARGE, WRITE_FAILED or LINK_CLOSED.
-  // Nothing branches on which: every one means the packet did not go.
+  // Base64 bytes to an active link. Native frames them with a 4-byte big-endian
+  // length prefix. Rejects with UNKNOWN_LINK (as the BLE module does for the
+  // same condition), INVALID_DATA, FRAME_TOO_LARGE, WRITE_FAILED or
+  // LINK_CLOSED. Nothing branches on which: every one means the packet did not
+  // go.
   writeToWiFiLink(linkID: string, dataBase64: string): Promise<void>;
 
   // Required by the NativeEventEmitter contract.
@@ -60,12 +61,13 @@ export interface Spec extends TurboModule {
 
   // Live counts for the support bundle, nothing that identifies a peer.
   // Android also folds in its recent log, since Samsung builds drop
-  // informational logcat lines; iOS skips that, recentLog() covers it there.
+  // informational logcat lines. iOS skips that, since recentLog() covers it
+  // there.
   dumpState?(): Promise<string>;
 }
 
 // `get`, not `getEnforcing`: a device without the fast path must still run
 // the mesh, so a missing module reads as unsupported rather than throwing at
-// import. Both platforms register it; iOS refuses inside `startWiFi`, its floor
+// import. Both platforms register it. iOS refuses inside `startWiFi`, its floor
 // being a runtime check.
 export default TurboModuleRegistry.get<Spec>("AirhopWiFi");

@@ -1,6 +1,6 @@
 // Shared reader layout for the Terms of Service and Privacy Policy, rendered
 // in-app rather than sending the user out to the website. FAQ stays an external
-// link, since it benefits from the website's search and formatting; these two
+// link, since it benefits from the website's search and formatting. These two
 // are short enough to read as plain text.
 //
 // Mirrors the landing page's structure, not just its words: a section is a

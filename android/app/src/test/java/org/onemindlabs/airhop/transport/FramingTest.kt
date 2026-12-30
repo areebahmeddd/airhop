@@ -40,7 +40,7 @@ class FramingTest {
         assertNull(Framing.length(prefix))
     }
 
-    // A high bit set would read as a negative Int; it is not a length.
+    // A high bit set would read as a negative Int, which is not a length.
     @Test
     fun highBitIsRefused() {
         assertNull(Framing.length(byteArrayOf(0x80.toByte(), 0, 0, 0)))

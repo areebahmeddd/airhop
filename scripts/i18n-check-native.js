@@ -180,8 +180,8 @@ const PARENT_QUALIFIER = { "pt-PT": "values-pt" };
 // `values-id` goes unread under an Indonesian locale.
 const LEGACY_LANGUAGE = { id: "in" };
 
-// Otherwise the legacy qualifier takes a two-letter language and a `-r` region;
-// a script, or a three-letter language, needs the `b+` form. A subtag's length
+// Otherwise the legacy qualifier takes a two-letter language and a `-r` region.
+// A script, or a three-letter language, needs the `b+` form. A subtag's length
 // separates the two: `Hans` is a script, `BR` a region.
 function qualifier(code) {
   const parent = PARENT_QUALIFIER[code];
@@ -249,7 +249,7 @@ for (const prefix of ["mesh_", "widget_"]) {
 }
 
 // `%1$s` and friends, as a sorted set. A translation that drops one loses the
-// value; one that adds one shows a literal or throws in getString.
+// value. One that adds one shows a literal or throws in getString.
 function placeholders(text) {
   return [...new Set(text.match(/%(?:\d+\$)?[sd]/g) ?? [])].sort().join(" ");
 }
@@ -304,7 +304,7 @@ for (const [dir, code] of wanted) {
       errors.push(`android ${code}: ${key} placeholders differ from English`);
   }
   // Quantities follow the language's CLDR rules, which catalog.test.ts already
-  // holds the JS catalog to; here only presence, `other`, escaping and
+  // holds the JS catalog to. This checks only presence, `other`, escaping and
   // placeholders.
   const plurals = readPlurals(file);
   for (const key of androidPlurals) {
@@ -547,8 +547,9 @@ for (const code of codes) {
 
 // ---- Watch apps ----
 
-// Wear OS holds the source copy, `watch_` throughout; `app_name` is a proper
-// noun. The Apple Watch app and its complication share the tables written from it.
+// Wear OS holds the source copy, `watch_` throughout, except `app_name`, which
+// is a proper noun. The Apple Watch app and its complication share the tables
+// written from it.
 const WATCH = path.join(ROOT, "ios", "AirhopWatch");
 const wearBase = readResources(path.join(WEAR_RES, "values", "strings.xml"));
 const watchKeys = Object.keys(wearBase).filter((k) => k.startsWith("watch_"));

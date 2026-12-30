@@ -17,8 +17,8 @@ import type { ChatMessage } from "@store/chat-store";
 // How long without any confirmation before it is worth saying.
 //
 // Matched to the outbox's own TTL, when the app stops chasing a message.
-// Shorter would fire on an ordinary holiday; much longer and the answer arrives
-// too late to act on.
+// Shorter would fire on an ordinary holiday. Much longer, and the answer
+// arrives too late to act on.
 export const DELIVERY_SILENCE_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Whether this message is itself proof the other side received something.

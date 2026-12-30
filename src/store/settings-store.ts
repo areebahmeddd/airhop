@@ -35,16 +35,16 @@ export const UPLOAD_QUALITY_VALUES: Record<UploadQuality, number> = {
 export const MEDIA_RETENTION_DAY_OPTIONS = [7, 14, 30] as const;
 export type MediaRetentionDays = (typeof MEDIA_RETENTION_DAY_OPTIONS)[number];
 
-// The disappearing-messages default, in days; 0 is Off. New mesh chats start
-// on it, and rooms and other chats follow it on this phone, counted from when
-// each message arrived (utils/message-expiry, services/message-retention).
+// The disappearing-messages default, in days, where 0 is Off. New mesh chats
+// start on it, and rooms and other chats follow it on this phone, counted from
+// when each message arrived (utils/message-expiry, services/message-retention).
 // Off by default, so nothing disappears that nobody asked to lose.
 export const MESSAGE_RETENTION_DAY_OPTIONS = DISAPPEARING_TIMER_DAYS;
 export type MessageRetentionDays =
   (typeof MESSAGE_RETENTION_DAY_OPTIONS)[number];
 
 // Seconds in the background before the app lock asks again. Zero locks on
-// leaving; the rest spare a quick trip to another app, as WhatsApp's do.
+// leaving. The rest spare a quick trip to another app, as WhatsApp's do.
 export const APP_LOCK_DELAY_OPTIONS = [0, 60, 300, 1800] as const;
 export type AppLockDelaySeconds = (typeof APP_LOCK_DELAY_OPTIONS)[number];
 
@@ -57,7 +57,7 @@ export type TorBridgeMode = "off" | "obfs4" | "snowflake" | "custom";
 
 interface SettingsState {
   theme: ThemePreference;
-  // "system" follows the device language; an explicit choice pins Airhop to it.
+  // "system" follows the device language. An explicit choice pins Airhop to it.
   // The stored preference can differ from the rendered language while a restart
   // is required to apply a right-to-left layout direction.
   language: LanguagePreference;
@@ -72,13 +72,13 @@ interface SettingsState {
   uploadQuality: UploadQuality;
   // Days an attachment stays on disk before the retention sweep removes it.
   mediaRetentionDays: MediaRetentionDays;
-  // Days a message stays on this phone after it arrived; 0 keeps it.
+  // Days a message stays on this phone after it arrived. 0 keeps it.
   messageRetentionDays: MessageRetentionDays;
   // Whether holding the mic streams live or records a voice note.
   liveVoiceEnabled: boolean;
   // Whether live video is offered, and streams from others are shown.
   liveVideoEnabled: boolean;
-  // Hides public flood, copy and link spam; see core/spam.
+  // Hides public flood, copy and link spam (see core/spam).
   spamFilterEnabled: boolean;
   // Whether notifications hide the sender and message body on the lock screen.
   hideNotificationPreviews: boolean;
@@ -93,12 +93,12 @@ interface SettingsState {
   autoStartOnBoot: boolean;
   // Whether to run the mesh over the current Wi-Fi network.
   lanTransportEnabled: boolean;
-  // Whether to run the Wi-Fi Aware fast path. On by default; the switch exists
+  // Whether to run the Wi-Fi Aware fast path. On by default. The switch exists
   // for phones whose Wi-Fi chip resets when a data path is opened.
   wifiAwareEnabled: boolean;
   // Master switch for Nostr and other internet-backed features.
   internetEnabled: boolean;
-  // RELAY_SOURCE_INVARIANT: off requires a custom relay; otherwise relay
+  // RELAY_SOURCE_INVARIANT: off requires a custom relay. Otherwise relay
   // discovery could silently fall back to the bundled directory. The store and
   // merge hook enforce this too.
   geoRelayDiscovery: boolean;
@@ -115,7 +115,7 @@ interface SettingsState {
   // starts, and the internet half is held until Try again or Tor off.
   torStartPending: boolean;
   // iOS mint requests use plain fetch, so Tor cannot cover them. This opt-in
-  // allows that clear-net request; Android's proxied client does not need it.
+  // allows that clear-net request. Android's proxied client does not need it.
   allowMintOverClearnet: boolean;
   // Whether this device relays nearby mesh traffic to the internet.
   gatewayEnabled: boolean;
@@ -166,7 +166,7 @@ interface SettingsState {
   setBitcoinUnit: (unit: BitcoinUnit) => void;
   markPermissionPrimerSeen: () => void;
   markBackgroundLimitsAcknowledged: () => void;
-  // Restore first-run defaults. The panic wipe passes nothing; Reset settings
+  // Restore first-run defaults. The panic wipe passes nothing. Reset settings
   // passes what it leaves alone, applied in the same write so no subscriber
   // sees a kept value flip off and back.
   reset: (keep?: readonly (keyof typeof DEFAULTS)[]) => void;
@@ -291,9 +291,9 @@ export const useSettingsStore = create<SettingsState>()(
         set({ internetEnabled: enabled });
       },
       setGeoRelayDiscovery(enabled) {
-        // Refused where it would break RELAY_SOURCE_INVARIANT. The screen blocks
-        // this with an explanation; here it is the backstop for every other
-        // writer.
+        // Refused where it would break RELAY_SOURCE_INVARIANT. The screen
+        // blocks this with an explanation. Here it is the backstop for every
+        // other writer.
         set((s) =>
           !enabled && s.customRelays.length === 0
             ? s

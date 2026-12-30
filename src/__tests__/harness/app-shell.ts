@@ -19,8 +19,8 @@
 //   bootStart                 the headless task's checks, start and off-screen
 //                             power, with no prompts
 //   setAppState               every AppState edge reaches setAppForeground
-//                             ("inactive" is not modeled); "active" re-checks
-//                             the radios
+//                             ("inactive" is not modeled), and "active"
+//                             re-checks the radios
 //   meshStopRequested         applyPresence("away")
 //
 // What it does not model, so a scenario cannot speak for it:
@@ -28,7 +28,7 @@
 //   - the permission primer and the settleOr deadlines on the permission
 //     check, the prompt and the primer: here the OS always answers
 //   - the identity read and planLaunch (the launch identity suite drives those
-//     directly); mount assumes the plan is "boot"
+//     directly), and mount assumes the plan is "boot"
 //   - syncBootStart, and boot-start's autoStartOnBoot, backgroundMeshEnabled,
 //     wipe-marker and move-marker gates and its loadIdentity
 //   - Tor's foreground signal, the notification pipeline, the wallet and every
@@ -197,9 +197,9 @@ export class AppShell {
     if (perm.granted) setBlocker("starting");
     else if (perm.blockedForever) setBlocker("permission-blocked");
     else setBlocker("permission-denied");
-    // The mesh still starts either way, so Nostr keeps working; the difference
-    // is that the radio controller now knows it cannot bring BLE up, says so,
-    // and retries when the facts change.
+    // The mesh still starts either way, so Nostr keeps working. The difference
+    // is that the radio controller knows it cannot bring BLE up, says so, and
+    // retries when the facts change.
     try {
       primeTorRoutingOnStartup();
     } catch {

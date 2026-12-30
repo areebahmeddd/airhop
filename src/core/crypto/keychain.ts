@@ -47,7 +47,7 @@ export const IDENTITY_PREKEY_ITEMS = [
   ...DM_PREKEY_ITEMS,
 ] as const;
 
-// iOS only; Android uses Keystore either way.
+// iOS only, since Android uses Keystore either way.
 //
 // AFTER_FIRST_UNLOCK: iOS relaunches the app on a BLE event, and that relaunch
 // must load the identity to join the mesh. The WHEN_UNLOCKED default refuses

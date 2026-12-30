@@ -215,8 +215,9 @@ test("X02 Airhop's private extensions cost a bitchat node nothing", async () => 
     `airhopB peers=[${b.peers().join(",")}], airhopA is ${a.peerID}`,
   );
 
-  // A named Airhop channel. Both Airhop phones join it; the bitchat node has no
-  // such room and no field on the wire to name one, so it must not see it.
+  // A named Airhop channel. Both Airhop phones join it, but the bitchat node
+  // has no such room and no field on the wire to name one, so it must not see
+  // it.
   const namedChannel = "#neighborhood";
   for (const d of [a, b]) d.joinChannel(namedChannel);
 

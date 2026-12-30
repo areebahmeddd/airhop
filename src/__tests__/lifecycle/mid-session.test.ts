@@ -403,7 +403,7 @@ describe("mid-session radio chaos and lifecycle", () => {
 });
 
 // Any installed app, or a page that redirects, can hand Airhop a link. What the
-// app does with one when it arrives is joinSheetPrefill (app.tsx); what the
+// app does with one when it arrives is joinSheetPrefill (app.tsx). What the
 // Join tap does is applyAirhopLink. Only the second may change anything.
 describe("a link from another app", () => {
   beforeEach(() => {

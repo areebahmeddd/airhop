@@ -1,5 +1,5 @@
 // Geographic relay directory: picks the nearest Nostr relays from the bundled
-// directory. Nothing is fetched at runtime; see geo-relay-source.ts.
+// directory. Nothing is fetched at runtime (see geo-relay-source.ts).
 //
 // Relay list source: assets/data/nostr_relays.csv, bundled at build time.
 // Rows: Relay URL,Latitude,Longitude
@@ -168,9 +168,9 @@ export class GeoRelayDirectory {
 // channels interoperate with bitchat, and appends the custom relays. Off uses
 // the custom relays alone, trading interop for control.
 //
-// Off with none is unreachable while the store holds RELAY_SOURCE_INVARIANT; the
-// branch stays as the last defense against a cell with no relays, which fails
-// silently.
+// Off with none is unreachable while the store holds RELAY_SOURCE_INVARIANT.
+// The branch stays as the last defense against a cell with no relays, which
+// fails silently.
 export function mergeGeoRelays(
   nearest: readonly string[],
   custom: readonly string[],

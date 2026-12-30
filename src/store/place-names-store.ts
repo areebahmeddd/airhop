@@ -11,7 +11,7 @@
 // leave the device: only the cell's center is geocoded, and it is derived from
 // the geohash the app already knows. Even that is not asked for while the
 // internet is off or Tor is on. The lookup itself is resolvePlaceName in
-// location-service; this store holds the cache and the in-flight guard.
+// location-service. This store holds the cache and the in-flight guard.
 
 import { getLocales } from "expo-localization";
 import { create } from "zustand";

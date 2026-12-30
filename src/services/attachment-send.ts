@@ -132,9 +132,9 @@ function sendCaptionForBitchat(channel: string, caption: string): void {
 }
 
 // Send the file behind a row already on screen, and settle the row. A photo
-// or voice note no radio can carry goes through a Blossom server; anything
-// else rides the mesh. `heardLive` marks a group burst's recording, already
-// heard by the members in range.
+// or voice note no radio can carry goes through a Blossom server. Anything else
+// rides the mesh. `heardLive` marks a group burst's recording, already heard by
+// the members in range.
 export async function deliverAttachment(
   channel: string,
   id: string,
@@ -164,7 +164,7 @@ export async function deliverAttachment(
     );
     if (result !== "failed") return;
     // Nothing left. A DM peer who came into range meanwhile still gets it
-    // over the mesh. A burst the group heard live stays sent; anything else
+    // over the mesh. A burst the group heard live stays sent. Anything else
     // waits for a retry.
     if (!isDmChannel(channel) || !service.hasDirectLink(peerIDOfDm(channel))) {
       setStatus(channel, id, heardLive ? "sent" : "failed");

@@ -91,7 +91,7 @@ describe("safetyCode", () => {
     expect(() => safetyCode(new Uint8Array(31))).toThrow();
   });
 
-  // The compare screen asks for your own code every time it opens; stretching
+  // The compare screen asks for your own code every time it opens. Stretching
   // it again each time is the stall the cache exists to remove.
   it("stretches each fingerprint once per process", () => {
     const create = sha512.create as jest.Mock;

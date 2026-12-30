@@ -64,7 +64,7 @@ jest.mock("expo-file-system", () => ({
 
 // Each render the manipulator is asked for, in order: the probe first, then one
 // per rung. `failFrom` makes it refuse from that render on, as it does for a
-// file it cannot decode; `rungSizes` is what each saved rung weighs.
+// file it cannot decode. `rungSizes` is what each saved rung weighs.
 const mockManipulator = {
   renders: 0,
   saves: 0,
@@ -122,7 +122,7 @@ beforeEach(() => {
 });
 
 describe("prepareImageForSend", () => {
-  // The picker's JPEG can carry the camera's GPS; only an encode drops it.
+  // The picker's JPEG can carry the camera's GPS, and only an encode drops it.
   it("re-encodes a JPEG however small, so its metadata never leaves", async () => {
     mockDisk.set("file:///a.jpg", mockJpeg);
     const ready = await prepareImageForSend("file:///a.jpg", "a.jpg");
@@ -219,7 +219,7 @@ describe("prepareImageForSend", () => {
     expect(attachmentCache.adoptIntoAttachmentCache).not.toHaveBeenCalled();
   });
 
-  // Only the version that is sent is adopted; every other rung is deleted, or
+  // Only the version that is sent is adopted. Every other rung is deleted, or
   // it would count toward Storage with no message pointing at it.
   it("keeps only the rung it sends", async () => {
     mockDisk.set("file:///a.jpg", mockJpeg);

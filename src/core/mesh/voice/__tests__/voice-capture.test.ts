@@ -470,7 +470,7 @@ describe("CANCELED is repeated", () => {
     const { packets, session, feed } = makeSession();
     await session.startPtt();
     // Enough audio for the burst to have been announced. A retraction only
-    // exists for a burst somebody was told about; see the empty-burst case.
+    // exists for a burst somebody was told about (see the empty-burst case).
     hold(feed);
     await session.cancelPtt();
 
@@ -625,7 +625,7 @@ describe("burst duration ceiling", () => {
       hold(feed);
       await session.stopPtt();
 
-      // The END is what tells every listener the burst is over; suppressing
+      // The END is what tells every listener the burst is over. Suppressing
       // frames must never suppress that, or the far side waits for a timeout.
       const last = decodeBurstPacket(packets[packets.length - 1].payload);
       expect(last?.kind).toBe("end");

@@ -11,7 +11,7 @@
      than clipping it. With no count, the message takes that space instead.
 
      RemoteViews inflates only FrameLayout, LinearLayout, ImageView, TextView and
-     a few more; anything else shows "Can't load widget" with no crash in the
+     a few more. Anything else shows "Can't load widget" with no crash in the
      log. Colors resolve in the launcher against the system theme, which is why
      the count and message states are separate views rather than one view
      recolored from code. Spacing follows src/ui/theme.ts: md-base padding, xs

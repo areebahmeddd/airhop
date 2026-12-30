@@ -4,7 +4,7 @@
 // Live voice is one switch for two directions: it gates streaming your holds
 // and playing other people's bursts. A user who turns it off should not have a
 // microphone open on their behalf, and should not have a stranger's voice come
-// out of their phone. These pin the store half of that; the teardown of a burst
+// out of their phone. These pin the store half of that. The teardown of a burst
 // already in flight lives in mesh-service.
 
 import { MAX_CUSTOM_RELAYS } from "@core/nostr/geo-relay";
@@ -87,8 +87,8 @@ describe("customRelays", () => {
   });
 });
 
-// RELAY_SOURCE_INVARIANT. The Network screen explains the rule to the user;
-// these pin the store half, which is what holds it for every other writer.
+// RELAY_SOURCE_INVARIANT. The Network screen explains the rule to the user.
+// These pin the store half, which is what holds it for every other writer.
 describe("geoRelayDiscovery", () => {
   beforeEach(() => {
     for (const url of state().customRelays) state().removeCustomRelay(url);

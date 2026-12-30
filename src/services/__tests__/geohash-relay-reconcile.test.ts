@@ -1,8 +1,8 @@
 // Changing the relay preferences has to move a live subscription, not just the
 // next publish.
 //
-// The publish path re-reads the relay set per event; a subscription reads it
-// only as its sockets open. The failure is silent: the user adds a relay,
+// The publish path re-reads the relay set per event, but a subscription reads
+// it only as its sockets open. The failure is silent: the user adds a relay,
 // watches the UI confirm it, sends into the cell over it, and never hears a
 // reply from anyone who only speaks there.
 

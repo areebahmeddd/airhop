@@ -2,7 +2,7 @@
 <!-- AirhopMeshWidget's provider.
 
      Home screen only: a lock screen or always-on surface is read by whoever holds
-     the phone. Two by two, as targetCellWidth/Height; a launcher that ignores
+     the phone. Two by two, as targetCellWidth/Height. A launcher that ignores
      them rounds the 110dp minimums up to whole cells, two each way on a phone.
 
      Resizable in width only, from two cells to four (276dp, four portrait cells
@@ -11,7 +11,7 @@
      blank space, which the widget quality guidelines ask a maximum to prevent.
 
      updatePeriodMillis is the platform's 30-minute floor and only retires a
-     stale reading; the count itself arrives by push. -->
+     stale reading. The count itself arrives by push. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/widget_description"
     android:initialLayout="@layout/mesh_widget"

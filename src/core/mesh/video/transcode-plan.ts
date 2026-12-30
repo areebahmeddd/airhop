@@ -2,8 +2,8 @@
 // whether it keeps its sound, and the size, frame rate and bitrate of the
 // picture.
 //
-// The bitrate comes from the budget spread over the kept length; resolution
-// and frame rate follow the bitrate, and the upright shape is kept in 16-pixel
+// The bitrate comes from the budget spread over the kept length. Resolution and
+// frame rate follow the bitrate, and the upright shape is kept in 16-pixel
 // blocks. Native code runs a pass to these numbers and decides nothing.
 //
 // Two Airhop extensions, both for a budget above bitchat's (a DM to another
@@ -14,7 +14,7 @@
 import { MAX_BITCHAT_VIDEO_BYTES } from "../wire/file-packet";
 
 export const MAX_TRANSCODE_SOURCE_MS = 60_000;
-// Two passes; a second miss is reported, not looped.
+// Two passes. A second miss is reported, not looped.
 export const MAX_TRANSCODE_ATTEMPTS = 2;
 
 // A source with no usable duration plans as if it ran the full 60 s.

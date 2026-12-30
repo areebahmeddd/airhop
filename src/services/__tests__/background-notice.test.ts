@@ -108,7 +108,7 @@ it("pushes the settled reachable count, and only when it moves", () => {
   jest.advanceTimersByTime(1_000);
   expect(mockSetSnapshot).toHaveBeenCalledTimes(2);
 
-  // All expire with no LEAVE and no store change; the recount catches it.
+  // All expire with no LEAVE and no store change, but the recount catches it.
   jest.advanceTimersByTime(REACHABLE_TTL_MS + 15_000);
   expect(readings().at(-1)).toEqual([0, true]);
 

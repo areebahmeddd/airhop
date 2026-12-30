@@ -24,7 +24,7 @@ describe("LAN_ENDPOINT", () => {
     expect(encodeLanEndpoint({ port: 1, hosts: ["10.0.0.256"] })).toBeNull();
   });
 
-  // Listeners take an ephemeral port; a low one names a system service.
+  // Listeners take an ephemeral port. A low one names a system service.
   test("refuses a port below 1024, a bad count or a stray byte", () => {
     const good = encodeLanEndpoint({ port: 1024, hosts: ["10.0.0.1"] })!;
     expect(decodeLanEndpoint(good)).not.toBeNull();

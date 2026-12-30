@@ -30,8 +30,8 @@ module.exports = defineConfig([
     //
     // - Haptics: only haptics.ts talks to the motor, so every buzz is named
     //   for its situation and equivalent call sites cannot drift apart.
-    // - Icons: only the /static entry points. Their fonts are bundled natively;
-    //   a dynamic import would load a second copy at runtime.
+    // - Icons: only the /static entry points. Their fonts are bundled natively,
+    //   and a dynamic import would load a second copy at runtime.
     files: ["src/**/*.{ts,tsx}"],
     ignores: ["src/platform/haptics.ts"],
     rules: {
@@ -69,9 +69,10 @@ module.exports = defineConfig([
     // A physical side looks fine until the app runs in Arabic, where a badge
     // lands on the wrong side or a message tail points away from its sender.
     // React Native flips logical sides on its own, so always name the edge
-    // logically; textAlign has no logical end, so use textAlignEnd from
-    // i18n/layout.ts, or "auto" for the start. The other two rules live in this
-    // list because a later no-restricted-syntax would replace it, not extend it.
+    // logically. There is no logical end for textAlign, so use textAlignEnd
+    // from i18n/layout.ts, or "auto" for the start. The other two rules live in
+    // this list because a later no-restricted-syntax would replace it, not
+    // extend it.
     files: ["src/**/*.{ts,tsx}"],
     ignores: ["src/i18n/layout.ts", "src/features/discovery/radar-view.tsx"],
     rules: {

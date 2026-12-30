@@ -86,7 +86,7 @@ describe("Reply", () => {
     expect(mockReceipts).toHaveBeenCalledWith(PEER);
   });
 
-  // The composer stops at the DM's 255 bytes; a card's text field does not.
+  // The composer stops at the DM's 255 bytes, but a card's text field does not.
   test("splits a reply too long for one DM rather than losing its end", () => {
     const long = "word ".repeat(120).trim();
 
@@ -130,7 +130,7 @@ describe("Reply", () => {
     expect(useChatStore.getState().unreadCounts[DM]).toBe(0);
   });
 
-  // The card was posted before the lock went on; its buttons are still there.
+  // The card was posted before the lock went on, so its buttons remain.
   test("does nothing once the app lock or hidden previews are on", () => {
     useSettingsStore.setState({ appLockEnabled: true });
     act({ kind: "reply", channel: DM, text: "hi" });

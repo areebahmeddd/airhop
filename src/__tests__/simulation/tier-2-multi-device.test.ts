@@ -377,7 +377,7 @@ test("B05 a backgrounded iPhone disappears from Android but keeps its link", asy
     radio.linkCount() === 3,
   );
 
-  // The iPhone goes to the home screen. Its existing links survive; new
+  // The iPhone goes to the home screen. Its existing links survive, but new
   // discovery from Android does not.
   iphone.background();
   await s.world.advance(2000);
@@ -408,7 +408,7 @@ test("B05 a backgrounded iPhone disappears from Android but keeps its link", asy
   s.check(
     "the backgrounded iPhone can still discover Android itself",
     radio.canDiscover("iphone", "droid"),
-    "iOS keeps the central role under bluetooth-central; only advertising is degraded",
+    "iOS keeps the central role under bluetooth-central, and only advertising is degraded",
   );
 
   // Reopening the app makes it discoverable by Android again.
@@ -502,7 +502,8 @@ test("B06 twenty-five phones in one room converge on one channel", async () => {
 test("B07 a crowd forming does not drown itself in control traffic", async () => {
   const s = (scenario = new Scenario({
     id: "B07",
-    title: "twelve phones walk into range at once; what does the radio carry?",
+    title:
+      "twelve phones walk into range at once, so what does the radio carry?",
     seed: 31337,
   }));
   const { radio, devices } = phones(s, 12, "android", 2);
@@ -673,8 +674,8 @@ test("B08b a rehandshake with a peer whose last announce is past the TTL ends on
 
 test("B08c a rehandshake whose msg3 is lost converges without a restart", async () => {
   // Alice comes back from a crash and writes to bob, which opens a new session.
-  // She completes it on bob's msg2; her msg3 never reaches him, so he keeps the
-  // old one. Each side now seals under keys the other does not hold, and
+  // She completes it on bob's msg2, but her msg3 never reaches him, so he keeps
+  // the old one. Each side now seals under keys the other does not hold, and
   // neither side's recovery fires, since each still has a session. She then
   // walks out of range for longer than his attempt lasts.
   const s = (scenario = new Scenario({
@@ -885,7 +886,7 @@ test("B09b an internet DM to someone offline waits on the relay, never fails, an
   s.track(alice, bob);
   alice.launch();
   await waitFor(s.world, () => relay.connectionCount("alice") > 0, 20_000);
-  // Bob's keys exist once his app has run; then his phone goes dark.
+  // Bob's keys exist once his app has run. Then his phone goes dark.
   bob.launch();
   scanCard(s, alice, bob);
   const bobNpub = bob.nostrPubkey;

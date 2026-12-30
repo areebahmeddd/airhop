@@ -170,7 +170,7 @@ class AirhopMeshWidget : AppWidgetProvider() {
         }
 
         // Immutable, as API 31 requires. NEW_TASK because a widget launches from
-        // outside any activity; MainActivity is singleTask, so a running app
+        // outside any activity. MainActivity is singleTask, so a running app
         // takes the link through onNewIntent.
         private fun openMesh(context: Context): PendingIntent =
             PendingIntent.getActivity(

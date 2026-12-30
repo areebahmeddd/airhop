@@ -396,7 +396,7 @@ test("N03 two gateways in one room do not each publish the same message", async 
 test("N04 a gateway that loses its connection mid-conversation degrades quietly", async () => {
   const s = (scenario = new Scenario({
     id: "N04",
-    title: "the carrier walks into an elevator; the mesh must not care",
+    title: "the carrier walks into an elevator, and the mesh must not care",
     seed: 703,
   }));
   const radio = new RadioFabric(s.world);
@@ -978,7 +978,7 @@ test("N09 both features under a hostile network and a moving crowd", async () =>
     ["gwB", "b1"],
     ["gwB", "b2"],
   ]);
-  // The ordinary phones have no signal; only the two gateways do.
+  // The ordinary phones have no signal. Only the two gateways do.
   for (const id of ["a1", "a2", "b1", "b2"]) relay.setOffline(id, true);
   for (const d of devices) d.launch();
 
@@ -1449,9 +1449,9 @@ test("N14 an Airhop gateway will not publish a deposit aimed at another cell", a
   );
 
   const before = relay.publishCount;
-  // The carrier says one cell; the signed event inside says another. Without
-  // the `g`-tag check a gateway is an open proxy: anyone in radio range could
-  // have it publish to any cell in the world.
+  // The carrier says one cell, but the signed event inside says another.
+  // Without the `g`-tag check a gateway is an open proxy: anyone in radio range
+  // could have it publish to any cell in the world.
   phone.depositWithGateway(
     gateway.peerID,
     cell,
@@ -1820,7 +1820,7 @@ function farIslandMessage(cell: string, content: string) {
 }
 
 // Every fromBridge downlink of one event put on the air, as `sender@timestamp`.
-// A downlink is one originated packet; the copies the flood relays keep its
+// A downlink is one originated packet. The copies the flood relays keep its
 // sender and timestamp, and the copies one phone writes down each of its links
 // do too, so this counts sends rather than writes.
 function downlinksOf(

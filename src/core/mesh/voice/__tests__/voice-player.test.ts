@@ -270,7 +270,7 @@ describe("VoicePlayer inbound burst caps", () => {
     const player = track(new VoicePlayer(makeBackend()));
     player.handlePacket(makeStartPacket(2), "aabbccdd00112233");
 
-    // Real speech is about 2 kB/s; a few hundred bytes per packet is normal.
+    // Real speech is about 2 kB/s, so a few hundred bytes per packet is normal.
     for (let seq = 1; seq <= 10; seq++) {
       player.handlePacket(
         makeDataPacket(2, seq, new Uint8Array(200)),
@@ -405,7 +405,7 @@ describe("two people talking at once", () => {
 
     player.handlePacket(makeCanceledPacket(1), "alice");
     // Up to 2 seconds of what she took back can still be queued in the audio
-    // pipeline; stopping the session is what stops it being heard.
+    // pipeline. Stopping the session is what stops it being heard.
     expect(stopped).toEqual([hex(1)]);
     expect(finished).toEqual([]);
     expect(player.activeSessions).toHaveLength(0);
@@ -480,7 +480,7 @@ describe("live playback through gaps", () => {
     jest.advanceTimersByTime(400);
     expect(played.flat()).toEqual([1, 2]);
 
-    // Seq 3 is lost; 4 and 5 arrive and are held for a window, then played.
+    // Seq 3 is lost. 4 and 5 arrive and are held for a window, then played.
     player.handlePacket(makeDataPacket(1, 4), "peerA");
     player.handlePacket(makeDataPacket(1, 5), "peerA");
     jest.advanceTimersByTime(100);
@@ -553,7 +553,7 @@ describe("packets after a burst is closed", () => {
     jest.advanceTimersByTime(400);
     expect(log).toEqual(["play 1,2"]);
 
-    // END counts three DATA packets; the third is still on its way.
+    // END counts three DATA packets. The third is still on its way.
     player.handlePacket(makeEndPacket(1, 4), "alice");
     expect(log).toEqual(["play 1,2"]);
     expect(player.activeSessions).toHaveLength(1);

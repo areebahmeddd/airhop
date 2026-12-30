@@ -24,7 +24,7 @@ import { getStorage } from "@store/mmkv";
 export const PROCESSED_EVENTS_STORAGE_ID = "nostr-processed-events";
 
 // Each kind of inbox keeps at most this many. Well past any honest lookback's
-// volume; evicting the oldest costs at most one reopen of an old delivery.
+// volume. Evicting the oldest costs at most one reopen of an old delivery.
 const MAX_IDS = 5_000;
 
 // Kept past the lookback, which a delivery's own date check stretches by the
@@ -74,7 +74,7 @@ export class ProcessedEvents {
   // ID to when it was recorded, oldest first.
   private readonly ids = new Map<string, number>();
 
-  // `kind` keeps one inbox's IDs apart from another's in the shared partition;
+  // `kind` keeps one inbox's IDs apart from another's in the shared partition.
   // `lookbackSeconds` is how far back that inbox's relays replay.
   constructor(kind: string, lookbackSeconds: number) {
     this.prefix = `${kind}:`;

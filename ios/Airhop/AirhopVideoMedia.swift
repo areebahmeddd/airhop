@@ -4,9 +4,9 @@
 //
 // The wire carries Annex B with 4-byte start codes and the parameter sets
 // in-band on every keyframe, so a stream encoded here decodes in bitchat. H.264
-// is what this phone sends; HEVC may also arrive. CoreMedia wants
-// length-prefixed NAL units and a format description built from those
-// parameter sets.
+// is what this phone sends, but HEVC may also arrive. CoreMedia wants
+// length-prefixed NAL units and a format description built from those parameter
+// sets.
 import AVFoundation
 import CoreMedia
 import Foundation
@@ -553,7 +553,7 @@ struct VideoEncodedFrame {
 /// camera's frames need no resizing of their own.
 ///
 /// `encode`, `setBitrate`, `requestKeyframe`, `finish` and `invalidate` may be
-/// called from any thread; `onFrame` is called on the encoder's own serial
+/// called from any thread. `onFrame` is called on the encoder's own serial
 /// queue, in output order.
 final class VideoH264Encoder {
   let width: Int
@@ -599,7 +599,7 @@ final class VideoH264Encoder {
     guard status == noErr, let session = created else { return nil }
 
     Self.set(session, kVTCompressionPropertyKey_RealTime, kCFBooleanTrue)
-    // Constrained Baseline is what every Android decoder takes; an encoder
+    // Constrained Baseline is what every Android decoder takes. An encoder
     // that lacks it falls back to plain Baseline.
     if VTSessionSetProperty(
       session, key: kVTCompressionPropertyKey_ProfileLevel,
@@ -647,7 +647,7 @@ final class VideoH264Encoder {
     invalidate()
   }
 
-  /// `ptsUs` must rise; a frame at or before the last one is dropped, as
+  /// `ptsUs` must rise. A frame at or before the last one is dropped, as
   /// VideoToolbox would.
   func encode(_ pixelBuffer: CVPixelBuffer, ptsUs: Int64) {
     lock.lock()
@@ -805,18 +805,18 @@ final class VideoH264Encoder {
 /// Muxes encoded video and raw AAC into an MP4 without re-encoding. Built for
 /// what a lossy mesh delivers:
 ///
-/// - nothing is written before a keyframe with its parameter sets, which sets
-///   the track format and starts the session at its pts;
-/// - a picture at or before the last is dropped, and so is sound over sound
-///   already there;
-/// - a video sample lasts until the next, so lost frames play back as a held
+/// - Nothing is written before a keyframe with its parameter sets, which sets
+///   the track format and starts the session at its pts.
+/// - A picture at or before the last is dropped, and so is sound over sound
+///   already there.
+/// - A video sample lasts until the next, so lost frames play back as a held
 ///   picture, and sound that never came is filled with encoded silence
 ///   (AVAssetWriter would otherwise close the gap and pull what follows ahead
-///   of the picture);
-/// - stamps are the sender's word, and a false one must not cost storage, so no
+///   of the picture).
+/// - Stamps are the sender's word, and a false one must not cost storage, so no
 ///   sound is written further ahead than the recording has run, plus 30 s.
 ///
-/// Lock-protected; call from one serial queue.
+/// Lock-protected. Call from one serial queue.
 final class VideoMp4Writer {
   private static let readyTimeout: TimeInterval = 0.25
   // The last video sample has no successor to take its length from.
@@ -870,8 +870,8 @@ final class VideoMp4Writer {
     if writer == nil {
       guard keyframe, let sets, start(sets: sets, ptsUs: ptsUs) else { return }
     }
-    // Parameter sets live in the track format; kept in-band only if the
-    // encoder changed them mid-stream.
+    // Parameter sets live in the track format. They are kept in-band only if
+    // the encoder changed them mid-stream.
     let setsMatch = sets == nil || sets == videoParameters
     let kept = units.filter { nal in
       let type = codec.nalType(nal)

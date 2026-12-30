@@ -3,7 +3,8 @@
 //
 // The wire carries LIVE_VIDEO_V1's units: Annex B with 4-byte start codes and
 // the parameter sets in-band on every keyframe, so a stream encoded here
-// decodes in bitchat. H.264 is what this phone sends; HEVC may also arrive.
+// decodes in bitchat. H.264 is what this phone sends, though HEVC may also
+// arrive.
 package org.onemindlabs.airhop.video
 
 import android.media.MediaCodec
@@ -205,7 +206,7 @@ internal class H264Encoder(
             }
                 .recoverCatching {
                     // Some encoders refuse an explicit profile or bitrate
-                    // mode; retry plainly.
+                    // mode, so retry plainly.
                     codec.reset()
                     codec.configure(format(false), null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
                 }
@@ -255,7 +256,7 @@ internal class H264Encoder(
         }
     }
 
-    // Pulls what output there is; true once end of stream was seen. Keyframes
+    // Pulls what output there is. True once end of stream was seen. Keyframes
     // reach `onFrame` with SPS and PPS in front, as the wire wants them.
     fun drain(waitUs: Long, onFrame: (EncodedVideoFrame) -> Unit): Boolean {
         val info = MediaCodec.BufferInfo()

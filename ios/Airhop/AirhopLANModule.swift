@@ -12,14 +12,14 @@
 // Three things differ from that module, each deliberately:
 //
 //   * Classic `NWConnection` and `NWListener`, not the iOS 26 generic
-//     `NetworkConnection<TCP>`. Wi-Fi Aware needs iOS 26 regardless; this must
-//     run on the app's floor, and Bonjour over Network framework has been there
-//     since iOS 12.
+//     `NetworkConnection<TCP>`. Wi-Fi Aware needs iOS 26 regardless, but this
+//     must run on the app's floor, and Bonjour over Network framework has been
+//     there since iOS 12.
 //   * Discovery and dialing are split, because Bonjour returns the whole
 //     network and who to dial is a decision. TypeScript makes it
 //     (services/lan-dial-policy.ts) and this opens what it is told to.
 //   * No token tiebreak. The Wi-Fi module needs one because Apple's discovery is
-//     symmetric; here the ring already decides which side dials.
+//     symmetric. Here the ring already decides which side dials.
 //
 // The instance name comes from TypeScript and is never the peer ID. See
 // services/lan-controller.ts for why it rotates.
@@ -153,7 +153,7 @@ private final class LANTransport {
     var pendingSends = 0
     /// Whether the far end has sent a frame. No heartbeat goes out until it
     /// has, so a link dialed at an address a peer handed over writes nothing to
-    /// a host that never speaks; TypeScript writes nothing until the announce
+    /// a host that never speaks. TypeScript writes nothing until the announce
     /// on it names the peer it expects.
     var heard = false
   }
@@ -241,14 +241,14 @@ private final class LANTransport {
         guard let self else { return }
         self.queue.async {
           // A listener a teardown canceled reports `.cancelled` after the
-          // fact, by which time the next start may own the transport; only
+          // fact, by which time the next start may own the transport, so only
           // the current listener speaks for it.
           guard let listener, self.listener === listener else { return }
           switch state {
           case .failed(let error):
             // Most often no usable network. Whoever is still waiting
-            // on start hears why; anyone later hears it as the
-            // transport going away.
+            // on start hears why, and anyone later hears it as the transport
+            // going away.
             self.reportDead(.unavailable(String(describing: error)))
           case .cancelled:
             self.report(available: false)
@@ -269,9 +269,9 @@ private final class LANTransport {
   }
 
   /// Shared by the listener, the browser and every dial. `noDelay` because
-  /// frames are small and latency matters more than packing; the connect
+  /// frames are small and latency matters more than packing. The connect
   /// timeout is the only thing that ends a dial a network is silently
-  /// dropping; the persist timeout ends a link whose peer stopped reading,
+  /// dropping. The persist timeout ends a link whose peer stopped reading,
   /// which otherwise holds every queued send in memory.
   ///
   /// No peer-to-peer (AWDL): the transport is "everyone on this network", and
@@ -299,7 +299,7 @@ private final class LANTransport {
     liveness = timer
   }
 
-  /// Every link that is up gets a heartbeat; one silent past the deadline is
+  /// Every link that is up gets a heartbeat. One silent past the deadline is
   /// closed. `send` on a dead connection reports the error, which closes it
   /// the same way.
   private func tick() {
@@ -489,7 +489,7 @@ private final class LANTransport {
   }
 
   /// A peer's address, handed over inside its session. Which one, and whether,
-  /// is decided in TypeScript (services/lan-direct-dial.ts); this refuses only
+  /// is decided in TypeScript (services/lan-direct-dial.ts). This refuses only
   /// what is not an IPv4 literal, so nothing is ever looked up. The link takes
   /// the caller's ID, which it knows before `linkConnected` arrives.
   func connect(
@@ -579,8 +579,8 @@ private final class LANTransport {
           self.readFrame(linkID: linkID, connection: connection)
         case .waiting(let error):
           // No path, or a connect the network is dropping. Network
-          // framework waits for a better path indefinitely; a link is
-          // not one, so this ends here as a failure.
+          // framework waits for a better path indefinitely. A link cannot, so
+          // this ends here as a failure.
           if !settled {
             settled = true
             onReady?(.connectFailed(String(describing: error)))
@@ -681,7 +681,7 @@ private final class LANTransport {
         completion(.unknownLink(linkID))
         return
       }
-      // Counted so a stop can wait for it; see closeAfterSends.
+      // Counted so a stop can wait for it (see closeAfterSends).
       link.pendingSends += 1
       self.links[linkID] = link
       // `NWConnection.send` serializes on its own: frames queued from one
@@ -804,7 +804,7 @@ private final class MoveTransport {
       listener.newConnectionHandler = { [weak self] connection in
         self?.queue.async { self?.adopt(connection, direction: "in", onReady: nil) }
       }
-      // A stopped listener reports late; it must not touch its successor.
+      // A stopped listener reports late, and it must not touch its successor.
       listener.stateUpdateHandler = { [weak self, weak listener] state in
         guard let self else { return }
         self.queue.async {
@@ -892,8 +892,8 @@ private final class MoveTransport {
           self.emit(MoveEvent.connected, ["connectionID": id])
           self.readFrame(id: id, connection: connection)
         case .waiting(let error):
-          // Local network privacy leaves the dial waiting while it prompts;
-          // the retry after Allow connects.
+          // Local network privacy leaves the dial waiting while it prompts.
+          // The retry after Allow connects.
           if !settled {
             settled = true
             if case .dns(let code) = error, code == kDNSServiceErr_PolicyDenied {
@@ -986,7 +986,8 @@ private final class MoveTransport {
               MoveEvent.data,
               ["connectionID": id, "dataBase64": payload.base64EncodedString()]
             )
-            // A last frame can arrive with the FIN; see LANTransport.readFrame.
+            // A last frame can arrive with the FIN (see
+            // LANTransport.readFrame).
             if payloadComplete {
               self.close(id)
               return
@@ -1074,7 +1075,7 @@ private final class MoveTransport {
   }
 
   /// The kernel trims a mask's trailing zero bytes and shortens sa_len to
-  /// match, so only the bytes sa_len covers are read; the rest are zero.
+  /// match, so only the bytes sa_len covers are read. The rest are zero.
   private static func prefixLength(of mask: UnsafeMutablePointer<sockaddr>) -> Int {
     let addressOffset = MemoryLayout.offset(of: \sockaddr_in.sin_addr) ?? 4
     let end = min(Int(mask.pointee.sa_len), addressOffset + 4)

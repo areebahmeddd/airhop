@@ -2,7 +2,7 @@
 // panic wipe can reach it.
 //
 // A module with no imports of its own, and therefore no cycle. A panic wipe
-// destroys the mesh, the keys and every store; a subscription left running
+// destroys the mesh, the keys and every store. A subscription left running
 // against the wiped identity would hold its Nostr private key alive in a
 // closure for the rest of the process.
 
@@ -52,6 +52,6 @@ export function rebindNutzapWatcher(): void {
     rebind?.();
   } catch {
     // The wallet is locked, or there is no mint configured. Payments over the
-    // radio are unaffected; only the internet-side watcher is missing.
+    // radio are unaffected, and only the internet-side watcher is missing.
   }
 }

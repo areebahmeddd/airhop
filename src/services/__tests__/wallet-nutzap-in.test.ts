@@ -293,7 +293,7 @@ describe("a nutzap from someone blocked", () => {
     deliver(event);
     await settle(event);
 
-    // The coins are ours either way; only the announcement is withheld.
+    // The coins are ours either way. Only the announcement is withheld.
     expect(held()).toBe(8);
     expect(announced).toEqual([]);
 
@@ -330,7 +330,7 @@ describe("a nutzap whose outputs reuse a counter the mint has signed", () => {
 describe("a nutzap after the mint rotated its keyset", () => {
   it("is redeemed on the new keyset, with one row", async () => {
     // The wallet's cached snapshot still calls the old keyset active, so the
-    // first swap's outputs are refused; cashu-ts refreshes and asks again.
+    // first swap's outputs are refused, and cashu-ts refreshes and asks again.
     const event = nutzapEvent(await lockedProofs(8, OUR_PUB));
     fabric.rotateKeyset();
     deliver(event);

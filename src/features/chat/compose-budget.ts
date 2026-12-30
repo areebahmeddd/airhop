@@ -1,7 +1,7 @@
 // Length budgets for text the thread sends, and the checks that apply them.
 //
 // A DM and a caption are wire fields measured in UTF-8 bytes, which
-// `TextInput`'s `maxLength` cannot count; see `@utils/utf8-budget`. A public
+// `TextInput`'s `maxLength` cannot count (see `@utils/utf8-budget`). A public
 // room's limit is the spam filter's: receivers hide any public message over its
 // per-minute character budget, so a longer one is never seen.
 

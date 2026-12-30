@@ -528,7 +528,7 @@ describe("parseRemoteMediaMarker", () => {
   });
 
   it("encodes a descriptor with sorted keys and unpadded base64url", () => {
-    // bitchat also escapes "/" in the URL as "\/"; both parse the same.
+    // bitchat also escapes "/" in the URL as "\/". Both parse the same.
     const sent = marker(descriptor());
     const media = parseRemoteMediaDescriptor(sent)!;
     expect(encodeRemoteMediaMarker(media)).toBe(sent);

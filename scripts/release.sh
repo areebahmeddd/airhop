@@ -72,7 +72,7 @@ if [ -n "$RC" ] && [ -n "$LAST_RC" ] && [ "$RC" -le "$LAST_RC" ]; then
   exit 1
 fi
 
-# main holds the last final's build number; anything not above it is a typo.
+# main holds the last final's build number. Anything not above it is a typo.
 CURRENT_BUILD="$(node -p "require('./app.json').expo.extra.versionCode")"
 if [ "$BUILD" -le "$CURRENT_BUILD" ]; then
   echo "${TAG} builds as ${BUILD}, not above the released ${CURRENT_BUILD}." >&2
@@ -81,7 +81,7 @@ fi
 
 if [ -n "$RC" ]; then
   git switch -q --detach
-  # Back to main however the script ends, discarding a half-done stamp; the
+  # Back to main however the script ends, discarding a half-done stamp. The
   # tag keeps the commit.
   trap 'git switch -q --discard-changes main' EXIT
 fi

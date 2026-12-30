@@ -38,8 +38,8 @@ final class AirhopTorModule: RCTEventEmitter {
 
   // MARK: - JS-callable methods
 
-  /// Enable and start Arti. Resolves when the start has been initiated
-  /// (not necessarily when bootstrap is complete; use awaitTorReady for that).
+  /// Enable and start Arti. Resolves when the start has been initiated, not
+  /// when bootstrap is complete. Use awaitTorReady for that.
   @objc
   func startTor(
     _ bridgeLines: NSString,
@@ -118,7 +118,7 @@ final class AirhopTorModule: RCTEventEmitter {
     }
   }
 
-  /// A no-op here. Android holds its HTTP stack on a dead proxy; on iOS only
+  /// A no-op here. Android holds its HTTP stack on a dead proxy. On iOS only
   /// the Nostr WebSocket is proxied, and it is held in JS, while the wallet and
   /// Blossom media already refuse while Tor is on.
   @objc

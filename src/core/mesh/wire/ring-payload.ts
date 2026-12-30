@@ -4,14 +4,14 @@
 //   RING_ACK      0x52  utf8(ringID)
 //   RING_REFUSED  0x53  [reason: u8] ++ utf8(ringID)
 //
-// Airhop-only; bitchat drops a payload type it does not know. A ring carries an
-// id and the time it was sent, sealed with it: the packet around it is
-// unsigned, so its timestamp is anyone's to rewrite, and a relay holding a ring
-// back could otherwise restamp it fresh. Whether it may sound is the receiver's
-// decision (mesh-service.onRing). The two replies keep the sender from
-// guessing: an ack says a person saw it, a refusal says why the phone stayed
-// quiet. A stale ring gets no reply at all, so a replay cannot probe whether
-// its sender is still permitted. None of the three is ever couriered.
+// Airhop-only, and bitchat drops a payload type it does not know. A ring
+// carries an id and the time it was sent, sealed with it: the packet around it
+// is unsigned, so its timestamp is anyone's to rewrite, and a relay holding a
+// ring back could otherwise restamp it fresh. Whether it may sound is the
+// receiver's decision (mesh-service.onRing). The two replies keep the sender
+// from guessing: an ack says a person saw it, a refusal says why the phone
+// stayed quiet. A stale ring gets no reply at all, so a replay cannot probe
+// whether its sender is still permitted. None of the three is ever couriered.
 
 export const RingRefusalReason = {
   // No grant, or the master switch is off. One value for both: which applies

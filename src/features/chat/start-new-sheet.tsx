@@ -82,7 +82,7 @@ export function StartNewSheet({
   // Create and say why, so the button is never live yet inert.
   const nameTooShort = normalizedInput.length < 2;
   const canCreate = !nameTooShort && !nameAlreadyExists;
-  // The error's live region is Android's; VoiceOver hears it through this.
+  // The error's live region is Android's. VoiceOver hears it through this.
   useAnnounce(nameAlreadyExists ? T("chat.new.name_exists") : null);
 
   // `backToChooser` reopens the chooser, since the user may have picked the
@@ -218,7 +218,7 @@ export function StartNewSheet({
           )}
         </View>
 
-        {/* Encryption is always on; this picks the send path: mesh only, or
+        {/* Encryption is always on. This picks the send path: mesh only, or
             also sealed over Nostr for members out of range. */}
         <View style={styles.optionGroup}>
           <UpperText style={styles.optionLabel}>

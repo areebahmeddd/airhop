@@ -4,7 +4,8 @@
 // Hand-maintained, not Codegen input. See NativeAirhopBLE.ts for why.
 //
 // Backed by AirhopWatchModule.kt (Android) and AirhopWatchModule.swift (iOS),
-// which read neither the state nor the request; services/watch-link.ts does.
+// which read neither the state nor the request. The reader is
+// services/watch-link.ts.
 //
 // Events emitted by native code:
 //
@@ -15,8 +16,8 @@ import type { TurboModule } from "react-native";
 import { TurboModuleRegistry } from "react-native";
 
 export interface Spec extends TurboModule {
-  // Replaces the watch's state. Delivered when the watch can be reached; only
-  // the newest survives.
+  // Replaces the watch's state. Delivered when the watch can be reached, and
+  // only the newest survives.
   //
   //   UNSUPPORTED   no watch link now (an iPad, or Android without Play
   //                 services or a Wear OS companion app)

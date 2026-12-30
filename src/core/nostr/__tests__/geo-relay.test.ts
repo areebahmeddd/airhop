@@ -159,7 +159,7 @@ describe("DEFAULT_DM_RELAYS", () => {
 
   // The Settings list renders this array as-is rather than sorting a copy, so
   // the order here IS the order on screen. Sorting in the UI instead would hide
-  // an out-of-order addition; failing here points at the line that caused it.
+  // an out-of-order addition. Failing here points at the line that caused it.
   it("stays alphabetical by host, since none of this is a ranking", () => {
     const hosts = DEFAULT_DM_RELAYS.map(relayDisplayHost);
     expect(hosts).toEqual([...hosts].sort());

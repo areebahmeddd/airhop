@@ -212,7 +212,7 @@ final class VideoTranscodePassTests: XCTestCase {
 
   // A writer that stops while an input is parked never asks that input for
   // more, so only the watchdog can let the pump go. A disk-full failure cannot
-  // be staged here; a writer canceled under the pump parks it the same way.
+  // be staged here, but a writer canceled under the pump parks it the same way.
   func testAPumpParkedWhenItsWriterStopsStillFinishes() async throws {
     let source = try SyntheticClip.write(
       to: scratch.appendingPathComponent("clip.mp4"), seconds: 3, rotated: false, withAudio: false)

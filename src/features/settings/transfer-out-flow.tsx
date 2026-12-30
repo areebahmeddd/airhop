@@ -4,7 +4,7 @@
 //
 // The confirmation comes after the connection so it can show something tied to
 // the phone that answered. Once the mesh has stopped the modal cannot be backed
-// out of. Cancel lasts until the last byte is sent; after that only
+// out of. Cancel lasts until the last byte is sent. After that, only
 // move-sender's answers remain.
 
 import { isContactQR } from "@core/crypto/contact-exchange";
@@ -125,10 +125,10 @@ export default function TransferOutFlow({
   // Unmounting mid-transfer (a link or a notification switching tabs, Android
   // recreating the Activity) is the Cancel nobody could tap: left running, the
   // sender holds the link with no screen to report to. Before the stream ends
-  // this leaves the phone as it was; after, cancel does nothing and the sender
-  // runs on to its outcome. An outcome already on screen and not yet answered
-  // goes to the shell the same way a later one would: the mesh is down, and
-  // only the person may decide whether this phone keeps the identity.
+  // this leaves the phone as it was. Once it has ended, cancel does nothing and
+  // the sender runs on to its outcome. An outcome already on screen and not yet
+  // answered goes to the shell the same way a later one would: the mesh is
+  // down, and only the person may decide whether this phone keeps the identity.
   useEffect(() => {
     unmounted.current = false;
     return () => {
@@ -188,7 +188,7 @@ export default function TransferOutFlow({
         prompt: T("settings.transfer.auth_prompt"),
         cancelLabel: T("common.cancel"),
       });
-      // With no lock there is no owner to ask; the confirmation still stands.
+      // With no lock there is no owner to ask. The confirmation still stands.
       if (result === "refused") return;
     } finally {
       authInFlight.current = false;
@@ -295,7 +295,8 @@ export default function TransferOutFlow({
     closeModal();
   }
 
-  // Android back never leaves a transfer in flight; it has its own Cancel.
+  // Android back never leaves a transfer in flight. The modal has its own
+  // Cancel.
   function handleRequestClose(): void {
     if (stage.kind === "scan") {
       closeModal();
@@ -615,7 +616,8 @@ export default function TransferOutFlow({
         body: T("settings.transfer.camera_off_body"),
         actions: (
           <>
-            {/* Android can ask again until "Don't ask again"; iOS only in Settings. */}
+            {/* Android can ask again until "Don't ask again". On iOS only
+                Settings can grant it. */}
             {permission?.canAskAgain === true ? (
               <PrimaryButton
                 label={T("mesh.banner.action.allow")}
@@ -675,7 +677,7 @@ export default function TransferOutFlow({
   }
 
   // VoiceOver's half of the live regions above, following the same branches as
-  // renderModalBody. Only the wrong-code hint is news on the scanner; the aim
+  // renderModalBody. Only the wrong-code hint is news on the scanner. The aim
   // hint arrives with the camera.
   const announcement =
     stage.kind === "erasing"

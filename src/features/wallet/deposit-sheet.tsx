@@ -128,7 +128,7 @@ export default function DepositSheet({
     }
   }
 
-  // A bolt11 invoice expires in minutes; without a clock the wait reads as a
+  // A bolt11 invoice expires in minutes. Without a clock the wait reads as a
   // hang.
   useEffect(() => {
     if (!visible || depositExpiresAtMs === undefined) return;
@@ -141,7 +141,7 @@ export default function DepositSheet({
   useEffect(() => {
     if (!deposit || !visible || depositExpired) return;
     let canceled = false;
-    // A round trip can outlast the interval; two claims on one quote make the
+    // A round trip can outlast the interval. Two claims on one quote make the
     // loser report a spurious error.
     let inFlight = false;
     const timer = setInterval(() => {
@@ -377,7 +377,7 @@ function openInvoiceInWallet(invoice: string): Promise<void> {
 }
 
 // m:ss, which needs no unit abbreviation in any language. Rounded up, so the
-// last second shows "0:01" rather than "0:00" while the invoice still pays;
+// last second shows "0:01" rather than "0:00" while the invoice still pays.
 // `formatDuration` clamps a tick past the deadline at zero.
 function formatCountdown(remainingMs: number): string {
   return formatDuration(Math.ceil(remainingMs / 1000));

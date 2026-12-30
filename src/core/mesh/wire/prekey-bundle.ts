@@ -4,15 +4,15 @@
 // the owner's Noise static key by an Ed25519 signature over domain-prefixed
 // canonical bytes. Anyone holding the owner's announce-verified signing key
 // can verify a bundle offline, which is what lets a bundle travel while its
-// owner is away; Airhop floods its own to each new link and does not carry
-// them in gossip sync (PROTOCOLS.md section 5.2). Senders seal courier mail to
-// one of these prekeys (one-way Noise X) instead of the owner's long-lived
-// static key, restoring forward secrecy for asynchronous first contact.
+// owner is away. Airhop floods its own to each new link and does not carry them
+// in gossip sync (PROTOCOLS.md section 5.2). Senders seal courier mail to one
+// of these prekeys (one-way Noise X) instead of the owner's long-lived static
+// key, restoring forward secrecy for asynchronous first contact.
 //
 // TLV layout (type u8, length u16 big-endian, value):
 //   0x01 noiseStaticPublicKey (32B)
 //   0x02 prekeys              (N x [id u32-BE || pubkey 32B], 1..8 entries)
-//   0x03 generatedAt         (u64-BE ms; newer replaces older per noise key)
+//   0x03 generatedAt         (u64-BE ms, newer replaces older per noise key)
 //   0x04 signature           (64B Ed25519 over prekeyBundleSignableBytes)
 // Unknown TLVs are skipped for forward compatibility.
 
@@ -102,8 +102,8 @@ export function signPrekeyBundle(
   return { ...fields, signature };
 }
 
-// Verify against the owner's announce-bound Ed25519 signing key (which the
-// caller supplies; the bundle itself carries only the noise key).
+// Verify against the owner's announce-bound Ed25519 signing key, which the
+// caller supplies. The bundle itself carries only the noise key.
 export function verifyPrekeyBundle(
   bundle: PrekeyBundle,
   signingPubKey: Uint8Array,

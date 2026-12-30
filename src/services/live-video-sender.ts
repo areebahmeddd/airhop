@@ -61,7 +61,7 @@ const SENT_RATE_CHECKS = 4;
 // pictures' airtime.
 const KEYFRAME_SPACING_MS = 1_500;
 // How long the END and the queue ahead of it may take to leave once the user
-// stops. Past it the rest is dropped; viewers still finish on silence.
+// stops. Past it the rest is dropped, and viewers still finish on silence.
 const FINAL_DRAIN_MS = 8_000;
 // One AAC-LC frame: 1024 samples at 16 kHz.
 const AUDIO_FRAME_MS = 64;
@@ -103,7 +103,7 @@ interface Deps {
   audio: NativeAudioCapture | null;
   // Ends the stream on the session's own initiative: the camera was taken.
   onFailure: () => void;
-  // Packets a second the route carries unconfirmed; see live-video-quality.ts.
+  // Packets a second the route carries unconfirmed (see live-video-quality.ts).
   packetBudget: number;
   // The route's budget now, read with every congestion check. Only a lower
   // one counts, for the rest of the stream: a route that narrows to Bluetooth
@@ -131,7 +131,7 @@ export class LiveVideoSendSession {
   private withSound: boolean;
   private startedAtMs = 0;
   // When the encoder had started, the zero both tracks' timestamps count from.
-  // The camera stamps video from its own start, inside startEncoding; sound
+  // The camera stamps video from its own start, inside startEncoding. Sound
   // stamped from any earlier moment would run behind the picture by however
   // long the encoder took to build.
   private mediaOriginMs = 0;
@@ -296,7 +296,7 @@ export class LiveVideoSendSession {
       throw err;
     }
     this.mediaOriginMs = this.now();
-    // A stop during startEncoding has already shut the microphone; opening it
+    // A stop during startEncoding has already shut the microphone. Opening it
     // now would leave it on with nothing to close it.
     const audio = this.deps.audio;
     if (audio === null || this.stopping !== null) return;
@@ -322,8 +322,8 @@ export class LiveVideoSendSession {
     this.withSound = false;
     this.streamConfig.audioCodec = "none";
     NativeAirhopVideo?.requestKeyframe();
-    // Nothing more is coming from a microphone that failed; this releases its
-    // event subscriptions. A no-op on one that never opened.
+    // Nothing more is coming from a microphone that failed. This releases its
+    // event subscriptions, and is a no-op on one that never opened.
     void this.deps.audio?.stopCapture().catch(() => undefined);
   }
 
@@ -440,7 +440,7 @@ export class LiveVideoSendSession {
   private onAudio(frame: Uint8Array): void {
     if (!this.accepting) return;
     // The first frame anchors the audio clock to the media origin the camera
-    // stamps video from; after that every frame is exactly 64 ms on, as the
+    // stamps video from. After that every frame is exactly 64 ms on, as the
     // encoder made it.
     this.audioOffsetMs ??= this.now() - this.mediaOriginMs;
     const ptsMs = this.audioOffsetMs + this.audioFrames * AUDIO_FRAME_MS;

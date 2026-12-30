@@ -75,7 +75,7 @@ interface SharedEntry {
 }
 
 // Work left for comparing one message against others. The trigram check is
-// free; the diagonal bound spends a comparison and a full alignment spends an
+// free. The diagonal bound spends a comparison and a full alignment spends an
 // alignment.
 interface ComparisonBudget {
   comparisons: number;

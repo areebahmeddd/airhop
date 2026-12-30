@@ -76,7 +76,7 @@ export const SPAM_FILTER_CONFIG = {
   crossUserAllowedQuoteRepeats: 7,
   crossUserMinLength: 16,
   crossUserHistorySize: 200,
-  // Caps on the work one message can cause against other senders' texts; a
+  // Caps on the work one message can cause against other senders' texts. A
   // flood built from a tiny alphabet passes the cheap checks.
   crossUserMaxComparisons: 64,
   crossUserMaxAlignments: 8,

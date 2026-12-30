@@ -44,12 +44,12 @@ export function messagePreview(msg: ChatMessage): string {
   return messagePreviewText(msg);
 }
 
-// Title/body for a message notification. DMs read as "<sender>: <preview>";
-// channels lead with the room name and name the sender inside the body, so a
-// busy channel is still attributable at a glance. `channelLabel` is the resolved
-// display name for the channel (group name, "#<geohash>", "#city"); the caller
-// passes it because resolving it needs store access, and this file stays pure.
-// It falls back to the raw channel key so the title is never blank.
+// Title/body for a message notification. DMs read as "<sender>: <preview>",
+// while channels lead with the room name and name the sender inside the body,
+// so a busy channel is still attributable at a glance. `channelLabel` is the
+// resolved display name for the channel (group name, "#<geohash>", "#city").
+// The caller passes it because resolving it needs store access, and this file
+// stays pure. It falls back to the raw channel key so the title is never blank.
 //
 // `hidePreviews` redacts both the sender and the body, saying only that
 // something arrived. The system renders a notification on the lock screen
@@ -97,8 +97,8 @@ export function notificationContentFor(
   }
   return {
     title,
-    // The sender's nickname is user content and stays exactly as they set it;
-    // only the punctuation joining it to the preview is translated.
+    // The sender's nickname is user content and stays exactly as they set it.
+    // Only the punctuation joining it to the preview is translated.
     body: t("notif.channel_message", {
       sender: msg.senderNickname,
       preview: messagePreview(msg),
@@ -159,7 +159,7 @@ export function isReplayedRoomMessage(p: {
 }
 
 // A busy public room would otherwise ring for every line. Its card rings once
-// in this window and is left as it stands until then; a mention, a DM, a group
+// in this window and is otherwise left as it stands. A mention, a DM, a group
 // or a private channel rings every time.
 export const ROOM_ALERT_COOLDOWN_MS = 2 * 60 * 1000;
 
@@ -256,7 +256,7 @@ export function nearbyNotificationContent(peerCount: number): {
 // Blocked senders aren't a check here: mesh-service refuses every packet
 // from a blocked peer before any handler runs, this one included.
 //
-// Each check below is a reason to refuse; the first match wins, and a refused
+// Each check below is a reason to refuse. The first match wins, and a refused
 // ring never reaches chat-store or the tray. The verdict is what the receiver
 // tells the sender (RING_REFUSED). "stale" is checked first and never sent
 // back: a ring that old is treated as never having arrived, and answering it

@@ -373,7 +373,7 @@ const ATTACH_OPTIONS: {
   // Live video: the Bluetooth room or a mesh DM, never a location channel,
   // which has no radio under it.
   liveOnly?: boolean;
-  // iOS records from the camera row itself; see handleCameraAttach.
+  // iOS records from the camera row itself (see handleCameraAttach).
   androidOnly?: boolean;
 }[] = [
   {
@@ -381,7 +381,7 @@ const ATTACH_OPTIONS: {
     icon: "camera",
     labelKey: "chat.attach.camera",
     // Android's camera app shoots a photo or a video per launch, never a
-    // choice of both; see handleCameraAttach.
+    // choice of both (see handleCameraAttach).
     descKey:
       Platform.OS === "ios"
         ? "chat.attach.camera_desc"
@@ -505,7 +505,7 @@ const VOICE_METER_POLL_MS = 100;
 
 // How long a video waits for a linked peer's proof before its budget is set.
 // A handshake and the proof behind it take a few hundred milliseconds over
-// Bluetooth; past this the peer is taken for bitchat, the safe direction.
+// Bluetooth. Past this the peer is taken for bitchat, the safe direction.
 const VIDEO_PROOF_WAIT_MS = 3000;
 
 // How often to re-check whether the mic button would go live. Slow on purpose:
@@ -545,7 +545,7 @@ function systemRowIcon(
 
 // Drawn sizes for the compose row's three controls and the jump-to-latest pill.
 // All four sit below the 44pt floor, because the compose bar has to stay slim
-// and the pill has to stay out of the way of the messages under it; each one
+// and the pill has to stay out of the way of the messages under it. Each one
 // carries hitSlopFor() to make the target up.
 const COMPOSE_ATTACH_SIZE = 36;
 const COMPOSE_BUTTON_SIZE = 40;
@@ -553,7 +553,7 @@ const JUMP_BUTTON_SIZE = 36;
 // A voice note's play circle, kept small so the bubble stays compact. The
 // waveform beside it sits further away than the slop reaches.
 const VOICE_PLAY_SIZE = 32;
-// A payment card's Claim pill, kept small inside the bubble; nothing else in
+// A payment card's Claim pill, kept small inside the bubble. Nothing else in
 // the card is tappable, so its slop overlaps nothing.
 const PAYMENT_CLAIM_HEIGHT = 28;
 
@@ -566,8 +566,8 @@ const VOICE_SEEK_STEP_SECS = 5;
 const VOICE_WAVE_BARS = [6, 12, 8, 16, 10, 14, 8, 6, 12, 10, 8, 14];
 
 // What to call the attachment inside a resend request. Separate from the
-// transfer labels, which are capitalized for a progress card; this is a word
-// mid-sentence.
+// transfer labels, which are capitalized for a progress card, while this is a
+// word mid-sentence.
 const RESEND_KIND_KEY: Record<ChatAttachment["type"], TranslationKey> = {
   image: "chat.media.kind_photo",
   video: "chat.media.kind_video",
@@ -698,7 +698,7 @@ function VideoNoteAttachment({
     return () => sub.remove();
   }, [player]);
 
-  // The player is a native handle whose properties are its API; there is no
+  // The player is a native handle whose properties are its API, so there is no
   // setter method to call instead.
   /* eslint-disable react-hooks/immutability */
   useEffect(() => {
@@ -1151,7 +1151,8 @@ function VoiceNoteBubble({
   }, [player]);
 
   useEffect(() => {
-    // A file that is gone cannot play; asking anyway just toggles the button.
+    // A file that is gone cannot play, and asking anyway just toggles the
+    // button.
     if (isPlaying && present) {
       player.play();
       return;
@@ -1206,7 +1207,7 @@ function VoiceNoteBubble({
   // live inside a scrolling list, and a scrubber that swallowed vertical
   // movement would block the scroll. The row is held left to right, as the
   // trimmer's strip is, because `locationX` is measured from the physical left
-  // on both platforms; the bars take no touches, or a tap landing on one would
+  // on both platforms. The bars take no touches, or a tap landing on one would
   // report its position inside that 3pt bar.
   const [waveWidth, setWaveWidth] = useState(0);
   function handleSeek(e: GestureResponderEvent): void {
@@ -1342,8 +1343,8 @@ export default function MessageThread({
     if (mediaBlocked !== null)
       showAlert(t("chat.thread.not_available"), mediaBlocked);
   }
-  // Teleported cells are keyed `geohash:<gh>`; the header shows them as `#<gh>`,
-  // not the raw internal key.
+  // Teleported cells are keyed `geohash:<gh>`, and the header shows them as
+  // `#<gh>`, not the raw internal key.
   const isManualGeo = isManualGeoChannel(channel);
   const channelLabel = isManualGeo ? `#${manualGeohashOf(channel)}` : channel;
   // Private group channels (`group:<id>`): messages are ChaCha20-Poly1305
@@ -1402,7 +1403,7 @@ export default function MessageThread({
   // store. Drives the member count and the @-mention candidates.
   const [geoMembers, setGeoMembers] = useState<GeoParticipant[]>([]);
   useEffect(() => {
-    // Only polled for geo channels; geoMembers is never read otherwise, so a
+    // Only polled for geo channels. geoMembers is never read otherwise, so a
     // stale value on a non-geo channel is harmless and needs no reset.
     if (!isGeo) return;
     function sample(): void {
@@ -1440,7 +1441,8 @@ export default function MessageThread({
 
   // Reverse-geocoded name for a location channel's cell, shown in the header
   // subtitle as "~Old Town". Present once the cell has a geohash
-  // (teleported always; named only with location on) and geocoding succeeds.
+  // (always when teleported, else only with location on) and geocoding
+  // succeeds.
   const channelGeohash = isGeo
     ? (manualGeohashOf(channel) ??
       getMeshService()?.getChannelGeohash(channel) ??
@@ -1451,9 +1453,9 @@ export default function MessageThread({
   );
 
   // Unseen board notices for this room, driving a dot on the header's notices
-  // icon. A non-geo public channel (#bluetooth) uses the mesh board (""); a geo
-  // channel uses its own cell. Opening the sheet clears both, since it shows the
-  // "Here" and "Mesh" tabs together.
+  // icon. A non-geo public channel (#bluetooth) uses the mesh board (""), and a
+  // geo channel uses its own cell. Opening the sheet clears both, since it
+  // shows the "Here" and "Mesh" tabs together.
   const noticeGeohash = channelGeohash ?? "";
   const unseenNotices = useActivityStore((s) =>
     s.entries.reduce(
@@ -1656,8 +1658,8 @@ export default function MessageThread({
   // @-mention suggestions. Who can be tagged depends on the thread: a group's
   // roster, a location cell's active participants, or a channel's nearby peers.
   // A DM has only one other person, so mentions there add nothing. Nearby peers
-  // and participants already exclude blocked people; a roster does not. Relay
-  // nodes are left out: nobody reads a mention of one.
+  // and participants already exclude blocked people, but a roster does not.
+  // Relay nodes are left out: nobody reads a mention of one.
   const mentionCandidates = useMemo<{ id: string; nickname: string }[]>(() => {
     if (isDmChannel(channel)) return [];
     if (isGroupChannel(channel)) {
@@ -1750,7 +1752,7 @@ export default function MessageThread({
   );
   // The voice meter's history, and the plain array behind it.
   //
-  // The ref is the one that gets shifted; the shared value is handed a copy, so
+  // The ref is the one that gets shifted. The shared value is handed a copy, so
   // the UI thread always reads a settled array rather than one being mutated
   // underneath it. See WaveBar.
   const waveLevels = useSharedValue<number[]>(
@@ -1777,8 +1779,8 @@ export default function MessageThread({
   // re-render a thread of hundreds of bubbles.
   const cancelSlide = useSharedValue(0);
   // Whether letting go now cancels. Decided on the UI thread beside the travel
-  // it derives from; the React copy is for the hint's text, glyph and color and
-  // flips at most twice per hold.
+  // it derives from. The React copy is for the hint's text, glyph and color,
+  // and flips at most twice per hold.
   const cancelArmedShared = useSharedValue(false);
   // Whether this hold can be locked, and whether it already was.
   //
@@ -1831,7 +1833,7 @@ export default function MessageThread({
   // VoiceOver's half of the live voice rows, which TalkBack hears through
   // their alert role and live region: who started talking and when it ended,
   // and on this side, running out. Silent while this side holds the mic, when
-  // the row is hidden too, so VoiceOver speaks nothing into a recording; the
+  // the row is hidden too, so VoiceOver speaks nothing into a recording. The
   // incoming audio is held back for the same reason. Going live is said by
   // haptics alone, since speech then would be sent as part of the burst. The
   // limit may speak: capture has already stopped by then.
@@ -1984,13 +1986,13 @@ export default function MessageThread({
     canTranscodeVideo() &&
     (sheetAttachment.durationMs ?? 0) > MIN_TRIM_MS;
   const [captionDraft, setCaptionDraft] = useState("");
-  // Brief hint above the compose bar on why a send has not arrived; see
-  // showNotice.
+  // Brief hint above the compose bar on why a send has not arrived (see
+  // showNotice).
   const [composerNotice, setComposerNotice] = useState<AttachmentNotice | null>(
     null,
   );
   // Brief confirmation pill. Separate from composerNotice: that strip explains
-  // why a message has not arrived and belongs above the compose bar; this
+  // why a message has not arrived and belongs above the compose bar, while this
   // confirms something the user just did and has to show wherever they did it,
   // over the full-screen photo viewer included.
   //
@@ -2010,7 +2012,7 @@ export default function MessageThread({
   const [infoMessageId, setInfoMessageId] = useState<string | null>(null);
   // Undo Send: a just-sent message is held briefly before it actually
   // transmits, so it can be recalled. The ref holds the live pending record
-  // (and its timer) for commit/flush; the state drives the Undo pill.
+  // (and its timer) for commit/flush, and the state drives the Undo pill.
   const pendingSendRef = useRef<{
     msg: ChatMessage;
     timer: ReturnType<typeof setTimeout>;
@@ -2325,8 +2327,8 @@ export default function MessageThread({
   // The one case that overrides "leave someone who scrolled up where they are":
   // they sent a message, which went to the end of the thread, and leaving it
   // off screen reads as a send that did not work. Only for sends into the
-  // thread on screen; forwarding into another conversation must not move this
-  // one.
+  // thread on screen, since forwarding into another conversation must not move
+  // this one.
   function followOwnMessage(): void {
     ownSendRef.current = true;
     // We are putting them at the end. Without this, a photo settling its real
@@ -2531,7 +2533,8 @@ export default function MessageThread({
         );
         return;
       }
-      // Only a mint-confirmed claim buzzes; one stored offline is not settled.
+      // Only a mint-confirmed claim buzzes, since one stored offline is not
+      // settled.
       if (result.outcome === "swapped") succeeded();
       showAlert(
         `+${formatUnitAmount(result.amount, result.unit)}`,
@@ -2614,7 +2617,7 @@ export default function MessageThread({
   }
 
   // A public room's sender is a mesh peer ID or a `nostr_` key (a location
-  // channel or the bridge); the block store takes either, and every intake
+  // channel or the bridge). The block store takes either, and every intake
   // already drops what it lists. A mesh peer's session goes too, as from the
   // DM list.
   function confirmBlockSender(message: ChatMessage): void {
@@ -2829,7 +2832,7 @@ export default function MessageThread({
       ...(nearby ? { nearbyOnly: true } : {}),
     };
     // Sending is what creates the conversation. Inbound messages already call
-    // addChannel before addMessage; without the same call here, a thread you
+    // addChannel before addMessage. Without the same call here, a thread you
     // started yourself (tapping a member in a channel, say) would hold its
     // messages but never appear in the DM list, which renders from `channels`.
     // Idempotent, so re-sending in an existing thread is a no-op.
@@ -2945,7 +2948,7 @@ export default function MessageThread({
 
   // Build a local attachment message immediately (instant feedback), then read
   // the file bytes and transmit them over the mesh asynchronously. Defaults to
-  // the open thread; forwardMessage() below passes a different target.
+  // the open thread, but forwardMessage() below passes a different target.
   function sendAttachmentMessage(
     type: ChatAttachment["type"],
     uri: string,
@@ -2966,7 +2969,7 @@ export default function MessageThread({
     // that too (file-transfer-service drops a packet tagged for a room that
     // refuses media). Sending anyway would leave a bubble here that reaches
     // nobody, so refuse at the source. The composer disables its attach button
-    // and the forward sheet grays the target, both with the reason; this is the
+    // and the forward sheet grays the target, both with the reason. This is the
     // backstop for any other caller.
     if (
       !canSendMedia(targetChannel) &&
@@ -3022,7 +3025,7 @@ export default function MessageThread({
     const service = getMeshService();
     if (!service) {
       releaseFile();
-      // Nothing will ever settle it otherwise; failed offers the retry.
+      // Nothing else will ever settle it, and "failed" offers the retry.
       useChatStore.getState().setMessageStatus(targetChannel, msg.id, "failed");
       return;
     }
@@ -3104,7 +3107,7 @@ export default function MessageThread({
     // A thread opened before the peer was in range has no session yet, and
     // without one an Airhop peer reads as bitchat and gets bitchat's shrink.
     // The handshake and the proof after it are round trips, so the budget waits
-    // briefly for them; a peer that never proves anything costs that wait.
+    // briefly for them. A peer that never proves anything costs that wait.
     if (isDmChannel(targetChannel)) {
       const peerID = peerIDOfDm(targetChannel);
       const service = getMeshService();
@@ -3228,7 +3231,7 @@ export default function MessageThread({
   // the reader where they are instead of opening a thread the message never
   // reached.
   function forwardMessage(source: ChatMessage, targetChannel: string): boolean {
-    // The forward sheet grays every room for ecash; this is the backstop for
+    // The forward sheet grays every room for ecash. This is the backstop for
     // any other caller (see forward-rules.ts).
     if (!forwardAllowed(targetChannel, [source])) return false;
     // A place is addressed to one person, so it does not travel on. Forwarding
@@ -3248,7 +3251,7 @@ export default function MessageThread({
       showAlert(t("chat.forward.app_row"), t("chat.forward.app_row_body"));
       return false;
     }
-    // A stream still running has nothing to send yet; its recording, once it
+    // A stream still running has nothing to send yet. Its recording, once it
     // ends, forwards like any video.
     if (source.liveVideo !== undefined) return false;
     // A forward is a message of its own, not a reply in a thread that may not
@@ -3287,7 +3290,7 @@ export default function MessageThread({
       );
       return true;
     }
-    // The forward sheet grays a DM that cannot hold the text; this is the
+    // The forward sheet grays a DM that cannot hold the text. This is the
     // backstop for any other caller. Refused rather than cut: see
     // forwardTextFits.
     const sealed =
@@ -3314,7 +3317,7 @@ export default function MessageThread({
       forwarded: true,
       status: "sending",
     };
-    // Forwarding into the thread on screen is a send like any other; forwarding
+    // Forwarding into the thread on screen is a send like any other. Forwarding
     // out of it must leave this list exactly where the reader had it.
     if (targetChannel === channel) followOwnMessage();
     addMessage(msg);
@@ -3575,8 +3578,8 @@ export default function MessageThread({
       uri: asset.uri,
       sizeBytes: asset.fileSize,
       // An image goes out under bitchat's stable-ID name so the far side can
-      // dedup it and acknowledge it. A video is renamed when it is shrunk; the
-      // picker's name only shows in the caption sheet.
+      // dedup it and acknowledge it. A video is renamed when it is shrunk, so
+      // the picker's name only shows in the caption sheet.
       name:
         type === "video"
           ? (asset.fileName ?? "video.mp4")
@@ -3611,7 +3614,7 @@ export default function MessageThread({
       // decode than the camera's own. Android's camera app takes no quality
       // and records at its own.
       videoQuality: ImagePicker.UIImagePickerControllerQualityType.VGA640x480,
-      // Stills only; see videoQuality for a recording.
+      // Stills only. See videoQuality for a recording.
       quality: UPLOAD_QUALITY_VALUES[useSettingsStore.getState().uploadQuality],
       allowsEditing: false,
     });
@@ -3761,7 +3764,7 @@ export default function MessageThread({
   ): Promise<void> {
     // A group post carries no attachment, so a group burst is kept only where
     // its recording can go through a Blossom server for the members out of
-    // range; otherwise those in range heard it live.
+    // range. Otherwise it is dropped, since those in range heard it live.
     if (isGroup && !sendsMediaRemotely(channel, "voice")) return;
     try {
       // Named after the burst it is a recording of, in bitchat's
@@ -3769,7 +3772,7 @@ export default function MessageThread({
       //
       // That name is the only thing tying this file to the live bubble a
       // listener already has on screen. bitchat matches the two by burst ID and
-      // swaps the finished audio into the existing row; a name it cannot parse
+      // swaps the finished audio into the existing row. A name it cannot parse
       // matches nothing, and the same speech arrives twice: once as the burst
       // they heard, once as a note repeating it. bitchat takes the 16
       // characters after `voice_` and requires every one of them to be hex.
@@ -4157,8 +4160,8 @@ export default function MessageThread({
     else released();
   }, []);
 
-  // The hold became hands-free. The microphone is already open and stays open;
-  // the X and Send appear exactly as they do for a tapped voice note.
+  // The hold became hands-free. The microphone is already open and stays open,
+  // and the X and Send appear exactly as they do for a tapped voice note.
   const lockTalk = useCallback((): void => {
     held();
     setCancelArmed(false);
@@ -4188,7 +4191,7 @@ export default function MessageThread({
   // Hold the mic to talk, slide back to cancel.
   //
   // A Pan with no minimum distance: a press that also reports movement.
-  // `onBegin` fires as the finger lands; `onFinalize` fires on every ending
+  // `onBegin` fires as the finger lands, and `onFinalize` fires on every ending
   // there is (release, system cancellation, an incoming call), which is what
   // stops a live microphone outliving the touch that opened it.
   //
@@ -4200,8 +4203,8 @@ export default function MessageThread({
   const talkConfig = useMemo<PanGestureConfig>(
     () => ({
       minDistance: 0,
-      // A cancel takes the finger off the button immediately; the hold has to
-      // survive that.
+      // A cancel takes the finger off the button immediately, and the hold has
+      // to survive that.
       shouldCancelWhenOutside: false,
       onBegin: () => {
         "worklet";
@@ -4323,7 +4326,7 @@ export default function MessageThread({
   }
 
   // The stream is over. A recording that fits one file transfer follows it,
-  // and takes over every viewer's live row; a longer one stays here, since
+  // and takes over every viewer's live row. A longer one stays here, since
   // viewers already hold the copy they rebuilt.
   function handleLiveFinished(recording: FinishedLiveVideo): void {
     if (recording.fitsAsFile) {
@@ -4359,7 +4362,7 @@ export default function MessageThread({
   }
 
   // The camera's twin of the mic, kept apart from the voice and live state
-  // above; see video-note-recorder.tsx.
+  // above (see video-note-recorder.tsx).
   const [composeAreaHeight, setComposeAreaHeight] = useState(0);
   const videoNote = useVideoNoteRecorder({
     // isPTTActive covers the mic while it is still opening, before isRecording
@@ -4373,8 +4376,8 @@ export default function MessageThread({
     onStart: silencePlayback,
   });
 
-  // The mesh holds incoming live sound while a note records; see
-  // setNoteRecording.
+  // The mesh holds incoming live sound while a note records (see
+  // setNoteRecording).
   const noteRecording = isRecording || videoNote.active;
   // Video notes hold still while the camera or a live stream has the screen,
   // and while nobody can see them (background, the app lock).
@@ -4443,7 +4446,7 @@ export default function MessageThread({
   const barLockHint = noteBar?.canLock ?? lockHintVisible;
   const barSeconds = noteBar?.seconds ?? recordingSecs;
 
-  // The hint fades as the mic closes on it; the armed copy replaces it.
+  // The hint fades as the mic closes on it, then the armed copy replaces it.
   const cancelHintStyle = useAnimatedStyle(() => ({
     opacity: 1 - 0.5 * (cancelSlide.value / CANCEL_SLIDE_DISTANCE),
   }));
@@ -4512,7 +4515,7 @@ export default function MessageThread({
   // and so has no live frames to read.
   //
   // Polled off the recorder rather than read from `recorderState`, whose every
-  // sample is a re-render of the whole thread. Metering is in decibels; the
+  // sample is a re-render of the whole thread. Metering is in decibels, and the
   // conversion turns that back into the same 0-to-1 amplitude the live path
   // reports, so both feed one curve.
   useEffect(() => {
@@ -4551,7 +4554,7 @@ export default function MessageThread({
     return () => clearInterval(timer);
   }, [channel, liveVoiceEnabled]);
   // The mic in a group is live voice, sealed to each member in range, or a note
-  // through a Blossom server, so it is offered while either can go out; other
+  // through a Blossom server, so it is offered while either can go out. Other
   // media stays off there.
   const micAllowed =
     mediaAllowed || (isGroup && (liveAvailable || groupNoteAvailable));
@@ -4646,7 +4649,7 @@ export default function MessageThread({
   // `handsFreeRecording` on it, so a denied permission cannot leave the flag on
   // describing a bar that is not on screen.
   //
-  // `hold` is the press this belongs to; everything after an await is checked
+  // `hold` is the press this belongs to. Everything after an await is checked
   // against it, as in handleTalkStart. A quick tap released first would
   // otherwise start recording unheld, leaving a bar only another full hold
   // could dismiss. Omitted by hands-free callers, which have no release to
@@ -4763,7 +4766,7 @@ export default function MessageThread({
       // As the empty-recording branch above.
       setToast({ message: t("chat.voice.not_recorded"), icon: "mic-off" });
     } finally {
-      // Always, even if stop() threw; see releaseAudioSession.
+      // Always, even if stop() threw (see releaseAudioSession).
       await releaseAudioSession();
     }
   }
@@ -5017,7 +5020,7 @@ export default function MessageThread({
   // other apps. Sharing goes through a FileProvider and works on both platforms.
   //
   // `insideViewer`: as saveAttachmentToDevice. The native share sheet presents
-  // fine over the viewer; only this app's failure dialog cannot.
+  // fine over the viewer, but this app's failure dialog cannot.
   async function openAttachment(
     attachment: ChatAttachment,
     insideViewer = false,
@@ -5236,7 +5239,7 @@ export default function MessageThread({
       } else {
         actions.push({
           name: "media",
-          // A video note always plays; the action switches its sound, and is
+          // A video note always plays. The action switches its sound, and is
           // named for what it will do, like the play and pause pair.
           label: isVideoNoteName(attachment.name)
             ? playing
@@ -5674,9 +5677,9 @@ export default function MessageThread({
               tokens.length > 0 && tokens[0]!.raw.trim() === body.trim();
 
             // What the render props below will draw for this row beyond the
-            // message itself; see MessageBubble's `renderState`. `claimingToken`
-            // is not compared per-token, since every claim button is disabled
-            // while any swap is in flight.
+            // message itself (see MessageBubble's `renderState`).
+            // `claimingToken` is not compared per-token, since every claim
+            // button is disabled while any swap is in flight.
             const renderState = [
               revealedAttachments.has(item.id) ? "reveal" : "",
               playingMessageId === item.id ? "play" : "",
@@ -5757,7 +5760,7 @@ export default function MessageThread({
           onScrollBeginDrag={() => {
             landingRef.current = false;
           }}
-          // 16 ms would fire this every frame; 100 is enough to know which end
+          // 16 ms would fire this every frame. 100 is enough to know which end
           // of the thread someone is reading.
           scrollEventThrottle={100}
           onContentSizeChange={() => {
@@ -5925,8 +5928,8 @@ export default function MessageThread({
           </View>
         )}
 
-      {/* Standing, so the limit is clear before anything is typed; hidden
-          while a per-send hint is up, so the two never stack. */}
+      {/* Standing, so the limit is clear before anything is typed. Hidden while
+          a per-send hint is up, so the two never stack. */}
       {!dmKeyless &&
         !leftGeoCell &&
         needsInternet &&
@@ -5957,8 +5960,9 @@ export default function MessageThread({
           <Text style={styles.noticeText}>{T("chat.thread.no_route")}</Text>
         </View>
       )}
-      {/* Their texts go multi-hop or over the internet; a file only ever takes
-          a direct link, so say so rather than leave a bare red bubble. */}
+      {/* Their texts go multi-hop or over the internet. A video or file only
+          takes a direct link, and a photo or voice note needs one or the
+          internet, so say so rather than leave a bare red bubble. */}
       {isDM && composerNotice === "media-far" && (
         <View style={styles.noticeBar}>
           <Feather name="bluetooth" size={12} color={Colors.textMuted} />
@@ -6029,7 +6033,7 @@ export default function MessageThread({
           style={styles.fullscreenBackdrop}
           onPress={() => setFullscreenImage(null)}
           // A tap-anywhere dismiss for sighted users. As an accessible element
-          // it would fold the photo and its Save and Share into one node; the
+          // it would fold the photo and its Save and Share into one node. The
           // Close button is the screen reader's way out.
           accessible={false}
         >
@@ -6470,8 +6474,8 @@ export default function MessageThread({
                       // reader on, so this is a start/stop toggle there, with
                       // no cancel.
                       accessibilityHint={T("chat.voice.a11y_toggle")}
-                      // The double tap arrives differently on each platform;
-                      // see screen-reader-actions.ts.
+                      // The double tap arrives differently on each platform
+                      // (see screen-reader-actions.ts).
                       accessibilityActions={activateOnly(Platform.OS)}
                       onAccessibilityTap={toggleTalkFromScreenReader}
                       onAccessibilityAction={(event) => {
@@ -6591,7 +6595,7 @@ export default function MessageThread({
                 <Feather name="lock" size={13} color={Colors.textMuted} />
               </View>
             )}
-            {/* A voice note can be canceled before anyone hears it; a live
+            {/* A voice note can be canceled before anyone hears it. A live
                 burst already played on the other phone, so the sender must know
                 which this is. */}
             {/* Past the ceiling nothing goes out, so the badge says it ended
@@ -6600,7 +6604,7 @@ export default function MessageThread({
               <LiveBadge ended={burstEnded} accessibilityLiveRegion="polite" />
             )}
             {/* Past the ceiling the meter goes muted and flat, like the badge.
-              A video note has no meter; the camera circle above shows it is
+              A video note has no meter. The camera circle above shows it is
               recording, and the timer keeps its place at the end. */}
             {noteBar === null ? (
               <VoiceWave
@@ -6612,7 +6616,7 @@ export default function MessageThread({
             ) : (
               <View style={styles.recordingWave} />
             )}
-            {/* Red while recording; muted once a live burst is past its
+            {/* Red while recording, and muted once a live burst is past its
               ceiling, when nothing more goes out. */}
             <Text
               style={[
@@ -7321,7 +7325,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     },
     accentPressed: { opacity: PRESSED_OPACITY },
     // The mic's touch target: MIN_TOUCH square, occupying only the drawn
-    // button's footprint. Padding rather than hitSlop; see the wrapper.
+    // button's footprint. Padding rather than hitSlop (see the wrapper).
     pttTarget: {
       padding: (MIN_TOUCH - COMPOSE_BUTTON_SIZE) / 2,
       margin: -(MIN_TOUCH - COMPOSE_BUTTON_SIZE) / 2,

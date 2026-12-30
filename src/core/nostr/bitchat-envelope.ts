@@ -61,7 +61,7 @@ function peerIdBytes(peerID: string | null): Uint8Array {
 // A null sender is a pseudonymous DM (a location channel), which must not carry
 // our durable mesh ID: that would tie the per-cell identity to it. It gets
 // fresh random bytes per envelope instead. The gift wrap authenticates the
-// sender; the field is only what that sender says its mesh identity is (see
+// sender. The field is only what that sender says its mesh identity is (see
 // decodeBitchatEnvelope).
 function wrap(
   senderPeerID: string | null,

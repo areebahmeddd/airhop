@@ -60,7 +60,7 @@ final class AirhopBLEModule: RCTEventEmitter {
   // connection attempt if the CBPeripheral is deallocated, and `connect(_:)`
   // does not retain it for us.
   private var centralLinks: [String: CBPeripheral] = [:]
-  // A controller holds only a handful of client links; dialing past that
+  // A controller holds only a handful of client links. Dialing past that
   // fails and destabilizes the links already up.
   private static let maxCentralLinks = 6
   // Central links whose characteristic is discovered and notifying, i.e. the
@@ -99,7 +99,7 @@ final class AirhopBLEModule: RCTEventEmitter {
   // would never fire. A dispatch timer needs no run loop and fires on the queue
   // CoreBluetooth expects to be called from.
   private var rssiTimers: [String: DispatchSourceTimer] = [:]
-  // The writes each link has not yet handed to the radio, in both roles; see
+  // The writes each link has not yet handed to the radio, in both roles. See
   // LinkWriteQueue for the rules. A queue per link, so one slow neighbor fills
   // only its own and hears WRITE_BUSY while the others keep moving. Discarded
   // with its link. On `queue`, like all the state here.
@@ -146,7 +146,7 @@ final class AirhopBLEModule: RCTEventEmitter {
       self, selector: #selector(appDidEnterBackground),
       name: UIApplication.didEnterBackgroundNotification, object: nil)
     // A Bluetooth relaunch builds this module in the background, before either
-    // notification. Read on main, as UIKit requires; later notifications queue
+    // notification. Read on main, as UIKit requires. Later notifications queue
     // behind it, so the order holds.
     DispatchQueue.main.async { [weak self] in
       let active = UIApplication.shared.applicationState == .active
@@ -221,13 +221,13 @@ final class AirhopBLEModule: RCTEventEmitter {
     if let restored = AirhopBLERestoration.shared.takeCentral() {
       restored.delegate = self
       centralManager = restored
-      // Must be retained; see centralLinks.
+      // Must be retained (see centralLinks).
       for peripheral in AirhopBLERestoration.shared.takeRestoredPeripherals() {
         peripheral.delegate = self
         centralLinks[centralLinkID(for: peripheral)] = peripheral
       }
       // Its poweredOn went to AirhopBLERestoration. Replayed so restored links
-      // are rediscovered and JS hears the radio; the handler is idempotent if
+      // are rediscovered and JS hears the radio. The handler is idempotent if
       // the real callback is still queued. The peripheral needs no replay: its
       // poweredOn only resets what a power cycle discards.
       if restored.state == .poweredOn {
@@ -359,7 +359,7 @@ final class AirhopBLEModule: RCTEventEmitter {
   ) {
     queue.async { [weak self] in
       guard let self else { return }
-      // Unused here; see startAdvertisingNow.
+      // Unused here (see startAdvertisingNow).
       _ = localName
       let manager = self.ensurePeripheralManager()
 
@@ -536,11 +536,11 @@ final class AirhopBLEModule: RCTEventEmitter {
         "authorization": authorization,
         // Android-only inputs to the power policy. CoreBluetooth
         // exposes no scan-rate control, so a battery reading here would
-        // have nothing to drive; -1 tells the policy to leave the mode
-        // alone rather than infer a flat battery. Low Power Mode is left
-        // out for the same reason: the OS already throttles BLE under it,
-        // and reporting it would only raise a "scanning less often"
-        // banner for a change this module cannot make.
+        // have nothing to drive. The -1 tells the policy to leave the mode
+        // alone rather than infer a flat battery. Low Power Mode is left out
+        // for the same reason: the OS already throttles BLE under it, and
+        // reporting it would only raise a "scanning less often" banner for a
+        // change this module cannot make.
         "batteryPercent": -1,
         "charging": false,
         "powerSaveMode": false,
@@ -589,7 +589,8 @@ final class AirhopBLEModule: RCTEventEmitter {
   // media is sent or watched, and for .medium afterwards: CoreBluetooth cannot
   // withdraw a request, so a central asked once keeps .medium for the rest of
   // that connection rather than whatever it chose itself. Only the peripheral role
-  // has this call; CoreBluetooth gives a central no say over the interval.
+  // has this call, since CoreBluetooth gives a central no say over the
+  // interval.
   @objc
   func setLiveMediaActive(
     _ active: Bool,
@@ -624,7 +625,7 @@ final class AirhopBLEModule: RCTEventEmitter {
   // this one included (0 when it went straight out), so the sender sees a
   // backlog build rather than only a refusal once it is full. WRITE_BUSY means
   // this link's queue is full. `ttlMs` > 0 drops the write unsent once it has
-  // been queued that long, found at the head or when a later write is queued;
+  // been queued that long, found at the head or when a later write is queued.
   // TypeScript sets it for live media, and nothing here reads the bytes to
   // decide.
   @objc
@@ -809,7 +810,7 @@ extension AirhopBLEModule: CBCentralManagerDelegate {
       actuallyScanning = false
 
     case .resetting:
-      // The stack is restarting; another update follows. Treat it like a
+      // The stack is restarting, and another update follows. Treat it like a
       // power cycle so nothing is left addressing a dead link.
       retireAllCentralLinks()
       actuallyScanning = false
@@ -854,7 +855,7 @@ extension AirhopBLEModule: CBCentralManagerDelegate {
     // Past the ceiling, flood routing reaches the rest of a crowded room
     // through the links it has.
     guard centralLinks.count < Self.maxCentralLinks else { return }
-    // Retained before connecting; see centralLinks.
+    // Retained before connecting (see centralLinks).
     peripheral.delegate = self
     centralLinks[linkID] = peripheral
     central.connect(peripheral, options: nil)
@@ -1200,8 +1201,9 @@ extension AirhopBLEModule: CBPeripheralManagerDelegate {
     // there is one, since indexing [0] on an empty array would crash.
     guard let first = requests.first else { return }
 
-    // A frame longer than MTU-3 arrives as a long write, in chunks; joined
-    // here, or each chunk reaches JS as a packet that fails to decode.
+    // A frame longer than MTU-3 arrives as a long write, in chunks. They are
+    // joined here, since a chunk alone would reach JS as a packet that fails to
+    // decode.
     let ours = requests.filter { $0.characteristic.uuid == BLEConst.characteristicUUID }
     let frames: [LongWrite.Frame<UUID>]
     switch LongWrite.join(

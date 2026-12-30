@@ -12,7 +12,7 @@
 //
 // Pure and synchronized, with no Android dependency: the module calls it from
 // the native-modules thread, the main handler and GATT binder threads alike. It
-// never reads the bytes; an entry expires only by the time-to-live its caller
+// never reads the bytes. An entry expires only by the time-to-live its caller
 // gave it.
 package org.onemindlabs.airhop.ble
 
@@ -25,9 +25,9 @@ internal class LinkWriteQueue(
         SEND,
         // Queued behind a write the radio holds or a retry already scheduled.
         QUEUED,
-        // Over the count or byte bound; nothing was queued.
+        // Over the count or byte bound, so nothing was queued.
         FULL,
-        // The link went away; nothing was queued.
+        // The link went away, so nothing was queued.
         CLOSED,
     }
 
@@ -82,7 +82,7 @@ internal class LinkWriteQueue(
     }
 
     // Owner only. The bytes to hand to the radio, after dropping every expired
-    // entry at the head; null, releasing ownership, when none is left.
+    // entry at the head. Null, releasing ownership, when none is left.
     @Synchronized
     fun claimHead(nowMs: Long): ByteArray? {
         while (true) {
@@ -102,8 +102,8 @@ internal class LinkWriteQueue(
     }
 
     // A head the radio has held past STALL_TIMEOUT_MS is taken as done, without
-    // a resend, since its completion callback is not coming; what follows is
-    // as for completed. Null when nothing has stalled. Without this a lost
+    // a resend, since its completion callback is not coming. What follows is as
+    // for completed. Null when nothing has stalled. Without this a lost
     // callback holds the link's writes forever while the link itself looks
     // healthy. The caller checks on each write and on a periodic tick, so a
     // stall needs no timer of its own.
@@ -134,11 +134,11 @@ internal class LinkWriteQueue(
         return scheduleRetry()
     }
 
-    // The radio finished with the head. A failure is sent again a few times; a
-    // success, or a failure past its tries, moves on. A callback while the radio
-    // holds nothing of this link's is stale and ignored: its queue was discarded
-    // and rebuilt, or its head was released as stalled and the next is owned but
-    // not yet claimed, which it must not complete unsent.
+    // The radio finished with the head. A failure is sent again a few times. A
+    // success, or a failure past its tries, moves on. A callback while the
+    // radio holds nothing of this link's is stale and ignored: its queue was
+    // discarded and rebuilt, or its head was released as stalled and the next
+    // is owned but not yet claimed, which it must not complete unsent.
     @Synchronized
     fun completed(success: Boolean): Next {
         if (!inFlight || handedAtMs == null) return Next.IDLE

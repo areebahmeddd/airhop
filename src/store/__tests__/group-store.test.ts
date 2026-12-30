@@ -63,7 +63,7 @@ describe("group store", () => {
     expect(useGroupStore.getState().nameForChannel(channel)).toBe("crew");
   });
 
-  // The fingerprint is a hash of the Noise key; the roster pairs it with a
+  // The fingerprint is a hash of the Noise key. The roster pairs it with a
   // signing key the state itself supplies, so that key is pinned as well.
   it("refuses a creator whose signing key changed", () => {
     const creator = member("me");
@@ -158,7 +158,7 @@ describe("group store", () => {
     useGroupStore.getState().upsertFromState(state);
     const rt = useGroupStore.getState().getByID(groupID)!;
 
-    // Creator seals a message; member opens it with the stored key.
+    // The creator seals a message, and the member opens it with the stored key.
     const payload = sealGroupMessage({
       content: "wheels up",
       messageID: "g1",
@@ -304,8 +304,8 @@ describe("group store", () => {
       store.leave(id);
       expect(useGroupStore.getState().invite(id)).toBeUndefined();
       expect(useGroupStore.getState().hasLeft(id)).toBe(true);
-      // A copy of the same invite by its other route is one already declined;
-      // a re-add rotates the key, so it is newer.
+      // A copy of the same invite by its other route is one already declined. A
+      // re-add rotates the key, so it is newer.
       expect(useGroupStore.getState().leftAtOrAfter(id, 0)).toBe(true);
       expect(useGroupStore.getState().leftAtOrAfter(id, 1)).toBe(false);
     });
@@ -424,7 +424,7 @@ describe("group store", () => {
     });
   });
 
-  // A copy sealed just before a roster change still opens for a day; the key
+  // A copy sealed just before a roster change still opens for a day. The key
   // that replaced it is never kept, and an expired one goes.
   it("keeps a replaced epoch key for a day, to open only", () => {
     jest.useFakeTimers();

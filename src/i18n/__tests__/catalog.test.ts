@@ -96,7 +96,7 @@ describe.each(CODES)("%s", (code) => {
 
 describe("terminal punctuation", () => {
   // House rule: titles, buttons, labels and one-fragment subtitles take no full
-  // stop; modal bodies, empty states and anything running to two or more
+  // stop. Modal bodies, empty states and anything running to two or more
   // sentences take one on every sentence, the last included.
   //
   // Only that last clause is checked. Whether a lone string is a fragment or a
@@ -105,15 +105,15 @@ describe("terminal punctuation", () => {
   //
   // Two shapes, because scripts differ on whether a space follows a terminator.
   // A space-delimited one needs the whitespace to tell a sentence break from
-  // "1.5" and "e.g."; CJK writes no space and its terminators never appear
-  // inside a number. Thai and Lao are exempt: neither has sentence-final
+  // "1.5" and "e.g.", while CJK writes no space and its terminators never
+  // appear inside a number. Thai and Lao are exempt: neither has sentence-final
   // punctuation, and the stops Thai does write are abbreviation markers.
   // Greek's question mark is the semicolon, which counts only in Greek, since
   // elsewhere it joins clauses rather than ending a sentence.
   const sentenceBreak = (extra: string) =>
     new RegExp(`[.!?؟۔।።။។${extra}]["'”»)]?\\s|[。！？]`, "u");
   // A trailing placeholder is terminated by whatever fills it. Only the final
-  // position counts; one mid-string still needs real punctuation after it.
+  // position counts. One mid-string still needs real punctuation after it.
   const terminated = (extra: string) =>
     new RegExp(`([.!?…؟۔।።။។。！？${extra}]["'”»)]?|\\{\\w+\\})$`, "u");
 
@@ -425,7 +425,7 @@ describe("foreign scripts", () => {
 // Rendered counts are checked as well as catalog text, because a bare locale can
 // resolve to its own digits, as Bengali does.
 describe("numerals", () => {
-  // Any decimal digit but 0 to 9, whatever its script; Ethiopic numerals are
+  // Any decimal digit but 0 to 9, whatever its script. Ethiopic numerals are
   // not decimal digits to Unicode, so they are named.
   const NON_LATIN_DIGIT = /[^\P{Nd}0-9]|[\u1369-\u1371]/u;
 

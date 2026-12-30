@@ -6,8 +6,8 @@
 //
 // No i18n library. i18next and react-intl bring namespaces, lazy network
 // backends and untyped runtime keys, none of which an offline-first app with a
-// bundled catalog can use. Completeness comes from `tsc`; see
-// `locales/types.ts`.
+// bundled catalog can use. Completeness comes from `tsc` (see
+// `locales/types.ts`).
 
 import { useSettingsStore } from "@store/settings-store";
 import { stripInvisibles } from "@utils/strip-invisibles";
@@ -195,13 +195,13 @@ export function languageForTags(tags: readonly string[]): LanguageCode {
 // Null when the tag names nothing Airhop knows, so a preference list can move
 // on to its next entry rather than stopping at English.
 function matchTag(tag: string): LanguageCode | null {
-  // A device can be set to the pseudolocale tag on a debug build; it is a
+  // A device can be set to the pseudolocale tag on a debug build. It is a
   // debugging instrument, so it is never inferred, only chosen.
   if (tag !== PSEUDO_LANGUAGE && isLanguageCode(tag)) return tag;
 
   // The Punjabi catalog is Gurmukhi. Pakistan writes Shahmukhi, an Arabic
   // script with no letters in common, so it is no match. Android's resource
-  // layer already declines it on script; this is the same rule in JavaScript.
+  // layer already declines it on script. This is the same rule in JavaScript.
   if (/^pa[-_](PK|Arab)/i.test(tag)) return null;
 
   // The script picks the Kurdish catalog, never the region: Arabic script is
@@ -216,7 +216,7 @@ function matchTag(tag: string): LanguageCode | null {
     if (isLanguageCode(base)) return base;
   }
   if (tag.startsWith("zh")) {
-    // A named script decides; the region only when there is none, since iOS
+    // A named script decides, and the region only when there is none, since iOS
     // adds one to every tag and Hong Kong has Simplified readers too.
     if (/Hans/i.test(tag)) return "zh-Hans";
     return /Hant|TW|HK|MO/i.test(tag) ? "zh-Hant" : "zh-Hans";
@@ -343,7 +343,7 @@ export function applyLayoutDirection(code: LanguageCode): void {
   // Unconditional: `I18nManager.isRTL` is a constant read at module load, so it
   // answers with the direction this process booted in and never moves. Guarded
   // on it, only the first change per session takes effect. Setting the same
-  // value twice is free; the write below is what needs a guard.
+  // value twice is free. The write below is what needs a guard.
   I18nManager.forceRTL(shouldBeRTL);
   // Only on a change: a zustand `set` persists the whole store, and this runs at
   // every launch and on every preference change.
@@ -519,7 +519,7 @@ function formatCount(language: LanguageCode, count: number): string {
 }
 
 // Translators are cached per language so their identity is stable. Components
-// pass `T` in dependency arrays and memo comparators; a fresh function each
+// pass `T` in dependency arrays and memo comparators. A fresh function each
 // render would defeat every one of them.
 const TRANSLATORS = new Map<LanguageCode, Translator>();
 
@@ -600,9 +600,9 @@ export function useTPlural(): PluralTranslator {
 // Services, stores and notification builders cannot use a hook, and read the
 // same store so they are never out of step with the screen.
 //
-// Translate at display, never at storage. A notification body is translated when
-// posted; anything persisted to MMKV stores the key and translates on render.
-// See `systemKey` in `@store/chat-store` and `@utils/message-text`.
+// Translate at display, never at storage. A notification body is translated
+// when posted. Anything persisted to MMKV stores the key and translates on
+// render. See `systemKey` in `@store/chat-store` and `@utils/message-text`.
 
 export function getLanguage(): LanguageCode {
   return activeLanguage(useSettingsStore.getState().language);

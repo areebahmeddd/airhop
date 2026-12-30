@@ -29,7 +29,7 @@ export const HELD_SESSION_GRACE_MS = 60_000;
 // while it waits for the responder's 0x21 under the new one, the proof its
 // msg3 landed. Anything sealed under the new session before then is lost if
 // msg3 was. bitchat sends 0x21 on completion too, so the wait is normally one
-// round trip; this bounds it when the proof itself is lost.
+// round trip. This bounds it when the proof itself is lost.
 export const REKEY_SWITCH_TIMEOUT_MS = 5_000;
 
 // How long a first session we completed as initiator holds its queue for the

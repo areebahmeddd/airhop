@@ -135,7 +135,7 @@ test("NK01 a card scanned one way, a Nostr chat, then a meeting: one thread", as
   bob.launch();
   await relayUp(s, relay, alice);
   await relayUp(s, relay, bob);
-  // Bob holds alice's card; alice holds nothing of his.
+  // Bob holds alice's card, but alice holds nothing of his.
   scanCard(s, bob, alice);
 
   const nostrThread = `dm:nostr_${bob.nostrPubkey}`;

@@ -61,9 +61,9 @@ const BROADCAST_TTL_CAP_MID_PRIORITY = 7;
 // longer. A copy replayed after its key left would otherwise be handled and
 // relayed again.
 // 10,000 holds that window at Bluetooth rates (about 35 packets a second for a
-// stream plus a push-to-talk burst); a Wi-Fi-rate stream evicts sooner, and
-// the voice player's and receiver's own memories of finished bursts and
-// streams stop a replay from playing.
+// stream plus a push-to-talk burst). A Wi-Fi-rate stream evicts sooner, and the
+// voice player's and receiver's own memories of finished bursts and streams
+// stop a replay from playing.
 const LIVE_DEDUP_MAX = 10_000;
 const LIVE_DEDUP_EXPIRY_MS = 150_000;
 

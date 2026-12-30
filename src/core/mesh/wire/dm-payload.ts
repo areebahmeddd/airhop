@@ -42,7 +42,7 @@ export interface DmPayload {
   // Message id this payload is about: the message's own id (MESSAGE) or the id
   // being acknowledged (receipts). Never empty.
   messageId: string;
-  // Present for MESSAGE; empty for receipts.
+  // Present for MESSAGE, empty for receipts.
   text: string;
   // When a MESSAGE was sent, by the sender's clock.
   sentAtMs?: number;
@@ -89,7 +89,7 @@ function encodeEnvelope(
   text: string,
   ext?: number[],
 ): Uint8Array {
-  // Ids are short (a local id string); clamp defensively to one length byte.
+  // Ids are short (a local id string). Clamp defensively to one length byte.
   const idBytes = encoder.encode(messageId).slice(0, 255);
   const textBytes = encoder.encode(text);
   const extBytes = ext === undefined ? [] : [ext.length, ...ext];

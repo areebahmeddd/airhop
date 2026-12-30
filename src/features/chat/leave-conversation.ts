@@ -1,7 +1,7 @@
 // Leaving a conversation, shared by every surface that offers it: the chat
 // list's More sheet, the channel info sheet, and the DM list's delete, block
-// and remove contact. The first two confirm through confirmLeaveConversation;
-// the DM list asks its own questions.
+// and remove contact. The first two confirm through confirmLeaveConversation.
+// The DM list asks its own questions.
 //
 // One path so no surface does less than the others. A group also drops its
 // epoch key and is remembered as left, so a later roster cannot re-add it and no

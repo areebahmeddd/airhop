@@ -227,8 +227,8 @@ test("LM02 a room stream on Wi-Fi takes Bluetooth's pace only once no neighbor i
     session?.summary().packetRate === WIFI_PACKET_BUDGET,
   );
 
-  // A newcomer on Bluetooth alone is passed by when crowded; the viewer on
-  // Wi-Fi keeps the pace.
+  // A newcomer on Bluetooth alone is passed by when crowded, while the viewer
+  // on Wi-Fi keeps the pace.
   radio.setTopology([
     ["alice", "bob"],
     ["alice", "carol"],

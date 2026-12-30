@@ -38,7 +38,8 @@ import { Duration, Radius, Spacing, useThemeColors } from "../theme";
 import AppModal from "./app-modal";
 
 // A pull past a third of the sheet's height, or a flick faster than this
-// (points per second), dismisses; the usual iOS and Material thresholds.
+// (points per second), dismisses. These are the usual iOS and Material
+// thresholds.
 const DISMISS_DISTANCE_RATIO = 0.33;
 const DISMISS_VELOCITY = 900;
 // Minimum drag, so taps on rows inside the sheet stay taps. The scrim uses the
@@ -318,7 +319,7 @@ export default function BottomSheet({
     <AppModal
       visible
       transparent
-      // The slide is ours; the Modal's own would fight the drag.
+      // The slide is ours. The Modal's own would fight the drag.
       animationType="none"
       onRequestClose={dismiss}
     >

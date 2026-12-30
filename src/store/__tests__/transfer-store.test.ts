@@ -90,7 +90,7 @@ describe("begin / advance / finish", () => {
     begin("t1", 1000);
     state().finish("t1");
     state().advance("t1", 200);
-    // finish pinned it at 1000; a late advance must not drag it back down.
+    // finish pinned it at 1000. A late advance must not drag it back down.
     expect(state().transfers["t1"].transferredBytes).toBe(1000);
   });
 });
@@ -265,9 +265,9 @@ describe("reconcile (stall watchdog)", () => {
 
     jest.setSystemTime(new Date("2026-01-01T00:02:00Z"));
     state().reconcile();
-    // finish/fail/cancel already scheduled their own dismissals; reconcile must
-    // not resurrect or re-status them. The fake timers have not run, so all
-    // three are still here, and an untouched map is the same object.
+    // finish/fail/cancel already scheduled their own dismissals, so reconcile
+    // must not resurrect or re-status them. The fake timers have not run, so
+    // all three are still here, and an untouched map is the same object.
     expect(state().transfers).toBe(before);
     expect(state().transfers["done"].status).toBe("done");
     expect(state().transfers["failed"].status).toBe("failed");

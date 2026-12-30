@@ -2,8 +2,8 @@
 // keeps its User-Agent generic.
 //
 // Not every HTTP client is built from React Native's provider, so routing takes
-// two hooks. The factory in OkHttpClientProvider covers `fetch` and WebSocket;
-// the default ProxySelector covers every other OkHttp client built without a
+// two hooks. The factory in OkHttpClientProvider covers `fetch` and WebSocket.
+// The default ProxySelector covers every other OkHttp client built without a
 // selector of its own (expo-file-system's downloads among them) and every
 // HttpURLConnection. iOS has no equivalent, which is why a Cashu mint call is
 // refused there and not here.
@@ -43,7 +43,7 @@ object AirhopTorProxy {
     private val DIRECT = listOf(Proxy.NO_PROXY)
 
     // Arti listens on 127.0.0.1 only. InetAddress.getLoopbackAddress() is ::1
-    // on Android, where nothing listens, so the address is spelled out; raw
+    // on Android, where nothing listens, so the address is spelled out. Raw
     // bytes need no lookup.
     internal val LOOPBACK: InetAddress = InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
 
@@ -53,7 +53,7 @@ object AirhopTorProxy {
         ByteArray(16).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
 
     // Where traffic goes while Tor is wanted but not yet listening. Nothing can
-    // listen on port 0, so every connection fails at once; an empty answer
+    // listen on port 0, so every connection fails at once. An empty answer
     // would not do, since OkHttp reads it as DIRECT.
     private val HELD = Proxy(Proxy.Type.SOCKS, InetSocketAddress(LOOPBACK, 0))
 
@@ -211,10 +211,10 @@ object AirhopTorProxy {
     // Called once Arti listens on the port, and with null once Tor is off.
     fun route(socksPort: Int?) {
         proxy = socksPort?.let {
-            // The proxy address is resolved; the destination deliberately is not.
-            // OkHttp hands an unresolved host to a SOCKS proxy, so the lookup
-            // happens at the exit rather than leaking a DNS query for the host
-            // the user is trying to reach privately.
+            // The proxy address is resolved, but the destination deliberately
+            // is not. OkHttp hands an unresolved host to a SOCKS proxy, so the
+            // lookup happens at the exit rather than leaking a DNS query for
+            // the host the user is trying to reach privately.
             Proxy(Proxy.Type.SOCKS, InetSocketAddress(LOOPBACK, it))
         }
         pool.evictAll()

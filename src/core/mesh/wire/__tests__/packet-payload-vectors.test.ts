@@ -10,7 +10,7 @@
 //
 // The expected bytes below were written by reading bitchat's OWN encoders,
 // not by running ours and recording the output. Each block states the rule it
-// encodes. If either implementation drifts, these fail; if they are regenerated
+// encodes. If either implementation drifts, these fail. If they are regenerated
 // from our own output they stop being worth anything, so don't.
 
 import { bytesToHex } from "@noble/hashes/utils.js";
@@ -62,7 +62,7 @@ describe("bitchat vector: file packet TLV", () => {
       "01" +
         "0005" +
         "612e6a7067" +
-        // 02 0004 00000001   (length is the constant 4; value is content.count)
+        // 02 0004 00000001   (length is the constant 4, value is content.count)
         "02" +
         "0004" +
         "00000001" +
@@ -143,7 +143,7 @@ describe("bitchat vector: voice burst", () => {
   const burstID = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
 
   // bitchat's voice burst encoder writes [burstID:8][seq hi][seq lo][flags],
-  // then per-kind bytes. START is flag 0x01 followed by the codec byte; AAC-LC
+  // then per-kind bytes. START is flag 0x01 followed by the codec byte. AAC-LC
   // 16 kHz mono is codec 0x01.
   test("START is burstID, seq, 0x01, codec", () => {
     const b = encodeBurstStart(burstID, VoiceCodec.AAC_LC_16KHZ_MONO);

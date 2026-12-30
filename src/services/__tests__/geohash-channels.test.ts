@@ -39,7 +39,7 @@ jest.mock("../location-service", () => ({
 
 describe("which channels are geo channels", () => {
   it("never bridges #bluetooth", () => {
-    // #bluetooth is the offline-only channel; bridging it to the internet
+    // #bluetooth is the offline-only channel, so bridging it to the internet
     // would break the one guarantee it makes.
     expect(isGeoChannel("#bluetooth")).toBe(false);
   });

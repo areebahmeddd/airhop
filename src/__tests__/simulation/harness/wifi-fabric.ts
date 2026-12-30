@@ -68,7 +68,7 @@ export class WifiFabric {
     this.nodes.set(node.id, node);
     const port: WifiPort = {
       write: (linkID, dataBase64) => this.onWrite(node.id, linkID, dataBase64),
-      // Replaced by the device when it attaches; this default keeps the type
+      // Replaced by the device when it attaches. This default keeps the type
       // honest for a node that never wires an emitter.
       emit: () => undefined,
     };

@@ -13,7 +13,7 @@ export type DeviceAuthResult =
   | "no-lock";
 
 // Prompts on screen. On Android one can pause the activity, which reads as
-// backgrounding; the app lock checks this so a prompt is not taken for leaving.
+// backgrounding. The app lock checks this so a prompt is not taken for leaving.
 let promptsInFlight = 0;
 
 export function isDeviceAuthInFlight(): boolean {

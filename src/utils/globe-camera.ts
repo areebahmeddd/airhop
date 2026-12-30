@@ -2,7 +2,7 @@
 // pinches, taps, flings, the + and - buttons, and the opening flight.
 //
 // The selection is always the cell under the screen center at the current
-// precision; nothing selects by where a finger landed. Plain data and worklets:
+// precision. Nothing selects by where a finger landed. Plain data and worklets:
 // the camera lives in a shared value on the UI thread, and the tests drive the
 // same functions on JS.
 
@@ -27,7 +27,7 @@ const PRECISION_STEP_MS = 450;
 // A double tap zooms in by this much as well as focusing.
 export const DOUBLE_TAP_ZOOM = 1.9;
 
-// Dragging stops just short of the pole so polar cells stay selectable; a
+// Dragging stops just short of the pole so polar cells stay selectable. A
 // tighter clamp would encode the wrong cell there. An animation may pass it to
 // reach a polar target (see clampedLat).
 const MAX_DRAG_LAT = 89;
@@ -112,7 +112,7 @@ export function startTarget(
 }
 
 // Before the first layout. `flyIn` starts from the wide, offset view the
-// opening flight leaves from; without it the camera starts on the target.
+// opening flight leaves from. Without it, the camera starts on the target.
 export function makeCamera(target: StartTarget, flyIn: boolean): Camera {
   "worklet";
   return {
@@ -262,10 +262,10 @@ export function introTween(
   );
 }
 
-// A tap focuses the point under it; a double tap also zooms in. Neither ever
-// coarsens the cell. Past precision 7 the size comes from the + button, not
-// the zoom: re-deriving it from the zoom here would snap a building-sized cell
-// back to a block.
+// A tap focuses the point under it, and a double tap also zooms in. Neither
+// ever coarsens the cell. Past precision 7 the size comes from the + button,
+// not the zoom: re-deriving it from the zoom here would snap a building-sized
+// cell back to a block.
 export function focusTween(
   c: Camera,
   lat: number,

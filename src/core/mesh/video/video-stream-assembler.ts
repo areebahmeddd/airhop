@@ -2,7 +2,7 @@
 // out, per track in sequence order.
 //
 // Packets arrive duplicated, reordered or not at all. A DATA shard is parsed
-// the moment it lands; parity rebuilds lost shards once any k symbols of a
+// the moment it lands. Parity rebuilds lost shards once any k symbols of a
 // block are present. A missing unit is waited for until the next one that did
 // arrive is about to be due: by then any parity that could rebuild it is here.
 //
@@ -268,7 +268,7 @@ export class VideoStreamAssembler {
     return out;
   }
 
-  // Skips gaps whose deadline passed; call periodically.
+  // Skips gaps whose deadline passed. Call periodically.
   onTick(nowMs: number): LiveVideoOutput[] {
     return this.finished ? [] : this.release(nowMs);
   }

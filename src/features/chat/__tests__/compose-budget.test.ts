@@ -10,8 +10,8 @@ import {
   PUBLIC_MESSAGE_MAX_CHARS,
 } from "../compose-budget";
 
-// utf8-budget.test.ts covers the cut itself; this pins that the caption is
-// held to the caption field's budget.
+// utf8-budget.test.ts covers the cut itself. This pins that the caption is held
+// to the caption field's budget.
 describe("clampCaption", () => {
   it("cuts to the caption budget in bytes, not UTF-16 units", () => {
     // 200 emoji are 400 UTF-16 units, which `maxLength` would count, and 800

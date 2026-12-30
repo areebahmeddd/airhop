@@ -96,8 +96,8 @@ describe("truncateToUtf8Bytes cuts on a boundary a script can survive", () => {
   it("keeps a bare consonant but never a bare vowel sign", () => {
     const text = "a" + SYLLABLE;
     expect(utf8ByteLength(text)).toBe(7);
-    // Six bytes fits "a" and the consonant; the vowel sign is what goes. A bare
-    // consonant is ordinary text in every Indic script.
+    // Six bytes fits "a" and the consonant, so the vowel sign is what goes. A
+    // bare consonant is ordinary text in every Indic script.
     expect(truncateToUtf8Bytes(text, 6)).toBe("a" + HA);
     // Three fits "a" alone, the consonant being 3 bytes on its own.
     expect(truncateToUtf8Bytes(text, 3)).toBe("a");
@@ -143,7 +143,7 @@ describe("truncateToCodePoints", () => {
 
   it("backs off a mark whose conjunct was cut", () => {
     // HA + VIRAMA + SSA is one conjunct. Cut after the virama, the half-form
-    // would hang off the end; the bare consonant is what stays.
+    // would hang off the end, so the bare consonant is what stays.
     expect(truncateToCodePoints(`a${HA}${VIRAMA}${SSA}`, 3)).toBe(`a${HA}`);
   });
 

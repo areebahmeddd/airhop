@@ -1,7 +1,7 @@
-// When the retention sweep runs. What it deletes is
-// attachment-cache-retention.test.ts; this pins that a process kept alive
-// for weeks still enforces the window, without listing the cache directory on
-// every app switch.
+// When the retention sweep runs. What it deletes is covered in
+// attachment-cache-retention.test.ts. This pins that a process kept alive for
+// weeks still enforces the window, without listing the cache directory on every
+// app switch.
 
 const mockSweep = jest.fn<number, [number, number]>(() => 0);
 let mockDays = 7;

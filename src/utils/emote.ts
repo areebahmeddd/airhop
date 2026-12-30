@@ -65,7 +65,8 @@ function isNameToken(s: string, maxChars: number = NAME_MAX_CHARS): boolean {
   );
 }
 
-// A geohash sender is stored as `nick#abcd`; an action embeds the bare nick.
+// A geohash sender is stored as `nick#abcd`, but an action embeds the bare
+// nick.
 function actorName(senderNickname: string): string {
   return senderNickname.replace(/#[0-9a-f]{4}$/, "").normalize("NFC");
 }

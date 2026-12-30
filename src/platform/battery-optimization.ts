@@ -49,7 +49,7 @@ export const ANDROID_STANDARD_BATTERY_TARGET: BatterySettingsTarget = {
 };
 
 // Brands whose background management is known to kill a foreground service.
-// Drives whether the Mesh tab says anything at all; independent of whether a
+// Drives whether the Mesh tab says anything at all, independent of whether a
 // deep link exists for them.
 export const AGGRESSIVE_OEMS: readonly string[] = [
   "xiaomi",
@@ -65,8 +65,8 @@ export const AGGRESSIVE_OEMS: readonly string[] = [
 ];
 
 // Of those, the ones with a scheme their own settings app registers, pointing
-// at the autostart list the standard action does not cover. Checked in order;
-// first match wins.
+// at the autostart list the standard action does not cover. Checked in order,
+// so the first match wins.
 //
 // Every one of these is undocumented and disappears between skin versions, so
 // resolveBatterySettingsTargets always appends the standard action behind them.

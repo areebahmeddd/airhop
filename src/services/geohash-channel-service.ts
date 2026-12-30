@@ -15,7 +15,7 @@
 //     by relays near that city rather than whatever is hardcoded.
 //
 // Privacy: raw coordinates NEVER leave the device. Only the truncated geohash
-// is published. The finest cell taken from the position is ~150 m across; a
+// is published. The finest cell taken from the position is ~150 m across. A
 // finer one is only ever a cell the user picks. Presence heartbeats are
 // further restricted to coarse precisions (geohash-presence.ts).
 //
@@ -113,8 +113,8 @@ function isBlockedPubkey(pubkey: string): boolean {
 
 // A bitchat Place Feed note that Airhop has no view for, and so neither
 // shows nor notifies:
-//   - a reply, which belongs under its thread and reads as a stray note alone;
-//   - a photo note, whose caption leans on a picture Airhop never fetches;
+//   - a reply, which belongs under its thread and reads as a stray note alone.
+//   - a photo note, whose caption leans on a picture Airhop never fetches.
 //   - an empty note, which has nothing to show at all.
 // A `["t","teleport"]` tag is no reason: a teleported note is still a note.
 // Airhop's own notes carry no `e` or `imeta` tag, so they always pass.
@@ -342,8 +342,8 @@ export class GeohashChannelService {
   }
 
   // Resolve position and subscribe to every geo channel the user has joined.
-  // Safe to call repeatedly; re-resolves location and re-subscribes only where
-  // the geohash actually changed.
+  // Safe to call repeatedly. It re-resolves location and re-subscribes only
+  // where the geohash actually changed.
   async refresh(): Promise<void> {
     // Null when denied or off, which takes down only the named channels (see
     // resolveGeohash).
@@ -408,7 +408,7 @@ export class GeohashChannelService {
   }
 
   // The geohash a joined channel should subscribe to right now. Teleported
-  // channels use their fixed key geohash; named channels derive it from the
+  // channels use their fixed key geohash. Named channels derive it from the
   // current position, or null when there is no fix (BLE-only).
   private resolveGeohash(
     channel: string,
@@ -562,7 +562,7 @@ export class GeohashChannelService {
     return [...map.values()]
       .filter((p) => p.lastSeenMs >= cutoff && !isBlockedPubkey(p.pubkey))
       .sort((a, b) => {
-        // People physically here first, teleported below them; within each
+        // People physically here first, teleported below them. Within each
         // group, most recent first.
         if (a.teleported !== b.teleported) return a.teleported ? 1 : -1;
         return b.lastSeenMs - a.lastSeenMs;
@@ -808,7 +808,7 @@ export class GeohashChannelService {
     // Flood-limited like the relay path: the carrier is unsigned, so anyone in
     // radio range can ferry fresh self-signed events at any rate.
     if (hasStoredMessage(channel, id)) {
-      // Never hidden, but still judged; see SpamFilter.check.
+      // Never hidden, but still judged (see SpamFilter.check).
       this.isSpam(event, id);
     } else if (
       !this.publicLimiter.allow(
@@ -1003,7 +1003,7 @@ export class GeohashChannelService {
 
   // Gift-wrap `envelope` from our per-cell identity to `recipientPubkey` and
   // publish it to the default relays. `onAnswer` hears whether any relay
-  // accepted it; receipts pass none, since a lost one has nothing to retry.
+  // accepted it. Receipts pass none, since a lost one has nothing to retry.
   private publishGeoWrap(
     geohash: string,
     recipientPubkey: string,
@@ -1049,8 +1049,8 @@ export class GeohashChannelService {
     const pseudonymous = dmChannel(nostrId(dm.senderPubkey));
     const channel = useChatStore.getState().resolveChannel(pseudonymous);
     // A geo DM carries no nickname. One recorded for the conversation is
-    // current (trackParticipant); a first message takes the one their posts
-    // in the cell carried.
+    // current (trackParticipant). A first message takes the one their posts in
+    // the cell carried.
     const name =
       useChatStore.getState().geoDmNames[dm.senderPubkey] ??
       this.nameIn(geohash, dm.senderPubkey);
@@ -1166,8 +1166,8 @@ export class GeohashChannelService {
         // gateway must relay events for the cell whether or not it renders
         // them, and even for cells it is only bridging.
         this.gateway?.onRelayEvent(event, geohash);
-        // Ignore the echo of our own publishes; the sender already rendered
-        // the message optimistically.
+        // Ignore the echo of our own publishes, since the sender already
+        // rendered the message optimistically.
         if (event.pubkey === selfPubkey) return;
         // Only surface traffic for channels the user is still in.
         if (!useChatStore.getState().channels.includes(channel)) return;
@@ -1179,7 +1179,7 @@ export class GeohashChannelService {
         const nickname = geohashDisplayName(event.pubkey, rawNick);
 
         // Both chat (20000) and presence (20001) prove someone is in the cell.
-        // Only a chat event can carry the teleport marker; presence never does,
+        // Only a chat event can carry the teleport marker. Presence never does,
         // nor a name, so it says nothing about theirs. Until the stored history
         // ends, an event counts from when it was posted: a post from 50
         // minutes ago is no sign they are here now.
@@ -1212,7 +1212,7 @@ export class GeohashChannelService {
         const nowMs = Date.now();
         backfillUntilMs ??= nowMs + BACKFILL_GRACE_MS;
         if (hasStoredMessage(channel, id)) {
-          // Never hidden, but still judged; see SpamFilter.check.
+          // Never hidden, but still judged (see SpamFilter.check).
           this.isSpam(event, id);
         } else if (
           (nowMs >= backfillUntilMs &&
@@ -1281,8 +1281,8 @@ export class GeohashChannelService {
         },
       ],
       (event) => {
-        // A gateway carries fresh notes onto the mesh for offline phones; never
-        // our own, which the mesh already has as a board post.
+        // A gateway carries fresh notes onto the mesh for offline phones, but
+        // never our own, which the mesh already has as a board post.
         if (event.pubkey !== identity.pubKeyHex) {
           this.gateway?.onRelayEvent(event, geohash);
         }
@@ -1382,7 +1382,7 @@ export class GeohashChannelService {
   // is skipped: the signed board post already renders it, carrying urgency and
   // supporting merged deletion. Our own permanent note has no board post, so
   // after a restart this is what brings it back. A received note is never
-  // urgent (see TAG_TOPIC); a bridged urgent post keeps its badge through the
+  // urgent (see TAG_TOPIC). A bridged urgent post keeps its badge through the
   // board copy, which wins the merge in the notices sheet.
   //
   // Returns whether the note was kept, which is what decides whether its author
@@ -1562,7 +1562,7 @@ export class GeohashChannelService {
     }
     if (nickname === undefined || !newer) return;
     // Someone we have a conversation with renamed: the thread follows. Only
-    // while it is pseudonymous; a finished card exchange clears the cell, and
+    // while it is pseudonymous. A finished card exchange clears the cell, and
     // with it this.
     const cell = useChatStore.getState().geoDmCells[pubkey];
     if (cell !== undefined) {
@@ -1571,7 +1571,7 @@ export class GeohashChannelService {
   }
 
   // Whether an event was published with a teleport marker (["t","teleport"]).
-  // Only meaningful on chat events; presence heartbeats never carry it.
+  // Only meaningful on chat events, since presence heartbeats never carry it.
   private isTeleportEvent(event: NostrEvent): boolean {
     return event.tags.some(([t, v]) => t === "t" && v === "teleport");
   }

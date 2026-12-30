@@ -28,12 +28,12 @@ import { StyleSheet, Text, TextInput, View } from "react-native";
 interface Props {
   visible: boolean;
   onClose: () => void;
-  // At least one must be set. The peer ID names the thread; the Nostr key
+  // At least one must be set. The peer ID names the thread, and the Nostr key
   // unlocks NIP-61.
   peerID?: string;
   nostrPubkey?: string;
   displayName: string;
-  // For the local echo in the thread; omitted, it reads "You".
+  // For the local echo in the thread. When omitted, it reads "You".
   senderNickname?: string;
 }
 

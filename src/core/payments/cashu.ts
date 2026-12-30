@@ -62,7 +62,7 @@ export interface TokenInfo {
   mintHost: string;
   memo?: string;
   proofCount: number;
-  // Every proof carries a NUT-12 DLEQ witness; else trust only after a swap.
+  // Every proof carries a NUT-12 DLEQ witness. If not, trust only after a swap.
   hasDleq: boolean;
   token: Token;
 }
@@ -301,7 +301,7 @@ export type TokenRead =
   // fetched yet, or a mint this wallet does not hold. Only metadata reads.
   | { ok: false; reason: "unresolved"; mintUrl: string; label: string }
   // NUT-00: the unit names the currency of the token's keysets and is for
-  // display only. A label its own keysets contradict is malformed; trusting it
+  // display only. A label its own keysets contradict is malformed. Trusting it
   // would show and file sats as dollars.
   | {
       ok: false;
@@ -315,7 +315,7 @@ const MALFORMED: TokenRead = { ok: false, reason: "malformed" };
 
 // Null unless it cleanly parses with a positive amount. Unlike bitchat, no
 // generic chip for a V4 token that will not parse: a full CBOR decoder failing
-// means the token is malformed; an unpriced card is worse than text.
+// means the token is malformed, and an unpriced card is worse than text.
 export function decodeToken(
   raw: string,
   keysets: readonly KeysetRef[] = [],
@@ -413,8 +413,8 @@ export function readToken(
   };
 }
 
-// Attacker-controlled, so capped and lowercased; a non-URL mint falls back to
-// a truncated raw string.
+// Attacker-controlled, so capped and lowercased. A non-URL mint falls back to a
+// truncated raw string.
 function mintHostOf(mintUrl: string): string {
   try {
     return new URL(mintUrl).hostname.toLowerCase().slice(0, 48);
@@ -425,10 +425,10 @@ function mintHostOf(mintUrl: string): string {
 
 // The unit a token is priced in, or null when it declares one that is no
 // alphanumeric code of at most 12 characters. Omitted, or blank once trimmed,
-// is NUT-00's sat; cashu-ts already folds an absent or empty one into "sat". An
-// invalid one makes the token malformed rather than sats, since the amount
-// would otherwise read in a currency the sender never named. ASCII only, so no
-// lookalike letter sits beside an amount.
+// is NUT-00's sat, and cashu-ts already folds an absent or empty one into
+// "sat". An invalid one makes the token malformed rather than sats, since the
+// amount would otherwise read in a currency the sender never named. ASCII only,
+// so no lookalike letter sits beside an amount.
 function parseUnit(unit: string | undefined): string | null {
   if (unit === undefined) return "sat";
   if (typeof unit !== "string") return null;
@@ -489,7 +489,7 @@ export function verifyTokenOffline(
     }
     const keyset = keyChain.getKeyset(proof.id);
     // An inactive keyset is listed without keys (NUT-01 serves only active
-    // ones); the mint still honors it, so this is no evidence of forgery.
+    // ones). The mint still honors it, so this is no evidence of forgery.
     if (!keyset.hasKeys) {
       keysMissing = true;
       continue;
@@ -653,9 +653,9 @@ export interface ProofSelection {
   exact: boolean;
 }
 
-// Prefers an exact match on what the recipient receives. The fallback when
-// the mint's keysets were never cached; otherwise cashu-ts `sendOffline` runs.
-// A proof is taken only if it fits the remaining need, which finds the exact
+// Prefers an exact match on what the recipient receives. The fallback when the
+// mint's keysets were never cached. Otherwise cashu-ts `sendOffline` runs. A
+// proof is taken only if it fits the remaining need, which finds the exact
 // power-of-two subset when one exists. Pushing largest-first until the sum
 // crosses the target overshoots badly: 10 from a single 64 spends all 64.
 //

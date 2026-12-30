@@ -30,8 +30,8 @@ import {
   isPanicWipePending,
 } from "../wipe-marker";
 
-// wipeAllSecrets reaches the Keychain/Keystore; mock it out in tests. Only that
-// one export: KEYCHAIN_ITEMS is read at module scope by wallet-store and
+// wipeAllSecrets reaches the Keychain/Keystore, so mock it out. Only that one
+// export: KEYCHAIN_ITEMS is read at module scope by wallet-store and
 // wallet-service, so replacing the whole module leaves those reading a property
 // off undefined before a single test runs.
 jest.mock("@core/crypto/keychain", () => ({
@@ -39,13 +39,13 @@ jest.mock("@core/crypto/keychain", () => ({
   wipeAllSecrets: jest.fn().mockResolvedValue(undefined),
 }));
 
-// The cache wipe touches expo-file-system; mock the whole module so the test
+// The cache wipe touches expo-file-system. Mock the whole module so the test
 // stays a pure unit and can assert the wipe was invoked.
 jest.mock("../attachment-cache", () => ({
   wipeCacheDirectory: jest.fn().mockResolvedValue(undefined),
 }));
 
-// A video being shrunk is stopped by the wipe; only the order matters here.
+// A video being shrunk is stopped by the wipe. Only the order matters here.
 jest.mock("../video-prepare", () => ({
   cancelAllVideoPreparation: jest.fn().mockResolvedValue(undefined),
 }));
@@ -57,13 +57,13 @@ jest.mock("../notification-service", () => ({
   dismissAllNotifications: jest.fn().mockResolvedValue(undefined),
 }));
 
-// The pipeline's listeners reach haptics and the notifications runtime; only
+// The pipeline's listeners reach haptics and the notifications runtime. Only
 // whether the wipe stops it matters here.
 jest.mock("../notification-pipeline", () => ({
   stopNotificationPipeline: jest.fn(),
 }));
 
-// The notice and the widget reach a native module; only whether the wipe stops
+// The notice and the widget reach a native module. Only whether the wipe stops
 // the count and clears what was shown matters here.
 jest.mock("../background-notice", () => ({
   stopBackgroundNotice: jest.fn(),
@@ -123,7 +123,7 @@ jest.mock("react-native-mmkv", () => {
       if (!instances.has(id)) instances.set(id, new MockMMKV(id));
       return instances.get(id)!;
     },
-    // Only reached for a wallet partition nothing ever opened; an open one is
+    // Only reached for a wallet partition nothing ever opened. An open one is
     // cleared through its own handle instead.
     deleteMMKV: jest.fn(() => true),
     __mockClearAll: clearAll,
@@ -269,7 +269,8 @@ describe("panicWipe", () => {
   });
 
   test("empties the cache before the tray, widget and Tor steps", async () => {
-    // Media is message content; the native steps can each take their deadline.
+    // Media is message content, so it goes first: the native steps can each
+    // take their whole deadline.
     const order: string[] = [];
     (wipeCacheDirectory as jest.Mock).mockImplementationOnce(() => {
       order.push("cache");

@@ -115,7 +115,7 @@ test("O01 a receipt read with the internet on but no relay goes when the sender 
   bob.closeThread();
   await s.world.advance(5_000);
 
-  s.world.say("TOPOLOGY_CHANGE", "alice comes back; bob's data returns");
+  s.world.say("TOPOLOGY_CHANGE", "alice comes back, and bob's data returns");
   radio.setIsolated("alice", false);
   relay.setOffline("bob", false);
   s.check(
@@ -215,7 +215,7 @@ test("O03 a room post made while Tor starts reaches the room once Tor carries", 
   );
   await s.world.advance(10_000);
 
-  s.world.say("USER", "alice turns Tor on; it is still starting");
+  s.world.say("USER", "alice turns Tor on, and it is still starting");
   const meshState = alice.store("meshStateStore").getState() as {
     setNostrBlockedByTor: (blocked: boolean) => void;
   };

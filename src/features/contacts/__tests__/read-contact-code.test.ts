@@ -23,8 +23,8 @@ test("a signed card reads to its keys", () => {
   expect(typeof read === "object" && read?.peerID).toBe(card.peerID);
 });
 
-// Silence would leave the camera scanning a forged card as if it were a
-// smudge; the person is told it was refused.
+// Silence would leave the camera scanning a forged card as if it were a smudge,
+// so the person is told it was refused.
 test("an unsigned card of ours is refused as tampered", () => {
   expect(
     readContactCode(`airhop:v1/${bytesToBase64Url(encodeContactCard(card))}`),

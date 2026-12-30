@@ -2,7 +2,7 @@
 //
 // Uses the same bar and cancel arrow as the search above the chat list.
 //
-// What it searches lives in settings-index; what a result does belongs to the
+// What it searches lives in settings-index. What a result does belongs to the
 // hub, which owns the navigation. This screen hands back the entry.
 
 import { useT } from "@i18n";

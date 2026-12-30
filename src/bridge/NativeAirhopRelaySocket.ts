@@ -1,7 +1,7 @@
 // The native contract for the WebSocket every Nostr relay connection rides on
 // iOS, Tor or not. React Native's own WebSocket can neither speak SOCKS5 nor
 // bound an incoming message, so a hostile relay could exhaust memory with one
-// huge frame; this one can do both.
+// huge frame. This one does both.
 //
 // iOS ONLY, backed by ios/Airhop/AirhopRelaySocket.swift and driven by
 // services/relay-websocket.ts. A classic RCTEventEmitter rather than a Codegen
@@ -17,8 +17,8 @@ import { NativeEventEmitter, NativeModules } from "react-native";
 
 interface AirhopRelaySocketModule {
   // Open a socket to `url`, through Arti's SOCKS5 proxy when `viaTor`,
-  // identified by `id`. Lifecycle arrives asynchronously as RelaySocketEvent;
-  // this call returns void.
+  // identified by `id`. Lifecycle arrives asynchronously as RelaySocketEvent,
+  // and this call returns void.
   connect(id: string, url: string, viaTor: boolean): void;
   send(id: string, data: string): void;
   close(id: string, code: number, reason: string): void;
@@ -55,8 +55,8 @@ type RelaySocketEvents = { RelaySocketEvent: [RelaySocketEvent] };
 
 let emitter: NativeEventEmitter<RelaySocketEvents> | null = null;
 
-// Only call when isRelaySocketNativeAvailable() is true; the emitter needs the
-// native module.
+// Only call when isRelaySocketNativeAvailable() is true, since the emitter
+// needs the native module.
 export function subscribeRelaySocket(
   listener: (event: RelaySocketEvent) => void,
 ): EventSubscription {

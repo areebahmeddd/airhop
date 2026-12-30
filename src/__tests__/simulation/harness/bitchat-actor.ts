@@ -80,8 +80,8 @@ const BITCHAT_KNOWN_TYPES = new Set<number>([
   PacketType.VOICE_FRAME,
 ]);
 
-// bitchat's fragment assembler. The header is 8 + 2 + 2 + 1; a total above
-// 10,000 or an index past it is refused; 128 streams may be open at once.
+// bitchat's fragment assembler. The header is 8 + 2 + 2 + 1. A total above
+// 10,000 or an index past it is refused, and 128 streams may be open at once.
 const FRAG_HEADER_LEN = 13;
 const FRAG_MAX_TOTAL = 10_000;
 const FRAG_MAX_CONCURRENT = 128;
@@ -700,7 +700,7 @@ export class BitchatActor implements RadioNode {
   private onAnnounce(packet: Packet, senderID: string, linkID: string): void {
     // TLV walk for the signing key (0x03), then verify the packet against it.
     // bitchat pins the key on first sight and refuses to replace it later
-    // (BLEAnnounceTrustPolicy.signingKeyMismatch); this models the first half.
+    // (BLEAnnounceTrustPolicy.signingKeyMismatch), and so does this.
     let signingKey: Uint8Array | null = null;
     let o = 0;
     while (o + 2 <= packet.payload.length) {
@@ -806,7 +806,7 @@ export class BitchatActor implements RadioNode {
     const parts: Uint8Array[] = [];
     for (let i = 0; i < entry.total; i++) {
       const chunk = entry.chunks.get(i);
-      if (chunk === undefined) return; // cannot happen; a gap means no delivery
+      if (chunk === undefined) return; // cannot happen: a gap means no delivery
       parts.push(chunk);
     }
     const joined = joinChunks(parts);
@@ -886,7 +886,7 @@ function joinChunks(parts: Uint8Array[]): Uint8Array {
 }
 
 // The courier envelope TLV carries an expiry as a u64 millisecond timestamp
-// under tag 0x02 (see courier-store.ts; 0x03 is the ciphertext). Returns null
+// under tag 0x02 (0x03 is the ciphertext, see courier-store.ts). Returns null
 // when absent.
 function readCourierExpiryMs(payload: Uint8Array): number | null {
   let o = 0;

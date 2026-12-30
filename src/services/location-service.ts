@@ -1,9 +1,9 @@
 // Location for geohash channels and for location pins.
 //
 // Channels use it to decide which geohash cell the user is in and to pick
-// Nostr relays near them; only the truncated geohash is ever published. The
-// one time coordinates leave the device is a pin the user confirms, sealed to
-// one person.
+// Nostr relays near them. Only the truncated geohash is ever published. The one
+// time coordinates leave the device is a pin the user confirms, sealed to one
+// person.
 //
 // Balanced accuracy, never High or Highest: a geohash cell is 150 m across at
 // its finest here, so GPS-grade precision would buy nothing and cost battery
@@ -123,7 +123,7 @@ export async function getCoarseLocation(
 
   try {
     const position = await Location.getLastKnownPositionAsync();
-    // A last-known fix is instant and plenty accurate for a geohash cell;
+    // A last-known fix is instant and plenty accurate for a geohash cell, so
     // only pay for a live fix when there's nothing cached on the device.
     const resolved =
       position ??

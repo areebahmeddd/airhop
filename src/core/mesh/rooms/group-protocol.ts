@@ -8,7 +8,7 @@
 //   it. Which bytes it covers is decided by the state's own fields:
 //     v1 "bitchat-group-v1" | groupID | epoch | SHA256(key) | SHA256(roster) |
 //        SHA256(name), when the creator signs, is the only admin and Crew Mode
-//        is off;
+//        is off.
 //     v2 "bitchat-group-v2" | the v1 fields | SHA256(sorted admins joined by
 //        ",") | SHA256(signer hex) | crew byte, otherwise, with TLVs 0x09 to
 //        0x0B carrying those fields.
@@ -18,10 +18,10 @@
 //
 //   Group messages broadcast as MessageType.groupMessage (0x25): a cleartext
 //   groupID + epoch + nonce framing a ChaCha20-Poly1305 body. Only members
-//   holding the epoch key can open it; the inner content is Ed25519-signed by
+//   holding the epoch key can open it. The inner content is Ed25519-signed by
 //   the author so a member cannot forge another member's messages. Both the v1
-//   signature (0x06) and the v2 one (0x0D), which also covers the nickname,
-//   are required.
+//   signature (0x06) and the v2 one (0x0D), which also covers the nickname, are
+//   required.
 //
 // All TLVs use a 2-byte big-endian length and unknown types are skipped, so a
 // field added later never breaks a signature here. ChaCha20-Poly1305
@@ -120,7 +120,7 @@ export interface GroupMessagePlaintext {
 
 // Bidirectional proof that a member's Ed25519 group signing key and x-only
 // Nostr key belong to the same person. The Ed25519 half stops another member
-// injecting a route into a message; the Schnorr half stops a member claiming
+// injecting a route into a message. The Schnorr half stops a member claiming
 // someone else's Nostr key.
 export interface SignedNostrBinding {
   nostrPubkey: Uint8Array; // 32-byte x-only
@@ -337,8 +337,8 @@ function usesV2Signing(state: GroupStatePayload): boolean {
   );
 }
 
-// [count:1][fingerprint:32]*, skipping malformed entries; null when none is
-// left, and then TLV 0x09 is left out.
+// [count:1][fingerprint:32]*, skipping malformed entries. Null when none is
+// left, and then TLV 0x09 is omitted.
 function encodeAdminFingerprints(fps: string[]): Uint8Array | null {
   const valid = fps
     .map(groupFingerprintBytes)
@@ -633,11 +633,11 @@ export interface HeldGroupAuthority {
 
 // Whether the Noise-authenticated sender may hand us this state, then whether
 // its signature holds:
-//   - the sender is the signer named in the state;
-//   - for a group we hold, the signer is an admin we already pin (creator
+//   - The sender is the signer named in the state.
+//   - For a group we hold, the signer is an admin we already pin (creator
 //     included) and keeps the signing key our stored roster gives it, so a
-//     state cannot promote its own signer;
-//   - for a first contact, the signer is the creator or an admin the state
+//     state cannot promote its own signer.
+//   - For a first contact, the signer is the creator or an admin the state
 //     itself lists.
 // The creator pin, the epoch and the removal branch follow in
 // groupStateAction, which must still run after this.
@@ -1105,9 +1105,9 @@ export function sealGroupMessage(args: {
 }
 
 // Open + verify a group message envelope with the epoch key. Roster membership
-// of the sender is the CALLER's check; this only proves the author holds
-// senderSigningKey. Both the v1 and the v2 signature are required. Returns
-// null on any failure.
+// of the sender is the CALLER's check. This only proves the author holds
+// senderSigningKey. Both the v1 and the v2 signature are required. Returns null
+// on any failure.
 export function openGroupMessage(
   env: GroupMessageEnvelope,
   key: Uint8Array,
@@ -1278,7 +1278,7 @@ function precedes(a: Uint8Array, b: Uint8Array): boolean {
 //      the peer they named. Neither says anything about the group we hold.
 //   2. Then staleness. An older epoch, even from the real creator, would
 //      otherwise replay a past roster, including one that dropped us. Two
-//      co-admins rotating to the same epoch make different keys; the smaller
+//      co-admins rotating to the same epoch make different keys. The smaller
 //      key wins, so every member converges whatever the arrival order.
 //   3. Then removal. A roster that omits us is an admin dropping us.
 //   4. Then apply.

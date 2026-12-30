@@ -73,9 +73,9 @@ interface GroupState {
   upsertLocal: (group: BitchatGroup, key: Uint8Array) => void;
   upsertFromState: (payload: GroupStatePayload) => void;
   // Holds a verified state as an invite, or updates the one held. Null when
-  // refused (another creator, or an older epoch); otherwise the invites the
-  // cap pushed out, whose rows the caller removes. A contact's invites are not
-  // held to the per-inviter share.
+  // refused (another creator, or an older epoch), otherwise the invites the cap
+  // pushed out, whose rows the caller removes. A contact's invites are not held
+  // to the per-inviter share.
   addInvite: (
     payload: GroupStatePayload,
     opts: { invitedBy: string; fromContact: boolean },
@@ -126,7 +126,7 @@ const MAX_INVITES_PER_INVITER = 3;
 // update). The sender must be on the current roster all the same.
 export const RETIRED_KEY_TTL_MS = 24 * 60 * 60 * 1000;
 // Every roster change rotates the key, so one burst of invites retires one key
-// per member; the age limit is the real bound.
+// per member. The age limit is the real bound.
 const MAX_RETIRED_KEYS = 64;
 const storage = getStorage(STORAGE_ID);
 

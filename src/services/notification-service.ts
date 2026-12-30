@@ -4,7 +4,7 @@
 // There is no push server and no FCM: the running app process raises each
 // notification the moment a message lands over any transport (BLE, Wi-Fi,
 // courier, Nostr). On Android the foreground service keeps that process alive
-// with the app off screen; on iOS it fires whenever the OS has the app awake (a
+// with the app off screen. On iOS it fires whenever the OS has the app awake (a
 // BLE wake, or in the foreground).
 //
 // The pure decisions (whether to notify, and the text) live in
@@ -61,7 +61,7 @@ type NoticeTab = "mesh" | "wallet";
 
 // Reply and Mark as read on a message card. Neither brings the app forward:
 // that is the point of answering from the shade. Both ask for the device
-// passcode on iOS, so a locked phone answers nobody; Android has no such switch
+// passcode on iOS, so a locked phone answers nobody. Android has no such switch
 // for an inline reply, and its lock screen hides the actions only where the
 // user has set it to hide sensitive content.
 const MESSAGE_CATEGORY_ID = "message";
@@ -80,9 +80,9 @@ const ARRIVED_COOLDOWN_MS = 3_000;
 
 // Own channel, same reason nearby has one: per-category system control, so
 // silencing messages doesn't silence Ring or vice versa. MAX importance for
-// the heads-up card; the ringing itself is the native loop (PROTOCOLS.md
-// section 3.3), so one card is enough. Re-posting would only get quieter
-// under Android 15's notification cooldown.
+// the heads-up card. The ringing itself is the native loop (PROTOCOLS.md
+// section 3.3), so one card is enough. Re-posting would only get quieter under
+// Android 15's notification cooldown.
 //
 // PUBLIC on the lock screen: the card says "X is ringing you" and nothing
 // else, and hide-previews already blanks the name.
@@ -200,7 +200,7 @@ export function setTabNavigator(fn: ((tab: NoticeTab) => void) | null): void {
 }
 
 // What acts on a Reply or Mark as read. Set with the mesh, which a reply needs
-// and this module must not import; held answers run the moment it is set.
+// and this module must not import. Held answers run the moment it is set.
 export function setQuickActionHandler(
   fn: ((action: QuickAction) => void) | null,
 ): void {
@@ -244,7 +244,7 @@ export async function requestNotificationPermission(): Promise<void> {
       await Notifications.requestPermissionsAsync();
     }
   } catch {
-    // Notifications stay off; the app works without them.
+    // Notifications stay off, and the app works without them.
   }
 }
 
@@ -259,8 +259,8 @@ export async function configureNotifications(): Promise<void> {
     handleNotification: (notification) =>
       Promise.resolve({
         // Presented only while backgrounded. One delivered in the foreground
-        // stays quiet, since the in-app badges cover it; the badge and the
-        // list still update.
+        // stays quiet, since the in-app badges cover it. The badge and the list
+        // still update.
         //
         // A ring is the exception for sound alone: on iOS the overlay can only
         // buzz, and these pulses are what make a foreground ring audible. No
@@ -514,7 +514,7 @@ export async function handleInboundMessage(
         ...(quickActions ? { categoryIdentifier: MESSAGE_CATEGORY_ID } : {}),
       },
       // A channel-only trigger delivers immediately on the given Android
-      // channel; iOS ignores channelId and delivers immediately too.
+      // channel, while iOS ignores channelId and delivers immediately too.
       trigger:
         Platform.OS === "android" ? { channelId: MESSAGES_CHANNEL_ID } : null,
     });
@@ -633,7 +633,7 @@ export async function dismissNotificationsFor(channel: string): Promise<void> {
 // Nobody is looking at the thread, so a card says it instead, and a tap opens
 // the thread: a failed row there offers Retry.
 //   failed: it did not go out, or was not allowed to any more
-//   held: nothing can send it yet; it goes at the next mesh start
+//   held: nothing can send it yet, so it goes at the next mesh start
 //   cut: longer than a card reply may run, so its end was not sent
 export type ReplyOutcome = "failed" | "held" | "cut";
 
@@ -759,14 +759,14 @@ export async function endRingAlertFor(channel: string): Promise<void> {
 }
 
 // The system-tray half of a ring that already passed every check in
-// mesh-service.onRing. The overlay owns the ringing; this is what answers it
-// from outside the app. Raised on arrival, or when the app is backgrounded
+// mesh-service.onRing. The overlay owns the ringing, and this is what answers
+// it from outside the app. Raised on arrival, or when the app is backgrounded
 // mid-ring, with `remainingMs` trimming the iOS pulses to the window left.
 //
 // Android: one heads-up card, only when the app is not in front. iOS: the
 // pulse chain, in the foreground too, since it is the only sound an iOS ring
 // has. Pulses are time-sensitive so they land through a Focus the user has
-// let the app through; the silent switch still wins.
+// let the app through, but the silent switch still wins.
 export async function raiseRingNotification(
   peerID: string,
   senderName: string,
@@ -813,7 +813,7 @@ export async function raiseRingNotification(
               },
       });
     } catch {
-      // A pulse that could not be scheduled is one fewer; the others stand.
+      // A pulse that could not be scheduled is one fewer, and the others stand.
     }
   }
 }
@@ -925,8 +925,8 @@ export async function dismissAllNotifications(): Promise<void> {
   }
 }
 
-// Keep the app icon badge in step with total unread (iOS shows the number;
-// Android surfaces a launcher dot where supported).
+// Keep the app icon badge in step with total unread (iOS shows the number,
+// Android a launcher dot where supported).
 export async function setAppBadgeCount(count: number): Promise<void> {
   try {
     await Notifications.setBadgeCountAsync(count);

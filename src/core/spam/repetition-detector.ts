@@ -3,7 +3,7 @@
 //
 // Text is compared as code points after `normalizeForComparison`, so case,
 // spacing, look-alike letters, accents and invisible characters do not hide a
-// repeat. Hashes and arrays here are internal; only the verdicts must agree.
+// repeat. Hashes and arrays here are internal, so only the verdicts must agree.
 
 const MARK = /\p{M}/u;
 const FORMAT = /\p{Cf}/u;
@@ -19,7 +19,7 @@ export function normalizeForComparison(
   text: string,
   maxLength: number,
 ): number[] {
-  // Disguises add a few code points per visible character; bound the work.
+  // Disguises add a few code points per visible character, so bound the work.
   const scalars = Array.from(text);
   const head =
     scalars.length > maxLength * 4
@@ -47,7 +47,7 @@ export function normalizeForComparison(
 
 // Whether some shift of `text` matches itself at `threshold` of the overlapping
 // positions, giving up on a shift once its mismatches rule it out. "aaaa" and
-// "buy now buy now" reach 1.0; prose stays far below.
+// "buy now buy now" reach 1.0, while prose stays far below.
 export function selfSimilarityReaches(
   text: readonly number[],
   threshold: number,
@@ -73,7 +73,7 @@ export function selfSimilarityReaches(
 }
 
 // Cross-correlation that tolerates small edits. The first peak is the shift
-// where the most characters match; an insertion or deletion moves the rest of
+// where the most characters match. An insertion or deletion moves the rest of
 // the text to a neighboring shift, so up to `maxPeaks - 1` further peaks add
 // matches, counting only runs of at least `minRun` and never reusing a
 // character. The score is matches over the longer length.
@@ -190,8 +190,8 @@ export function alignmentUpperBound(
 }
 
 // Distinct trigrams as sorted hashes, the cheap pre-check before an alignment.
-// A polynomial hash; with code points below 2^21 it stays an exact integer in
-// a double.
+// A polynomial hash. With code points below 2^21 it stays an exact integer in a
+// double.
 export function trigramsOf(text: readonly number[]): number[] {
   if (text.length < 3) return [];
   const hashes: number[] = [];

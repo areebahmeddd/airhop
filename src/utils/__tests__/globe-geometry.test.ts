@@ -200,8 +200,8 @@ describe("the bundled coastline", () => {
     return false;
   };
 
-  // Eurasia wraps the antimeridian at Chukotka; a seam counted as a crossing
-  // read open ocean as Eurasia and flipped its fill over two oceans.
+  // Eurasia wraps the antimeridian at Chukotka. A seam counted as a crossing
+  // reads open ocean as Eurasia and flips its fill over two oceans.
   it("classifies oceans and continents", () => {
     for (const [lat, lon] of [
       [0, -150],

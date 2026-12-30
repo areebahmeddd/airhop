@@ -36,7 +36,7 @@ class AirhopTransportTest {
     }
 
     // Nothing to start for a comment, a direct bridge or a transport Airhop does
-    // not ship; Arti refuses the last when it parses the line.
+    // not ship. Arti refuses the last when it parses the line.
     @Test
     fun linesNamingNoShippedTransportStartNothing() {
         val lines =

@@ -1,4 +1,4 @@
-// Someone else's link asks before it leaves Airhop; your own opens at once.
+// Someone else's link asks before it leaves Airhop. Your own opens at once.
 
 import { t } from "@i18n";
 import { useAlertStore } from "@store/alert-store";

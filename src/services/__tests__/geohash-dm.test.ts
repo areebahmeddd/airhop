@@ -475,7 +475,7 @@ describe("the geo-DM cell binding", () => {
 
 // Which cells we are still listening in, which a thread compares its own cell
 // against to say it has been left behind. Sending survives moving away (the key
-// is derived from the cell); receiving does not.
+// is derived from the cell), but receiving does not.
 describe("the live-cell signal", () => {
   beforeEach(() => {
     useChatStore.getState().clearAll();

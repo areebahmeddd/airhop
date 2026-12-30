@@ -1,5 +1,5 @@
 // A short list of ways forward in one grouped card (Start new, and the wallet's
-// choosers). Each row states the one fact that decides it; a disabled row says
+// choosers). Each row states the one fact that decides it. A disabled row says
 // why in its detail.
 
 import {

@@ -5,7 +5,7 @@
 //
 // The video composition and the writer both carry BT.709, which is what makes
 // AVFoundation tone map an HDR (HLG, Dolby Vision) source to SDR rather than
-// pass HDR values through as if they were SDR; the order matters, since a
+// pass HDR values through as if they were SDR. The order matters, since a
 // 10-bit to 8-bit cut before the color conversion bands. The pass reports
 // progress and can be canceled, leaving no file behind. The writer gets no
 // metadata, so the source's location, device and dates stay behind.

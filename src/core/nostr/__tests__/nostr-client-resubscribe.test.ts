@@ -1,7 +1,7 @@
 // A relay subscription nostr-tools closes is reopened, not lost.
 //
 // nostr-tools drops a relay whose first connect fails along with every
-// subscription on it; its reconnect covers only sockets that opened once. Left
+// subscription on it. Its reconnect covers only sockets that opened once. Left
 // alone, that relay's inbox stays deaf while the banner reads connected.
 
 import type { Filter } from "nostr-tools/filter";

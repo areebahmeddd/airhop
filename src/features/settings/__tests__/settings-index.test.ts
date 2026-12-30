@@ -91,8 +91,8 @@ describe("settings index", () => {
   it("names a label the destination still renders", () => {
     const missing: string[] = [];
     for (const entry of ENTRIES) {
-      // A row's label is on the screen it points at; everything else is
-      // labeled by the screen its section names.
+      // A row's label is on the screen it points at. Everything else is labeled
+      // by the screen its section names.
       const view =
         entry.target.kind === "row"
           ? entry.target.view

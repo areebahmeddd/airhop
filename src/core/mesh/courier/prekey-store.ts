@@ -3,7 +3,7 @@
 // Two halves:
 //
 //   LocalPrekeyStore: our own one-time Curve25519 private prekeys. We publish
-//   their public halves in a signed bundle (0x24); a sender seals courier mail
+//   their public halves in a signed bundle (0x24). A sender seals courier mail
 //   to one, and we open it with the matching private key, then consume it.
 //   Consumed keys are kept for a grace window so in-flight envelopes still open
 //   before the key is dropped, giving forward secrecy. A key nobody uses is
@@ -45,7 +45,7 @@ const MAX_CONSUMED = PREKEY_MAX_PREKEYS;
 // Cap on stored peer bundles. Oldest received goes first.
 const MAX_PEERS = 200;
 // The oldest bundle a message is sealed to. Past it the owner may have retired
-// the prekey, so the envelope would be dropped unread; the static-key seal
+// the prekey, so the envelope would be dropped unread. The static-key seal
 // always opens.
 const MAX_BUNDLE_AGE_FOR_SEALING_MS = 7 * 24 * 60 * 60 * 1000;
 // How far ahead of our clock a bundle may be dated. "Newer" is judged by that
@@ -71,7 +71,7 @@ const HEADER_BYTES = 12;
 const RECORD_BYTES = 52;
 
 // Time since a key was spent. A stamp further ahead than the bundle skew
-// allowance means the clock stepped back; it counts as infinitely old, so a
+// allowance means the clock stepped back. It counts as infinitely old, so a
 // spent key cannot outlive the step. A smaller gap counts as none. Unused keys
 // are restamped instead (see prune).
 function elapsed(stamp: number, now: number): number {
@@ -89,7 +89,7 @@ interface LocalPrekey {
 interface ConsumedPrekey extends LocalPrekey {
   consumedAt: number;
 }
-// `prekeys` are published; `retired` are past LISTED_MS, unused and still
+// `prekeys` are published. `retired` are past LISTED_MS, unused and still
 // openable, never more than one batch, since all were published together when
 // the oldest left.
 interface LocalState {
@@ -100,9 +100,9 @@ interface LocalState {
   consumed: ConsumedPrekey[];
 }
 
-// Where the blob lives. The keychain in the app; a test passes its own.
+// Where the blob lives. The app uses the keychain, and a test passes its own.
 export interface PrekeySecretSlot {
-  // Null when absent; throws when the keychain cannot be read.
+  // Null when absent. Throws when the keychain cannot be read.
   read(): string | null;
   write(value: string): void;
 }
@@ -214,7 +214,7 @@ export class LocalPrekeyStore {
       this.slot.write(encodeState(this.state));
       this.unsaved = false;
     } catch {
-      // Kept in memory and retried on the next change; the pool stays usable.
+      // Kept in memory and retried on the next change. The pool stays usable.
       this.unsaved = true;
     }
   }

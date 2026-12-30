@@ -248,7 +248,7 @@ class AirhopTorProxyTest {
     private fun request(url: String) = Request.Builder().url(url).build()
 
     // A connection that was busy when Tor came on returns to the pool on the
-    // clear net; the next request on it is refused and the socket closed.
+    // clear net. The next request on it is refused and the socket closed.
     @Test
     fun guardRefusesAndClosesAConnectionFromAnotherRoute() {
         AirhopTorProxy.route(51820)

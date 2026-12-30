@@ -73,7 +73,7 @@ final class AirhopAppModule: NSObject, RCTBridgeModule {
 
   // Into the App Group AirhopWidget reads, then a reload. Every reload spends
   // the widget's daily budget, so background-notice.ts decides how often this
-  // runs; here it only writes and asks. A build without the App Group
+  // runs. Here it only writes and asks. A build without the App Group
   // entitlement gets the app's own defaults back, and the widget then reads an
   // empty store, which is "Open Airhop" rather than anything false.
   @objc

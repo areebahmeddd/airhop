@@ -66,11 +66,11 @@ export type ReceiverState =
   | { phase: "waiting"; code: string }
   // Connected, nothing written: the person compares these with the old phone's.
   | { phase: "confirm"; peerID: string; words: string[] }
-  // Matched here; the old phone's Transfer tap is what sends the offer.
+  // Matched here. The old phone's Transfer tap is what sends the offer.
   | { phase: "awaiting"; peerID: string }
   | { phase: "receiving"; peerID: string; progress: number }
   | { phase: "saving"; peerID: string }
-  // Committed; waiting for the old phone to say it is erased.
+  // Committed, and waiting for the old phone to say it is erased.
   | { phase: "releasing"; peerID: string }
   // Not released: the old phone never answered, so the person is asked.
   | { phase: "done"; peerID: string; released: boolean }
@@ -78,10 +78,10 @@ export type ReceiverState =
 
 // Re-reads the addresses, so joining Wi-Fi updates the code without a tap.
 const HOSTS_POLL_MS = 3_000;
-// Covers the old phone's wipe, cache sweep included; past it, the person is asked.
+// Covers the old phone's wipe and cache sweep. Past it, the person is asked.
 const RELEASE_TIMEOUT_MS = 60_000;
 const ABORT_SEND_MS = 1_000;
-// Chunks can arrive every few milliseconds; repaints need not.
+// Chunks can arrive every few milliseconds, but repaints need not.
 const PROGRESS_INTERVAL_MS = 100;
 
 interface Active {
@@ -142,7 +142,7 @@ export class MoveReceiver {
   }
 
   // The words differ, or the old phone shows none. Whoever answered has read
-  // the code, so a new key and token replace it; the listener stays open.
+  // the code, so a new key and token replace it, while the listener stays open.
   decline(): void {
     const active = this.active;
     if (active === null || this.state.phase !== "confirm") return;

@@ -7,7 +7,7 @@
 import Foundation
 
 enum Framing {
-  // The longest body a reader accepts (PROTOCOLS.md); senders stop prefixBytes
+  // The longest body a reader accepts (PROTOCOLS.md). Senders stop prefixBytes
   // short of it.
   static let maxFrame = 65_544
   static let prefixBytes = 4

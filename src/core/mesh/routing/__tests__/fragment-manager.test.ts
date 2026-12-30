@@ -184,7 +184,7 @@ describe("fragmentPacket", () => {
   // The encoder compresses a fragment's payload when DEFLATE saves a single
   // byte, then spends four on the original size, so the frame can grow by
   // three. Nearly random data saves only a byte or two, which is exactly that
-  // case; the envelope's 3-byte reserve keeps every frame within its link.
+  // case. The envelope's 3-byte reserve keeps every frame within its link.
   test("a fragment that compresses by a byte or two still fits its link", () => {
     const packet = makeLargePacket(10, identity);
     packet.recipientID = new Uint8Array(8).fill(0xab);
@@ -242,7 +242,7 @@ describe("fragmentPacket", () => {
     }
   });
 
-  // Fragments are unsigned; the inner packet is signed and re-verified after
+  // Fragments are unsigned. The inner packet is signed and re-verified after
   // reassembly.
   test("fragments are unsigned", () => {
     const packet = makeLargePacket(FRAG_DATA_SIZE * 2, identity);
@@ -762,7 +762,7 @@ describe("a spoofed fragment cannot damage somebody else's transfer", () => {
   test("fresh junk streams evict each other, not a transfer still arriving", () => {
     // Anyone in range can open a slot with one tiny final fragment. Evicting
     // the slot started first would let 128 of them cancel every transfer in
-    // progress; a live stream refreshes far faster than that, so evicting the
+    // progress. A live stream refreshes far faster than that, so evicting the
     // slot idle longest takes junk first.
     const identity = makeIdentity();
     const packet = makeLargePacket(FRAG_DATA_SIZE * 3, identity);
@@ -800,7 +800,7 @@ describe("a spoofed fragment cannot damage somebody else's transfer", () => {
   test("past the overall byte budget new bytes are refused, nothing evicted", () => {
     // Each slot is capped by its type, but 128 of them topped up inside the
     // idle timeout would still hold over a hundred MiB. Reaching the budget
-    // refuses; freeing room by dropping a stream would be an eviction
+    // refuses, since freeing room by dropping a stream would be an eviction
     // primitive again.
     const identity = makeIdentity();
     const packet = makeLargePacket(FRAG_DATA_SIZE * 3, identity);

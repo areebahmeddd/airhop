@@ -54,9 +54,9 @@ export function endPanicWipe(): void {
 
 // Fails CLOSED: a read that throws is answered "replay it".
 //
-// A false positive re-wipes an app whose storage is already unreadable; a false
-// negative leaves a full message store on a device whose owner believes it is
-// empty. Only the first is survivable for the person holding the phone.
+// A false positive re-wipes an app whose storage is already unreadable, while a
+// false negative leaves a full message store on a device whose owner believes
+// it is empty. Only the first is survivable for the person holding the phone.
 export function isPanicWipePending(): boolean {
   try {
     return getStorage(STORAGE_ID).getBoolean(PENDING_KEY) === true;
@@ -86,7 +86,7 @@ export function clearCondemnedIdentity(): void {
   try {
     getStorage(STORAGE_ID).remove(CONDEMNED_KEY);
   } catch {
-    // No writable storage; there is nothing else to record it in.
+    // No writable storage, so there is nothing else to record it in.
   }
 }
 

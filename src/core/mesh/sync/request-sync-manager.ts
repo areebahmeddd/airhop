@@ -34,7 +34,7 @@ export class RequestSyncManager {
 
   // Whether a packet from `peerID` may skip the freshness window.
   //
-  // `isRSR` is the sender's claim; the pending entry is our own record. Both
+  // `isRSR` is the sender's claim. The pending entry is our own record. Both
   // are required, so tagging replayed traffic as a sync response buys nothing
   // from a peer we never asked.
   isValidResponse(
@@ -49,8 +49,8 @@ export class RequestSyncManager {
     return now - requestedAt <= RESPONSE_WINDOW_MS;
   }
 
-  // Drop entries whose window has closed. Cheap and idempotent; called from the
-  // sync tick rather than a timer of its own.
+  // Drop entries whose window has closed. Cheap and idempotent, and called from
+  // the sync tick rather than a timer of its own.
   prune(now: number = Date.now()): void {
     for (const [peerID, at] of this.pending) {
       if (now - at > RESPONSE_WINDOW_MS) this.pending.delete(peerID);

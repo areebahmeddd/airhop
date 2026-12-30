@@ -2,7 +2,7 @@
 // internet of their own, over the 0x28 carrier's gateway directions.
 //
 //   fromGateway (broadcast): a gateway with internet rebroadcasts a geohash
-//     event; surface it so mesh-only users see the channel.
+//     event. Surface it so mesh-only users see the channel.
 //   toGateway (directed to us): a mesh-only peer asks us to publish its event
 //     to Nostr. Only honored when this device is a gateway.
 //
@@ -76,9 +76,9 @@ export class GatewayCarrier {
   // drop duplicate ferries.
   private readonly seenCarrierEventIDs = new BoundedIdSet(GATEWAY_ID_SET_CAP);
   // Gateway loop prevention. publishedEventIDs: events we (as a gateway)
-  // published to relays on a mesh peer's behalf; never rebroadcast their relay
-  // echo. rebroadcastEventIDs: relay events we already ferried to the mesh;
-  // ferry once.
+  // published to relays on a mesh peer's behalf, whose relay echo is never
+  // rebroadcast. rebroadcastEventIDs: relay events already ferried to the mesh,
+  // each ferried once.
   private readonly publishedEventIDs = new BoundedIdSet(GATEWAY_ID_SET_CAP);
   private readonly rebroadcastEventIDs = new BoundedIdSet(GATEWAY_ID_SET_CAP);
   // Deposits accepted while the relays were down, waiting for a connection. A
@@ -153,8 +153,8 @@ export class GatewayCarrier {
       if (!this.fitsCell(event, carrier.geohash)) return;
       if (!verifyEvent(event)) return;
       this.seenCarrierEventIDs.add(event.id);
-      // A reaction is carried for the bitchat phones behind us; Airhop
-      // shows none on a note, so it stops here.
+      // A reaction is carried for the bitchat phones behind us. Airhop shows
+      // none on a note, so it stops here.
       if (event.kind === GEOHASH_CHANNEL_KIND) {
         this.hooks.geoChannels()?.ingestCarriedEvent(event);
       } else if (event.kind === LOCATION_NOTE_KIND) {

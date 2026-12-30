@@ -12,10 +12,10 @@
 //     reachable the moment it is visible is wrong on hardware.
 //   * A backgrounded iPhone is invisible to an Android scanner. CoreBluetooth
 //     moves the service UUID into the advertisement overflow area and drops the
-//     local name; only another iOS device scanning for that UUID can read it.
-//     Established links keep working.
+//     local name, so only another iOS device scanning for that UUID can read
+//     it. Established links keep working.
 //   * Links are ordered but lossy. GATT delivers in order on a given link, so
-//     reordering is off by default and has to be asked for; loss, duplication
+//     reordering is off by default and has to be asked for. Loss, duplication
 //     and corruption are off by default too.
 //   * Range is always symmetric here, though not in general: no scenario needs
 //     the asymmetric case.
@@ -69,7 +69,7 @@ export interface LinkConditions {
   // Probability a packet is delivered twice.
   duplicate: number;
   // Probability a packet's bytes are mangled in flight. The decoder must reject
-  // it; the app must not crash.
+  // it, and the app must not crash.
   corrupt: number;
   // Allow a packet to overtake the one before it on the same link. Off by
   // default because GATT does not do this.
@@ -214,7 +214,7 @@ export class RadioFabric {
 
   // ---- topology ----
 
-  // Explicit adjacency. Pass a list of pairs that CAN hear each other; anything
+  // Explicit adjacency. Pass a list of pairs that CAN hear each other. Anything
   // not listed cannot. This is how a multi-hop chain is built: a-b, b-c, c-d
   // means a can only reach d through the phones in between.
   setTopology(pairs: [string, string][]): void {
@@ -492,8 +492,8 @@ export class RadioFabric {
     this.links.set(key, link);
     this.world.say("LINK_UP", `${scanner} <-> ${advertiser} (${rssi}dBm)`);
 
-    // The scanner is GATT central; the advertiser is peripheral. Each side is
-    // told about its own handle only.
+    // The scanner is GATT central, and the advertiser is peripheral. Each side
+    // is told about its own handle only.
     s.native.fabricLinkUp(link.aLinkID, "central", rssi);
     a.native.fabricLinkUp(link.bLinkID, "peripheral", rssi, notifyLimit);
     if (!isSecond) this.considerSecondLink(key);
@@ -534,9 +534,9 @@ export class RadioFabric {
 
     // A real link cannot carry a frame past the ATT attribute ceiling, nor a
     // notification past its central's MTU. Android truncates the write to MTU-3
-    // and the far side's decoder rejects what is left; iOS refuses it outright.
-    // The fabric drops it and counts it, or an oversized fragment would pass
-    // every simulation while attachments vanish on real hardware.
+    // and the far side's decoder rejects what is left, while iOS refuses it
+    // outright. The fabric drops it and counts it, or an oversized fragment
+    // would pass every simulation while attachments vanish on real hardware.
     const limit = link.a === fromID ? link.aMaxFrame : link.bMaxFrame;
     if (bytes > limit) {
       this.framesOversized++;
@@ -604,8 +604,8 @@ export class RadioFabric {
     });
   }
 
-  // Replace one base64 character. The decoder must reject the result; the app
-  // must not die.
+  // Replace one base64 character. The decoder must reject the result, and the
+  // app must not die.
   private mangle(dataBase64: string): string {
     if (dataBase64.length < 8) return dataBase64;
     const alphabet =

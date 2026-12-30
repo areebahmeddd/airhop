@@ -168,13 +168,13 @@ export function startNotificationPipeline(
     );
   });
 
-  // mesh-service.onRing already decided this ring should alert; only where is
-  // decided here. Looking at the sender's own thread gets one pulse: the bell
-  // row has just landed in front of them and the thread's read-receipt effect
-  // acknowledges it. Otherwise the overlay goes up, foreground or not, the way
-  // a call screen does; the tray is told as well when the overlay cannot be
-  // seen, and always on iOS, where the tray's pulses are the only sound a ring
-  // has.
+  // mesh-service.onRing already decided this ring should alert. Only where it
+  // alerts is decided here. Looking at the sender's own thread gets one pulse:
+  // the bell row has just landed in front of them and the thread's read-receipt
+  // effect acknowledges it. Otherwise the overlay goes up, foreground or not,
+  // the way a call screen does. The tray is told as well when the overlay
+  // cannot be seen, and always on iOS, where the tray's pulses are the only
+  // sound a ring has.
   const stopRings = subscribeInboundRings((ring) => {
     const channel = dmChannel(ring.peerID);
     if (isReadingChannel(channel)) {

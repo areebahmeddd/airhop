@@ -9,10 +9,10 @@
 // Everything the OS enforces here is a real, documented behavior:
 //
 //   - A runtime permission is granted to the APP before it is enforced by the
-//     Bluetooth STACK. PermissionsAndroid resolves on the first; BLE calls are
-//     checked against the second. Modeled as `permissionSettleMs`.
+//     Bluetooth STACK. PermissionsAndroid resolves on the first, while BLE
+//     calls are checked against the second. Modeled as `permissionSettleMs`.
 //   - Turning the adapter off invalidates every GATT handle the app holds. The
-//     handles stay non-null and look alive; every call through them fails.
+//     handles stay non-null and look alive, but every call through them fails.
 //   - An uncaught exception on any Android thread kills the process, a
 //     BroadcastReceiver's included.
 //   - Reaching JS from native is only legal while a React runtime exists.
@@ -99,10 +99,11 @@ export interface DeviceOptions {
   apiLevel?: number;
   adapter?: AdapterState;
   // The OS location toggle. Nothing in the mesh may read it, since
-  // BLUETOOTH_SCAN asserts neverForLocation; a scenario turns it off to prove so.
+  // BLUETOOTH_SCAN asserts neverForLocation, and a scenario turns it off to
+  // prove so.
   locationServicesEnabled?: boolean;
   // How long after the user taps "Allow" the Bluetooth stack actually honors
-  // the grant. Zero models an ideal device; real hardware is not ideal.
+  // the grant. Zero models an ideal device, which real hardware is not.
   permissionSettleMs?: number;
   // Whether the device has a Bluetooth adapter at all.
   hasBluetooth?: boolean;
@@ -110,7 +111,7 @@ export interface DeviceOptions {
   // scan and relay but can never be discovered.
   canAdvertise?: boolean;
   // Install-time permissions the manifest declares. Only the ones a
-  // foreground service type's prerequisite reads are modeled; the default is
+  // foreground service type's prerequisite reads are modeled. The default is
   // what android/app/src/main/AndroidManifest.xml declares of them.
   manifestPermissions?: readonly string[];
   // Multi-device simulation only. A device in a world does not own the clock:
@@ -337,12 +338,12 @@ export class DeviceOS {
     }
     // Android 14 checks the connectedDevice type's runtime prerequisite when
     // startForeground runs. Any one of these satisfies it: a manifest
-    // declaration of CHANGE_NETWORK_STATE, CHANGE_WIFI_STATE,
-    // CHANGE_WIFI_MULTICAST_STATE, NFC or TRANSMIT_IR; a granted BLUETOOTH_*
-    // or UWB_RANGING runtime permission; or a USB permission request.
+    // declaration (CHANGE_NETWORK_STATE, CHANGE_WIFI_STATE,
+    // CHANGE_WIFI_MULTICAST_STATE, NFC or TRANSMIT_IR), a granted runtime
+    // permission (BLUETOOTH_* or UWB_RANGING), or a USB permission request.
     // https://developer.android.com/develop/background-work/services/fgs/service-types#connected-device
     // The manifest grant is install-time and cannot be revoked, so on Airhop's
-    // manifest this never throws; a device built with `manifestPermissions: []`
+    // manifest this never throws. A device built with `manifestPermissions: []`
     // falls back to the Bluetooth grant, which the system checks as the app's
     // grant rather than the Bluetooth stack's.
     if (this.apiLevel >= 34) {

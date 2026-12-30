@@ -1,6 +1,6 @@
 // The disappearing timer an Airhop DM carries: one TLV pair on the
 // PrivateMessagePacket every route uses, and the same pair inside a ratchet
-// message. Refused whole when malformed; a value off the four choices is read
+// message. Refused whole when malformed. A value off the four choices is read
 // as the longest choice not above it, and never as less than a day.
 
 import { decodeDmPayload, DmPayloadType, encodeDmMessage } from "../dm-payload";

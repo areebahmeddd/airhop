@@ -170,7 +170,7 @@ export default function PeerList({
   }
 
   // How far away a peer is, in hops rather than meters. RSSI swings tens of dB
-  // with orientation, bodies and walls; a hop count is a fact about the
+  // with orientation, bodies and walls, while a hop count is a fact about the
   // network.
   //
   // Only ever run on request: a ping floods at TTL 7, so one per sheet open
@@ -208,8 +208,8 @@ export default function PeerList({
           keyExtractor={(item) => item.peerID}
           // Every row is in range. The store evicts a peer at the same 60 s
           // cutoff that decides reachability, on the same tick that refreshes
-          // `now`, so an offline row never renders; the detail sheet is where
-          // a peer who has left can still be seen, from its snapshot.
+          // `now`, so an offline row never renders. The detail sheet is where a
+          // peer who has left can still be seen, from its snapshot.
           renderItem={({ item }) => {
             const username = resolveDisplayName(item.peerID);
 
@@ -300,7 +300,7 @@ export default function PeerList({
               <Text style={styles.sheetUsername}>
                 {resolveDisplayName(shownPeer.peerID)}
               </Text>
-              {/* Only when the title is a name the user chose; otherwise it
+              {/* Only when the title is a name the user chose. Otherwise it
                   would repeat the title. */}
               {resolveDisplayName(shownPeer.peerID) !==
                 resolvePeerOwnName(shownPeer.peerID) && (

@@ -271,7 +271,7 @@ export function unreadCoherent(
 }
 
 // The aggregate badge equals the sum of the parts. The badge is computed by the
-// app's own `sumUnread`, which skips muted conversations; the parts are the
+// app's own `sumUnread`, which skips muted conversations. The parts are the
 // threads that exist and are not muted, so an unread count left behind for a
 // thread that is gone shows up here too.
 export function badgeMatchesThreads(devices: SimDevice[]): Finding[] {

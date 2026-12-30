@@ -97,7 +97,8 @@ describe("bitchat-envelope", () => {
 
 // A contact card handed over inside a location-channel DM, which is how two
 // people who met under per-cell pseudonyms can choose to become durable
-// contacts. The envelope is the ordinary one; only the payload type differs.
+// contacts. The envelope is the ordinary one, and only the payload type
+// differs.
 describe("the contact-card envelope", () => {
   const CARD = Uint8Array.from({ length: 138 }, (_, i) => i & 0xff);
 

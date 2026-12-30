@@ -11,7 +11,7 @@
 // link can never join a garbage channel or open a bogus DM.
 
 export type DeepLink =
-  // A private channel carries its E2E key and reach (overNostr); a public one
+  // A private channel carries its E2E key and reach (overNostr). A public one
   // has key undefined.
   | { kind: "channel"; channel: string; key?: string; overNostr: boolean }
   | { kind: "peer"; peerID: string }

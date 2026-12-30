@@ -4,8 +4,8 @@
 // Everything formats in the app's language, not the device's: someone reading
 // Airhop in Spanish on an English phone sees "mar", not "Tue". So never
 // `toLocale*String([])`, whose empty list asks the OS, the value that diverges.
-// The language is read at call time; app.tsx subscribes to the i18n store and
-// re-renders the tree on a change, so no formatter needs to be a hook.
+// The language is read at call time, and app.tsx subscribes to the i18n store
+// and re-renders the tree on a change, so no formatter needs to be a hook.
 //
 // Numerals are pinned to Latin app-wide (`formatCount` in `@i18n` does the same,
 // and `catalog.test.ts` forbids a catalog its own), so the app renders one digit
@@ -232,8 +232,8 @@ function formatFixed(value: number, fractionDigits: number): string {
 // The inverse of `formatNumber`, accepting any script's digits: a Persian,
 // Arabic, Hindi or Bengali number pad types its own, which `parseInt` reads as
 // NaN, a payment button that silently does nothing. Each Unicode digit's value
-// is its offset from the zero of its run of ten. Whitespace is dropped;
-// separators are rejected (grouping in one locale, a decimal point in the next,
+// is its offset from the zero of its run of ten. Whitespace is dropped.
+// Separators are rejected (grouping in one locale, a decimal point in the next,
 // and amounts are whole sats).
 export function parseWholeNumber(text: string): number | null {
   const digits = asciiDigits(text);
@@ -268,7 +268,7 @@ function asciiDigits(text: string): string | null {
 // unit to scale by.
 const NON_FIAT_UNITS = new Set(["sat", "msat", "btc", "auth"]);
 
-// ISO 4217 codes with no minor unit; every other code has two.
+// ISO 4217 codes with no minor unit. Every other code has two.
 const ZERO_DECIMAL_CURRENCIES = new Set([
   "clp",
   "isk",

@@ -1,8 +1,8 @@
 // The LAN transport, end to end through the real mesh engine.
 //
 // mDNS reveals every device on a network at once, which Bluetooth never does.
-// The cap that keeps that survivable is a pure function with its own tests;
-// these scenarios check that it holds through the controller, the registry, the
+// The cap that keeps that survivable is a pure function with its own tests.
+// These scenarios check that it holds through the controller, the registry, the
 // router and the radios.
 //
 // The properties that matter:
@@ -183,7 +183,7 @@ test("L03 a crowded network does not become a full mesh", async () => {
     seed: 702,
   }));
   // Twelve phones is past the eight-link cap while keeping the scenario short.
-  // Uncapped this is 66 links; capped it is 48.
+  // Uncapped this is 66 links, and capped it is 48.
   const specs = Array.from({ length: 12 }, (_, i) =>
     phone(`p${String(i)}`, 10 + i),
   );
@@ -631,9 +631,9 @@ test("L09 phones in a session meet over the network where mDNS is filtered", asy
 
 // Direct dial follows no ring: every lower-ID session peer dials, so on a
 // filtered network the highest ID in a crowd of saved contacts is dialed by
-// all of them. Each dialer holds the cap on its own side; the one they all
-// dial takes every one of them, within native's inbound bound, rather than
-// leaving any with no link.
+// all of them. Each dialer holds the cap on its own side. The one they all dial
+// takes every one of them, within native's inbound bound, rather than leaving
+// any with no link.
 test("L09c a phone dialed by every session peer takes them all", async () => {
   const s = (scenario = new Scenario({
     id: "L09c",

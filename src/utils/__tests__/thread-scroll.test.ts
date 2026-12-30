@@ -64,7 +64,7 @@ describe("resolveThreadScroll", () => {
   describe("reading further up the thread", () => {
     it("leaves the reader alone when a message arrives or leaves", () => {
       // Whatever a peer sends (text, photo, voice note, file), the reader stays
-      // where they are and the pill offers the trip; the list cannot see the
+      // where they are and the pill offers the trip. The list cannot see the
       // payload anyway. Undo Send and history trimming shorten the list, and
       // neither is an arrival that may pull a reader off what they are reading.
       expect(

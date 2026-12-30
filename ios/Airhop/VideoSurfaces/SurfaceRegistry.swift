@@ -53,7 +53,7 @@ final class SurfaceRegistry<Surface: AnyObject> {
     return out
   }
 
-  // The surface's picture is gone; it waits for the next keyframe.
+  // The surface's picture is gone, so it waits for the next keyframe.
   func resync(_ surface: Surface, key: String) {
     entries[key]?.first(where: { $0.surface === surface })?.awaitingKeyframe = true
   }

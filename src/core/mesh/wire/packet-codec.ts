@@ -13,7 +13,7 @@
 //
 // Variable sections (in order after the fixed header):
 //   senderID     (8 bytes, always present)
-//   recipientID  (8 bytes, only when hasRecipient = 1; omitted for broadcast)
+//   recipientID  (8 bytes, only when hasRecipient = 1, omitted for broadcast)
 //   route        (v2 only, hasRoute = 1: [count u8][hopx8]...)
 //                NOT counted in payloadLength
 //   originalSize (lengthField bytes, only when isCompressed = 1)
@@ -23,8 +23,8 @@
 // (message-padding.ts).
 //
 //   timestamp is MILLISECONDS since the Unix epoch.
-//   payloadLength = payload bytes + (isCompressed ? originalSize field : 0);
-//                   it does NOT include the route block.
+//   payloadLength = payload bytes + (isCompressed ? originalSize field : 0).
+//                   It does NOT include the route block.
 //
 // Signing: encode the packet with ttl=0, isRSR cleared and no signature, pad it
 // by the SIGNING block rule, then Ed25519-sign. Receivers re-encode identically
@@ -59,8 +59,8 @@ export const Flags = {
 // Broadcast sentinel: all-zeros recipientID.
 // The encoder omits the recipientID field (and clears HAS_RECIPIENT) when it
 // detects an all-zeros recipient. Decoders set recipientID to BROADCAST_ID when
-// HAS_RECIPIENT is not set, preserving the isBroadcast() helper contract.
-// Other implementations use an all-0xFF sentinel instead; see isBroadcast().
+// HAS_RECIPIENT is not set, preserving the isBroadcast() helper contract. Other
+// implementations use an all-0xFF sentinel instead (see isBroadcast()).
 export const BROADCAST_ID = new Uint8Array(8);
 
 export const V1_HEADER_SIZE = 14; // 2-byte payload length
@@ -78,7 +78,7 @@ const FLAGS_OFFSET = 11; // u8
 // The payload exactly as it arrived, recorded by decodePacket.
 //
 // DEFLATE output is not canonical. bitchat compresses with Apple's
-// compression_encode_buffer and Airhop with pako; each inflates the other's
+// compression_encode_buffer and Airhop with pako. Each inflates the other's
 // streams, but neither reproduces the other's bytes, and the size check in
 // compress() can even make them disagree on whether to compress at all. Since
 // signatures cover the re-encoded packet, a re-encode must reproduce the
@@ -101,15 +101,16 @@ export interface Packet {
   type: PacketType;
   ttl: number;
   // Flags byte. Use Flags.* constants. HAS_RECIPIENT / HAS_ROUTE / IS_RSR /
-  // COMPRESSED are all derived by the encoder from the struct fields; only
+  // COMPRESSED are all derived by the encoder from the struct fields. Only
   // SIGNED is honored as an input (set it before signPacket).
   flags: number;
   senderID: Uint8Array; // 8 bytes
   recipientID: Uint8Array; // 8 bytes (all-zeros = broadcast)
-  timestamp: number; // MILLISECONDS since epoch (u64 on wire; safe up to 2^53)
+  timestamp: number; // MILLISECONDS since epoch (u64 on wire, safe up to 2^53)
   signature: Uint8Array; // 64 bytes (zeros when unsigned)
   payload: Uint8Array; // decoded (decompressed) payload
-  // Wire header version. Decoder reports what it read; encoder defaults to 2.
+  // Wire header version. The decoder reports what it read, and the encoder
+  // defaults to 2.
   version?: number;
   // Optional fields: encoder derives HAS_ROUTE and IS_RSR flags from these.
   isRSR?: boolean;
@@ -152,7 +153,7 @@ function headerSizeFor(version: number): number | null {
 // Whether a packet of this type is padded to a fixed block on the wire.
 //
 // Two different things are called padding here. The signing preimage is always
-// padded, for every type and by its own block rule; signingBytes() does that
+// padded, for every type and by its own block rule. signingBytes() does that
 // and this function has no part in it. The outbound frame is padded only where
 // its length would leak something, which is what this decides.
 //
@@ -368,7 +369,7 @@ function decodeCore(raw: Uint8Array): Packet | null {
   let wirePayload: WirePayload;
   if (isCompressed) {
     if (payloadLen < lengthFieldBytes) return null;
-    // payloadLen is a claim made by the sender; this bounds the read against
+    // payloadLen is a claim made by the sender. This bounds the read against
     // what actually arrived. DataView throws on an out-of-range read, and a
     // malformed frame must decode to null, never throw: a 24-byte frame
     // declaring COMPRESSED with payloadLength 4 leaves `off` exactly at the end

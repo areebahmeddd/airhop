@@ -57,8 +57,8 @@ const REPLY_ATYP_UNSUPPORTED: u8 = 0x08;
 const HANDSHAKE_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// Connections served at once. Any local process can open one (on Android, any
-/// app) and hold it until the handshake times out, so it is bounded; past it a
-/// connection waits in the listen backlog.
+/// app) and hold it until the handshake times out, so it is bounded. Past the
+/// limit a connection waits in the listen backlog.
 const MAX_CONNECTIONS: usize = 128;
 
 /// The pause after a failed accept, so a descriptor limit cannot spin the loop.
@@ -234,8 +234,8 @@ async fn negotiate(stream: &mut TcpStream, secret: &str) -> io::Result<Request> 
     })
 }
 
-/// RFC 1929 username/password subnegotiation. The password is the secret; the
-/// username carries nothing and is dropped.
+/// RFC 1929 username/password subnegotiation. The password is the secret, and
+/// the username carries nothing and is dropped.
 async fn authenticate(stream: &mut TcpStream, secret: &str) -> io::Result<()> {
     let mut version = [0u8; 1];
     stream.read_exact(&mut version).await?;

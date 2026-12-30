@@ -12,7 +12,7 @@
 //     spent last and redeemed first when online.
 //  3. No mint call goes over the clear net while Tor is on, unless the user
 //     allows it (iOS: Arti wraps only WebSockets, not fetch).
-//  4. A (mint, unit) pair is one account; units never mix.
+//  4. A (mint, unit) pair is one account, and units never mix.
 //
 // Offline is the normal case: `getWallet` builds from cached keysets, so fees,
 // selection and DLEQ work with the radio off. Only swap, mint and melt need the
@@ -228,7 +228,7 @@ export function mintNetworkBlock(): "internet-off" | "tor" | null {
 
 // Seed from the recovery phrase, created with the wallet rather than at opt-in.
 // Null before bootstrap, or when the keychain refused the phrase (random
-// secrets). It alone decides whether new proofs are recoverable; wallets are
+// secrets). It alone decides whether new proofs are recoverable, so wallets are
 // rebuilt when it flips.
 let activeSeed: Uint8Array | null = null;
 
@@ -238,10 +238,11 @@ function isSeedActive(): boolean {
   return activeSeed !== null;
 }
 
-// NUT-13 secrets derive from (seed, keyset id, counter); a reused counter is a
-// duplicate the mint rejects, so the cursor is persisted and only moves forward.
-// A crash before the encrypted write can lose a bump: the next swap is refused
-// (11003), its handler catches the cursor up, and the inputs are untouched.
+// NUT-13 secrets derive from (seed, keyset id, counter). A reused counter is a
+// duplicate the mint rejects, so the cursor is persisted and only moves
+// forward. A crash before the encrypted write can lose a bump: the next swap is
+// refused (11003), its handler catches the cursor up, and the inputs are
+// untouched.
 const counterSource: CounterSource = {
   reserve(keysetId: string, n: number) {
     return Promise.resolve(
@@ -296,7 +297,7 @@ function storedMint(mintUrl: string): StoredMint | undefined {
 // until it refreshes again `verifyTokenOffline` has no key for the new keyset, so
 // a good token is stored unverified in a dead zone. `keychainUpdated` is a local
 // emitter (free on a mint that never rotates) that fires only for refreshes the
-// library makes itself; explicit `loadMint` and `ensureOperableKeysets` calls
+// library makes itself. Explicit `loadMint` and `ensureOperableKeysets` calls
 // persist at their call sites.
 function newWallet(url: string, unit: string): Wallet {
   const wallet = new Wallet(new Mint(url), walletOptions(unit));
@@ -418,7 +419,8 @@ function persistMintSnapshot(
       if (!units.includes(keyset.unit)) units.push(keyset.unit);
     }
   } catch {
-    // A wallet built from a partial cache may not expose one; keep what we have.
+    // A wallet built from a partial cache may not expose one, so keep what we
+    // have.
   }
 
   let info: GetInfoResponse | undefined;
@@ -439,7 +441,7 @@ function persistMintSnapshot(
       .map((n) => Number.parseInt(n, 10))
       .filter((n) => Number.isFinite(n));
   } catch {
-    // Mint info is optional for offline operation; keys are what matter.
+    // Mint info is optional for offline operation. The keys are what matter.
   }
 
   store.addMint(mintUrl, {
@@ -543,8 +545,8 @@ async function loadBackupState(): Promise<void> {
   // Wallet screen's shield reads it.
   if (phrase === null) {
     // The keychain is the source of truth. A missing phrase with backup on
-    // means a keychain reset or a device restore that dropped keychain items;
-    // the old coins are unrecoverable, so stop saying they are covered. The
+    // means a keychain reset or a device restore that dropped keychain items.
+    // The old coins are unrecoverable, so stop saying they are covered. The
     // fresh seed covers only coins minted from here.
     if (useWalletStore.getState().backupEnabled) {
       useWalletStore.getState().setBackupEnabled(false);
@@ -572,8 +574,8 @@ async function loadBackupState(): Promise<void> {
 
 export interface BackupSetup {
   phrase: string;
-  // The existing phrase was returned; a second one would orphan every coin
-  // derived from the first.
+  // The existing phrase was returned, since a second one would orphan every
+  // coin derived from the first.
   existed: boolean;
 }
 
@@ -594,7 +596,8 @@ export async function enableWalletBackup(): Promise<BackupSetup> {
   activeSeed = recoveryPhraseToSeed(phrase);
   useWalletStore.getState().resetCounters();
   useWalletStore.getState().setBackupEnabled(true);
-  // Held proofs stay random until swapped; rebuilt wallets derive from here.
+  // Held proofs stay random until swapped, but rebuilt wallets derive from here
+  // on.
   invalidateWallets();
   return { phrase, existed: false };
 }
@@ -645,7 +648,7 @@ export interface RestoreResult {
   // Unspent but already in this wallet, so neither recovered nor credited.
   alreadyHeld: number;
   mintsScanned: string[];
-  // Mints that could not be reached; their balance may still be out there.
+  // Mints that could not be reached, so their balance may still be out there.
   mintsFailed: { mintUrl: string; reason: string }[];
 }
 
@@ -701,7 +704,8 @@ export async function restoreFromRecoveryPhrase(params: {
     useWalletStore.getState().clearDerived();
   }
   // The scan below sets the restored phrase's counters from what the mint
-  // signed for it; the replaced phrase's would only push them past its reach.
+  // signed for it, and the replaced phrase's would only push them past its
+  // reach.
   if (!samePhrase) useWalletStore.getState().resetCounters();
   activeSeed = seed;
   useWalletStore.getState().setBackupEnabled(true);
@@ -886,7 +890,8 @@ export async function addMint(rawUrl: string): Promise<AddMintResult> {
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
     throw new WalletError("no-mint", { key: "wallet.svc.needs_https" });
   }
-  // http only for loopback (a local Nutshell); elsewhere proofs go unauthenticated.
+  // http only for loopback (a local Nutshell), since anywhere else proofs would
+  // travel unauthenticated.
   const isLoopback =
     parsed.hostname === "localhost" ||
     parsed.hostname === "127.0.0.1" ||
@@ -1006,8 +1011,8 @@ function awaitsSwapReplay(proofs: ProofLike[]): boolean {
 
 // Prepare a swap so losing its answer is survivable. `wallet.receive` and
 // `wallet.send` prepare, request and unblind in one call, so a lost response
-// leaves the inputs spent and the blinding factors gone with the call frame;
-// unlike a melt or deposit there is no quote to ask afterwards, and nothing on
+// leaves the inputs spent and the blinding factors gone with the call frame.
+// Unlike a melt or deposit there is no quote to ask afterwards, and nothing on
 // the device records the outputs existed. Order is the guarantee:
 //   1. prepare   local: inputs and blinded outputs.
 //   2. sign      local, exactly once. BIP-340 uses random aux data, so signing
@@ -1042,7 +1047,7 @@ const swapsInFlight = new Set<string>();
 
 // Melts on the wire, also skipped by `reconcile`: until the mint marks the
 // quote PENDING it reads UNPAID, and a pass would release proofs the melt is
-// about to spend. Memory only; a crash leaves `recoverMeltChange` to finish.
+// about to spend. Memory only, so a crash leaves `recoverMeltChange` to finish.
 const meltsInFlight = new Set<string>();
 
 async function completeSwapInFlight(
@@ -1112,17 +1117,17 @@ export interface ReceiveResult {
   unit: string;
   mintUrl: string;
   memo?: string;
-  // "swapped"     redeemed at the mint; the value is now provably ours
+  // "swapped"     redeemed at the mint, so the value is now provably ours
   // "stored"      kept offline, unverified: genuine by DLEQ, but the mint has
   //               not confirmed it is unspent
-  // "duplicate"   every proof was already in the wallet; nothing was credited
-  // "own-pending" the coins are our own unsettled send; reclaim it instead
+  // "duplicate"   every proof was already in the wallet, so none was credited
+  // "own-pending" the coins are our own unsettled send, to reclaim instead
   // "claiming"    an earlier claim of these coins waits on the mint's answer
   outcome: "swapped" | "stored" | "duplicate" | "own-pending" | "claiming";
   // Why we did not swap, when outcome is "stored".
   offlineReason?: string;
   // The offline DLEQ check. "valid" only when every coin carries a witness
-  // that verifies; "unchecked" when the sender left one out or this phone
+  // that verifies, and "unchecked" when the sender left one out or this phone
   // lacks the mint's keys.
   dleq: "valid" | "unchecked";
 }
@@ -1183,7 +1188,7 @@ async function readUnderFreshKeysets(
   return readToken(raw, selectKeysetRefs(useWalletStore.getState()));
 }
 
-// Fetch keysets for chat tokens that show as text; the store update re-renders
+// Fetch keysets for chat tokens that show as text. The store update re-renders
 // them as cards. Quiet on failure, throttled per mint.
 export async function fetchKeysetsForTokenText(text: string): Promise<void> {
   if (!isWalletStorageReady()) return;
@@ -1338,7 +1343,7 @@ async function receiveTokenOnce(
   }
 
   // Our own unsettled send (reserved proofs). Redeeming would pay a swap fee
-  // and file it as a receipt; reclaiming the send settles it directly.
+  // and file it as a receipt, while reclaiming the send settles it directly.
   const reservedSecrets = new Set<string>();
   for (const entry of Object.values(store.reserved)) {
     for (const proof of entry.proofs) reservedSecrets.add(proof.secret);
@@ -1501,7 +1506,7 @@ async function receiveTokenOnce(
     // Locked to us, the coins are safe where they are: nobody else can spend
     // them, and stored they could not be spent by us either, since only a
     // signing swap unlocks them. A staged request keeps its preview for
-    // `reconcile`; otherwise the chat card still offers Claim. Blocked by Tor,
+    // `reconcile`. Otherwise the chat card still offers Claim. Blocked by Tor,
     // the user is online, so the refusal names the setting instead.
     if (signingKey !== undefined) {
       throw walletErr.code === "tor-blocked" ? walletErr : lockedToUsOffline();
@@ -1516,7 +1521,7 @@ async function receiveTokenOnce(
       throw unchecked ? uncheckedOfflineError() : offlineCapError(info.unit);
     }
     // The request may never have left, or only its answer was lost. Store
-    // the proofs unverified and keep the preview on the same transaction; a
+    // the proofs unverified and keep the preview on the same transaction. A
     // replay drops them as it credits the real outputs, so nothing counts
     // twice.
     return storeOffline(url, info, walletErr, verdict, {
@@ -1680,8 +1685,8 @@ export interface SendQuote {
   // False when held denominations cannot make the amount. Needs explicit
   // consent: offline there is no change, so the excess is a gift.
   exact: boolean;
-  // Age of the cached fee schedule this was priced from, so the UI can show
-  // it; a mint that raised fees since will take more. Undefined when live.
+  // Age of the cached fee schedule this was priced from, so the UI can show it.
+  // A mint that raised fees since will take more. Undefined when live.
   pricedFromCacheAgeMs?: number;
   proofs: StoredProof[];
   // Some of `proofs` the mint never confirmed, so the confirm says so.
@@ -1743,9 +1748,9 @@ export async function quoteSend(params: {
     // `matchStored` silently drops proofs it cannot map. Trusted blindly, that
     // quotes `exact: true` with a short or empty list and a negative fee, and
     // `prepareSend` reserves nothing, serializes a worthless token and reports
-    // the payment sent; nothing downstream can tell. Throw into the catch,
-    // which re-selects with our own selector: the same path as a cold cache,
-    // so no new failure mode.
+    // the payment sent, and nothing downstream can tell. Throw into the catch,
+    // which re-selects with our own selector: the same path as a cold cache, so
+    // no new failure mode.
     if (selected.length !== chosen.length || spend < amount) {
       throw new Error(
         // Not user-facing: an invariant breach for the stack trace.
@@ -1826,14 +1831,15 @@ export async function exactSendQuote(quote: SendQuote): Promise<SendQuote> {
 }
 
 // Reserve the proofs, serialize the token and open a pending transaction.
-// Nothing is destroyed until `confirmSend`; the token is kept for re-sharing.
+// Nothing is destroyed until `confirmSend`, and the token is kept for
+// re-sharing.
 export async function prepareSend(params: {
   amount: number;
   mintUrl?: string;
   unit?: string;
   memo?: string;
   counterparty?: string;
-  // The user accepted an inexact amount; otherwise it is refused.
+  // The user accepted an inexact amount, which is otherwise refused.
   allowInexact?: boolean;
   // The most the user agreed to let leave, from the quote they were shown.
   // The send is priced again here, and a reconcile that re-denominated the
@@ -1878,7 +1884,7 @@ export async function prepareSend(params: {
   );
 
   const store = useWalletStore.getState();
-  // Another send may have claimed these coins since the quote; reserving
+  // Another send may have claimed these coins since the quote. Reserving
   // settles the race, and losing it is a retry.
   if (!store.reserveProofs(txId, quote.mintUrl, quote.unit, quote.proofs)) {
     throw new WalletError(
@@ -1922,7 +1928,7 @@ export function confirmSend(txId: string): void {
 // Put the proofs back, offline if need be. They come back unverified: the
 // token still exists, and whoever holds it can redeem it first, so they are
 // only ours once swapped for fresh secrets. `settleReclaim` does that swap
-// when the mint is reachable; otherwise the next refresh does.
+// when the mint is reachable, and otherwise the next refresh does.
 export function reclaimSend(txId: string): boolean {
   const store = useWalletStore.getState();
   const account = store.reserved[txId]?.account;
@@ -1942,11 +1948,11 @@ export function reclaimSend(txId: string): boolean {
 }
 
 // "secured": the coins were swapped, so the token handed out no longer works.
-// "claimed": the recipient redeemed it first; the coins are dropped and the
+// "claimed": the recipient redeemed it first, so the coins are dropped and the
 // send counts as completed, since the money did arrive.
 // "refused": the mint will not take the coins (they came from a token that
-// was never good); they leave the balance, and the send keeps its token.
-// "deferred": the mint could not be asked, or its answer is not in yet; a
+// was never good), so they leave the balance, and the send keeps its token.
+// "deferred": the mint could not be asked, or its answer is not in yet, so a
 // later refresh settles it.
 export type ReclaimOutcome = "secured" | "claimed" | "refused" | "deferred";
 
@@ -2074,7 +2080,7 @@ function pickAccount(
 // What a refresh did with one receipt's coins:
 //   "swapped"  redeemed for fresh proofs: ours alone now.
 //   "refused"  the mint refused them, or they cannot be redeemed at this mint
-//              at all; they left the balance and the row keeps them as a token.
+//              at all. They left the balance and the row keeps them as a token.
 //   "pending"  the swap may have happened (its preview is `reconcile`'s), or
 //              a send took the coins first.
 //   "skipped"  not tried: worth no more than its fee, or past this refresh's
@@ -2098,11 +2104,11 @@ export interface RefreshResult {
 
 // Each receipt is a round trip. Eight is about what a pull-to-refresh on a
 // slow link can spend before it feels stuck, and receipts rarely pile up that
-// far; the rest wait for the next refresh.
+// far. The rest wait for the next refresh.
 const MAX_RECEIPT_SWAPS_PER_REFRESH = 8;
 
 // Bring an account into a known-good state:
-//   1. NUT-07 state check; anything spent is removed, never shown as balance.
+//   1. NUT-07 state check. Anything spent is removed, never shown as balance.
 //   2. Swap our own coins outside the recovery phrase, as one batch.
 //   3. Swap each receipt's unverified coins on its own, oldest first, which
 //      confirms them and cuts the sender's copy loose. A receipt is the unit
@@ -2208,7 +2214,7 @@ async function refreshAccountOnce(
     );
     const landed = closeReceipts(receiptsOf(spent), "spent");
     // A reclaimed send whose recipient got there first is a payment that
-    // landed, and the send row is its debit; only the rest is a loss.
+    // landed, and the send row is its debit. Only the rest is a loss.
     const lost = spent.filter(
       (p) => p.receiptTxId === undefined || !landed.has(p.receiptTxId),
     );
@@ -2229,7 +2235,7 @@ async function refreshAccountOnce(
 
   // Our own coins, verified but outside the phrase: one batch so the fee is
   // charged once, and first, so backup coverage never waits on a stranger's
-  // coins. A refusal only leaves them uncovered; they are still ours.
+  // coins. A refusal only leaves them uncovered, and they are still ours.
   if (isSeedActive()) {
     const underived = unspent.filter(
       (p) => p.verified === true && p.derived !== true,
@@ -2534,7 +2540,7 @@ let lastReconcileAtMs = 0;
 // so an orphaned pass cannot credit money back into a wiped wallet.
 let walletEpoch = 0;
 
-// Floor between automatic passes only; an explicit refresh is never throttled.
+// Floor between automatic passes only. An explicit refresh is never throttled.
 const RECONCILE_MIN_INTERVAL_MS = 60_000;
 
 // Settle what a previous session, a lost response or a dead zone left hanging:
@@ -2570,7 +2576,7 @@ export function reconcileIfDue(): void {
 // request too, re-reading the mint network gate each time: a pass can run for
 // minutes, and Tor switched on meanwhile must stop its remaining requests
 // going out in the clear on iOS. A request already on the wire cannot be
-// recalled; its answer is still written.
+// recalled, and its answer is still written.
 interface PassGuard {
   wiped: () => boolean;
   halted: () => boolean;
@@ -2586,8 +2592,8 @@ const lastStateCheckAtMs = new Map<string, number>();
 // (a swap whose response was lost leaves none), so the next send does not pick
 // them and fail. One account per pass, least recently checked, so many mints
 // cannot turn a background pass into a burst. Removal only, so it cannot lose
-// value; "pending" and replay-claimed proofs are left alone. Storage readiness
-// is re-checked because a wipe closes it mid-await.
+// value. Proofs that are "pending" or claimed by a replay are left alone.
+// Storage readiness is re-checked because a wipe closes it mid-await.
 async function dropSpentProofs(pass: PassGuard): Promise<void> {
   const claimed = secretsAwaitingSwapReplay();
   const accounts = Object.entries(useWalletStore.getState().proofs)
@@ -2641,11 +2647,11 @@ async function dropSpentProofs(pass: PassGuard): Promise<void> {
 const MAX_SWAP_REPLAYS_PER_PASS = 4;
 
 // Recover a swap whose answer never arrived. A melt or deposit can ask its
-// quote; a swap cannot, so the preview persisted before the request left (the
-// exact request plus the blinding factors) is the only way back:
+// quote, but a swap cannot, so the preview persisted before the request left
+// (the exact request plus the blinding factors) is the only way back:
 //   NUT-19  resend the same request. A caching mint returns the same
-//           signatures; one that never saw it processes it fresh, also correct.
-//   NUT-09  on refusal, ask whether it signed these blinded messages; the
+//           signatures. One that never saw it processes it fresh, also correct.
+//   NUT-09  on refusal, ask whether it signed these blinded messages. The
 //           stored blinding factors unblind them, deterministic or not.
 // Neither answering means the swap did not happen.
 //
@@ -2658,7 +2664,7 @@ async function replayLostSwap(tx: WalletTx, pass: PassGuard): Promise<void> {
   const preview = rebuildSwapPreview(tx.swapPreview);
   if (preview === null) {
     // Unreadable preview: a partial replay would be a fresh spend. Release the
-    // inputs; `dropSpentProofs` catches them if the mint spent them.
+    // inputs, and `dropSpentProofs` catches them if the mint spent them.
     store.releaseReserved(tx.id);
     store.updateTx(tx.id, {
       status: "failed",
@@ -2767,8 +2773,8 @@ async function replayLostSwap(tx: WalletTx, pass: PassGuard): Promise<void> {
     (await anyInputSpent(wallet, preview.inputs));
   if (pass.wiped()) return;
 
-  // Never signed, so the swap did not complete. Inputs go back; their state is
-  // for `dropSpentProofs`.
+  // Never signed, so the swap did not complete. The inputs go back, and their
+  // state is for `dropSpentProofs`.
   store.releaseReserved(tx.id);
   store.updateTx(tx.id, {
     status: "failed",
@@ -2814,7 +2820,8 @@ async function restoreSwapOutputs(
 ): Promise<SendResponse> {
   const outputs = swapPreviewOutputs(preview);
   const keepCount = swapPreviewKeepCount(preview);
-  // Each output names its keyset; `SwapPreview.keysetId` goes in cashu-ts 5.
+  // Each output names its keyset, and `SwapPreview.keysetId` goes away in
+  // cashu-ts 5.
   const keysetIds = [...new Set(outputs.map((o) => o.blindedMessage.id))];
   // Keys first: an inactive keyset arrives without them, and failing after the
   // restore would read as "no NUT-09" and discard the outputs.
@@ -2894,8 +2901,8 @@ function settleReplayedSwap(
   const store = useWalletStore.getState();
   // A refresh's swap of one receipt, answered late: that receipt is settled.
   const receipts = receiptsOf(store.reserved[tx.id]?.proofs ?? []);
-  // The inputs are definitively spent; any copy still held (offline-stored or
-  // reserved) would count the value twice.
+  // The inputs are definitively spent, so any copy still held (offline-stored
+  // or reserved) would count the value twice.
   const spent = preview.inputs.map((p) => p.secret);
   store.removeProofs(tx.mintUrl, tx.unit, spent);
   store.dropReserved(tx.id);
@@ -3043,7 +3050,7 @@ async function runReconcilePass(): Promise<void> {
     try {
       await replayLostSwap(tx, pass);
     } catch {
-      // The preview stays; the next pass asks again.
+      // The preview stays, and the next pass asks again.
     }
   }
 
@@ -3239,8 +3246,8 @@ async function claimLightningDepositOnce(
   }
   assertSameWallet(epoch);
 
-  // NUT-04: UNPAID -> PAID -> ISSUED; only PAID mints, once. ISSUED with
-  // stored outputs is a lost answer; without them the transaction just closes.
+  // NUT-04: UNPAID -> PAID -> ISSUED. Only PAID mints, once. ISSUED with stored
+  // outputs is a lost answer. Without them the transaction just closes.
   if (quote.state === "ISSUED") {
     if (tx.mintOutputs !== undefined) {
       return recoverMintOutputs(wallet, tx, quote);
@@ -3305,8 +3312,8 @@ async function claimLightningDepositOnce(
 }
 
 // Rebuild an ISSUED deposit this device never received: NUT-19 replay, then
-// NUT-09. If neither answers it closes with a note; the mint's answer will not
-// change, and a phrase restore still reaches deterministic outputs.
+// NUT-09. If neither answers it closes with a note, since the mint's answer
+// will not change. A phrase restore still reaches deterministic outputs.
 async function recoverMintOutputs(
   wallet: Wallet,
   tx: WalletTx,
@@ -3346,7 +3353,7 @@ async function recoverMintOutputs(
     });
   } catch (err) {
     // Only the mint's own refusal (20002, already issued, from a mint
-    // without NUT-19) moves on; anything else is retried next pass with the
+    // without NUT-19) moves on. Anything else is retried next pass with the
     // outputs kept, as is a "pending" the mint is still working through.
     if (!isMintRefusal(err) || isPendingRefusal(err)) throw err;
   }
@@ -3380,7 +3387,7 @@ async function recoverMintOutputs(
         });
       }
     } catch (err) {
-      // Refused, or no NUT-09 after all; anything else is retried.
+      // Refused, or no NUT-09 after all. Anything else is retried.
       if (!isMintRefusal(err) && !isRestoreMissing(err)) throw err;
     }
   }
@@ -3404,7 +3411,7 @@ async function recoverMintOutputs(
 
 // cashu-ts's documented `MeltChangeError` recovery: resolve every keyset in the
 // signatures (a mint may sign across several), then rebuild from the blanks.
-// Empty is not a failed melt; the caller keeps the blanks for
+// Empty is not a failed melt, so the caller keeps the blanks for
 // `recoverMeltChange`.
 async function rebuildMeltChange(
   wallet: Wallet,
@@ -3417,7 +3424,7 @@ async function rebuildMeltChange(
   try {
     await wallet.ensureOperableKeysets(signatures.map((sig) => sig.id));
   } catch {
-    // Keys that landed are kept; the rebuild decides.
+    // Keys that landed are kept, and the rebuild decides.
   }
   // Explicit calls emit no `keychainUpdated`, so persist here.
   persistMintSnapshot(mintUrl, unit, wallet);
@@ -3432,8 +3439,8 @@ async function rebuildMeltChange(
 // Settle a melt whose response was lost, from the blanks saved before the
 // request. Only the mint knows whether the invoice was paid, so ask its quote:
 //   PAID    rebuild and credit the change, drop the spent reservation.
-//   UNPAID  never happened; release the reservation.
-//   PENDING still routing; leave it.
+//   UNPAID  never happened, so release the reservation.
+//   PENDING still routing, so leave it.
 async function recoverMeltChange(tx: WalletTx): Promise<void> {
   if (!tx.quoteId) return;
   const store = useWalletStore.getState();
@@ -3471,7 +3478,7 @@ async function recoverMeltChange(tx: WalletTx): Promise<void> {
         await wallet.ensureOperableKeysets(signatures.map((sig) => sig.id));
         persistMintSnapshot(tx.mintUrl, tx.unit, wallet);
       } catch (err) {
-        // Pending while the mint is silent, as on the live path; a keyset it
+        // Pending while the mint is silent, as on the live path. A keyset it
         // says it lacks is final and closes below.
         if (isMintSilent(err)) return;
       }
@@ -3511,14 +3518,14 @@ export interface MeltQuote {
   unit: string;
   // Amount the invoice pays out.
   amount: number;
-  // Routing reserve the mint holds back; any unused part comes back as change.
+  // Routing reserve the mint holds back. Any unused part comes back as change.
   feeReserve: number;
   // What leaves the wallet in the worst case.
   total: number;
   invoice: string;
   expiresAtMs?: number;
   // The mint's quote verbatim for `prepareMelt`. Holds Amount objects, so it
-  // does not survive a restart; re-quoting is right anyway, since fee reserves
+  // does not survive a restart. Re-quoting is right anyway, since fee reserves
   // and invoice expiry both move.
   raw: MeltQuoteBolt11Response;
 }
@@ -3605,7 +3612,8 @@ export async function quoteLightningWithdrawal(params: {
 
 interface MeltSelection {
   selected: StoredProof[];
-  // What actually leaves the wallet; selectors over-select, so not `quote.total`.
+  // What actually leaves the wallet, not `quote.total`, since selectors
+  // over-select.
   total: number;
 }
 
@@ -3653,7 +3661,7 @@ function selectForMelt(
 }
 
 // Overshoot worth breaking up first. Ten percent is roughly where other wallets
-// draw the line; the floor (in the account's unit) skips amounts too small to
+// draw the line. The floor (in the account's unit) skips amounts too small to
 // matter.
 const MELT_SWAPDOWN_PERCENT = 10;
 const MELT_SWAPDOWN_MIN_OVERAGE = 16;
@@ -3693,7 +3701,7 @@ async function swapDownForMelt(
 //   nothing sent   false, and the caller goes on with what it had.
 //   request sent   the mint may have taken the inputs and spending them again
 //                  would be a guess, so throw and let `reconcile` settle the
-//                  swap; a retry picks up whatever it decided.
+//                  swap. A retry picks up whatever it decided.
 async function swapToAmount(
   mintUrl: string,
   unit: string,
@@ -3715,14 +3723,14 @@ async function swapToAmount(
       }),
     );
     assertSameWallet(epoch);
-    // Only what the swap spends; the rest never leaves the pool.
+    // Only what the swap spends. The rest never leaves the pool.
     const inputs = matchStored(selected, preview.inputs);
     if (inputs.length !== preview.inputs.length) return false;
     try {
       reserveSwapInputs(txId, mintUrl, unit, inputs);
     } catch {
-      // Raced by another payment; nothing sent, the caller's reservation
-      // reports it.
+      // Raced by another payment. Nothing was sent, and the caller's
+      // reservation reports it.
       return false;
     }
     spending = sumProofs(inputs);
@@ -3765,7 +3773,7 @@ async function swapToAmount(
     throw walletErr;
   }
 
-  // `keep` echoes untouched originals; credit only new proofs, or an original
+  // `keep` echoes untouched originals. Credit only new proofs, or an original
   // spent or reserved meanwhile would come back.
   spendReserved(txId);
   const fresh = [...result.keep, ...result.send].filter(
@@ -3783,7 +3791,7 @@ async function swapToAmount(
 }
 
 // Pay a quoted invoice. Proofs are reserved first and dropped only on confirmed
-// payment; an ambiguous failure keeps the reservation for `reconcile`.
+// payment. An ambiguous failure keeps the reservation for `reconcile`.
 export async function payLightningInvoice(quote: MeltQuote): Promise<{
   paid: number;
   fee: number;
@@ -3860,7 +3868,7 @@ export async function payLightningInvoice(quote: MeltQuote): Promise<{
       const result = await withMeltTimeout(() => wallet.completeMelt(preview));
       assertSameWallet(epoch);
       // NUT-05 lets a mint answer before the payment settles, and cashu-ts
-      // does not check. PENDING holds the inputs and signs no change yet;
+      // does not check. PENDING holds the inputs and signs no change yet, and
       // UNPAID in a 200 is no refusal either. Only the quote can close it.
       if (result.quote.state !== "PAID") {
         throw new WalletError(
@@ -3888,7 +3896,7 @@ export async function payLightningInvoice(quote: MeltQuote): Promise<{
           t("wallet.svc.melt_change_pending_body"),
         );
       }
-      // Only the bolt11 response carries a preimage; this path has the base
+      // Only the bolt11 response carries a preimage, and this path has the base
       // quote.
       preimage = undefined;
     }
@@ -3920,10 +3928,10 @@ export async function payLightningInvoice(quote: MeltQuote): Promise<{
     // Release only on a definite refusal: after anything else (no signal, a
     // 5xx, a proxy's 504 page) the payment may have gone through. "Already
     // spent" or "pending" may be the NUT-19 retry meeting our own first
-    // attempt, paid or still paying; releasing on it would show a balance the
+    // attempt, paid or still paying. Releasing on it would show a balance the
     // mint burned and clear the blanks, losing the change for good.
-    // `change-pending` is a paid invoice. All of these stay with the blanks
-    // for the quote to decide.
+    // `change-pending` is a paid invoice. All of these stay with the blanks for
+    // the quote to decide.
     if (!requested || isDefiniteRefusal(err)) {
       if (isReusedCounter(err)) {
         await catchUpAccount(quote.mintUrl, quote.unit);
@@ -3972,19 +3980,19 @@ export interface ConsolidateResult {
   // What arrived at the destination.
   received: number;
   fee: number;
-  // Source paid, destination not issued yet; `reconcile` claims the deposit.
+  // Source paid, destination not issued yet, so `reconcile` claims the deposit.
   depositPending?: boolean;
 }
 
-// Fee reserves are usually under 1%, but the first guess needs room; the loop
-// corrects it.
+// Fee reserves are usually under 1%, but the first guess needs room, and the
+// loop corrects it.
 const CONSOLIDATE_FEE_GUESS = 0.02;
 const CONSOLIDATE_MIN_BUFFER = 2;
-// Each attempt is a live round trip; two corrections cover realistic fees.
+// Each attempt is a live round trip, and two corrections cover realistic fees.
 const CONSOLIDATE_MAX_ATTEMPTS = 3;
 
 // Move value between mints: the source melts to an invoice the destination
-// issued. A token names one mint, so a split balance cannot be combined; this
+// issued. A token names one mint, so a split balance cannot be combined. This
 // costs one routing fee rather than the two of doing it through an outside
 // Lightning wallet. The fee reserve is only known once an invoice exists, which
 // needs an amount, so this quotes, checks the fit and shrinks if needed.
@@ -4257,8 +4265,8 @@ async function redeemNutzapProofs(params: {
     useWalletStore
       .getState()
       .markNutzapSettled(params.eventId, params.createdAt);
-  // Relays replay kind 9321 freely; a staged redemption is `reconcile`'s, and
-  // a second would present the same locked proofs to the mint again.
+  // Relays replay kind 9321 freely. A staged redemption is `reconcile`'s, and a
+  // second would present the same locked proofs to the mint again.
   if (
     store.history.some(
       (tx) =>
@@ -4275,10 +4283,10 @@ async function redeemNutzapProofs(params: {
   // invariant `core/payments/nutzap.ts` states). The URL comes verbatim from a
   // stranger's kind 9321 on an unattended watcher. A P2PK witness signs only
   // the secret, not the mint, so one made for a hostile mint could be replayed
-  // at the real one to take the funds; it would also confirm our IP and
-  // liveness and persist the attacker's server in the mint list.
-  // No row: a stranger can publish any number of these, and a row per event
-  // would push genuine history out and nudge the user to add their mint.
+  // at the real one to take the funds. It would also confirm our IP and
+  // liveness and persist the attacker's server in the mint list. No row: a
+  // stranger can publish any number of these, and a row per event would push
+  // genuine history out and nudge the user to add their mint.
   if (useWalletStore.getState().mints[url] === undefined) {
     settle();
     throw new WalletError(
@@ -4405,7 +4413,7 @@ async function lockProofsOnce(
   const wallet = await getWallet(url, params.unit);
   assertSameWallet(epoch);
   const txId = newTxId();
-  // Read after the await; the reservation below settles any remaining race.
+  // Read after the await. The reservation below settles any remaining race.
   const available = useWalletStore.getState().proofs[key] ?? [];
   const offered = new Set(available.map((p) => p.secret));
 
@@ -4479,7 +4487,7 @@ async function lockProofsOnce(
     );
   }
 
-  // `keep` echoes unselected originals; credit only the change.
+  // `keep` echoes unselected originals, so credit only the change.
   spendReserved(txId);
   creditProofs(
     url,
@@ -4623,9 +4631,9 @@ function isNutzapSettled(eventId: string): boolean {
 const NUTZAP_RETRY_MS = 2 * 60_000;
 
 // Redeem incoming nutzaps, one at a time. Anything not settled (unreachable,
-// Tor-blocked, locked, in doubt) is retried; settled events never are. Serial,
-// so a burst is requests in a row, and a duplicate in flight is dropped. No
-// mints held means no subscription.
+// Tor-blocked, locked, in doubt) is retried, but settled events never are.
+// Serial, so a burst is requests in a row, and a duplicate in flight is
+// dropped. No mints held means no subscription.
 export function startNutzapWatcher(params: {
   myPubkey: string;
   client: NostrClient;
@@ -4678,7 +4686,7 @@ export function startNutzapWatcher(params: {
           params.onRedeemed?.(amount, zap.unit, zap.senderPubkey);
         }
       } catch {
-        // Refusals are settled inside; anything else is worth another try.
+        // Refusals are settled inside. Anything else is worth another try.
         if (!isNutzapSettled(zap.eventId)) {
           waiting.set(zap.eventId, zap);
           armRetry();

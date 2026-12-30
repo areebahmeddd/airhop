@@ -7,9 +7,9 @@
 // Framing, the accept loop, the read loop and the link registry deliberately
 // have the same shape as in AirhopWiFiModule, so a bug fixed in one is
 // recognizable in the other. What differs is above the socket. Aware connects
-// to whatever it finds; this connects only where it is told to, because mDNS
-// returns everyone and connecting to everyone is a full mesh. That decision
-// lives in TypeScript (services/lan-dial-policy.ts).
+// to whatever it finds, while this connects only where it is told to, because
+// mDNS returns everyone and connecting to everyone is a full mesh. That
+// decision lives in TypeScript (services/lan-dial-policy.ts).
 //
 // The instance name comes from TypeScript and is never the peer ID (see
 // services/lan-controller.ts for why it rotates). A transfer to a new phone
@@ -61,7 +61,7 @@ import org.onemindlabs.airhop.transport.LocalInterface
 private const val TAG = "AirhopLANModule"
 
 // The service type every Airhop device publishes and browses for. Matches the
-// `NSBonjourServices` entry in the iOS Info.plist byte for byte; a mismatch is
+// `NSBonjourServices` entry in the iOS Info.plist byte for byte. A mismatch is
 // two apps that cannot see each other.
 //
 // Named apart from Wi-Fi Aware's `_airhop-mesh-v1._tcp` so neither reads as a
@@ -233,7 +233,7 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
         val pendingWrites = AtomicInteger(0)
         // Whether the far end has sent a frame. No heartbeat goes out until it
         // has, so a link dialed at an address a peer handed over writes nothing
-        // to a host that never speaks; TypeScript writes nothing until the
+        // to a host that never speaks. TypeScript writes nothing until the
         // announce on it names the peer it expects.
         @Volatile var heard = false
     }
@@ -726,7 +726,7 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
     }
 
     // A peer's address, handed over inside its session. Which one, and whether,
-    // is decided in TypeScript (services/lan-direct-dial.ts); this only refuses
+    // is decided in TypeScript (services/lan-direct-dial.ts). This only refuses
     // what is not a dotted IPv4 literal, so nothing here ever looks a name up.
     // The link takes the caller's ID, which it knows before linkConnected
     // arrives.
@@ -849,8 +849,8 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
     // Catches Throwable: on the accept thread an Error (a thread that could not
     // be created) would otherwise end the process.
     //
-    // `generation` is the mesh session a dial or an accept belongs to; null for
-    // a transfer, which outlives the mesh stopping. A socket that completes
+    // `generation` is the mesh session a dial or an accept belongs to, or null
+    // for a transfer, which outlives the mesh stopping. A socket that completes
     // after its session ended is closed rather than reported. Checked and
     // registered under teardown's lock, so a link is either in place before a
     // teardown, which then closes it, or refused after one.
@@ -928,7 +928,7 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
             }
             return
         }
-        // A mesh link stays silent until the far end speaks (see `heard`); a
+        // A mesh link stays silent until the far end speaks (see `heard`). A
         // transfer sends heartbeats from the start, as on iOS.
         if (!link.move && !link.heard) return
         ioExecutor.execute {
@@ -940,7 +940,7 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
         }
     }
 
-    // Blocking; IO thread.
+    // Blocking. IO thread only.
     private fun writeFrame(link: LinkState, data: ByteArray) {
         val frame = Framing.encode(data)
         synchronized(link.writeLock) {

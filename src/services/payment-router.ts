@@ -52,7 +52,7 @@ import {
 
 // How long a payment to someone in range waits for their session proof, which
 // starts the ratchet a token needs. A handshake and the proof behind it take a
-// few hundred milliseconds over Bluetooth; past this the token goes the way it
+// few hundred milliseconds over Bluetooth. Past this the token goes the way it
 // would have anyway.
 const NEARBY_PROOF_WAIT_MS = 3000;
 
@@ -97,13 +97,13 @@ export interface PayPersonParams {
   amount: number;
   memo?: string;
   unit?: string;
-  // For the local echo; defaults to "You".
+  // For the local echo. Defaults to "You".
   senderNickname?: string;
   // Pass the name already on screen so the confirmation agrees with it.
   recipientName?: string;
 }
 
-// Null when the user canceled or the wallet refused; errors are alerted here.
+// Null when the user canceled or the wallet refused. Errors are alerted here.
 export async function payPerson(
   params: PayPersonParams,
 ): Promise<PayResult | null> {
@@ -167,8 +167,8 @@ export async function payPerson(
             privKey,
           });
           if (paid !== null) return paid;
-          // The lock committed nothing; already confirmed, so asked again only
-          // about a stale fee.
+          // The lock committed nothing. The person already confirmed, so they
+          // are asked again only about a stale fee.
           return await payAsToken({
             peerID: payee.peerID,
             amount,
@@ -213,17 +213,19 @@ interface ResolvedPayee {
 }
 
 // Fills in whichever half the caller lacks. The peer ID names the thread the
-// receipt belongs in and is what `sendDm` routes on; the Nostr key makes rail 2
-// possible. Without both, a Wallet-tab payment lands in a parallel thread.
+// receipt belongs in and is what `sendDm` routes on, and the Nostr key makes
+// rail 2 possible. Without both, a Wallet-tab payment lands in a parallel
+// thread.
 function resolvePayee(
   params: PayPersonParams,
   service: MeshService,
 ): ResolvedPayee | null {
   if (params.peerID !== undefined && params.peerID.length > 0) {
     const peerID = params.peerID;
-    // A `nostr_` id carries its key; else the caller's, else wherever a DM
-    // to them would go: the contact, their session, or a key remembered from
-    // an earlier launch, all of which outlast them leaving Bluetooth range.
+    // A `nostr_` id carries its key. Otherwise use the caller's, else wherever
+    // a DM to them would go: the contact, their session, or a key remembered
+    // from an earlier launch, all of which outlast them leaving Bluetooth
+    // range.
     const nostrPubkey = isNostrId(peerID)
       ? peerID.slice(NOSTR_ID_PREFIX.length)
       : (params.nostrPubkey ?? service.getPeerNostrPubkey(peerID));
@@ -325,7 +327,7 @@ async function payAsNutzap(params: {
   }
 
   // Queued or couriered: still theirs, still not reclaimable. The tx records
-  // why it waits rather than looking abandoned; `reconcile` closes it on
+  // why it waits rather than looking abandoned, and `reconcile` closes it on
   // delivery.
   failNutzapDelivery(locked.txId, txFailure("wallet.svc.locked_undelivered"));
   return { rail: "nutzap-undelivered", ...base, token };
@@ -334,7 +336,7 @@ async function payAsNutzap(params: {
 // A local-only system notice, never transmitted. A nutzap is not a message, so
 // there is no bubble or delivery status, but a thread showing nothing reads as
 // money that vanished. Only in an existing thread: zapping a stranger's npub
-// must not create one; the wallet history already records it.
+// must not create one, and the wallet history already records it.
 function noteNutzapInThread(
   peerID: string,
   txId: string,
@@ -390,7 +392,7 @@ async function payAsToken(params: {
   // A confirm already given was the nutzap's, which carried no note, so a
   // noted one asks again about the token that actually goes. Asked before an
   // inexact amount is swapped, so a payment declined here never reaches the
-  // mint; with no mint to swap at, the overpay warning below is the confirm.
+  // mint. With no mint to swap at, the overpay warning below is the confirm.
   const swappable = priced.exact || mintNetworkBlock() === null;
   let asked = false;
   if (swappable && (!params.confirmed || noteFor(priced) !== "")) {
@@ -566,7 +568,7 @@ function tokenForPeer(peerID: string, prepared: DeliverableToken): string {
 }
 
 // Exported for the Wallet tab's peer picker, which delivers a token built
-// earlier; preparing another would reserve a second set of proofs.
+// earlier, since preparing another would reserve a second set of proofs.
 export function deliverTokenToPeer(params: {
   peerID: string;
   prepared: DeliverableToken;
@@ -619,10 +621,10 @@ export function deliverTokenToPeer(params: {
 }
 
 // Reclaims a pending send and cancels every copy. `reclaimSend` alone only
-// moves proofs; the outbox entry would still deliver a token the sender took
-// back once a route appears. A locked nutzap has no reservation, so this stops
-// before the thread or outbox: those proofs are the recipient's, and the queued
-// copy is their only way to them.
+// moves proofs, and the outbox entry would still deliver a token the sender
+// took back once a route appears. A locked nutzap has no reservation, so this
+// stops before the thread or outbox: those proofs are the recipient's, and the
+// queued copy is their only way to them.
 export function reclaimTokenSend(txId: string): boolean {
   // Read before reclaiming. A hand-built token has none.
   const peerID = useWalletStore
@@ -643,7 +645,7 @@ let followingReclaims = false;
 // A reclaimed send turns completed when the mint says the recipient redeemed
 // the token first, either during the reclaim or later from the reconcile pass
 // with nobody awaiting it. Either way the thread says it arrived after all.
-// Idempotent; started once, at launch.
+// Idempotent, and started once at launch.
 export function startReclaimFollow(): void {
   if (followingReclaims) return;
   followingReclaims = true;
@@ -665,7 +667,7 @@ export function startReclaimFollow(): void {
   });
 }
 
-// The service carries the "why" in `detail`; this only picks the title.
+// The service carries the "why" in `detail`. This only picks the title.
 export function reportWalletError(
   err: unknown,
   fallbackTitle = t("wallet.xfer.could_not_send"),

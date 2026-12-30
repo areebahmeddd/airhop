@@ -10,8 +10,8 @@
 // rotation flag. Source metadata is stripped at the muxer, since Transformer
 // otherwise copies the source's location into the output.
 //
-// Threading: Transformer is driven from its own looper thread, which this owns;
-// probes and frame grabs block, so they run on a separate one.
+// Threading: Transformer is driven from its own looper thread, which this owns.
+// Probes and frame grabs block, so they run on a separate one.
 package org.onemindlabs.airhop.video
 
 import android.content.Context

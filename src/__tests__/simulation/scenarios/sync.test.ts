@@ -1,7 +1,7 @@
 // Tier SY: the gossip sync and replay contract, across real phones.
 //
 // Each scenario pins a property that only appears with more than one device and
-// more than one hop. The unit tests in core/mesh cover the shapes; these cover
+// more than one hop. The unit tests in core/mesh cover the shapes. These cover
 // what those shapes do to a room.
 //
 // Both failures guarded against here are silent. A sync storm looks like a busy
@@ -341,7 +341,7 @@ test("SY03 an old packet is refused even when its signature is perfect", async (
 
   // Alice leaves. Carol is now alone with mallory, so nothing can reach her
   // through an honest path and any arrival is the injection under test.
-  s.world.say("TOPOLOGY_CHANGE", "alice and bob walk away; mallory stays");
+  s.world.say("TOPOLOGY_CHANGE", "alice and bob walk away, mallory stays");
   radio.setTopology([
     ["alice", "bob"],
     ["carol", "mallory"],
@@ -398,7 +398,7 @@ test("SY03 an old packet is refused even when its signature is perfect", async (
   );
 
   // And the one path that is allowed to carry old packets buys a stranger
-  // nothing. IS_RSR is the sender's claim; the pending request is our own
+  // nothing. IS_RSR is the sender's claim. The pending request is our own
   // record, and carol has asked mallory nothing inside the response window.
   const sinceAsked = (): number =>
     lastAskedMallory === null ? Infinity : s.world.now - lastAskedMallory;
@@ -471,7 +471,7 @@ test("SY04 a route planned by another node is followed, not flooded", async () =
     if (packet !== null) bobWrites.push({ linkID, packet });
   });
 
-  // Alice -> [bob] -> carol. The route carries intermediate hops only; carol is
+  // Alice -> [bob] -> carol. The route carries intermediate hops only. Carol is
   // in the header, per PROTOCOLS.md 2.3.
   const senderID = hexToBytes(alice.peerID);
   const recipientID = hexToBytes(carol.peerID);
@@ -508,7 +508,7 @@ test("SY04 a route planned by another node is followed, not flooded", async () =
   s.check(
     "bob forwarded it exactly once, not to every neighbor",
     forwarded.length === 1,
-    `saw ${String(forwarded.length)} forwards; a flood would be 2 (carol and dave)`,
+    `saw ${String(forwarded.length)} forwards, where a flood would be 2 (carol and dave)`,
   );
   s.check(
     "and down carol's link, the hop the route named",
@@ -659,7 +659,7 @@ test("SY07 a fragmented sync reply is let in only when it was asked for", async 
   // The freshness question therefore has to be asked of the packet inside. The
   // matched pair: two old messages signed by alice, both in fragments over the
   // one link carol has just asked for a sync. Only the one carrying IS_RSR is
-  // a reply; the other is a replay wrapped to dodge the window.
+  // a reply. The other is a replay wrapped to dodge the window.
   const s = (scenario = new Scenario({
     id: "SY07",
     title: "old packets inside fresh fragments",
@@ -717,7 +717,7 @@ test("SY07 a fragmented sync reply is let in only when it was asked for", async 
 test("SY09 a bitchat transfer that outlasts the window still completes", async () => {
   // bitchat stamps every fragment with the time of the packet inside, so a
   // slow transfer's later fragments look minutes old. One that continues a
-  // stream already under way is live traffic; a stream that opens with old
+  // stream already under way is live traffic. A stream that opens with old
   // fragments is a replay, and must be neither kept nor relayed.
   const s = (scenario = new Scenario({
     id: "SY09",
@@ -1187,7 +1187,7 @@ test("SY10 catching up on someone who has since gone quiet", async () => {
   s.check("bob heard alice while carol was away", bobHeard);
 
   // Past the 60 s a peer stays reachable, well inside the sync window.
-  s.world.say("TOPOLOGY_CHANGE", "alice leaves; bob is alone");
+  s.world.say("TOPOLOGY_CHANGE", "alice leaves, bob is alone");
   radio.setTopology([]);
   await s.world.advance(3 * 60_000);
 
@@ -1335,7 +1335,7 @@ test("SY16 history a newcomer cannot verify is offered once, not every round", a
   );
   s.check("bob heard alice", bobHeard);
 
-  // Alice leaves; her last announce ages out of what bob will serve.
+  // Alice leaves, and her last announce ages out of what bob will serve.
   radio.setTopology([]);
   await s.world.advance(3 * 60_000);
 
@@ -1399,7 +1399,7 @@ test("SY17 a phone meeting a holder gets the history within seconds, not on the 
 
   s.world.say(
     "TOPOLOGY_CHANGE",
-    "alice leaves; carol opens the app beside bob",
+    "alice leaves, carol opens the app beside bob",
   );
   radio.setTopology([["bob", "carol"]]);
   carol.launch();
@@ -1472,7 +1472,7 @@ test("SY18 an author that relaunched can serve its own message again", async () 
     `alice thread = [${alice.texts(channel).join(" | ")}]`,
   );
 
-  s.world.say("TOPOLOGY_CHANGE", "bob leaves; dave opens the app beside alice");
+  s.world.say("TOPOLOGY_CHANGE", "bob leaves, dave opens the app beside alice");
   radio.setTopology([["alice", "dave"]]);
   dave.launch();
   dave.joinChannel(channel);
@@ -1525,7 +1525,7 @@ test("SY19 history refused for want of its author's key is taken once the author
     ),
   );
 
-  s.world.say("TOPOLOGY_CHANGE", "alice leaves; her announce ages out");
+  s.world.say("TOPOLOGY_CHANGE", "alice leaves, her announce ages out");
   radio.setTopology([]);
   await s.world.advance(3 * 60_000);
 

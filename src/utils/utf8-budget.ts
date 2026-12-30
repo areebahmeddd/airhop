@@ -1,9 +1,9 @@
 // Fitting text to a wire budget measured in UTF-8 bytes, and cutting it for
 // display, without breaking a character either way.
 //
-// Wire lengths are byte counts; `TextInput`'s `maxLength` is a UTF-16 unit
-// count. They disagree on anything but ASCII, and by a lot: one emoji is one
-// grapheme, two UTF-16 units, four UTF-8 bytes. So `maxLength={255}` over a
+// Wire lengths are byte counts, while `TextInput`'s `maxLength` is a UTF-16
+// unit count. They disagree on anything but ASCII, and by a lot: one emoji is
+// one grapheme, two UTF-16 units, four UTF-8 bytes. So `maxLength={255}` over a
 // 255-BYTE envelope admits 255 emoji, 4 times too large, which then fails to
 // encode with nothing shown to either side.
 //

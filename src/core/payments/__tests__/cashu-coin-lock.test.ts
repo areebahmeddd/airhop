@@ -1,6 +1,6 @@
 // `coinLock`: whether a coin handed to us is ours to spend. A coin locked
 // (NUT-11) to another key is worth nothing to this wallet however genuine its
-// signature, so it must never be stored as balance; one locked to our key is
+// signature, so it must never be stored as balance. One locked to our key is
 // spendable only by a swap that signs it.
 //
 // Secrets are built with cashu-ts, and the verdict comes from its own NUT-11
@@ -93,7 +93,7 @@ describe("coinLock", () => {
   });
 
   it("refuses conditions this wallet cannot meet", () => {
-    // HTLC needs a preimage; SIG_ALL signs a whole transaction.
+    // HTLC needs a preimage, and SIG_ALL signs a whole transaction.
     expect(coinLock(coin(createSecret("HTLC", "ab".repeat(32))), OUR_KEY)).toBe(
       "other",
     );

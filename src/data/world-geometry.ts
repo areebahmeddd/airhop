@@ -1,7 +1,7 @@
 // Natural Earth geometry for the globe picker (public domain).
 //
 // Generated from assets/data/world/ by scripts/generate-world-geometry.js. Do
-// not edit: regenerate. The packing is described there; world-data.ts in
+// not edit: regenerate. The packing is described there, and world-data.ts in
 // src/utils decodes it.
 
 export interface PackedRings {

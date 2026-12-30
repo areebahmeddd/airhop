@@ -8,7 +8,7 @@
 //
 // Coordinates are packed rather than shipped as JSON. Land and borders carry
 // two decimals in the source, so hundredths of a degree fit an Int16 exactly
-// (longitude tops out at 18000); cities carry three, so they go in an Int32 as
+// (longitude tops out at 18000). Cities carry three, so they go in an Int32 as
 // thousandths. Both are lossless, which the format test in
 // src/data/__tests__/world-geometry.test.ts checks against these files. All
 // integers are little-endian, written through DataView so the bytes do not
@@ -50,7 +50,7 @@ function fixed(value, scale, max) {
   return scaled;
 }
 
-// GeoJSON positions are [lon, lat]; the packed form is lat first, matching
+// GeoJSON positions are [lon, lat]. The packed form is lat first, matching
 // the globe's (lat, lon) argument order everywhere else.
 function packRings(rings, holes) {
   const counts = new DataView(new ArrayBuffer(rings.length * 2));
@@ -141,7 +141,7 @@ fs.writeFileSync(
   `// Natural Earth geometry for the globe picker (public domain).
 //
 // Generated from assets/data/world/ by scripts/generate-world-geometry.js. Do
-// not edit: regenerate. The packing is described there; world-data.ts in
+// not edit: regenerate. The packing is described there, and world-data.ts in
 // src/utils decodes it.
 
 export interface PackedRings {

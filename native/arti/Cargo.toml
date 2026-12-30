@@ -9,7 +9,7 @@ description = "Airhop's embedded Tor client. Wraps arti-client behind a SOCKS5 l
 
 [lib]
 name = "arti_airhop"
-# staticlib for the Apple xcframework; cdylib for Android jniLibs.
+# staticlib for the Apple xcframework, cdylib for Android jniLibs.
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [dependencies]
@@ -45,7 +45,7 @@ tor-rtcompat = { version = "0.49", default-features = false, features = [
 #
 # `ring` rather than the `aws-lc-rs` upstream recommends. aws-lc-rs would add a
 # hybrid post-quantum handshake, but needs cmake and libclang in the container
-# for three Android ABIs and two Apple slices; ring builds with the NDK clang
+# for three Android ABIs and two Apple slices. `ring` builds with the NDK clang
 # cargo-ndk already supplies and is in the graph anyway under rustls-webpki.
 #
 # lib.rs also calls `install_default` explicitly: feature unification is
@@ -83,7 +83,7 @@ panic = "unwind"
 strip = "symbols"
 
 # Apple uses a staticlib, so rustc does not perform the final link or run LTO.
-# Disable LTO to avoid embedding LLVM bitcode in the archive; Xcode performs
+# Disable LTO to avoid embedding LLVM bitcode in the archive. Xcode performs
 # optimization and dead stripping when it links the app.
 [profile.apple]
 inherits = "release"

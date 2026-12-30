@@ -125,7 +125,7 @@ describe("encodeCapabilities / decodeCapabilities", () => {
   });
 
   it("multi-byte value is little-endian with trailing zeros dropped", () => {
-    // 0x0100 -> [0x00, 0x01]; the high zero byte is dropped after that.
+    // 0x0100 -> [0x00, 0x01]. The high zero byte is dropped after that.
     expect([...encodeCapabilities(0x0100)]).toEqual([0x00, 0x01]);
   });
 

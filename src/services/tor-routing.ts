@@ -2,7 +2,7 @@
 //
 // Airhop embeds Arti on both platforms (native/arti), so this is one code path
 // rather than two. Turning Tor on starts the embedded client and points the
-// app's sockets at its SOCKS5 proxy; turning it off stops the client and puts
+// app's sockets at its SOCKS5 proxy. Turning it off stops the client and puts
 // them back.
 //
 // Bluetooth is untouched throughout. Tor is an internet-only concern, so the
@@ -14,7 +14,7 @@
 // included. React Native's WebSocket cannot speak SOCKS5 on iOS, so
 // nostr-tools gets RelayWebSocket instead and nothing else is covered, which is
 // why wallet-service refuses a mint call there. That socket carries every iOS
-// relay connection, Tor or not, since it also caps an incoming message; this
+// relay connection, Tor or not, since it also caps an incoming message. This
 // module only names its route.
 //
 // Both fail closed at the socket: arti_client has no clearnet path, so a request
@@ -78,8 +78,7 @@ function setTorBootstrap(phase: TorBootstrapPhase): void {
 // on `nostrBlockedByTor` in mesh-state-store.
 //
 // Returns whether it moved. Callers that rebuild anyway use this, so one
-// teardown covers both; a second would drop the sockets the first just
-// opened.
+// teardown covers both. A second would drop the sockets the first just opened.
 function writeNostrBlocked(blocked: boolean): boolean {
   const store = useMeshStateStore.getState();
   if (store.nostrBlockedByTor === blocked) return false;
@@ -470,8 +469,8 @@ function startTorFromPreference(): void {
 
   if (NativeAirhopTor == null) {
     // The preference is on but Tor is unavailable in this build. Leave the
-    // direct route in place rather than breaking the internet half entirely;
-    // the toggle surfaces it.
+    // direct route in place rather than breaking the internet half entirely.
+    // The toggle surfaces it.
     return;
   }
 
@@ -503,8 +502,8 @@ function startTorFromPreference(): void {
 // The held state, for a start that crashed or has no bridge lines to use.
 // Applied rather than written, like the start above, so a pool built before
 // this ran is torn down. On Android the HTTP stack is held on a proxy nothing
-// listens on, so `fetch` fails too; iOS proxies only the Nostr socket, and its
-// wallet and Blossom media already refuse while Tor is on.
+// listens on, so `fetch` fails too. On iOS only the Nostr socket is proxied,
+// and the wallet and Blossom media already refuse while Tor is on.
 function holdAfterFailedStart(): void {
   setNostrBlocked(true);
   setTorActive(false);
@@ -567,7 +566,7 @@ export function applyInternetAvailability(enabled: boolean): void {
 // on both platforms.
 export function notifyTorAppForeground(foreground: boolean): void {
   void NativeAirhopTor?.setAppForeground(foreground).catch(() => {
-    // The foreground re-check below still corrects the claim; what is lost is
+    // The foreground re-check below still corrects the claim. What is lost is
     // the dormancy behind it.
   });
 }

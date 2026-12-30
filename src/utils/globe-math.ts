@@ -1,11 +1,11 @@
 // Orthographic projection and the zoom rules of the globe picker.
 //
-// The numbers here are bitchat's, so the same view at the same zoom on the
-// same screen picks the same cell in both apps; changing one breaks that
-// parity rather than tuning a feel. Every function is a worklet: the globe
-// projects on the UI thread, and tests and the picker's setup call the same
-// code on JS. A worklet captures what it calls when it is defined, so each
-// helper sits above its callers, here and in the other globe modules.
+// The numbers here are bitchat's, so the same view at the same zoom on the same
+// screen picks the same cell in both apps. Changing one breaks that parity
+// rather than tuning a feel. Every function is a worklet: the globe projects on
+// the UI thread, and tests and the picker's setup call the same code on JS. A
+// worklet captures what it calls when it is defined, so each helper sits above
+// its callers, here and in the other globe modules.
 //
 // Disc coordinates are in units of the globe's radius, screen y down, with the
 // view center at (0, 0). `cosC` is the cosine of a point's angular distance
@@ -157,8 +157,8 @@ export function cellSpanLat(precision: number): number {
 }
 
 /**
- * @public `globe-math.test.ts` checks both spans against the geohash grid;
- * zoom only needs the latitude one.
+ * @public `globe-math.test.ts` checks both spans against the geohash grid.
+ * Zoom only needs the latitude one.
  */
 export function cellSpanLon(precision: number): number {
   "worklet";
@@ -213,8 +213,8 @@ export function cellCoverageMeters(precision: number): number {
       return 1.19;
     default:
       if (precision <= 1) return 5_000_000;
-      // Past 10 each character divides the cell by four or eight; a quarter
-      // per step is the conservative reading.
+      // Past 10 each character divides the cell by four or eight. A quarter per
+      // step is the conservative reading.
       return 1.19 * 0.25 ** (precision - 10);
   }
 }
@@ -233,7 +233,7 @@ function cubicBezier(
     const inv = 1 - s;
     return 3 * inv * inv * s * a1 + 3 * inv * s * s * a2 + s * s * s;
   };
-  // x(s) = t by bisection; x is monotonic for these control points.
+  // x(s) = t by bisection, since x is monotonic for these control points.
   let lo = 0;
   let hi = 1;
   let s = t;

@@ -9,12 +9,12 @@ import java.net.SocketTimeoutException
 // LAN links so their liveness rules cannot drift apart.
 //
 // The socket's read timeout is the clock tick. Between frames, IDLE_LIMIT
-// timeouts in a row end the link; the far side's 8 s heartbeat resets the count.
-// Inside a frame, a timeout ends it at once, since the partial bytes cannot be
-// set aside and the next read resumed as a prefix. A frame must also finish
-// within FRAME_DEADLINE_MS of its first byte: a peer that drips one byte just
-// inside every read timeout never trips the per-read check, and would hold a
-// thread indefinitely.
+// timeouts in a row end the link. The far side's 8 s heartbeat resets the
+// count. Inside a frame, a timeout ends it at once, since the partial bytes
+// cannot be set aside and the next read resumed as a prefix. A frame must also
+// finish within FRAME_DEADLINE_MS of its first byte: a peer that drips one byte
+// just inside every read timeout never trips the per-read check, and would hold
+// a thread indefinitely.
 internal class FrameReader(
     private val input: InputStream,
     private val now: () -> Long,

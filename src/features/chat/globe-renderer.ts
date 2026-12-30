@@ -3,9 +3,9 @@
 // Layers go in this order: water, graticule, land fills, coastlines, borders,
 // the limb, city dots and names, the selected cell and its eight neighbors with
 // their labels, then the crosshair. The flat monochrome style has no starfield,
-// glow or shading; the limb is a hairline. Lakes are filled as water.
+// glow or shading. The limb is a hairline, and lakes are filled as water.
 //
-// The paints arrive ready (globe-view.tsx), widths included; only alpha is
+// The paints arrive ready (globe-view.tsx), widths included. Only alpha is
 // changed here, per label and per city as they fade toward the limb.
 
 import { geohashBounds, geohashNeighbors } from "@utils/geohash-grid";
@@ -172,7 +172,7 @@ function drawGraticule(
 }
 
 // One land ring, or one lake. Fills that need the horizon closure inverted are
-// drawn on their own, even-odd against the disc; the rest share one path.
+// drawn on their own, even-odd against the disc. The rest share one path.
 function drawRings(
   canvas: SkCanvas,
   rings: RingSet,
@@ -332,7 +332,7 @@ function drawCities(
   "worklet";
   const { cities } = world;
   const zoom = f.camera.zoom;
-  // Natural Earth ranks 0 to 10; more of them as the globe closes in.
+  // Natural Earth ranks 0 to 10. More of them show as the globe closes in.
   const maxRank = zoom < 2 ? 1 : zoom < 8 ? 3 : zoom < 40 ? 4 : 10;
   const out = { x: 0, y: 0, cosC: 0 };
   for (let i = 0; i < cities.count; i++) {
@@ -411,7 +411,7 @@ function drawCells(
       n++;
     };
     // North edge west to east, east edge down, south edge back, west edge up.
-    // The last corner is left out; frontRuns closes the ring.
+    // The last corner is left out, since frontRuns closes the ring.
     for (let s = 0; s <= steps; s++) {
       add(b.maxLat, b.minLon + (spanLon * s) / steps);
     }

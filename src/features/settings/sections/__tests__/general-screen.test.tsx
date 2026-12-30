@@ -60,7 +60,7 @@ async function resetSettings(): Promise<void> {
   const confirm = useAlertStore
     .getState()
     .buttons.find((b) => b.text === t("settings.general.reset_confirm"));
-  // A modal this test does not mount; its button runs the same handler.
+  // A modal this test does not mount. Its button runs the same handler.
   await act(async () => confirm?.onPress?.());
 }
 

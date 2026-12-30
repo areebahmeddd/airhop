@@ -13,9 +13,9 @@
 // (U+E0000-E007F).
 //
 // Kept: ZWNJ (U+200C), which Persian spelling needs, and ZWJ (U+200D), which
-// joins emoji sequences; LRM and RLM (U+200E, U+200F), marks that only settle
-// the direction of neutral characters beside them; and tab and line breaks,
-// which are visible, unless the text is a name.
+// joins emoji sequences. LRM and RLM (U+200E, U+200F) stay too, since they only
+// settle the direction of neutral characters beside them. So do tab and line
+// breaks, which are visible, unless the text is a name.
 //
 // Pure and dependency-free, so core, i18n and services can all use it.
 

@@ -5,12 +5,12 @@
 // Hand-maintained, not Codegen input. See NativeAirhopBLE.ts for why.
 //
 // Media plumbing only. The wire format, erasure code, packetizer, assembler,
-// pacing and the playout clock are all in core/mesh/video/; nothing here knows
-// what a packet is, and a transcode runs the plan core/mesh/video/transcode-plan
-// makes without second-guessing it. iOS is backed by AirhopVideoModule.swift
-// (AVCaptureSession, VideoToolbox, AVSampleBufferDisplayLayer, AVAssetReader and
-// AVAssetWriter), Android by AirhopVideoModule.kt (CameraX, MediaCodec,
-// MediaMuxer, Media3 Transformer).
+// pacing and the playout clock are all in core/mesh/video/. Nothing here knows
+// what a packet is, and a transcode runs the plan
+// core/mesh/video/transcode-plan makes without second-guessing it. iOS is
+// backed by AirhopVideoModule.swift (AVCaptureSession, VideoToolbox,
+// AVSampleBufferDisplayLayer, AVAssetReader and AVAssetWriter), Android by
+// AirhopVideoModule.kt (CameraX, MediaCodec, MediaMuxer, Media3 Transformer).
 //
 // Video crosses the bridge as base64 access units in Annex B with 4-byte start
 // codes, and every keyframe carries its parameter sets in-band (SPS and PPS, and
@@ -86,7 +86,7 @@ export interface Spec extends TurboModule {
   // Decode one access unit onto the AirhopVideoSurface whose `surfaceKey`
   // matches. Paced by the caller: a unit shows the moment it lands. With no
   // surface mounted it is dropped, and the next one after a surface appears
-  // must be a keyframe; native waits for it rather than painting garbage.
+  // must be a keyframe. Native waits for it rather than painting garbage.
   decodeVideo(
     surfaceKey: string,
     codec: VideoCodec,
@@ -142,7 +142,7 @@ export interface Spec extends TurboModule {
   // cannot be opened.
   probeVideo(uri: string): Promise<VideoProbe>;
   // One pass from `source` to `output` (file:// URIs). Passes run one at a
-  // time; a second waits for the first. Rejects CANCELLED after
+  // time, so a second waits for the first. Rejects CANCELLED after
   // cancelTranscode, TRANSCODE_FAILED otherwise, and either way leaves nothing
   // at `output`.
   transcodeVideo(

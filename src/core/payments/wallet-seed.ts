@@ -1,5 +1,5 @@
-// Wallet recovery phrase: 12 BIP-39 words that can rebuild the ecash balance.
-// A proof is a secret plus the mint's signature; a random secret exists only on
+// Wallet recovery phrase: 12 BIP-39 words that can rebuild the ecash balance. A
+// proof is a secret plus the mint's signature. A random secret exists only on
 // this phone, so losing the phone loses the money even though the mint still
 // holds it. Derived secrets (NUT-13) come from one seed in a fixed counter
 // order, so a restore re-derives #0, #1, #2... and asks the mint which it

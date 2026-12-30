@@ -98,7 +98,7 @@ export class AndroidBleModule implements BleNativeModule {
   private receiverRegistered = false;
 
   constructor(private readonly os: DeviceOS) {
-    // The adapter is resolved lazily and may be null; nothing here throws.
+    // The adapter is resolved lazily and may be null, and nothing here throws.
     // Constructing this module on a device with no Bluetooth would otherwise take
     // the whole app down inside createNativeModules.
     this.os.log(
@@ -309,8 +309,8 @@ export class AndroidBleModule implements BleNativeModule {
       );
     }
     try {
-      // The stack enforces the grant independently of what the app can see;
-      // this is the window a fresh install lands in.
+      // The stack enforces the grant independently of what the app can see.
+      // This is the window a fresh install lands in.
       this.os.requirePermission("android.permission.BLUETOOTH_ADVERTISE");
     } catch {
       return rejectWith(

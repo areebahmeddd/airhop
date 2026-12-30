@@ -119,7 +119,7 @@ const CONFIRM: Record<ToggleKey, { on: ConfirmCopy; off: ConfirmCopy }> = {
 };
 
 // Which switch was tapped and where it was headed. Held until the confirm is
-// answered; the switches themselves keep showing the persisted value, so a
+// answered. The switches themselves keep showing the persisted value, so a
 // canceled confirm needs nothing undone.
 interface Pending {
   key: ToggleKey;
@@ -153,9 +153,10 @@ export default function ConnectivityGroup({
   const setGatewayEnabled = useSettingsStore((s) => s.setGatewayEnabled);
   const bridgeEnabled = useSettingsStore((s) => s.bridgeEnabled);
   const setBridgeEnabled = useSettingsStore((s) => s.setBridgeEnabled);
-  // The gateway and the bridge need the internet; disabled while it is off.
+  // The gateway and the bridge need the internet, so both are disabled while it
+  // is off.
   const internetEnabled = useSettingsStore((s) => s.internetEnabled);
-  // The bridge needs a location fix to find its neighborhood cell; surface a
+  // The bridge needs a location fix to find its neighborhood cell. Surface a
   // hint when it is on but location is denied.
   const locationGranted = useMeshStateStore((s) => s.locationGranted);
   const allowMintOverClearnet = useSettingsStore(

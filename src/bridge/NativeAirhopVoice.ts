@@ -36,15 +36,15 @@ import { TurboModuleRegistry } from "react-native";
 
 export interface Spec extends TurboModule {
   // Open the mic and start emitting frames. Resolves, on both platforms, only
-  // once the microphone is really recording and the encoder is running; the
+  // once the microphone is really recording and the encoder is running. The
   // work happens on a native thread, so this never blocks JS. Rejects with a
   // code the caller can branch on: MIC_BUSY (another app or a call holds the
   // input) or CAPTURE_FAILED (the recorder or encoder would not start), and on
   // Android PERMISSION_DENIED (iOS reports a denied microphone as a failed
-  // start; callers ask for the permission first either way). Push-to-talk
+  // start, and callers ask for the permission first either way). Push-to-talk
   // falls back to a voice note on CAPTURE_FAILED but not on MIC_BUSY, where a
-  // note would record silence too, and live video goes on silent, so
-  // resolving early would strand both behind a microphone that never opened.
+  // note would record silence too, and live video goes on silent, so resolving
+  // early would strand both behind a microphone that never opened.
   startCapture(): Promise<void>;
 
   // Safe to call when not capturing.
@@ -59,8 +59,8 @@ export interface Spec extends TurboModule {
   // while capture runs.
   startPlayback(): Promise<void>;
 
-  // Queue frames in order. They play as they arrive; pacing and gap-filling are
-  // the caller's job. See core/mesh/voice/voice-player.ts.
+  // Queue frames in order. They play as they arrive, so pacing and gap-filling
+  // are the caller's job (see core/mesh/voice/voice-player.ts).
   enqueueFrames(framesBase64: string[]): Promise<void>;
 
   // The burst ended: play out what is queued, then release the speaker.

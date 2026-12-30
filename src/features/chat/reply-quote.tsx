@@ -48,7 +48,7 @@ export default function ReplyQuote({
       onPress={onPress}
       onLongPress={onLongPress}
       delayLongPress={LONG_PRESS_MS}
-      // Read as part of the bubble's label; the jump is offered as one of its
+      // Read as part of the bubble's label. The jump is offered as one of its
       // screen-reader actions.
       accessible={false}
     >
