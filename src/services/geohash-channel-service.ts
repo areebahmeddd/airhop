@@ -1403,6 +1403,10 @@ export class GeohashChannelService {
     );
     if (matched === undefined) return false;
     if (isPlaceFeedOnly(event)) return false;
+    // A permanent note may be any age, so the subscription asks for no
+    // `since`. Far enough before 1970 the time is no date at all, and
+    // formatting it throws while the notices render.
+    if (event.created_at <= 0) return false;
     const expiresAtMs =
       expirationSec !== undefined
         ? parseNip40ExpirationMs(expirationSec)

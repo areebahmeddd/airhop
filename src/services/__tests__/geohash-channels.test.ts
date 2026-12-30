@@ -517,6 +517,20 @@ describe("location notes", () => {
     service.stop();
   });
 
+  // The notices show each note's age, and formatting a time that is no date
+  // throws, so one such note would take the whole sheet down.
+  it("drops a note dated before 1970", async () => {
+    const subs: Subscription[] = [];
+    const service = newService(subs);
+    const { geohash, deliver } = await openCell(subs, service);
+
+    for (const created_at of [-1e18, -1, 0]) {
+      deliver({ ...note(geohash, "from nowhere", []), created_at });
+    }
+    expect(shown(geohash)).toEqual([]);
+    service.stop();
+  });
+
   it("asks for deletions by the authors of the newest notes in a crowded cell", async () => {
     const subs: Subscription[] = [];
     const service = newService(subs);
