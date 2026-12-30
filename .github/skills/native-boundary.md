@@ -2,7 +2,7 @@
 description: >
   Reference for the boundary between TypeScript and native code. Read this
   before adding or modifying anything in android/, ios/, native/ or src/bridge/.
-  Native code exposes raw bytes; all protocol logic lives in TypeScript. Putting
+  Native code exposes raw bytes. All protocol logic lives in TypeScript. Putting
   routing, parsing or crypto decisions in Swift or Kotlin is an architectural
   violation.
 ---
@@ -73,7 +73,7 @@ TurboModule specs are named `Native<Name>.ts` in `src/bridge/`, Codegen's conven
 
 ## One Module per Contract
 
-There is one BLE module (`AirhopBLEModule`). Extend it; never add a second. The same holds for every radio: a new capability goes into the module that owns the radio, and a new spec exists only for a genuinely separate contract, as pairing (a precondition to having Wi-Fi links) and the relay socket (an iOS-only shim) are.
+There is one BLE module (`AirhopBLEModule`). Extend it, and never add a second. The same holds for every radio: a new capability goes into the module that owns the radio, and a new spec exists only for a genuinely separate contract, as pairing (a precondition to having Wi-Fi links) and the relay socket (an iOS-only shim) are.
 
 ## BLE Contract
 
@@ -115,7 +115,7 @@ requestEnableBluetooth(): Promise<boolean>
 - **Stuck stack (Android).** The radio refusing to take the head is retried. Past the retry limit (about 2 s) a live write is dropped and the next tried, but a write with no deadline is never skipped: the queue closes and the link is disconnected, so JS sees `linkDisconnected` rather than a file with a hole in it.
 - **Lost callback (Android).** A head the radio has held for over 2 s with no write or notify callback is taken as delivered, and the next goes. This is checked on each new write and, while scanning, on the device monitor's tick. As a peripheral that is the end of it. As a central the stack may still hold the lost write as outstanding and refuse the next, which then ends as a stuck stack.
 
-**Connection priority.** `setLiveMediaActive(true)` while a live stream is sent or received here, `false` once none is (`MeshService.syncLiveMedia`): Android `requestConnectionPriority(CONNECTION_PRIORITY_HIGH)` on its central GATTs, iOS peripheral `setDesiredConnectionLatency(.low)`. A hint; TypeScript ignores a rejection.
+**Connection priority.** `setLiveMediaActive(true)` while a live stream is sent or received here, `false` once none is (`MeshService.syncLiveMedia`): Android `requestConnectionPriority(CONNECTION_PRIORITY_HIGH)` on its central GATTs, iOS peripheral `setDesiredConnectionLatency(.low)`. It is a hint, so TypeScript ignores a rejection.
 
 ## Voice Contract
 
@@ -143,4 +143,4 @@ Both native modules hold these as constants and advertise, scan and serve on the
 - Subscribe to a module's events through `DeviceEventEmitter` alone. iOS never sends them.
 - Treat a `linkID` as a peer, or a `senderID` as proof of who is on a link.
 - Change a UUID in one of its three places.
-- Hand-edit a built binary under `ios/Frameworks/`, `android/app/src/main/jniLibs/` or `android/app/libs/`; rebuild and re-record with `node scripts/verify-vendored.js --write`.
+- Hand-edit a built binary under `ios/Frameworks/`, `android/app/src/main/jniLibs/` or `android/app/libs/`. Rebuild and re-record with `node scripts/verify-vendored.js --write` instead.

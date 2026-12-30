@@ -24,7 +24,7 @@ These do not change under schedule pressure or feature requests.
 
 1. **Security first.** Every design decision passes a security lens before a product lens. If it can't be done securely, it doesn't ship.
 
-2. **Offline first.** Every feature must work with zero internet connectivity. Internet bridges _enhance_ the experience; they never _enable_ it.
+2. **Offline first.** Every feature must work with zero internet connectivity. Internet bridges _enhance_ the experience and never _enable_ it.
 
 3. **No accounts, ever.** Identity is a cryptographic key pair generated on-device and stored in the OS keychain. Nothing registers anywhere.
 
@@ -63,7 +63,7 @@ What each feature is for, and when someone would reach for it.
 
 - No account, so a stranger can be messaging within a minute.
 - Human-readable names. Your key decides your name, so nobody chooses or registers one. A name is a label, not proof: scanning a contact's QR code is what binds it to a person.
-- QR contacts. A scanned card carries public keys, and the peer ID is checked against them before anything is trusted. A card arriving by `airhop://` link is recorded as unverified; only an in-person scan counts.
+- QR contacts. A scanned card carries public keys, and the peer ID is checked against them before anything is trusted. A card arriving by `airhop://` link is recorded as unverified. Only an in-person scan counts.
 - End-to-end encryption. Live sessions use Noise XX. Nobody in the middle, including relaying phones, can read a private message.
 - Forward secrecy. Double Ratchet for live chats, and single-use prekeys for mail left with a courier and for messages over the internet between Airhop phones, so an old message stays protected even if a key leaks later.
 - Transfer to a new phone. The new phone shows a code, the old one scans it, and your name, contacts, chats and wallet move across over Wi-Fi or a hotspot. Contacts notice nothing, and the old phone erases itself, so the identity is moved, never copied.
@@ -89,7 +89,7 @@ What each feature is for, and when someone would reach for it.
 
 ### Optional
 
-- Cashu ecash. Send value device to device with no internet and no payment company. Settle a shared bill in a dead zone; the recipient redeems whenever they are back online.
+- Cashu ecash. Send value device to device with no internet and no payment company. Settle a shared bill in a dead zone. The recipient redeems whenever they are back online.
 - Lightning. Top up and cash out through a mint you pick, whenever you have a connection.
 - Nutzaps. Pay a Nostr identity in ecash when you do have a connection, locked to their key so only they can spend it.
 - Wallet recovery. Off by default. Turn it on and 12 words rebuild your balance on a new phone.

@@ -125,7 +125,7 @@ An alert demands a tap for news nobody needs to acknowledge. Use `Toast` or an i
 
 ## Motion and Haptics
 
-Durations come from `Duration`, so motion matches across screens. Reanimated defaults to `ReduceMotion.System` and needs no second gate; anything on `Animated` does, via `useReducedMotion()` from `src/ui/hooks/use-reduced-motion.ts`. `AppModal` already turns a sliding Modal into a fade.
+Durations come from `Duration`, so motion matches across screens. Reanimated defaults to `ReduceMotion.System` and needs no second gate. Anything on `Animated` does, via `useReducedMotion()` from `src/ui/hooks/use-reduced-motion.ts`. `AppModal` already turns a sliding Modal into a fade.
 
 Haptics come from `@platform/haptics` by name, never `expo-haptics` directly. This is lint-enforced. A gesture threshold that changes the outcome earns a tick, because nothing on screen shows where it is.
 

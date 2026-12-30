@@ -25,11 +25,11 @@ How a DM reaches someone out of range: sealed once, carried by phones that may m
 
 ## Why Prekeys
 
-An envelope sealed to the recipient's long-lived static key is exposed the day that key leaks. Each device therefore publishes a batch of single-use public keys; a sender seals to one, the recipient opens it and destroys that key, and a later compromise of the static key opens no past mail. Broken, it fails **silently**, so reviews check it explicitly.
+An envelope sealed to the recipient's long-lived static key is exposed the day that key leaks. Each device therefore publishes a batch of single-use public keys. A sender seals to one, the recipient opens it and destroys that key, and a later compromise of the static key opens no past mail. Broken, it fails **silently**, so reviews check it explicitly.
 
 ## Prekey Bundle (`0x24`)
 
-TLV with 2-byte big-endian lengths. Broadcast and relayed; never carried by gossip sync.
+TLV with 2-byte big-endian lengths. Broadcast and relayed, never carried by gossip sync.
 
 | Tag    | Field                | Notes                                            |
 | ------ | -------------------- | ------------------------------------------------ |
@@ -40,7 +40,7 @@ TLV with 2-byte big-endian lengths. Broadcast and relayed; never carried by goss
 
 The signature covers, in order: the 1-byte-length-prefixed context `"bitchat-prekey-bundle-v1"`, the 32-byte Noise key, a 1-byte prekey count, each (id BE, key), then `generatedAt` BE. Duplicate prekey IDs are refused at decode, so one consumed ID never shadows another.
 
-**Accepting one** (`onPrekeyBundle`, bitchat's `BLEService.handlePrekeyBundle`):
+**Accepting one** (`onPrekeyBundle`, bitchat's `BLEMeshEngine.handlePrekeyBundle`):
 
 - **Owner.** `hex(SHA-256(noiseStaticPublicKey))[0:16]`, and the packet's `senderID` must be that owner. Our own bundle coming back is ignored.
 - **Signatures.** The packet signature and the bundle signature must both verify against `bundleSigningKey(owner)`: a key the owner proved in a session (`0x21`), or a verified contact's. Never the announce pin or an unverified card, since whoever signed the bundle reads the mail sealed to it.
@@ -49,13 +49,13 @@ The signature covers, in order: the 1-byte-length-prefixed context `"bitchat-pre
 
 ## Prekey Rules
 
-- **Bundles are public by design.** They carry only public halves; bitchat floods them in the clear, and sealing them breaks interop.
-- **Private prekeys never leave the device.** One keychain item, `airhop.prekeys.local.v1` (`KEYCHAIN_ITEMS.localPrekeys`), one blob. Never MMKV: it appends, so a deleted key lingers in the file until a rewrite. Peer bundles are public and stay in MMKV. The panic wipe deletes both; prekeys never move to a new phone.
+- **Bundles are public by design.** They carry only public halves, bitchat floods them in the clear, and sealing them breaks interop.
+- **Private prekeys never leave the device.** One keychain item, `airhop.prekeys.local.v1` (`KEYCHAIN_ITEMS.localPrekeys`), one blob. Never MMKV: it appends, so a deleted key lingers in the file until a rewrite. Peer bundles are public and stay in MMKV. The panic wipe deletes both. Prekeys never move to a new phone.
 - **Keychain failures leave no state.** A read that throws mints nothing, writes nothing and builds no bundle, and the next use retries (an iOS relaunch before first unlock lands here). A write that throws keeps the state in memory and retries on the next change.
 - **Single use, consumed first.** Consume the prekey the moment an envelope opens under it, before any block, payload-type or message-ID check can return, then publish a fresh bundle (`emitPrekeyBundle(true)`) so senders stop using it.
 - **One prekey per message.** `PeerPrekeyStore.assign(noiseKey, messageID)` returns the prekey already assigned to that message, so every re-seal for a new courier or a retry spends the same one (bitchat's `assignRecipientPrekey`). A newer bundle from the owner keeps used IDs and assignments for prekeys it still offers.
 - **Grace, then gone.** A consumed private key is kept 48 h so a second in-flight envelope sealed to it still opens, then dropped. At most 8 consumed keys are kept whatever their age, an Airhop-only cap: anyone holding our bundle can spend prekeys at will, and every one kept grows a keychain value some platforms cap near 2 KiB.
-- **A clock set back.** A spent key's age is read from when it was spent, and a stamp more than 5 minutes ahead of the clock means the clock stepped back, so the key counts as expired at once rather than outliving the step; a smaller gap counts as no time (`elapsed`, bitchat's `LocalPrekeyStore`). An unused key keeps opening instead, since senders may already have sealed to it: `prune` restamps it to the step, so its retention restarts there rather than being lost or lengthened.
+- **A clock set back.** A spent key's age is read from when it was spent, and a stamp more than 5 minutes ahead of the clock means the clock stepped back, so the key counts as expired at once rather than outliving the step. A smaller gap counts as no time (`elapsed`, bitchat's `LocalPrekeyStore`). An unused key keeps opening instead, since senders may already have sealed to it: `prune` restamps it to the step, so its retention restarts there rather than being lost or lengthened.
 - **Retired after a month.** An unused key leaves the bundle 30 days after it was made and opens for 7 days and 25 h more: the bundle is re-dated every 3 days, so the last one listing a key can be dated the day it left, a sender may seal to that for 7 days, and the envelope may travel a day. Each record stores when its key was made.
 
 ## Envelope
@@ -70,7 +70,7 @@ TLV with 2-byte big-endian lengths, byte-identical to bitchat's `CourierEnvelope
 | `0x04` | copies       | Spray budget; omitted when 1, clamped to 1 to 8 on decode |
 | `0x05` | prekeyID     | u32 BE. Present = v2, sealed to that one-time prekey      |
 
-With `0x05` absent the envelope is v1, sealed to the static key. A v1-only decoder skips `0x05`, still carries the envelope, and cannot open one addressed to it; that degradation is intended.
+With `0x05` absent the envelope is v1, sealed to the static key. A v1-only decoder skips `0x05`, still carries the envelope, and cannot open one addressed to it. That degradation is intended.
 
 **Recipient tag** = `HMAC-SHA256(key = recipient static Noise key, "bitchat-courier-tag-v1" || epochDay u32 BE)[0:16]`, always from the **static** key, v1 or v2, or carriers stop recognizing mail. Matching tries yesterday's, today's and tomorrow's (`candidateTags`). Anyone who heard one announce can compute a peer's tags for any day: do not call courier mail unlinkable.
 
@@ -117,22 +117,22 @@ if (env.prekeyID !== undefined && localPrekeys.consume(env.prekeyID)) {
 // Sender = hash of senderStaticPubKey, never the packet header.
 ```
 
-The recipient dedupes copies on the sender's message ID, which also collapses a courier copy against the direct one. It sends `DELIVERED` over both routes, a mesh session and Nostr when it knows the sender's npub, since the sender is by definition out of range; a read receipt is owed as for any DM.
+The recipient dedupes copies on the sender's message ID, which also collapses a courier copy against the direct one. It sends `DELIVERED` over both routes, a mesh session and Nostr when it knows the sender's npub, since the sender is by definition out of range. A read receipt is owed as for any DM.
 
 ## Sending
 
 The sender seals **once** per send pass and addresses the same bytes to every courier in it, which is what lets carriers merge copies.
 
-- **Couriers** are directly linked, announced peers with a known Noise key, up to 4 per message, skipping any it already went to. Each gets the full budget of 4 copies (bitchat's `courierInitialCopies`); splitting it would starve busy rooms, and merging on deposit keeps the total bounded.
+- **Couriers** are directly linked, announced peers with a known Noise key, up to 4 per message, skipping any it already went to. Each gets the full budget of 4 copies (bitchat's `courierInitialCopies`). Splitting it would starve busy rooms, and merging on deposit keeps the total bounded.
 - **Delivery** is a directed `COURIER_ENV` down the courier's own link, or flooded when it is a hop away. Only a write accepted onto that exact peer's link counts as taken.
 - **Relay drop.** When relays are up, a copy with `copies: 1` is parked as kind 1401, one live drop per message renewed once it lapses, whether or not a courier was in range.
 - **Retries.** `courierQueuedMail` offers every queued DM for an unreachable recipient to whatever carriers are in range on a direct announce, and `flushOutbox` retries the courier on a resume or a reconnect, so mail written with nobody near leaves with the first phone that walks up.
 
-`sendViaCourier` returns true only when a courier took it; a relay drop alone is not "carried by a friend".
+`sendViaCourier` returns true only when a courier took it. A relay drop alone is not "carried by a friend".
 
 ## Carrying
 
-**Deposit** (`onCourierEnvelope`). Only an envelope addressed to this node (`recipientID`), from a depositor whose packet verifies (`senderIsAuthentic`), is accepted; relays passing a flooded copy never deposit it. Then `CourierStore.deposit` applies:
+**Deposit** (`onCourierEnvelope`). Only an envelope addressed to this node (`recipientID`), from a depositor whose packet verifies (`senderIsAuthentic`), is accepted. Relays passing a flooded copy never deposit it. Then `CourierStore.deposit` applies:
 
 | Limit                | Value                                                       |
 | -------------------- | ----------------------------------------------------------- |
@@ -143,7 +143,7 @@ The sender seals **once** per send pass and addresses the same bytes to every co
 
 **On a verified announce** (`sprayCourierTo`):
 
-- **On a link a handshake proved** (`LinkRegistry.provenLinkFor`): hand over the peer's own mail with a budget of 1, retired only once the write lands (`offerHandover` / `commitHandover`); then spray half the budget of anything else, once per peer, never back to its depositor and never their own mail (`offerSpray` / `commitSpray`). Both commit only after the transport confirms, so a full GATT queue costs nothing.
+- **On a link a handshake proved** (`LinkRegistry.provenLinkFor`): hand over the peer's own mail with a budget of 1, retired only once the write lands (`offerHandover` / `commitHandover`). Then spray half the budget of anything else, once per peer, never back to its depositor and never their own mail (`offerSpray` / `commitSpray`). Both commit only after the transport confirms, so a full GATT queue costs nothing.
 - **Heard through relays, or on a link not yet proved:** flood the peer's own mail toward them at most once per envelope per 10 minutes, and keep carrying it (`offerRemoteHandover`). Never spray: a flood cannot confirm a carrier took the copy, so no budget would be spent and every peer within 7 hops would end up carrying one.
 
 A link is proved when a Noise handshake with the peer completes over it while it is bound to them (`noteLinkProven`), and the proof goes with the binding. A direct announce on an unproved link opens a handshake, or reruns the session already held, and its completion hands the mail over at once. The binding alone is not enough: anyone in range can replay a peer's fresh announce onto a link of their own, and a handover down it deletes the carried copy.

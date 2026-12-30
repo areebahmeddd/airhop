@@ -15,7 +15,7 @@ Which packets a node passes on, how far and how soon, how large packets are cut 
 | Path                                                                                                                                       | Holds                                                                                  |
 | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
 | `src/core/mesh/routing/flood-router.ts`                                                                                                    | `relayDecision`, `relayLimit`, `FloodRouter` (`seen`, `receive`, `admit`, `originate`) |
-| `src/core/mesh/routing/deduplicator.ts`                                                                                                    | The packet-ID seen set (the router holds three: packets, fragments, live media)        |
+| `src/core/mesh/routing/deduplicator.ts`                                                                                                    | The seen set (the router holds three: packets, fragments, live media)                  |
 | `src/core/mesh/links/write-deadline.ts`                                                                                                    | Which packet types are live media, and the deadline their link writes carry            |
 | `src/core/mesh/routing/fragment-manager.ts`                                                                                                | Fragmentation and reassembly                                                           |
 | `src/core/mesh/routing/origin-ttl.ts`                                                                                                      | The TTL a broadcast this node authors leaves with                                      |
@@ -23,24 +23,24 @@ Which packets a node passes on, how far and how soon, how large packets are cut 
 | `src/core/mesh/sync/gossip-sync.ts`, `request-sync-manager.ts`, `packet-store.ts`                                                          | GCS gossip sync                                                                        |
 | `src/services/mesh-service.ts`                                                                                                             | Ingress gates (`isFreshOrSolicited`, `mayRelay`), dispatch                             |
 | [`bitchat/Services/RelayController.swift`](https://github.com/permissionlesstech/bitchat/blob/main/bitchat/Services/RelayController.swift) | Reference: the relay decision                                                          |
-| [`bitchat/Services/BLE/`](https://github.com/permissionlesstech/bitchat/tree/main/bitchat/Services/BLE)                                    | Reference: `BLEService`, `BLEFragmentHandler`, `BLEIngressPacketGuard`                 |
+| [`bitchat/Services/BLE/`](https://github.com/permissionlesstech/bitchat/tree/main/bitchat/Services/BLE)                                    | Reference: `BLEMeshEngine`, `BLEFragmentHandler`, `BLEIngressPacketGuard`              |
 | [`bitchat/Sync/GossipSyncManager.swift`](https://github.com/permissionlesstech/bitchat/blob/main/bitchat/Sync/GossipSyncManager.swift)     | Reference: gossip sync                                                                 |
 
 ## Ingress, in Order
 
 1. **Freshness.** A packet more than 2 minutes from our clock (`PACKET_MAX_SKEW_MS`) is dropped before relay or handling. A packet tagged `IS_RSR` is judged on the sync rules instead (below). A late fragment of a stream already under way passes, so a slow transfer is not cut off.
-2. **Peek** (`FloodRouter.seen`, after the fragment branch): an ID already recorded is a duplicate, dropped before any signature check, since with several relaying neighbors every packet arrives once from each. It looks the ID up without recording it. A duplicate direct announce may still bind an unbound second link (`bindSecondLink`, which verifies on its own).
+2. **Peek** (`FloodRouter.seen`, after the fragment branch): a packet already recorded is a duplicate, dropped before any signature check, since with several relaying neighbors every packet arrives once from each. A duplicate direct announce may still bind an unbound second link (`bindSecondLink`, which verifies on its own).
 3. **Pre-relay checks** (`mayRelay`), run before a relay is scheduled:
    - `ANNOUNCE`: decodes, is fresh, names the peer its Noise key derives to, and verifies against the key it carries, never one pinned before it.
    - `CHANNEL_MSG`, `CHANNEL_MSG_AIRHOP`, `LEAVE`, `FILE_TRANSFER`: verifies against the key held for its sender.
    - `VOICE_FRAME`, `VIDEO_FRAME`: verifies, is a broadcast (or an addressed video report), is not ours and is under 30 s old. Only the past is bounded. A frame dated ahead is left to the 2-minute skew.
    - `BOARD_POST`: decodes, carries a valid author signature and, as a post, is still live.
    - Broadcast `NOSTR_CARRIER`: passes bitchat's carrier relay gate (`carrierMayRelay`): a kind its direction carries, fresh within 15 minutes, a valid Schnorr signature, at most 720 checks a minute.
-4. **Record and relay** (`FloodRouter.receive`): records the ID, returns `true` for the caller to handle, and schedules a relay when `relayDecision` allows. So ingress is **peek, check, then record**. Fragments skip the peek and the checks and go straight here: a duplicate fragment (our own echoed back, or a late copy) returns `false` and is never fed to reassembly.
+4. **Record and relay** (`FloodRouter.receive`): records the packet, returns `true` for the caller to handle, and schedules a relay when `relayDecision` allows. So ingress is **peek, check, then record**. Fragments skip the peek and the checks and go straight here: a duplicate fragment (our own echoed back, or a late copy) returns `false` and is never fed to reassembly.
 
-A packet failing a pre-relay check is dropped **before its ID is recorded**, so a forged copy cannot take the genuine packet's ID. A sync reply skips the announce and channel checks, since it is never relayed and must reach `noteReply`. Every other type is relayed unchecked, since a relay carries traffic for peers whose keys it has never seen.
+A packet failing a pre-relay check is dropped **before it is recorded**, so forgeries never push genuine packets out of the seen set. A sync reply skips the announce and channel checks, since it is never relayed and must reach `noteReply`. Every other type is relayed unchecked, since a relay carries traffic for peers whose keys it has never seen.
 
-A packet rebuilt from fragments goes through `admit`, not `receive`: it is deduplicated and held to the same checks, but not relayed again, since its fragments already were.
+A packet rebuilt from fragments goes through `admit`, not `receive`: it is deduplicated and held to the same checks, but not relayed again, since its fragments already were. One addressed to another peer is dropped before `admit`, so a whole copy arriving later is still relayed.
 
 ## Relay Decision
 
@@ -79,17 +79,23 @@ Relays decrement TTL but never re-sign: the signature covers the packet with TTL
 ## Deduplication
 
 ```text
-PacketID = SHA-256(type[1] | senderID[8] | timestamp_u64_BE[8] | payload)[0:16]
+seen key = SHA-256(version[1] | type[1] | senderID[8] | timestamp_u64_BE[8] |
+                   recipientID[8] | hopCount[1] | route | signature[64] |
+                   compressed[1] | payload)[0:16]
 ```
+
+`computeSeenKey` is local to this phone and covers everything a relay leaves unchanged, the same fields as bitchat's key (`relayInvariantDigestHex`). A duplicate is judged before the checks, and a sealed packet passing through gets none, so with fewer fields an altered copy arriving first would shadow the genuine packet.
+
+For a signed packet, `payload` is the bytes as they travel, since the signature covers those. For an unsigned one it is the decoded payload, so two encodings stay one packet. The encoder and the key share one function for the wire form (`wireForm`), so our own packet keys the same before it is sent as when it echoes back. Otherwise an echoed announce would look like a second phone on this identity.
 
 | Parameter     | Value     |
 | ------------- | --------- |
 | Max entries   | 1000      |
 | Expiry window | 5 minutes |
 
-Oldest evicted on overflow. Fragments go in a second set of the same size and expiry: one 1 MiB file is over two thousand fragment IDs, which in a shared set would cut the message window to about half a minute (bitchat keeps fragments out of its dedup entirely). Live voice and video go in a third, 10,000 entries for 150 s, the 30 s past which `mayRelay` refuses a live frame plus the 2 minutes a sender's clock may run ahead: one stream plus a push-to-talk burst is about 35 IDs a second, which in the shared set would cut chat's window to about half a minute too. Call `originate(packet)` for everything this node sends, so its own broadcasts echoing back are not relayed.
+Oldest evicted on overflow. Fragments go in a second set of the same size and expiry: one 1 MiB file is over two thousand fragments, which in a shared set would cut the message window to about half a minute (bitchat keeps fragments out of its dedup entirely). Live voice and video go in a third, 10,000 entries for 150 s, the 30 s past which `mayRelay` refuses a live frame plus the 2 minutes a sender's clock may run ahead: one stream plus a push-to-talk burst is about 35 packets a second, which in the shared set would cut chat's window to about half a minute too. Call `originate(packet)` for everything this node sends, so its own broadcasts echoing back are not relayed.
 
-`seen(packet)` looks an ID up without recording it. Only `receive`, `admit` and `originate` record. That split is what lets ingress drop a duplicate before verifying it while still recording an ID only after the check passed.
+Only `receive`, `admit` and `originate` record a key. `seen` never does.
 
 ## Fragmentation
 
@@ -129,7 +135,7 @@ Three deliberate differences from bitchat: its chunk is 469 bytes under its smal
 
 `REQUEST_SYNC` is link-local: sent at TTL 0 to one link peer, never relayed whatever TTL it arrives with. Relay firmware's `0xA0` to `0xA3` are link-local too: a node sends them at TTL 0 to the node beside it.
 
-- **Answering.** Only a request that is plainly the link peer's own (bitchat's `BLEService.handleRequestSync`): TTL 0, `senderID` equal to the peer bound to the link it arrived on, a signature verifying against the key held for that peer, and a recipient that is this node or no one. A request for another phone is dropped before the duplicate filter, since one sender's requests share a packet ID. The budget is 8 responses per 30 s per peer, and replies go back down that link only, at TTL 0 with `IS_RSR` set, on every fragment too when a reply needs more than one frame.
+- **Answering.** Only a request that is plainly the link peer's own (bitchat's `BLEMeshEngine.handleRequestSync`): TTL 0, `senderID` equal to the peer bound to the link it arrived on, a signature verifying against the key held for that peer, and a recipient that is this node or no one. A request for another phone is ignored. The budget is 8 responses per 30 s per peer, and replies go back down that link only, at TTL 0 with `IS_RSR` set, on every fragment too when a reply needs more than one frame.
 - **Accepting a reply.** An `IS_RSR` packet is judged on the sync rules alone, fresh or not (bitchat's `BLEIngressPacketGuard`): TTL 0, arriving on the link bound to a peer we asked in the last 30 s, never dated past the 2-minute skew, and a type we sync within the age we serve it for (`isSyncReplyInWindow`).
 
 | Type                                                 | Served and accepted for                                    |
@@ -141,14 +147,14 @@ Three deliberate differences from bitchat: its chunk is 469 bytes under its smal
 
 The 6 h window is bitchat's `syncPublicMessageMaxAgeSeconds`, the default of `GossipSyncManager.Config.publicMessageMaxAgeSeconds`. Its 900 s `maxMessageAgeSeconds` applies to the other types. Copy constants from where they are applied, not from the first config default that looks right.
 
-- **Rounds** (`SYNC_ROUNDS`): announces, public, named-channel and group messages every 15 s; board posts alone every 60 s. Each round has its own 400-byte filter and since-cursor. A peer's first direct link also gets every round 1 s after it binds (`requestNow`, bitchat's `scheduleInitialSyncToPeer`), since the tick restarts with each launch and a phone that keeps relaunching would otherwise never catch up.
+- **Rounds** (`SYNC_ROUNDS`): announces, public, named-channel and group messages every 15 s, and board posts alone every 60 s. Each round has its own 400-byte filter and since-cursor. A peer's first direct link also gets every round 1 s after it binds (`requestNow`, bitchat's `scheduleInitialSyncToPeer`), since the tick restarts with each launch and a phone that keeps relaunching would otherwise never catch up.
 - **Stores.** Only accepted packets are stored, one store per kind (public messages 1000 and 8 MiB, group messages 200 and 4 MiB, board posts 200, the latest announce per peer), so one kind cannot evict another and a forgery is never served. A sync reply this node refused is never served, but it is advertised in this node's filters, so peers stop offering it. When its author's signing key is first pinned, it is dropped (`forgetDeclinedFrom`) and its IDs leave the flood router's dedup set (`FloodRouter.forget`), so the next round offers that history again and it is taken. A signed sync reply carrying our own packet is tracked again, so an author that relaunched can serve it, and is never shown as a second row.
 - **Never synced:** prekey bundles, DMs, live voice and video, files.
 - **Filter.** A Golomb-Coded Set, not a bloom filter, so the false-positive formula differs.
 
 ## Announce Cadence
 
-With no link nothing is sent, and the timer looks again every 4 s; with any link, every 15 to 30 s (jittered). A new link gets our announce immediately, with re-origination throttled so a room meeting at once does not flood fresh packets. A valid announce is how a node learns a peer's `senderID` to signing-key mapping.
+With no link nothing is sent, and the timer looks again every 4 s. With any link it goes out every 15 to 30 s (jittered). A new link gets our announce immediately, with re-origination throttled so a room meeting at once does not flood fresh packets. A valid announce is how a node learns a peer's `senderID` to signing-key mapping.
 
 ## What Not to Do
 

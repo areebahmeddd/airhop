@@ -76,11 +76,11 @@ A decoded packet keeps its payload exactly as received, compressed bytes and the
 PacketID = SHA-256(type[1] | senderID[8] | timestamp_u64_BE[8] | payload)[0:16]
 ```
 
-No nonce field; deduplication is content-addressed (`computePacketId`, bitchat's `PacketIdUtil`).
+No nonce field. Gossip sync exchanges a content-addressed packet ID (`computePacketId`, bitchat's `PacketIdUtil`). Deduplication keys on more fields (`computeSeenKey`, in [`mesh-routing.md`](mesh-routing.md#deduplication)).
 
 ## Packet Type Registry
 
-Everything below `0x50` is bitchat's. bitchat allocates forward, with `0x2A` and `0x2B` reserved for courier spray-ack. `0x2D` is live video under bitchat's LIVE_VIDEO_V1 spec. Airhop's extensions start at `0x50`, and bitchat's frontier must stay more than 16 below them. The upstream sync checks it on each bitchat release.
+Everything below `0x50` is bitchat's. bitchat allocates forward, with `0x2A` and `0x2B` reserved for courier spray-ack. `0x2D` is live video under bitchat's LIVE_VIDEO_V1 spec, and `0x2E` a crew beacon. Airhop's extensions start at `0x50`, and bitchat's frontier must stay more than 16 below them. The upstream sync checks it on each bitchat release.
 
 A bitchat node never interprets a type it does not know, but it relays it as an ordinary broadcast, so an Airhop-only type crosses a mesh of bitchat phones, invisible to their users.
 
@@ -137,7 +137,7 @@ Location cells travel under `0x51`, which bitchat relays without interpreting. `
 | `0xB0` | firmware version | 4 bytes        | Read, never written. Big-endian `(major << 16) + (minor << 8) + patch`; skipped at any other length |
 | `0xB1` | relay role       | 1 byte         | Read, never written. Bit 0 marks a dedicated relay; presentation only, since self-signed            |
 
-No announce carries a Nostr key. It goes inside the session as `0x54`. Receive rules: signature mandatory, and `senderID` must derive from the `0x02` key. Freshness is the ingress rule every packet meets (within 2 minutes of our clock, unless a solicited sync reply; see [`mesh-routing.md`](mesh-routing.md)), and the announce handler also refuses one more than 15 minutes off (`isAnnounceFresh`). An older announce arriving after a newer one still counts as presence, but the newest held (`GossipSync.newestAnnounce`) keeps the name and capabilities.
+No announce carries a Nostr key. It goes inside the session as `0x54`. Receive rules: signature mandatory, and `senderID` must derive from the `0x02` key. Freshness is the ingress rule every packet meets (within 2 minutes of our clock, unless a solicited sync reply, see [`mesh-routing.md`](mesh-routing.md)), and the announce handler also refuses one more than 15 minutes off (`isAnnounceFresh`). An older announce arriving after a newer one still counts as presence, but the newest held (`GossipSync.newestAnnounce`) keeps the name and capabilities.
 
 ## Noise Inner Payload
 

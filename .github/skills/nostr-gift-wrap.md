@@ -10,7 +10,7 @@ description: >
 
 # Nostr Gift Wrap and Courier Relay
 
-How a DM, a receipt or parked courier mail crosses the internet when no radio reaches the peer. Kinds and constants are in [PROTOCOLS.md section 8](../../docs/spec/PROTOCOLS.md#8-identity-and-nostr-constants); the cipher's divergence from NIP-44 is [section 7.1](../../docs/spec/PROTOCOLS.md#71-the-nostr-dm-construction-is-not-the-published-nip-44).
+How a DM, a receipt or parked courier mail crosses the internet when no radio reaches the peer. Kinds and constants are in [PROTOCOLS.md section 8](../../docs/spec/PROTOCOLS.md#8-identity-and-nostr-constants). The cipher's divergence from NIP-44 is [section 7.1](../../docs/spec/PROTOCOLS.md#71-the-nostr-dm-construction-is-not-the-published-nip-44).
 
 ## Key Files
 
@@ -36,7 +36,7 @@ How a DM, a receipt or parked courier mail crosses the internet when no radio re
 | Signing key  | Ed25519   | Packet, board, prekey and group-state signing |
 | Nostr key    | secp256k1 | Nostr events; derived, never stored           |
 
-The Ed25519 key is **not** the Nostr key; Nostr signs with BIP-340 Schnorr on secp256k1. `deriveNostrPrivKey(signingPrivKey)` is `HKDF-SHA256(ikm = signing key, info = "airhop-nostr-key-v1", 32)`. Location channels derive a further identity per geohash from the same key (`geohash-identity.ts`), so presence in one cell cannot be linked to another; a DM from a location channel is wrapped from that per-cell key.
+The Ed25519 key is **not** the Nostr key. Nostr signs with BIP-340 Schnorr on secp256k1. `deriveNostrPrivKey(signingPrivKey)` is `HKDF-SHA256(ikm = signing key, info = "airhop-nostr-key-v1", 32)`. Location channels derive a further identity per geohash from the same key (`geohash-identity.ts`), so presence in one cell cannot be linked to another. A DM from a location channel is wrapped from that per-cell key.
 
 ## Gift Wrap (NIP-17 Shape, bitchat Cipher)
 
@@ -59,7 +59,7 @@ content (a bitchat1: envelope)
 1. Decrypt the wrap with our key and the wrap's `pubkey`.
 2. `verifyEvent(seal)`, and require kind 13. **Security-critical:** without it anyone who knows our pubkey can forge DMs.
 3. Decrypt the seal with our key and the seal's `pubkey`.
-4. `validateEvent(rumor)`, require kind 14, and require `seal.pubkey === rumor.pubkey`. The rumor is unsigned, so this is the only shape check it gets; a missing or non-numeric `created_at` would otherwise slip past every comparison.
+4. `validateEvent(rumor)`, require kind 14, and require `seal.pubkey === rumor.pubkey`. The rumor is unsigned, so this is the only shape check it gets. A missing or non-numeric `created_at` would otherwise slip past every comparison.
 5. Require the rumor's `created_at` within the subscription's lookback (plus 15 minutes) and at most 15 minutes ahead, so nobody chooses where their message lands in a thread.
 
 No recipient tag is checked on the rumor: the seal is encrypted to our key, so a rumor meant for anyone else cannot open. The inbox subscribes to kind 1059 `#p` our key with a 7-day lookback (the sender's outbox lifetime), and skips a wrap ID already opened (`ProcessedEvents`, persisted for the lookback plus an hour), so a relay replaying the window after a reconnect or a relaunch is neither filed nor acknowledged again. A sender's retry arrives in a new wrap and is acknowledged again.
@@ -68,9 +68,9 @@ No recipient tag is checked on the rumor: the seal is encrypted to our key, so a
 
 bitchat never puts raw text in a Nostr DM. The rumor's content is `"bitchat1:" + base64url(packet)`, where the packet is an unsigned `NOISE_ENCRYPTED` frame (the mesh wire format) holding a Noise payload: `PRIVATE_MESSAGE`, `DELIVERED`, `READ_RECEIPT`, or Airhop's `CONTACT_CARD` and `DM_PREKEYS`. A bitchat client drops a DM without the prefix.
 
-- Content is capped at one `PrivateMessagePacket`, 255 UTF-8 bytes; `encodeBitchatDmEnvelope` returns null past it. A remote media marker alone goes longer, as extended content (`0x02`, up to 16,000 bytes).
+- Content is capped at one `PrivateMessagePacket`, 255 UTF-8 bytes. `encodeBitchatDmEnvelope` returns null past it. A remote media marker alone goes longer, as extended content (`0x02`, up to 16,000 bytes).
 - A pseudonymous (location-channel) DM puts random bytes in `senderID`, never our mesh ID, which would tie the cell identity to it.
-- **Receipts.** A message read after its sender left range has no mesh route for its receipt, so `sendReadReceipts` sends it over Nostr; a DM that arrived over Nostr is acknowledged over Nostr. Couriered mail is acknowledged over both routes.
+- **Receipts.** A message read after its sender left range has no mesh route for its receipt, so `sendReadReceipts` sends it over Nostr. A DM that arrived over Nostr is acknowledged over Nostr. Couriered mail is acknowledged over both routes.
 
 ## Forward-Secret DMs Between Airhop Phones
 
@@ -94,15 +94,15 @@ content: base64(CourierEnvelope TLV), as bitchat's createCourierDropEvent
 - Signed by a throwaway key minted per publish, never the device identity: the envelope authenticates its sender inside the Noise X seal, and a stable publisher key would make every drop attributable to one npub. The key is not a parameter, so no caller can pass the identity.
 - One live drop per message, renewed once it lapses, with `copies` 1, since a relay copy goes to the recipient, never to another carrier.
 - The `x` tag is the envelope's daily recipient tag (see [`courier-envelopes.md`](courier-envelopes.md)). It is not unlinkable: anyone holding the peer's static key computes it for any day.
-- **Subscription:** `{ kinds: [1401], "#x": candidateTags (yesterday, today, tomorrow), since: now - 24 h, limit: 100 }`, renewed when the UTC day rolls over. The limit is bitchat's `courierDrops`; there is no paging with `until`, since a flood can outrun any page budget and every junk page costs Schnorr checks.
-- NIP-40 relays expire the event; a drop whose expiry has passed is ignored.
+- **Subscription:** `{ kinds: [1401], "#x": candidateTags (yesterday, today, tomorrow), since: now - 24 h, limit: 100 }`, renewed when the UTC day rolls over. The limit is bitchat's `courierDrops`. There is no paging with `until`, since a flood can outrun any page budget and every junk page costs Schnorr checks.
+- NIP-40 relays expire the event. A drop whose expiry has passed is ignored.
 
 ## Relays and Subscriptions
 
 - **One subscription per relay and filter.** The pool reports a close only once every relay in a call has closed, so each relay's subscription is its own and is reopened on its own after a backoff. `NostrClient.subscribe` keeps one delivered-ID set across them, recorded only after verification, and hands nostr-tools a lookup-only `alreadyHaveEvent`.
 - **A reconnect resumes 15 minutes behind, except for gift wraps (`resumeCursor`).** nostr-tools resumes a reconnected subscription from `lastEmitted`, capped at now. `NostrClient` sets it as each verified event lands: 15 minutes behind the newest `created_at` that relay sent, never before the requested `since`, so neither a sender with a slow clock nor one validly signed event from a fast clock makes a reconnect skip what was sent meanwhile. A wrap's `created_at` is blurred (15 minutes either side here, up to 2 days back under NIP-59), so a gift-wrap subscription gets no cursor and a reconnect repeats the `since` it opened with. Dedup absorbs the replay.
 - **`isConnected` reads the sockets on every call**, so a gateway that just lost signal stops advertising and publishing into a dead pool. `isDMConnected` is true only for a live default DM relay: DM, geo-DM and courier-drop publishes gate on it (bitchat's `isDMRelayConnected`), while the gateway capability, the banner and the bridge gate on `isConnected`.
-- **Sign-in (NIP-42).** `subscribe` and `publish` take a `RelayAuth`: the secret of the key the operation belongs to, or `"throwaway"`. The inbox passes the main key, a location cell's feed, notes, deletions, DM inbox and posts pass the cell's key, and gift wraps and courier drops pass `"throwaway"`; anything else passes none and never signs in. Sign-in happens only after a refusal starting `auth-required:`. A read reopens once in `NostrClient`'s own reopen path, never through nostr-tools' `onauth` (its reopened subscription is not handed back to the closer); a post is resent once, the same event to the same relay. One key per connection: the first proof, accepted or refused, owns it until the relay is seen down, and a refused proof is not resent. A throwaway post goes out on a connection already signed in as anyone, since it proves no one. Challenges over 4,096 characters and anything after `close()` are never signed.
+- **Sign-in (NIP-42).** `subscribe` and `publish` take a `RelayAuth`: the secret of the key the operation belongs to, or `"throwaway"`. The inbox passes the main key, a location cell's feed, notes, deletions, DM inbox and posts pass the cell's key, and gift wraps and courier drops pass `"throwaway"`. Anything else passes none and never signs in. Sign-in happens only after a refusal starting `auth-required:`. A read reopens once in `NostrClient`'s own reopen path, never through nostr-tools' `onauth` (its reopened subscription is not handed back to the closer). A post is resent once, the same event to the same relay. One key per connection: the first proof, accepted or refused, owns it until the relay is seen down, and a refused proof is not resent. A throwaway post goes out on a connection already signed in as anyone, since it proves no one. Challenges over 4,096 characters and anything after `close()` are never signed.
 - **Tor.** Relay sockets open only when `tor-routing.ts` allows. While Tor is wanted and not yet carrying, or held after a failed start, `nostrBlockedByTor` holds the pool: nothing falls back to the clear net.
 
 ## What Not to Do
@@ -110,7 +110,7 @@ content: base64(CourierEnvelope TLV), as bitchat's createCourierDropEvent
 - Use nostr-tools `nip44`, or any standard NIP-44 library, for a DM layer to anyone outside `plainSenders`.
 - Sign the rumor, or skip `verifyEvent(seal)` or the `seal.pubkey === rumor.pubkey` check.
 - Reuse a throwaway key across wraps or drops, or sign a drop with the device identity.
-- Use the Ed25519 signing key directly with nostr-tools; derive the secp256k1 key first.
+- Use the Ed25519 signing key directly with nostr-tools. Derive the secp256k1 key first instead.
 - Put raw text in a DM rumor to anyone outside `plainSenders`, or our mesh ID in a location-channel envelope.
 - Subscribe across relays in one call, or open a relay socket around the Tor gate.
 - Pass `onauth` to nostr-tools or turn on `automaticallyAuth`, sign in with the main key for a gift wrap or courier drop, or prove a second key on a connection that has already seen one.

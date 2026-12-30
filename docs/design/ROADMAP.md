@@ -219,7 +219,7 @@ Airhop cannot be recommended for high-risk use until someone outside the project
 
 - **Probability:** Medium. X25519 is well under a millisecond on a current phone and can be 10 times slower on a budget one from 2019.
 - **Impact:** A burst of handshakes blocks the JS thread, which also runs the UI.
-- **Mitigation:** Sessions are cached, so the X25519 cost is paid per handshake rather than per message, and inbound handshakes are rate limited (10 a minute per claimed peer, 30 first messages a minute in total). Crypto still runs on the JS thread. Moving it off is open, and is measured in the v2.0.0 low-end profiling.
+- **Mitigation:** Sessions are cached, so the X25519 cost is paid per handshake rather than per message, and inbound handshakes are rate limited (10 a minute per link, 30 first messages a minute in total). Crypto still runs on the JS thread. Moving it off is open, and is measured in the v2.0.0 low-end profiling.
 
 ### Risk 4: Drift From bitchat
 

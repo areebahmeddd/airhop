@@ -2,9 +2,9 @@
 
 How bitchat works, for Airhop contributors who need to match or compare against it. Everything here describes bitchat, not Airhop. For Airhop's own design see [ARCHITECTURE.md](../spec/ARCHITECTURE.md), and for its wire constants [PROTOCOLS.md](../spec/PROTOCOLS.md).
 
-**Checked against:** bitchat 2.2.0  
+**Checked against:** bitchat 2.2.6  
 **Scope:** bitchat and the georelays toolchain  
-**Whitepaper:** version 2.2.0 (December 2026), `WHITEPAPER.md` in the bitchat repository
+**Whitepaper:** December 2026, `WHITEPAPER.md` in the bitchat repository
 
 ## Table of Contents
 
@@ -16,13 +16,12 @@ How bitchat works, for Airhop contributors who need to match or compare against 
 6. [Store-and-Forward System](#6-store-and-forward-system)
 7. [Channel Types and Routing Logic](#7-channel-types-and-routing-logic)
 8. [Media Support: What Really Works](#8-media-support-what-really-works)
-9. [What Works Offline](#9-what-works-offline)
-10. [Privacy and Security Model](#10-privacy-and-security-model)
-11. [Gaps and Future Work](#11-gaps-and-future-work)
-12. [Codebase Walkthrough](#12-codebase-walkthrough)
-13. [Technology Stack Summary](#13-technology-stack-summary)
-14. [Georelays Infrastructure](#14-georelays-infrastructure)
-15. [Appendix: Key Constants Reference](#appendix-key-constants-reference)
+9. [Privacy and Security Model](#9-privacy-and-security-model)
+10. [Gaps and Future Work](#10-gaps-and-future-work)
+11. [Codebase Walkthrough](#11-codebase-walkthrough)
+12. [Technology Stack Summary](#12-technology-stack-summary)
+13. [Georelays Infrastructure](#13-georelays-infrastructure)
+14. [Appendix: Key Constants Reference](#appendix-key-constants-reference)
 
 ## 1. Project Vision and Core Philosophy
 
@@ -32,11 +31,9 @@ bitchat is a **decentralized, peer-to-peer messaging application** designed for 
 
 - **No accounts.** Identity is a cryptographic key pair stored in the device Keychain. Nothing registers anywhere.
 - **No central server.** There is no bitchat server. Messages travel device-to-device.
-- **Erasable by design.** bitchat keeps conversation history on disk, encrypted, and can be set to keep it in memory only. Everything the store-and-forward stack persists is sealed ciphertext or already-public broadcast traffic, and the panic wipe (section 10.5) erases all of it. Accepted images and voice notes are not sealed: they are written to disk under the platform's data protection and a storage quota.
+- **Erasable by design.** bitchat keeps conversation history on disk, encrypted, and Stealth Mode keeps it in memory only. Everything the store-and-forward stack persists is sealed ciphertext or already-public broadcast traffic, and the panic wipe (section 9.5) erases all of it. Accepted images and voice notes are not sealed: they are written to disk under the platform's data protection and a storage quota.
 - **Censorship resistance.** Because there is no infrastructure to take down, the network cannot be "turned off."
 - **Emergency use.** Works in protests, natural disasters, remote areas: any situation where internet infrastructure has failed.
-
-The tagline: _"the side-groupchat."_
 
 ## 2. High-Level Architecture
 
@@ -96,7 +93,7 @@ Service UUID:  F47B5E2D-4A9E-4C5A-9B3F-8E1D2C3A4B5C  (mainnet)
 Characteristic UUID: A1B2C3D4-E5F6-4A5B-8C9D-0E1F2A3B4C5D
 ```
 
-No pairing, no Bluetooth bonding, no user prompts; just open GATT writes.
+There is no pairing, no Bluetooth bonding and no user prompt, only open GATT writes.
 
 ### 3.2 Packet Format
 
@@ -133,7 +130,7 @@ Messages propagate through a **deterministic controlled flood** (not pure floodi
 **Deduplication (Seen-Set):**
 
 - LRU cache of **1,000 entries** with **5-minute expiry**.
-- Keyed on: sender + timestamp + type + payload digest.
+- Keyed on the sender, timestamp, type and a digest of everything else a relay leaves unchanged (version, recipient, route, payload, signature), so an altered copy never hides the real packet.
 - bitchat **cancels** a scheduled relay when a duplicate arrives first from another relay, once more than two peers are connected.
 
 **Jitter:**
@@ -158,14 +155,14 @@ Packets exceeding the link MTU are split into **469-byte fragments**:
 
 - Each fragment carries a 13-byte header: an 8-byte fragment ID, a 2-byte index, a 2-byte total and the original packet type.
 - Fragments relay independently through the mesh.
-- Reassembly happens at each receiving node (up to **128 concurrent assemblies**, **30 s timeout** from the last fragment received). All assemblies share 16 MiB, and each is capped at the largest frame its claimed type can decode from. A fragment whose inner type is itself a fragment is dropped, a reassembled `IS_RSR` packet is accepted only when every fragment carried `IS_RSR`, and a fragmented `REQUEST_SYNC` is taken only at TTL 0 and without `IS_RSR`.
+- Reassembly happens at each receiving node (up to **128 concurrent assemblies**, **30 s timeout** from the last fragment received). All assemblies share 16 MiB, and each is capped at the largest frame its claimed type can decode from. A fragment whose inner type is itself a fragment is dropped, a reassembled `IS_RSR` packet is accepted only when every fragment carried `IS_RSR`, and a fragmented `REQUEST_SYNC` is taken only at TTL 0 and without `IS_RSR`. A reassembled packet addressed to another peer is not processed, since its fragments carry it on.
 
 The default figure is sized so a fragment and its header fit a 512-byte write. A packet too long for its link is cut to that link's write limit less 43 bytes instead, so on a link that negotiated more than 512 its fragments are larger, and a fragment is never cut into fragments again. The chunk size is the sender's choice, since a receiver reassembles by index. Airhop derives its own from the frame budget (see [PROTOCOLS.md](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame)).
 
 ### 3.6 Presence and Discovery
 
 - **Signed announcements** propagate multi-hop.
-- Announcement cadence: every **4 s when isolated**; once connected, every **15 s ± 4 s**, or **30 s ± 8 s** in a dense graph (≥ 6 links).
+- Announcement cadence: every **4 s when isolated**. Once connected, every **15 s ± 4 s**, or **30 s ± 8 s** in a dense graph (≥ 6 links).
 - A verified announce retains a peer as _reachable_ for **60 seconds** after last contact (45 seconds for an unverified one).
 - Connection scheduling is **RSSI-gated**: only connect when signal strength is strong enough.
 
@@ -203,24 +200,23 @@ Private messages use a 3-layer wrapping scheme:
 
 1. **Rumor** (kind 14): The actual message content, unsigned.
 2. **Seal** (kind 13): The rumor encrypted to the recipient's key, signed by the **sender's real key** (authentication).
-3. **Gift Wrap** (kind 1059): The seal encrypted under a **throwaway ephemeral key**. The outer layer hides the sender's identity from relay operators.
+3. **Gift Wrap** (kind 1059): The seal encrypted under a **throwaway ephemeral key**.
 
-Relays learn neither who is talking to whom nor what they are saying.
+The event names the recipient but not the sender, and reveals none of the content. bitchat publishes gift wraps on a connection of their own that carries no subscription, since the connection that asks for an inbox would name the sender.
 
 The cipher inside each layer is bitchat's legacy `v2:` construction ([PROTOCOLS.md section 7.1](../spec/PROTOCOLS.md#71-the-nostr-dm-construction-is-not-the-published-nip-44)). bitchat also speaks the published NIP-44 v2 and plain NIP-17 to standard Nostr clients, and learns each npub's mode from what that npub sends it: an npub that sends a legacy `bitchat1:` DM gets legacy back, and one that sends content without the `bitchat1:` prefix is answered in NIP-44 v2 from then on.
 
 ### 4.3 Tor Integration
 
-All Nostr and geodata traffic routes through a **Tor SOCKS5 proxy** by default (fail-closed). bitchat embeds **Arti**, the Rust Tor client, and ships no bridges or pluggable transports.
+All Nostr and geodata traffic routes through a **Tor SOCKS5 proxy** by default. bitchat embeds **Arti**, the Rust Tor client, and ships no bridges or pluggable transports.
 
-- SOCKS5 on `127.0.0.1:39050`.
+- SOCKS5 on a loopback port chosen at each start, behind a password, with a separate circuit per relay and service.
 - `TorURLSession` wraps all URL sessions. `TorManager` manages lifecycle.
-- `NostrRelayManager` and `GeoRelayDirectory` both await Tor readiness before starting.
-- **Fail-closed**: the app will not connect at all if Tor hasn't bootstrapped.
+- **Fail-closed**: `NostrRelayManager` and `GeoRelayDirectory` wait for Tor, and nothing connects until it has bootstrapped.
 
 ### 4.4 Relay Selection
 
-The `GeoRelayDirectory` routes a location channel to the **5 relays nearest the cell** by Haversine distance, for both publishing and subscribing. Distance ties break by relay host. Its relay list comes from the georelays toolchain (section 14), and it loads that list in this order:
+The `GeoRelayDirectory` routes a location channel to the **5 relays nearest the cell** by Haversine distance, for both publishing and subscribing. Distance ties break by relay host. Its relay list comes from the georelays toolchain (section 13), and it loads that list in this order:
 
 1. The cached CSV in the app support directory.
 2. The CSV bundled with the app.
@@ -265,11 +261,13 @@ For **live BLE sessions**, bitchat runs the [Noise Protocol Framework](https://n
 
 - **3-message handshake**: `e -> e,ee,s,es -> s,se`
 - **Mutual authentication**: both sides verify each other's static keys.
-- **Identity hiding**: the pattern reveals static keys only after the first key exchange, though announces already carry them in the clear (section 10.2).
+- **Identity hiding**: the pattern reveals static keys only after the first key exchange, though announces already carry them in the clear (section 9.2).
 - **Forward secrecy**: session keys are ephemeral. Compromise of static keys does not expose past sessions.
 - **Cipher suite**: Curve25519 / ChaCha20-Poly1305 / SHA-256.
 
 After handshake, all private payloads (messages, delivery acks, read receipts) ride inside the session as typed ciphertext. Intermediate relay nodes see only opaque `noiseEncrypted` packets. bitchat's `NoisePayloadType` covers messages and receipts (`0x01` to `0x03`), group states (`0x06`, `0x07`), live voice (`0x08`), verification and vouches (`0x10` to `0x12`), private files (`0x20`), the session's identity proof (`0x21`), the Nostr route exchange (`0x22`) and Tri-Band Radio signaling (`0x23` to `0x25`).
+
+Inbound handshakes are limited to 10 a minute per link, with the link's own peer counted apart from what it relays.
 
 ### 5.3 Noise X (Courier / Offline Sealing)
 
@@ -277,8 +275,7 @@ For offline courier envelopes, the **Noise X** (one-way) pattern is used:
 
 - Sealed to the recipient's **static** key.
 - Sender identity is authenticated inside the ciphertext.
-- **No forward secrecy** on its own: compromise of the recipient's static key exposes undelivered sealed mail.
-- bitchat closes that gap with one-time prekeys (section 5.5) whenever it holds the recipient's verified bundle, and falls back to this static seal otherwise.
+- **No forward secrecy** on its own: compromise of the recipient's static key exposes undelivered sealed mail. One-time prekeys (section 5.5) close that gap.
 
 ### 5.4 Peer Identity and Favorites
 
@@ -293,13 +290,13 @@ bitchat gossips signed one-time prekey bundles in their own sync round, and seal
 
 ## 6. Store-and-Forward System
 
-Four layered mechanisms cover a recipient who is offline. **All persisted state is wiped by panic mode.**
+Four layered mechanisms cover a recipient who is offline.
 
 ### 6.1 Sender Outbox
 
 ```text
 100 messages per peer, 24-hour TTL, 8 retry attempts max
-Persisted as ChaCha20-Poly1305 ciphertext (key in Keychain; plaintext never touches disk)
+Persisted as ChaCha20-Poly1305 ciphertext (key in Keychain, plaintext never touches disk)
 ```
 
 - Private messages without a prompt route are retained per peer.
@@ -374,15 +371,14 @@ The `MessageRouter` selects transport in this order:
 
 ### 7.3 Group / Channel Chats
 
-bitchat has one public mesh room (`#mesh`) plus the location channels, and IRC-style commands: `/m` (`/msg`), `/w` (`/who`), `/clear`, `/hug`, `/slap`, `/block`, `/unblock`, `/group`, `/ping`, `/trace`, `/pay`, `/drop` and `/help`. There are no named or password-protected channels. Private groups (`/group`) are sealed to their members and run over the mesh and Nostr. A creator can name co-admins, and a roster holds up to 64 members. A member that sees a post from an epoch it holds no key for asks an admin for the current state (a `BCKS1` request inside Noise `0x07`). Photos ride as encrypted Blossom media.
+bitchat has one public mesh room (`#mesh`) plus the location channels, and IRC-style commands: `/m` (`/msg`), `/w` (`/who`), `/clear`, `/hug`, `/slap`, `/block`, `/unblock`, `/group`, `/ping`, `/trace`, `/pay` and `/help`. There are no named or password-protected channels. Private groups (`/group`) are sealed to their members and run over the mesh and Nostr. A creator can name co-admins, and a roster holds up to 64 members. A member that sees a post from an epoch it holds no key for asks an admin for the current state (a `BCKS1` request inside Noise `0x07`). Photos ride as encrypted Blossom media.
 
-bitchat also has a bulletin board (packet type `0x23`): signed posts that expire at an author-chosen time (1 h, 6 h, 24 h or 7 days, never later) and spread by gossip sync. An `urgent` tag on a received location note is ignored.
+bitchat also has a bulletin board (packet type `0x23`): signed posts that expire at an author-chosen time (1 h, 6 h, 24 h or 7 days, never later) and spread by gossip sync.
 
 ### 7.4 Gateway Mode
 
-A "gateway" device can bridge the BLE mesh to the Nostr internet:
+A "gateway" device bridges the BLE mesh to Nostr, through `GatewayService` and `BridgeService`:
 
-- `GatewayService` and `BridgeService` act as bridges.
 - A gateway carries a `nostrCarrier` capability bit in its announce.
 - Devices can deposit `nostrCarrier` packets (type `0x28`) into the gateway's BLE uplink for relay to the internet, enabling mesh-only devices to reach the Nostr network.
 - A bitchat gateway carries kinds 20000 (location chat), 1 (location notes) and 7 (reactions) both ways, and a poster's own phone republishes the notes and reactions it held once it is online.
@@ -394,11 +390,10 @@ A "gateway" device can bridge the BLE mesh to the Nostr internet:
 
 **Status: Supported over the BLE mesh, and over Nostr in DMs and private groups.**
 
-- Supported formats: JPEG, PNG, GIF, WebP.
+- Supported formats: JPEG, PNG, GIF, WebP. PDFs and arbitrary binary (`application/octet-stream`) travel the same way.
 - Images are sent as `fileTransfer` packets (type `0x22`), fragmented for the radio (section 3.5).
 - **Hard size limit: 1 MiB.**
-- Explicit user accept before anything touches disk (no auto-download).
-- Magic byte validation: declared MIME type must match actual file header bytes.
+- Validated before anything touches disk: the declared MIME type must match the file's header bytes.
 - Sender authentication required: files from unverified/unknown peers are dropped.
 - **Gossip sync**: image transfers stay sync-able for 15 minutes, and their progress is tracked.
 - **Couriers carry text only** (16 KiB courier envelope cap). Images cannot be physically relayed.
@@ -411,7 +406,6 @@ A "gateway" device can bridge the BLE mesh to the Nostr internet:
 - AAC-LC at 16 kHz mono and 16 kbps in an `.m4a` file.
 - Hold the mic button to record. On release the whole `.m4a` ships as a `fileTransfer` (type `0x22`), so the receiver hears it only once the entire file arrives.
 - Supported MIME types: `audio/mp4`, `audio/m4a`, `audio/aac`, `audio/mpeg` (mp3), `audio/wav`, `audio/ogg`.
-- PDFs and arbitrary binary (`application/octet-stream`) are also allowed.
 - Subject to the **1 MiB limit**.
 - **Geohash channels**: media cannot be sent.
 
@@ -445,7 +439,7 @@ Scopes:
 - AAC-LC at 16 kHz, ~2 KiB/s, ~1 frame/packet, ~15.6 pkt/s.
 - Each burst shares an 8-byte random `burstID`. Sequence numbers allow gap detection.
 - Jitter buffer: 350 ms before playback starts.
-- **No delivery acks, no retransmit** for individual frames (live audio; reliability is the fallback voice note).
+- **No delivery acks, no retransmit** for individual frames (the finished voice note is the reliable copy).
 - The BLE mesh moves ~18 KiB/s per link and voice needs ~2 KiB/s, so a burst fits with margin.
 
 **Pipeline:** the design is in `docs/PUSH-TO-TALK-DESIGN.md` in the bitchat repository.
@@ -456,52 +450,36 @@ Scopes:
 - Flood protection: drop inbound frames beyond ~3× realtime per sender.
 - Playback: `ChatLiveVoiceCoordinator` feeding `PTTBurstPlayer` through the jitter buffer.
 
-## 9. What Works Offline
+## 9. Privacy and Security Model
 
-Without internet, bitchat is a local encrypted mesh chat for people in the same physical space, with mail carried between partitions by people who move.
-
-**No internet needed:**
-
-- **BLE mesh chat**: the public room and private DMs, up to 7 hops through nearby devices.
-- **Store-and-forward**: the outbox, couriers and gossip sync (section 6).
-- **Media**: voice notes, images and live voice as BLE transfers (section 8).
-
-**Internet required:**
-
-- **Location channels**: Nostr relays are internet-only.
-- **DMs to a contact out of mesh range**: Nostr delivery, or the courier drop on relays.
-- **Relay list updates** and Tor bootstrapping.
-
-## 10. Privacy and Security Model
-
-### 10.1 What Is Private
+### 9.1 What Is Private
 
 - **Message content**: all private messages are E2E encrypted (Noise XX on mesh, NIP-17 on Nostr).
 - **Relay operators**: Nostr relays see only encrypted event blobs. The gift wrap hides the sender, and a relay sees only the recipient's key.
 - **Courier carriers**: couriers carry opaque ciphertext addressed by a daily-rotating tag. They learn nothing about sender, recipient, or content.
 - **Tor**: all internet traffic is onion-routed, hiding IP address from relay operators. No bridges or pluggable transports, so the connection to the Tor network is itself visible to anyone inspecting traffic.
 
-### 10.2 What Is Observable
+### 9.2 What Is Observable
 
 - **BLE proximity and identity**: anyone with a BLE scanner can detect that a device with bitchat is nearby. The peer ID never rotates, and announces carry the nickname and static keys in cleartext, so a passive listener can follow a device between places, even across days.
 - **Mesh topology**: announces list up to 10 direct neighbors, which hands one sniffer the local adjacency graph, and packets leave their origin at the default TTL, so hop distance points at the originator.
 - **PTT timing fingerprint**: a live burst's steady cadence (about 15 packets a second) reveals that someone is speaking, even under Noise encryption.
 - **Mesh participation**: a relay device is detectable as an active node.
 
-### 10.3 Relay Node Trust
+### 9.3 Relay Node Trust
 
 - Relay nodes cannot read private traffic (only opaque padded ciphertext).
 - A malicious relay can **drop** messages (mitigated by courier redundancy and outbox retry).
 - A malicious relay **cannot** amplify messages beyond their TTL.
 
-### 10.4 Replay Protection
+### 9.4 Replay Protection
 
 - Public broadcasts: a 2-minute timestamp window on live packets, 6 hours for ones served by gossip sync, plus deduplication.
 - Private payloads: protected by Noise nonces (replay invalidates MAC).
 
-### 10.5 Panic Wipe
+### 9.5 Panic Wipe
 
-Triple-tap the app logo and confirm the dialog -> **erases**:
+The wipe starts from Settings, or in Stealth Mode by triple-tapping the top bar, and asks for confirmation. It erases:
 
 - Identity keys (Keychain)
 - Favorites list
@@ -511,9 +489,9 @@ Triple-tap the app logo and confirm the dialog -> **erases**:
 - Gossip sync cache
 - Delivery metrics
 
-## 11. Gaps and Future Work
+## 10. Gaps and Future Work
 
-### 11.1 Known Limitations
+### 10.1 Known Limitations
 
 | Gap                                | Notes                                                                                          |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -522,7 +500,7 @@ Triple-tap the app logo and confirm the dialog -> **erases**:
 | **Public rooms are not encrypted** | `#mesh` and location channels are signed, not encrypted; only private groups are sealed        |
 | **Relay quality variance**         | Not every relay reliably accepts kind 20000; the georelays filter checks it, but results drift |
 
-### 11.2 Whitepaper Future Work
+### 10.2 Whitepaper Future Work
 
 The whitepaper's "Future Work" list (section 9):
 
@@ -533,9 +511,9 @@ The whitepaper's "Future Work" list (section 9):
 5. **Padding for non-Noise packet types**, beyond the 256-byte Noise stride.
 6. **An optional neighbor list** in announcements, or one restricted to authenticated links.
 
-## 12. Codebase Walkthrough
+## 11. Codebase Walkthrough
 
-### 12.1 Directory Structure
+### 11.1 Directory Structure
 
 ```text
 bitchat/
@@ -547,10 +525,10 @@ bitchat/
 │   ├── Identity/          # SecureIdentityStateManager, IdentityRecoveryKit, DeviceLinkingService
 │   ├── Models/            # BitchatPeer, NoisePayload, ReadReceipt, RequestSyncPacket
 │   ├── Noise/             # NoiseProtocol, NoiseSession, NoiseSessionManager, NoiseRateLimiter
-│   ├── Nostr/             # NostrProtocol (NIP-17/NIP-59), NIP44v2, GeoRelayDirectory, NostrRelayManager
+│   ├── Nostr/             # NostrProtocol (NIP-17/NIP-59), GeoRelayDirectory, NostrRelayManager
 │   ├── Protocols/         # Packet codecs: BitchatProtocol, Packets, BoardPackets, VoiceBurstPacket
 │   ├── Services/
-│   │   ├── BLE/           # The BLE mesh engine
+│   │   ├── BLE/           # The BLE mesh: BLEMeshEngine, BLELinkLayer and the BLEService facade
 │   │   ├── Board/         # Bulletin board
 │   │   ├── Cashu/         # Cashu wallet behind /pay
 │   │   ├── Courier/       # CourierStore, MessageOutboxStore
@@ -570,16 +548,19 @@ bitchat/
 ├── localPackages/
 │   ├── BitFoundation/     # Wire basics: BinaryProtocol, MessageType, padding, payload caps, envelopes
 │   ├── Arti/              # Embedded Tor: TorManager, TorURLSession, arti.xcframework
+│   ├── BitNostrCore/      # NIP-44, Bech32 and event crypto, shared with the notification extension
 │   └── BitSecp256k1/      # Vendored libsecp256k1 for Nostr
 └── relays/                # online_relays_gps.csv, the reviewed relay list
 ```
 
-### 12.2 Key Classes
+### 11.2 Key Classes
 
 | Class/File                     | Role                                                             |
 | ------------------------------ | ---------------------------------------------------------------- |
 | `AppRuntime.swift`             | Composition root that wires all services on launch               |
-| `BLEService.swift`             | CoreBluetooth dual-role mesh engine (central + peripheral)       |
+| `BLEMeshEngine.swift`          | Mesh logic: ingress, relaying, sync, Noise and couriers          |
+| `BLELinkLayer.swift`           | CoreBluetooth in both roles (central and peripheral)             |
+| `BLEService.swift`             | The `Transport` facade over both                                 |
 | `BinaryProtocol.swift`         | Packet frame encode and decode (BitFoundation)                   |
 | `MessageRouter.swift`          | Routes messages across transports + outbox + courier             |
 | `NostrTransport.swift`         | Nostr as a `Transport` protocol implementation                   |
@@ -599,19 +580,19 @@ bitchat/
 | `BLEAnnounceHandler.swift`     | Peer discovery via signed announcements                          |
 | `GatewayService.swift`         | Bridges mesh `nostrCarrier` packets to Nostr internet            |
 
-### 12.3 Platform Features
+### 11.3 Platform Features
 
-- **macOS support** (a native macOS target in the same project, not Catalyst).
+- **iPad and macOS support**: a universal iOS app, and a native macOS target in the same project rather than Catalyst.
 - **Share Extension** (`bitchatShareExtension`): share content into bitchat from other apps.
 - **Notification Service Extension** (`bitchatNotificationServiceExtension`): opt-in background notifications through bitchat's push gateway.
 - **Background BLE** via CoreBluetooth state restoration.
 - **Tri-Band Radio**: UWB ranging for Crew Radar and in-person verification, peer-to-peer Wi-Fi for private media from 16 KiB to 16 MiB (on by default, between Apple devices over Wi-Fi Aware or AWDL with Bonjour discovery), and a bridge to an external Meshtastic or RNode LoRa radio. UWB and LoRa are opt-in, and all three fall back to BLE. Airhop runs none of it. Its payload types and capability bits are recorded in [PROTOCOLS.md](../spec/PROTOCOLS.md) so none is reused.
 
-## 13. Technology Stack Summary
+## 12. Technology Stack Summary
 
 | Layer          | Technology                                                                                |
 | -------------- | ----------------------------------------------------------------------------------------- |
-| Language       | Swift 5.9+                                                                                |
+| Language       | Swift 6                                                                                   |
 | UI             | SwiftUI (iOS + macOS)                                                                     |
 | BLE            | CoreBluetooth (dual central/peripheral)                                                   |
 | Noise Protocol | Custom Swift implementation                                                               |
@@ -621,22 +602,21 @@ bitchat/
 | Compression    | Raw DEFLATE (`COMPRESSION_ZLIB`)                                                          |
 | Key Storage    | iOS Keychain                                                                              |
 | Persistence    | File system (ChaCha20-Poly1305 encrypted), UserDefaults                                   |
-| Min OS         | iOS 17.0, macOS 14.0 (universal)                                                          |
+| Min OS         | iOS 18.0, macOS 15.0                                                                      |
 
-## 14. Georelays Infrastructure
+## 13. Georelays Infrastructure
 
 The `georelays` repository is a **standalone toolchain** for discovering, filtering, and geolocating Nostr relays. It is not part of the app. It produces the relay dataset that `GeoRelayDirectory` reads (section 4.4).
 
-### 14.1 Pipeline
+### 13.1 Pipeline
 
 ```text
 1. nostr_relay_discovery.py
-   └─ BFS from seed relay -> follows kind 3 / kind 10002 events -> tests responsiveness
+   └─ BFS from seed relay -> follows kind 10002 events, or kind 3 where those are few -> tests responsiveness
    └─ Output: relay_discovery_results.json (functioning relay URLs)
 
-2. filter_bitchat_relays.sh
-   └─ Filters relays that support kind 20000 (bitchat ephemeral events)
-   └─ Tests both read (nak req -k 20000) and write (nak event -k 20000)
+2. Filter, in the same pass (or alone with filter_bitchat_relays.py)
+   └─ Keeps relays that accept both a read and a test write of kind 20000
    └─ Output: bitchat_relays.txt
 
 3. relays_geo_lookup.py <output.csv>
@@ -648,7 +628,7 @@ The `georelays` repository is a **standalone toolchain** for discovering, filter
 
 Geolocation is IPv4-only, so a relay reachable only over IPv6 is skipped.
 
-### 14.2 Automation
+### 13.2 Automation
 
 A GitHub Actions workflow runs the full pipeline daily and commits the results to `georelays`. bitchat fetches a reviewed copy kept in its own repository:
 
@@ -656,12 +636,12 @@ A GitHub Actions workflow runs the full pipeline daily and commits the results t
 https://raw.githubusercontent.com/permissionlesstech/bitchat/refs/heads/main/relays/online_relays_gps.csv
 ```
 
-### 14.3 Stack
+### 13.3 Stack
 
 | Layer       | Technology                            |
 | ----------- | ------------------------------------- |
 | Discovery   | Python (asyncio, aiohttp, websockets) |
-| Filtering   | Bash + `nak` CLI (Nostr toolkit)      |
+| Filtering   | Python, over the same WebSockets      |
 | Geolocation | Python + DB-IP IPv4 city database     |
 | Automation  | GitHub Actions (daily cron)           |
 | Output      | CSV (URL, Lat, Lon) consumed by apps  |
@@ -719,5 +699,3 @@ Airhop holds to every limit a carrier or peer enforces, because anything on the 
 - **DM inbox window.** It follows the outbox, because a sender republishes unacknowledged mail only on a delivery opportunity, so a 1-day window would lose a message to someone away longer than that.
 - **Fragment size and couriers.** Both are the sender's choice.
 - **Reassembly budget.** 8 MiB still reassembles seven full files at once ([PROTOCOLS.md section 3.4](../spec/PROTOCOLS.md#34-fragmentation-the-budget-is-the-frame)).
-
-_The bitchat protocol is public domain (Unlicense). Airhop is MIT licensed._
