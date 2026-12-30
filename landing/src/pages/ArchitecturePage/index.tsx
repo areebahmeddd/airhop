@@ -494,7 +494,7 @@ export default function ArchitecturePage() {
                   [
                     "LRU cache",
                     "A fixed-size cache that discards whatever was used least recently",
-                    "1000 packet IDs over a 5 minute window, so a looped copy is dropped instead of forwarded",
+                    "1000 packets over a 5 minute window, so a looped copy is dropped instead of forwarded",
                   ],
                   [
                     "Golomb-Coded Set",
@@ -965,7 +965,9 @@ export default function ArchitecturePage() {
               />
 
               <p>
-                The packet ID used for deduplication is{" "}
+                Deduplication compares every field a relay leaves unchanged, so
+                an altered copy never stands in for the real packet. Phones
+                catching each other up compare a packet ID over fewer fields,{" "}
                 <C>SHA-256(type | senderID | timestamp | payload)[0:16]</C>.
                 There is no nonce field, because the content plus its
                 millisecond timestamp is already unique enough to identify a
@@ -1124,7 +1126,7 @@ export default function ArchitecturePage() {
                   ["TTL", "Decrement before forwarding, drop at 1"],
                   [
                     "Deduplication",
-                    "On packet ID, so a ring of relays forwards each packet once",
+                    "On every field a relay leaves unchanged, so a ring of relays forwards each packet once",
                   ],
                   [
                     "Fragments",
@@ -2414,11 +2416,11 @@ export default function ArchitecturePage() {
                   ],
                   [
                     "Replay",
-                    "Content-derived packet ID, deduplicated for 5 minutes, and a ±2-minute freshness window on every packet. Only a sync reply this phone asked for in the last 30 seconds may be older",
+                    "A content-derived key, deduplicated for 5 minutes, and a ±2-minute freshness window on every packet. Only a sync reply this phone asked for in the last 30 seconds may be older",
                   ],
                   [
                     "Handshake flood",
-                    "Inbound handshakes capped at 10 a minute per claimed peer and 30 a minute in total, and a forged reply cannot end a genuine exchange",
+                    "Inbound handshakes capped at 10 a minute per link, first messages at 30 a minute in total, and a forged reply cannot end a genuine exchange",
                   ],
                   [
                     "Sybil flooding",
