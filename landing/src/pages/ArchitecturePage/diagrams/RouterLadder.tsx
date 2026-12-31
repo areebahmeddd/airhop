@@ -6,7 +6,7 @@ export function RouterLadder() {
       n: "1",
       label: "Mesh",
       note: "BLE, Wi-Fi or LAN, direct or relayed",
-      cond: "heard recently, handshake starts if none",
+      cond: "heard recently (a handshake starts if none)",
       res: "encrypted in their Noise session and sent",
     },
     {

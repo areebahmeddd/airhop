@@ -187,7 +187,7 @@ function main() {
       : "";
     if (current !== rendered) {
       fail(
-        `${OUTPUT} is out of date, run node scripts/sync-bridges.js --input ${input}`,
+        `${OUTPUT} is out of date. Run node scripts/sync-bridges.js --input ${input}`,
       );
     }
     console.log(`${OUTPUT} matches upstream.`);

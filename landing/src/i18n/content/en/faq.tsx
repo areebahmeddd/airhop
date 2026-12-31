@@ -1317,10 +1317,10 @@ export const FAQ_SECTIONS: FaqSection[] = [
             <br />
             <br />
             <strong>Airhop is a wallet, not a bank.</strong> Your coins stay on
-            your phone, and Airhop does not issue them. Somebody has to be holding
-            the actual bitcoin, and that is the mint. This is the one trust
-            assumption in the whole system, so Airhop ships with no default mint
-            and never picks one for you.
+            your phone, and Airhop does not issue them. Somebody has to be
+            holding the actual bitcoin, and that is the mint. This is the one
+            trust assumption in the whole system, so Airhop ships with no
+            default mint and never picks one for you.
             <br />
             <br />
             What you get in exchange is payments that work with no internet, no

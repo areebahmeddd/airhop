@@ -19,7 +19,7 @@ use std::ffi::{c_char, c_int, CStr};
 ///
 /// `socks_secret` is the password every connection must give, 1 to 255 bytes.
 ///
-/// `bridge_lines` is a newline-separated list in standard Tor format; empty or
+/// `bridge_lines` is a newline-separated list in standard Tor format. Empty or
 /// null is a direct connection to a public relay. `obfs4_port`,
 /// `snowflake_port` and `webtunnel_port` are where the app already has each
 /// transport listening on loopback, or `0` when it does not, and a line naming

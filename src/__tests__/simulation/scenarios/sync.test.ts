@@ -341,7 +341,7 @@ test("SY03 an old packet is refused even when its signature is perfect", async (
 
   // Alice leaves. Carol is now alone with mallory, so nothing can reach her
   // through an honest path and any arrival is the injection under test.
-  s.world.say("TOPOLOGY_CHANGE", "alice and bob walk away, mallory stays");
+  s.world.say("TOPOLOGY_CHANGE", "alice and bob walk away and mallory stays");
   radio.setTopology([
     ["alice", "bob"],
     ["carol", "mallory"],
@@ -1187,7 +1187,7 @@ test("SY10 catching up on someone who has since gone quiet", async () => {
   s.check("bob heard alice while carol was away", bobHeard);
 
   // Past the 60 s a peer stays reachable, well inside the sync window.
-  s.world.say("TOPOLOGY_CHANGE", "alice leaves, bob is alone");
+  s.world.say("TOPOLOGY_CHANGE", "alice leaves and bob is alone");
   radio.setTopology([]);
   await s.world.advance(3 * 60_000);
 
@@ -1399,7 +1399,7 @@ test("SY17 a phone meeting a holder gets the history within seconds, not on the 
 
   s.world.say(
     "TOPOLOGY_CHANGE",
-    "alice leaves, carol opens the app beside bob",
+    "alice leaves and carol opens the app beside bob",
   );
   radio.setTopology([["bob", "carol"]]);
   carol.launch();
@@ -1472,7 +1472,10 @@ test("SY18 an author that relaunched can serve its own message again", async () 
     `alice thread = [${alice.texts(channel).join(" | ")}]`,
   );
 
-  s.world.say("TOPOLOGY_CHANGE", "bob leaves, dave opens the app beside alice");
+  s.world.say(
+    "TOPOLOGY_CHANGE",
+    "bob leaves and dave opens the app beside alice",
+  );
   radio.setTopology([["alice", "dave"]]);
   dave.launch();
   dave.joinChannel(channel);
@@ -1525,7 +1528,7 @@ test("SY19 history refused for want of its author's key is taken once the author
     ),
   );
 
-  s.world.say("TOPOLOGY_CHANGE", "alice leaves, her announce ages out");
+  s.world.say("TOPOLOGY_CHANGE", "alice leaves and her announce ages out");
   radio.setTopology([]);
   await s.world.advance(3 * 60_000);
 

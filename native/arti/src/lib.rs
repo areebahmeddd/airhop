@@ -83,7 +83,7 @@ pub const AIRHOP_TOR_ERR_BRIDGE_LINE: i32 = -7;
 /// proxy is not running, or carries more settings than a SOCKS5 handshake
 /// can pass to it.
 pub const AIRHOP_TOR_ERR_BRIDGE_TRANSPORT: i32 = -8;
-/// A panic was caught at the FFI boundary. The call did nothing; the reason is
+/// A panic was caught at the FFI boundary. The call did nothing, and the reason is
 /// in the status summary.
 pub const AIRHOP_TOR_ERR_PANIC: i32 = -9;
 /// The SOCKS secret was not a password RFC 1929 can carry: 1 to 255 bytes.
@@ -601,7 +601,7 @@ mod test {
         assert_eq!(
             start(path, "secret", "", TransportPorts::default()),
             AIRHOP_TOR_OK,
-            "start failed; if this is a panic, the summary says why: {}",
+            "start failed. If this is a panic, the summary says why: {}",
             status().summary
         );
 

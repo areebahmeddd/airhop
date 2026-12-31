@@ -47,7 +47,7 @@ export GOTOOLCHAIN=local
 actual_go="$(go env GOVERSION)"
 [ "$actual_go" = "go$GO_VERSION" ] || fail "go is $actual_go, TOOLCHAIN.env pins go$GO_VERSION"
 
-[ -d "$FETCHED" ] || fail "sources are missing, run native/iptproxy/fetch-sources.sh first"
+[ -d "$FETCHED" ] || fail "sources are missing. Run native/iptproxy/fetch-sources.sh first"
 
 # ---- Toolchain ----
 
@@ -124,7 +124,7 @@ done
 header="$XCFRAMEWORK/ios-arm64/IPtProxy.framework/Headers/IPtProxy.objc.h"
 [ -f "$header" ] || fail "no generated Objective-C header in the device slice"
 for symbol in IPtProxyController IPtProxyObfs4 IPtProxySnowflake; do
-  grep -q "$symbol" "$header" || fail "generated header has no $symbol, the binding surface moved"
+  grep -q "$symbol" "$header" || fail "generated header has no $symbol, so the binding surface moved"
 done
 
 for slice in "${EXPECTED_SLICES[@]}"; do

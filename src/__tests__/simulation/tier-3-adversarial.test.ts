@@ -1357,7 +1357,10 @@ test("C14 after a restart, whoever announces first as a saved contact speaks for
     20_000,
   );
   s.check("bob saved alice with her proven signing key", saved);
-  s.world.say("TOPOLOGY_CHANGE", "alice leaves, bob restarts beside mallory");
+  s.world.say(
+    "TOPOLOGY_CHANGE",
+    "alice leaves and bob restarts beside mallory",
+  );
   radio.setTopology([["bob", "mallory"]]);
   bob.relaunch();
   bob.joinChannel(channel);
