@@ -237,8 +237,16 @@ If EphemeralMinPort or EphemeralMaxPort is left 0, no limit will be applied.
 @property (nonatomic) int64_t natTypeMeasurementInterval;
 /**
  * PollInterval - In seconds. How often to ask the broker for a new client. Defaults to 5 seconds if <= 0.
+PollInterval is a deprecated, fallback value for how often to ask the broker for a new client.
+Proxies will dynamically adjust their poll interval based on broker recommendation.
  */
 @property (nonatomic) long pollInterval;
+/**
+ * MinPollInterval - In seconds. Minimum time interval between when the proxy asks the broker for a client.
+A proxy will never poll more frequently than the MinPollInterval, regardless of the broker
+recommended poll interval value. Defaults to 1 second, if <= 0.
+ */
+@property (nonatomic) long minPollInterval;
 /**
  * ClientEvents - A delegate which is called when a client successfully connected, disconnected, failed, or to
 receive statistics.

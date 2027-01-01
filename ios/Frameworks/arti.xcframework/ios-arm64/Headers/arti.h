@@ -60,7 +60,7 @@
 #define AIRHOP_TOR_ERR_BRIDGE_TRANSPORT -8
 
 /**
- * A panic was caught at the FFI boundary. The call did nothing; the reason is
+ * A panic was caught at the FFI boundary. The call did nothing, and the reason is
  * in the status summary.
  */
 #define AIRHOP_TOR_ERR_PANIC -9
@@ -114,7 +114,7 @@ extern "C" {
  *
  * `socks_secret` is the password every connection must give, 1 to 255 bytes.
  *
- * `bridge_lines` is a newline-separated list in standard Tor format; empty or
+ * `bridge_lines` is a newline-separated list in standard Tor format. Empty or
  * null is a direct connection to a public relay. `obfs4_port`,
  * `snowflake_port` and `webtunnel_port` are where the app already has each
  * transport listening on loopback, or `0` when it does not, and a line naming
