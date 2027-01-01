@@ -7,7 +7,7 @@
 //
 // It is INFORMATIONAL, never a status. Marking these failed would be wrong:
 // gift wraps sit on relays and the inbox asks for them with no lower time
-// bound, so a peer who returns after three weeks still receives everything.
+// bound, so a peer who returns after 3 weeks still receives everything.
 //
 // It keys on DELIVERY, never on replies. Someone reading and choosing not to
 // answer is a normal conversation.
@@ -17,8 +17,8 @@ import type { ChatMessage } from "@store/chat-store";
 // How long without any confirmation before it is worth saying.
 //
 // Matched to the outbox's own TTL, when the app stops chasing a message.
-// Shorter would fire on an ordinary holiday; much longer and the answer arrives
-// too late to act on.
+// Shorter would fire on an ordinary holiday. Much longer, and the answer
+// arrives too late to act on.
 export const DELIVERY_SILENCE_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Whether this message is itself proof the other side received something.

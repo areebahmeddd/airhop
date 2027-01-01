@@ -125,7 +125,7 @@ describe("local nicknames", () => {
 
   // Gated on holding their keys, not on verification. A label never leaves the
   // device and is typed against one specific peer ID, so nobody but the user
-  // can cause one; what it needs is an identity worth labeling.
+  // can cause one. What it needs is an identity worth labeling.
   it("renames anyone whose keys we hold, verified or not", () => {
     for (const source of ["qr", "link", "manual"] as const) {
       state().clearAll();
@@ -418,8 +418,8 @@ describe("setProvenKeys", () => {
     expect(state().getContact(ID)?.signingPubKeyHex).toBe("bb".repeat(32));
   });
 
-  // A link card proves nothing about who made it; a session proves who holds
-  // the Noise key. The session wins on a contact nobody has checked.
+  // A link card proves nothing about who made it, while a session proves who
+  // holds the Noise key. The session wins on a contact nobody has checked.
   it("corrects an unverified contact's keys a session contradicts", () => {
     state().addContact(makeContact({ source: "link" }));
     state().setProvenKeys(ID, "aa".repeat(32), "22".repeat(32));

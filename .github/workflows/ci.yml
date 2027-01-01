@@ -91,7 +91,7 @@ jobs:
         run: npm run coverage
 
       - name: Upload coverage
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage/lcov.info
@@ -117,11 +117,11 @@ jobs:
 
       - name: Check Kotlin formatting
         env:
-          KTFMT_VERSION: "0.64"
-          KTFMT_SHA256: "5b3d5286fd2defcc7dc8e28c21ddf156cc6b2d8682bdcd929ce4333e7a6201f2"
+          KTFMT_VERSION: "0.65.1"
+          KTFMT_SHA256: "97caf2a7f78fe4d129e96b53d6df238d00540c2fc35cb930a86548ebfeb36da1"
         run: |
           set -euo pipefail
-          curl -sSfL -o ktfmt.jar "https://repo1.maven.org/maven2/com/facebook/ktfmt/${KTFMT_VERSION}/ktfmt-${KTFMT_VERSION}-with-dependencies.jar"
+          curl -sSfL -o ktfmt.jar "https://repo1.maven.org/maven2/org/jetbrains/kotlinx/ktfmt/${KTFMT_VERSION}/ktfmt-${KTFMT_VERSION}-with-dependencies.jar"
           echo "${KTFMT_SHA256}  ktfmt.jar" | sha256sum -c -
           java -jar ktfmt.jar --kotlinlang-style --dry-run --set-exit-if-changed android/app/src android/wear/src
 
@@ -219,7 +219,7 @@ jobs:
         run: swift test --package-path ios
 
       - name: Set up Ruby and CocoaPods
-        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           ruby-version: "3.4"
           bundler-cache: true

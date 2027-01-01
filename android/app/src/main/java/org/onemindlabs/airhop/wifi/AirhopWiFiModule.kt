@@ -1,7 +1,7 @@
 // AirhopWiFiModule: Wi-Fi Aware (NAN) transport for Airhop on Android.
 //
 // Peer-to-peer data paths without a router or internet, ~30 m, ~250 Mbps.
-// Raw bytes to TypeScript, as AirhopBLEModule does; no protocol or routing
+// Raw bytes to TypeScript, as AirhopBLEModule does, with no protocol or routing
 // logic here.
 //
 // Events emitted to TypeScript:
@@ -18,8 +18,8 @@
 //   2. Follow-up messages (sendMessage) may be dropped, reordered or delivered
 //      twice, especially while a screen is off and discovery windows are
 //      throttled.
-//   3. Releasing, replacing or losing a data path destroys every socket on it;
-//      the far side sees ECONNABORTED mid-read, mid-write or mid-connect.
+//   3. Releasing, replacing or losing a data path destroys every socket on it.
+//      The far side sees ECONNABORTED mid-read, mid-write or mid-connect.
 //
 // So connecting is a per-peer state machine driven by a maintenance tick. A
 // peer is keyed by the instance id it advertises, keeps the handles both
@@ -35,21 +35,21 @@
 //   initiator: requestNetwork(), connect() to the address the path reports
 //
 // The responder builds its specifier from the publish session's handle and
-// names its port; the initiator builds one from the subscribe session's handle
+// names its port. The initiator builds one from the subscribe session's handle
 // with no port and connects through the Network's own socket factory, since
 // the default one routes over the default network. The peer address arrives
 // only in onCapabilitiesChanged as WifiAwareNetworkInfo.
 //
 // The epoch is the initiator's attempt counter. A repeated REQUEST is the
-// framework delivering it twice and gets another READY; a newer one means the
+// framework delivering it twice and gets another READY. A newer one means the
 // initiator started over and the responder drops what it held for the last.
 //
 // On the socket, frames are [4-byte BE length][data]. Two are the module's own
-// and never reach TypeScript: a hello, first on every socket in both directions,
-// which names the sender so an accepted socket is attributed to a peer, and
-// without which the link is never reported as connected; and a zero-length
-// heartbeat, so a socket whose far side vanished without a FIN is closed in
-// seconds.
+// and never reach TypeScript. The first is a hello, sent first on every socket
+// in both directions. It names the sender so an accepted socket is attributed
+// to a peer, and without it the link is never reported as connected. The second
+// is a zero-length heartbeat, so a socket whose far side vanished without a FIN
+// is closed in seconds.
 package org.onemindlabs.airhop.wifi
 
 import android.content.BroadcastReceiver
@@ -112,7 +112,8 @@ private const val TAG = "AirhopWiFiModule"
 
 // NAN hashes this exact string into the on-air service ID, so it must match
 // AirhopWiFiModule.swift and the WiFiAwareServices key in Info.plist character
-// for character. The DNS-SD form is Apple's requirement; Android accepts it.
+// for character. The DNS-SD form is Apple's requirement, and Android accepts
+// it.
 private const val SERVICE_NAME = "_airhop-mesh-v1._tcp"
 
 private const val EVT_PACKET_RECEIVED = "AirhopWiFi.packetReceived"
@@ -127,10 +128,10 @@ private const val REASON_RADIO = "radio"
 private const val REASON_SESSION = "session"
 
 // Message and hello layouts, the tiebreak and the backoff ladder are in
-// AwareDial; the stream framing is in Framing.
+// AwareDial. The stream framing is in Framing.
 
 // The two-argument requestNetwork() leaves a failed request pending for the
-// life of the process; only the timeout overload makes failure observable.
+// life of the process. Only the timeout overload makes failure observable.
 private const val NETWORK_REQUEST_TIMEOUT_MS = 30_000
 
 // Follow-ups round-trip in under a second with both screens on and in a few
@@ -152,7 +153,7 @@ private const val RESPONDER_GRACE_MS = 20_000L
 
 // A path the framework refuses outright, well inside its own timeout, is a
 // device saying no rather than a peer being slow, and on some chips the
-// refusal comes with a Wi-Fi reset; that peer waits the full backoff before
+// refusal comes with a Wi-Fi reset. That peer waits the full backoff before
 // being asked again.
 private const val PATH_REFUSED_FAST_MS = 2_000L
 
@@ -196,7 +197,7 @@ private const val SESSION_TERMINATIONS_LIMIT = 3
 private const val SESSION_TERMINATIONS_WINDOW_MS = 2 * 60_000L
 
 // After a link closes, the far side is releasing its half of the path at the
-// same moment; dialing into that is the connect that aborts.
+// same moment. Dialing into that is the connect that aborts.
 private const val REDIAL_DELAY_MS = 2_000L
 
 private const val PEER_STALE_MS = 5 * 60_000L
@@ -254,7 +255,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
 
     // Every mutation runs on this one thread. Framework callbacks arrive on the
     // main looper or the connectivity thread, bridge calls on the native
-    // modules thread and socket work on the IO pool; all hop here first.
+    // modules thread and socket work on the IO pool. All hop here first.
     private val state = Executors.newSingleThreadScheduledExecutor { r ->
         Thread(r, "airhop-wifi-state")
     }
@@ -298,14 +299,15 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
     private val pendingSends = HashMap<Int, String>()
     private val sendCounter = AtomicInteger(1)
 
-    // Read by writeToWiFiLink off the state thread; mutated only on it.
+    // Read by writeToWiFiLink off the state thread, but mutated only on it.
     private val links = ConcurrentHashMap<String, LinkState>()
     private val linkCounter = AtomicInteger(0)
 
     // ConnectivityManager caps an app at roughly a hundred outstanding requests.
     private val networkCallbacks = HashSet<ConnectivityManager.NetworkCallback>()
 
-    // One server socket per attach; setPort() names a port already listening.
+    // One server socket per attach, since setPort() names a port already
+    // listening.
     private var serverSocket: ServerSocket? = null
     @Volatile private var serverPort: Int = 0
 
@@ -382,7 +384,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
 
     // ---- Start / Stop ----
 
-    // UNSUPPORTED is permanent and asked first; UNAVAILABLE is about this
+    // UNSUPPORTED is permanent and asked first. UNAVAILABLE is about this
     // minute and retried by the JS reconciler.
     @ReactMethod
     fun startWiFi(promise: Promise) {
@@ -548,7 +550,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
 
     // ---- Availability ----
 
-    // The broadcast carries no extras by design; the state is read back from
+    // The broadcast carries no extras by design, so the state is read back from
     // the manager.
     private val awareStateReceiver =
         object : BroadcastReceiver() {
@@ -746,7 +748,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
                                 peer.publishHandle?.let { "publish" },
                             )
                             .joinToString("+")
-                            .ifEmpty { "none" }
+                            .ifEmpty { "none" },
                     )
                 peer.linkID?.let { out.append(", link ").append(it) }
                 out.append('\n')
@@ -793,7 +795,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
 
     // ---- Discovery ----
 
-    // False when publish or subscribe was refused outright; an asynchronous
+    // False when publish or subscribe was refused outright. An asynchronous
     // refusal arrives through onSessionConfigFailed.
     private fun startDiscovery(): Boolean {
         val session = awareSession ?: return false
@@ -803,7 +805,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
     }
 
     // Fresh sessions on the same attach. Every handle is stale from here, so
-    // unlinked peers go back to idle until matched again; linked peers keep
+    // unlinked peers go back to idle until matched again. Linked peers keep
     // their links.
     private fun restartDiscovery(reason: String) {
         if (awareSession == null) return
@@ -1058,7 +1060,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
         peer.token = token
         subscribeHandles[peerHandle] = instance
         logI(
-            "Discovered ${instance.take(8)}, ${if (prefersInitiator(peer)) "dialing" else "waiting for its dial"}"
+            "Discovered ${instance.take(8)}, ${if (prefersInitiator(peer)) "dialing" else "waiting for its dial"}",
         )
         if (
             peer.state == DialState.IDLE && prefersInitiator(peer) && now() >= peer.nextAttemptAtMs
@@ -1163,7 +1165,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
                 runCatching { socket?.close() }
                 if (attempt < CONNECT_ATTEMPTS) {
                     logI(
-                        "Connect to ${peer.instance.take(8)} attempt $attempt failed: ${e.message}"
+                        "Connect to ${peer.instance.take(8)} attempt $attempt failed: ${e.message}",
                     )
                 }
             }
@@ -1195,7 +1197,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
         when (peer.state) {
             DialState.CONNECTED -> {
                 // A link that carried traffic within two heartbeats is not one
-                // the peer has lost; this request predates it and arrived late.
+                // the peer has lost. This request predates it and arrived late.
                 val link = peer.linkID?.let { links[it] }
                 if (link != null && now() - link.lastReadAtMs < HEARTBEAT_MS * 2) return
                 logI("Peer ${instance.take(8)} reconnecting, dropping our link ${peer.linkID}")
@@ -1259,7 +1261,8 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
 
         val callback =
             object : ConnectivityManager.NetworkCallback() {
-                // Capabilities may be re-delivered; connecting twice is two sockets.
+                // Capabilities may be re-delivered, and connecting twice is two
+                // sockets.
                 private var handled = false
 
                 override fun onCapabilitiesChanged(
@@ -1335,7 +1338,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
         val jitter = (backoff / 4 * (Math.random() * 2 - 1)).toLong()
         peer.nextAttemptAtMs = now() + backoff + jitter
         logI(
-            "Attempt with ${peer.instance.take(8)} failed (${peer.attempts}), next in ${(backoff + jitter) / 1000}s"
+            "Attempt with ${peer.instance.take(8)} failed (${peer.attempts}), next in ${(backoff + jitter) / 1000}s",
         )
     }
 
@@ -1359,7 +1362,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
                     continue
                 }
                 DialState.PATH_PENDING -> {
-                    // The request has its own timeout; this covers a framework
+                    // The request has its own timeout. This covers a framework
                     // that never answers either way.
                     if (t - peer.stateSinceMs >= NETWORK_REQUEST_TIMEOUT_MS + MAINTENANCE_MS) {
                         logW("Data path with ${peer.instance.take(8)} never settled")
@@ -1526,7 +1529,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
     }
 
     // An inbound socket's hello must name a peer we are responding to (see
-    // AwareDial.acceptsInboundHello); any other instance is a socket no data
+    // AwareDial.acceptsInboundHello). Any other instance is a socket no data
     // path of ours asked for, and it neither creates a peer nor displaces a link.
     private fun onHello(link: LinkState, instance: String) {
         if (links[link.id] !== link) return
@@ -1539,7 +1542,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
             attachLink(link, peer)
         } else if (link.peerInstance != instance) {
             logW(
-                "Link ${link.id} hello names ${instance.take(8)}, expected ${link.peerInstance?.take(8)}"
+                "Link ${link.id} hello names ${instance.take(8)}, expected ${link.peerInstance?.take(8)}",
             )
             closeLink(link.id, "hello mismatch")
             return

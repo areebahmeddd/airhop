@@ -6,14 +6,14 @@ export function RouterLadder() {
       n: "1",
       label: "Mesh",
       note: "BLE, Wi-Fi or LAN, direct or relayed",
-      cond: "heard recently; a handshake starts if none",
+      cond: "heard recently (a handshake starts if none)",
       res: "encrypted in their Noise session and sent",
     },
     {
       n: "2",
       label: "Nostr DM",
       note: "NIP-17 gift wrap",
-      cond: "no radio reaches them; Nostr key known; DM relay live",
+      cond: "no radio reaches them, Nostr key known, DM relay live",
       res: "goes over the internet, shown as sent",
     },
     {

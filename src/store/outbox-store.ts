@@ -1,12 +1,12 @@
 // Pending outbound DMs awaiting their recipient's receipt: the queue behind
 // the "queued for delivery" the UI shows. MeshService enqueues every DM before
 // it goes out, over the mesh or a relay, and flushes when a route appears (an
-// ANNOUNCE, a session coming up, relays connecting, the periodic sweep); a
-// delivery or read receipt resolves the entry. Persisted, since the promise
-// has to survive a restart.
+// ANNOUNCE, a session coming up, relays connecting, the periodic sweep). A
+// delivery or read receipt resolves the entry. Persisted, since the promise has
+// to survive a restart.
 //
 // Not the store-and-forward courier (sealed envelopes carried by third
-// parties); this covers the recipient coming back to us, without trusting
+// parties). This covers the recipient coming back to us, without trusting
 // intermediates.
 
 import { create } from "zustand";
@@ -52,7 +52,7 @@ export const MAX_SEND_ATTEMPTS = 8;
 // The least time between two charged attempts on one message. Opportunities
 // cluster: a direct peer announces every 15 to 30 s and each announce flushes
 // the queue, so charged per announce all MAX_SEND_ATTEMPTS would be gone in
-// minutes. Sends in between still go out; they are not charged.
+// minutes. Sends in between still go out, uncharged.
 export const ATTEMPT_MIN_INTERVAL_MS = 2 * 60 * 1000;
 
 // An accepted relay copy is republished daily, as cover for a relay that

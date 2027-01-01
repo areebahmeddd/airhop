@@ -6,13 +6,9 @@
 // attributed would let a relay put words in someone's mouth.
 import { ed25519, x25519 } from "@noble/curves/ed25519.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
-import {
-  COURIER_PROLOGUE,
-  prekeyPrologue,
-} from "../../mesh/courier/courier-store";
 import { noiseXOpen, noiseXSeal } from "../noise-x";
 
-const P = COURIER_PROLOGUE;
+const P = new TextEncoder().encode("prologue");
 
 function makeKeypair() {
   const priv = ed25519.utils.randomSecretKey();
@@ -97,22 +93,20 @@ describe("Noise X seal/open", () => {
     expect(bytesToHex(e1)).not.toBe(bytesToHex(e2));
   });
 
-  // The prologue is bound into the transcript: a seal under one never opens
-  // under another, and a v2 prologue binds the prekey ID.
+  // The courier prologues say who a seal is for, so opening under any other
+  // must fail even with the right key.
   test("a seal opens only under the prologue it was made with", () => {
     const sender = makeKeypair();
     const recipient = makeKeypair();
-    const pt = new TextEncoder().encode("bound");
-    const v1 = noiseXSeal(sender.priv, recipient.pub, pt, P);
-    expect(() => noiseXOpen(recipient.priv, v1, new Uint8Array(0))).toThrow();
-    expect(() => noiseXOpen(recipient.priv, v1, prekeyPrologue(7))).toThrow();
-
-    const v2 = noiseXSeal(sender.priv, recipient.pub, pt, prekeyPrologue(7));
-    expect(() => noiseXOpen(recipient.priv, v2, prekeyPrologue(8))).toThrow();
-    expect(
-      new TextDecoder().decode(
-        noiseXOpen(recipient.priv, v2, prekeyPrologue(7)).plaintext,
-      ),
-    ).toBe("bound");
+    const envelope = noiseXSeal(
+      sender.priv,
+      recipient.pub,
+      new Uint8Array(8),
+      P,
+    );
+    const other = new TextEncoder().encode("another prologue");
+    for (const prologue of [other, new Uint8Array(0)]) {
+      expect(() => noiseXOpen(recipient.priv, envelope, prologue)).toThrow();
+    }
   });
 });

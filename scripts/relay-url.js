@@ -13,7 +13,7 @@
 // no credentials/query/fragment/path, a real DNS hostname (>= 2 labels, each
 // 1-63 chars of [a-z0-9-] with no leading/trailing dash), not an IPv4 address,
 // not a special-use name (localhost, local, internal, home.arpa). An explicit
-// :443 is dropped as the wss default; any other port is kept, being a different
+// :443 is dropped as the wss default. Any other port is kept, being a different
 // endpoint.
 function canonicalRelayUrl(raw) {
   const value = String(raw).trim();

@@ -47,8 +47,8 @@ export interface ActivityEntry {
   geohash?: string;
 }
 
-// Newest entries kept; older ones fall off. Enough to scroll a meaningful
-// history without letting a chatty channel balloon storage.
+// The newest entries are kept and older ones fall off. Enough to scroll a
+// meaningful history without letting a chatty channel balloon storage.
 const MAX_ENTRIES = 100;
 
 interface ActivityState {

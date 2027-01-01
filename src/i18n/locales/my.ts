@@ -585,7 +585,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ယနေ့ {time}",
   "chat.info.sending": "ပို့နေသည်…",
   "chat.info.failed": "ပို့၍ မရပါ",
-  "chat.info.courier": "မိတ်ဆွေတစ်ဦးက သယ်ဆောင်ပေးသည်",
+  "chat.info.courier": "အနီးအနားရှိ တစ်စုံတစ်ဦးကို ပေးထားသည်",
   "chat.info.courier_desc": "အတတ်နိုင်ဆုံး ပို့ဆောင်ရန် မက်ရှ်ထံ အပ်နှံထားသည်",
   "chat.info.sent": "ပို့ပြီး",
   "chat.info.queued": "ပို့ရန် စောင့်နေသည်",
@@ -1308,6 +1308,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· ရွှေ့ပါမည်",
   "wallet.mint.issued_by": "ထုတ်ပေးသူ",
   "wallet.mint.test_badge": "စမ်းသပ်",
+  "wallet.mint.notice": "{mint} ထံမှ မက်ဆေ့ချ်",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop ပိုက်ဆံအိတ် ငွေဖြည့်",
@@ -2124,8 +2125,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "Tor ကို စတင်၍မရပါ။ ခဏနေ ထပ်စမ်းပါ။",
   "settings.conn.tor_bad_bridges":
     "Tor သည် ဤတံတားလိုင်းများကို အသုံးမပြုနိုင်ခဲ့ပါ။ ၎င်းတို့ကို စစ်ဆေးပါ၊ သို့မဟုတ် အခြားချိတ်ဆက်မှုကို ရွေးပါ။",
-  "settings.conn.tor_port_busy":
-    "Tor လိုအပ်သော ပို့တ်ကို အခြားအက်ပ်တစ်ခုက သုံးနေသည်၊ များသောအားဖြင့် Tor ကို လည်ပတ်နေသော အခြားအက်ပ်ဖြစ်သည်။ ၎င်းကို ပိတ်ပြီးမှ ထပ်စမ်းပါ။",
   "settings.tor.status": "Tor အခြေအနေ",
   "settings.tor.connection": "ချိတ်ဆက်မှု",
   "settings.tor.mode_off": "တိုက်ရိုက်",
@@ -2441,14 +2440,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "ကိုယ်ရေးအချက်အလက်မူဝါဒကို ဖွင့်ပါ",
 
   // ---- Settings: support ----
-  "settings.support.card": "ကတ် သို့မဟုတ် UPI",
-  "settings.support.card_desc": "အွန်လိုင်းဘဏ်နှင့် ပိုက်ဆံအိတ်များ၊ ကမ္ဘာတစ်ဝန်း",
-  "settings.support.card_a11y": "ကတ်၊ UPI၊ အွန်လိုင်းဘဏ် သို့မဟုတ် ပိုက်ဆံအိတ်ဖြင့် ပံ့ပိုးပါ",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "လစဉ် သို့မဟုတ် တစ်ကြိမ်တည်း၊ ပလက်ဖောင်းအခကြေးငွေ မရှိပါ",
   "settings.support.sponsors_a11y": "GitHub Sponsors မှတစ်ဆင့် ပံ့ပိုးပါ",
   "settings.support.note":
-    "Airhop ကို အားလပ်ချိန်တွင် တည်ဆောက်ပါသည်။ ရင်းနှီးမြှုပ်နှံသူများနှင့် ကြော်ငြာများ မရှိပါ။ သင့်အတွက် အသုံးဝင်ပါက သင့်ပံ့ပိုးမှုသည် ဖွံ့ဖြိုးတိုးတက်မှု ဆက်လက်လုပ်ဆောင်နိုင်ရန် များစွာ အထောက်အကူပြုပါသည်။ မည်သို့ပင်ဖြစ်စေ လုပ်ဆောင်ချက်တိုင်း အခမဲ့ ဖြစ်နေပါမည်။",
+    "Airhop ကို အားလပ်ချိန်တွင် တည်ဆောက်ပါသည်။ ရင်းနှီးမြှုပ်နှံသူများနှင့် ကြော်ငြာများ မရှိပါ။ သင့်အတွက် အသုံးဝင်ပါက သင့်ပံ့ပိုးမှုသည် ဤအက်ပ်ကို ဆက်လက်လုပ်ဆောင်နိုင်ရန် ကျွန်ုပ်ကို အထောက်အကူပြုပါသည်။ မည်သို့ပင်ဖြစ်စေ လုပ်ဆောင်ချက်တိုင်း အခမဲ့ ဖြစ်နေပါမည်။",
 
   // ---- Settings: about and version ----
   "settings.about.version": "ဗားရှင်း",

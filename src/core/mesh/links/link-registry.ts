@@ -30,8 +30,8 @@ import { LIVE_WRITE_TTL_MS } from "./write-deadline";
 //
 // Bluetooth first, and LAN last: couriers are the first few `directPeers()`,
 // and a phone on a busy network holds more LAN peers than Bluetooth ones. A
-// Bluetooth neighbor walks away with the mail; a LAN peer is only reachable
-// while the network is.
+// Bluetooth neighbor walks away with the mail, while a LAN peer is only
+// reachable while the network is.
 export const TRANSPORT_KINDS = ["ble", "wifi", "lan"] as const;
 
 export type TransportKind = (typeof TRANSPORT_KINDS)[number];
@@ -99,7 +99,7 @@ interface BroadcastOptions {
   // Restrict to one transport.
   readonly kind?: TransportKind;
   // Leave out the links that cannot deliver a frame this long whole (maxFrame).
-  // `broadcast` holds it to at least the bytes it writes; a caller passes more
+  // `broadcast` holds it to at least the bytes it writes. A caller passes more
   // to keep a short frame off links too narrow for the rest of its stream.
   readonly frame?: number;
   // The link the bytes arrived on, for a relay. Nothing goes back down it, nor
@@ -320,9 +320,10 @@ export class LinkRegistry {
   //
   // Proof before recency because anyone in range can replay a peer's announce
   // onto a link of their own, and binding it makes it the most recent. Sent
-  // down it, a DM is dropped unread; a link the session's handshake came over
-  // cannot be claimed that way. Only at equal room: a roomier link still leads,
-  // proven or not, or every file to a peer would be cut for its narrow one.
+  // down it, a DM is dropped unread, while a link the session's handshake came
+  // over cannot be claimed that way. Only at equal room: a roomier link still
+  // leads, proven or not, or every file to a peer would be cut for its narrow
+  // one.
   //
   // Room counts only up to MAX_BLE_FRAME (cutFrame), the most any write uses,
   // so a link reporting more (an MTU of 517 on iOS) does not outrank a proven
@@ -392,7 +393,7 @@ export class LinkRegistry {
   // to peers reachable on that transport.
   //
   // Order matters to both callers: a sync request is link-local, so asking a
-  // peer three hops away wastes a write, and couriers are the first few of
+  // peer 3 hops away wastes a write, and couriers are the first few of
   // these.
   directPeers(kind?: TransportKind): readonly string[] {
     const peers: string[] = [];
@@ -455,7 +456,7 @@ export class LinkRegistry {
 
   // The longest frame this node cuts its own packets to for a link: what the
   // link delivers whole, and never past MAX_BLE_FRAME. Wi-Fi Aware and LAN
-  // carry any length whole, so only a Bluetooth write is ever cut; they count
+  // carry any length whole, so only a Bluetooth write is ever cut. They count
   // as MAX_BLE_FRAME here, which ranks them level in inSendOrder.
   cutFrame(linkID: string): number {
     return Math.min(this.maxFrame(linkID), MAX_BLE_FRAME);
@@ -567,7 +568,7 @@ export class LinkRegistry {
   }
 
   // Resolves to whether at least one link took the bytes. Most callers ignore
-  // that; the fragment pacer cannot, because a refused write it does not retry
+  // that. The fragment pacer cannot, because a refused write it does not retry
   // is a file the far side can never finish.
   //
   // A refused write never closes a link: a radio says the same thing when its

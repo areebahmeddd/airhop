@@ -71,6 +71,7 @@ android/captures/
 # Project-specific Artifacts
 cli/
 firmware/
+docs/paper/
 
 # macOS
 .DS_Store

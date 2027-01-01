@@ -576,7 +576,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ថ្ងៃនេះ {time}",
   "chat.info.sending": "កំពុងផ្ញើ…",
   "chat.info.failed": "ការផ្ញើបរាជ័យ",
-  "chat.info.courier": "មិត្តភក្ដិកំពុងនាំយក",
+  "chat.info.courier": "បានឱ្យទៅមនុស្សម្នាក់នៅក្បែរ",
   "chat.info.courier_desc": "បានប្រគល់ឱ្យបណ្ដាញសំណាញ់ ដើម្បីបញ្ជូនតាមលទ្ធភាព",
   "chat.info.sent": "បានផ្ញើ",
   "chat.info.queued": "កំពុងរង់ចាំផ្ញើ",
@@ -1298,6 +1298,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· នឹងផ្លាស់ទី",
   "wallet.mint.issued_by": "ចេញដោយ",
   "wallet.mint.test_badge": "សាកល្បង",
+  "wallet.mint.notice": "សារពី {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "ការបញ្ចូលទឹកប្រាក់កាបូប Airhop",
@@ -2112,8 +2113,6 @@ export const strings: Strings = {
     "មិនអាចចាប់ផ្ដើម Tor បានទេ។ សូមរង់ចាំបន្តិច រួចព្យាយាមម្ដងទៀត។",
   "settings.conn.tor_bad_bridges":
     "Tor មិនអាចប្រើជួរស្ពាន Tor ទាំងនេះបានទេ។ សូមពិនិត្យវា ឬជ្រើសការតភ្ជាប់ផ្សេង។",
-  "settings.conn.tor_port_busy":
-    "កម្មវិធីផ្សេងកំពុងប្រើលេខច្រកដែល Tor ត្រូវការ ជាញឹកញាប់គឺកម្មវិធីផ្សេងដែលដំណើរការ Tor។ សូមបិទវា រួចព្យាយាមម្ដងទៀត។",
   "settings.tor.status": "ស្ថានភាព Tor",
   "settings.tor.connection": "ការតភ្ជាប់",
   "settings.tor.mode_off": "ផ្ទាល់",
@@ -2427,14 +2426,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "បើកគោលការណ៍ឯកជនភាព",
 
   // ---- Settings: support ----
-  "settings.support.card": "កាត ឬ UPI",
-  "settings.support.card_desc": "ធនាគារតាមអ៊ីនធឺណិត និងកាបូបអេឡិចត្រូនិក ទូទាំងពិភពលោក",
-  "settings.support.card_a11y": "គាំទ្រតាមកាត UPI ធនាគារតាមអ៊ីនធឺណិត ឬកាបូបអេឡិចត្រូនិក",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "ប្រចាំខែ ឬម្ដង គ្មានកម្រៃវេទិកា",
   "settings.support.sponsors_a11y": "គាំទ្រតាមរយៈ GitHub Sponsors",
   "settings.support.note":
-    "ខ្ញុំបង្កើត Airhop ក្នុងពេលទំនេររបស់ខ្ញុំ។ គ្មានវិនិយោគិន និងគ្មានការផ្សាយពាណិជ្ជកម្មទេ។ បើវាមានប្រយោជន៍សម្រាប់អ្នក ការរួមចំណែករបស់អ្នកជួយបានច្រើនក្នុងការរក្សាការអភិវឌ្ឍឱ្យបន្តដំណើរការ។ ទោះយ៉ាងណាក៏ដោយ មុខងារទាំងអស់នៅតែឥតគិតថ្លៃ។",
+    "ខ្ញុំបង្កើត Airhop ក្នុងពេលទំនេររបស់ខ្ញុំ។ គ្មានវិនិយោគិន និងគ្មានការផ្សាយពាណិជ្ជកម្មទេ។ បើវាមានប្រយោជន៍សម្រាប់អ្នក ការរួមចំណែករបស់អ្នកជួយខ្ញុំឱ្យបន្តធ្វើការលើវា។ ទោះយ៉ាងណាក៏ដោយ មុខងារទាំងអស់នៅតែឥតគិតថ្លៃ។",
 
   // ---- Settings: about and version ----
   "settings.about.version": "កំណែ",

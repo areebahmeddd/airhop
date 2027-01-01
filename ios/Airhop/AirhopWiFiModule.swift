@@ -666,7 +666,7 @@ final class AirhopWiFiModule: RCTEventEmitter {
 
   /// The farewell (a LEAVE, a voice or video END) is handed over in the same
   /// tick as the stop, and canceling a link drops what it has not sent. A
-  /// healthy link takes it in milliseconds; a stalled one gets 300 ms, as on
+  /// healthy link takes it in milliseconds. A stalled one gets 300 ms, as on
   /// Android.
   @available(iOS 26.0, *)
   private func flushWrites() async {

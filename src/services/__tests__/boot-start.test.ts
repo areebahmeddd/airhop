@@ -116,8 +116,8 @@ function bootTask(): () => Promise<void> {
   return factory();
 }
 
-// The task holds the process up for the radios to settle; nothing asserted
-// here depends on that wait.
+// The task holds the process up for the radios to settle. Nothing asserted here
+// depends on that wait.
 async function runBoot(): Promise<void> {
   const run = bootTask()();
   await jest.runAllTimersAsync();
@@ -242,8 +242,8 @@ describe("bootStartMesh", () => {
     expect(mockInitMeshService).not.toHaveBeenCalled();
   });
 
-  // A transfer the person has yet to resolve is theirs to answer in the app;
-  // only a send that never finished its stream moved nothing.
+  // A transfer the person has yet to resolve is theirs to answer in the app.
+  // Only a send that never finished its stream moved nothing.
   test("waits for the app when a transfer is unresolved", async () => {
     mockMoveMarker = "receiving";
     await runBoot();

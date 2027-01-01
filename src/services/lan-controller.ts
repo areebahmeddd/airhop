@@ -6,13 +6,13 @@
 //
 // Two things differ from the other transports.
 //
-// Consent. This does not run because the mesh is running; it runs when the user
-// turns it on. An mDNS record is cleartext to the whole network and is logged by
+// Consent. This runs when the user turns it on, not because the mesh is
+// running. An mDNS record is cleartext to the whole network and is logged by
 // ordinary infrastructure, which on a workplace or venue network is an
 // attendance list, so `setEnabled` gates everything and defaults to off.
 //
 // Dialing. mDNS returns the whole network, so who to connect to is a decision
-// rather than a consequence. lan-dial-policy.ts makes it; native opens the
+// rather than a consequence. lan-dial-policy.ts makes it, and native opens the
 // sockets it is told to. A peer already in a session can also be dialed at the
 // address it handed over (lan-direct-dial.ts), for which this reports the port
 // it listens on.
@@ -28,7 +28,7 @@ import { dialTargets } from "./lan-dial-policy";
 // free.
 const BACKOFF_MS = [500, 1500, 4000, 10_000, 30_000] as const;
 
-// Rungs a permission refusal climbs before the ladder stops, about two seconds
+// Rungs a permission refusal climbs before the ladder stops, about 2 seconds
 // of asking. Fewer than wifi-controller allows: an iOS refusal costs a whole
 // publish-and-browse cycle per ask (the listener comes up, then browsing is
 // refused), and a grant happens only in Settings, whose return is a resume that
@@ -62,7 +62,7 @@ type LanFailure =
   | "unsupported"
   // No network, or not on Wi-Fi. Clears on its own.
   | "unavailable"
-  // Local network access refused. Android asks at runtime; on iOS the prompt is
+  // Local network access refused. Android asks at runtime. On iOS the prompt is
   // raised by browsing and a refusal is only reversible in Settings.
   | "permission"
   // Anything else. Treated as transient, having nothing better to assume.
@@ -130,7 +130,7 @@ export class LANController {
   // Set by a permission refusal and kept through the start that follows it,
   // which `lastFailure` is not. On iOS a refused browse still lets the listener
   // reach ready, so the transport comes up, reports itself available and dies
-  // again a moment later; resetting the ladder on that edge is a loop that
+  // again a moment later. Resetting the ladder on that edge is a loop that
   // republishes every couple of seconds for good. Cleared only by something
   // that can mean a grant: refresh, renew, a restart, the switch, a run that
   // lasted.

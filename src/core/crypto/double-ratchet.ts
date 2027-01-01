@@ -1,10 +1,10 @@
 // Signal Double Ratchet algorithm.
 //
-// Spec: https://signal.org/docs/specifications/doubleratchet/
+// Spec: https://signal.org/docs/specifications/doubleratchet
 //
 // Provides per-message forward secrecy and break-in recovery. Used for LIVE
 // direct messages between two Airhop peers, inside their Noise session
-// (NoisePayloadType.RATCHET_MESSAGE); courier mail and internet DMs take the
+// (NoisePayloadType.RATCHET_MESSAGE). Courier mail and internet DMs take the
 // one-way Noise X + prekey path instead.
 //
 // The root key comes from the completed Noise XX handshake's exporter secret,
@@ -31,7 +31,7 @@ import { bytesToHex, randomBytes } from "@noble/hashes/utils.js";
 // which bounds the memory and the KDF work a peer can force.
 const MAX_SKIP = 1000;
 
-// KDF info strings. Fixed ASCII constants; never change these.
+// KDF info strings. Fixed ASCII constants that must never change.
 const KDF_RK_INFO = new TextEncoder().encode("airhop-dr-root-v1");
 const KDF_CK_MSG_BYTE = new Uint8Array([0x01]);
 const KDF_CK_CHAIN_BYTE = new Uint8Array([0x02]);
@@ -68,7 +68,7 @@ function kdfCk(ck: Uint8Array): [Uint8Array, Uint8Array] {
 }
 
 // ENCRYPT: authenticates the header as AAD, encrypts plaintext with the MK.
-// Returns ciphertext+tag (no nonce prefix; key is single-use).
+// Returns ciphertext+tag (no nonce prefix, since the key is single-use).
 function aeadEncrypt(
   mk: Uint8Array,
   plaintext: Uint8Array,
@@ -243,7 +243,7 @@ export function ratchetEncrypt(
 // cleartext, so a forged or replayed one would otherwise step the ratchet, or
 // spend a skipped key, before failing, and leave both sides out of step for
 // good. A shallow copy suffices because each step assigns fresh arrays and
-// objects rather than writing into the ones it holds; MKSKIPPED is the one
+// objects rather than writing into the ones it holds. MKSKIPPED is the one
 // container, so it is copied too.
 export function ratchetDecrypt(
   state: RatchetState,

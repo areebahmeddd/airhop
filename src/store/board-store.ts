@@ -6,7 +6,7 @@
 // copies of the post.
 //
 // The caller MUST have verified the wire signature (`verifyBoardWire`) before
-// calling ingest; this store owns the quota, expiry and de-duplication logic,
+// calling ingest. This store owns the quota, expiry and de-duplication logic,
 // which is the single chokepoint for radio, local echo, and disk restore.
 //
 // On-disk format is the raw signed wire bytes (re-encoded from the decoded
@@ -60,7 +60,7 @@ export function isLivePost(post: BoardPost, now: number): boolean {
 interface StoredTombstone {
   tombstone: BoardTombstone;
   retainUntil: number;
-  // True when no matching post was known at ingest; only these count against
+  // True when no matching post was known at ingest. Only these count against
   // the orphan caps.
   isOrphan: boolean;
 }
@@ -126,11 +126,11 @@ function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
   return bytesToHex(a) === bytesToHex(b);
 }
 
-// A tombstone is one author's claim about one post ID. Anyone who saw the ID
-// can sign a claim of their own, so both halves name it: keyed on the ID alone,
-// a stranger's tombstone would shut out, or evict, the author's.
-function tombstoneKey(t: BoardTombstone): string {
-  return `${bytesToHex(t.postID)}:${bytesToHex(t.authorSigningKey)}`;
+// What names a notice, and the tombstone that deletes it. Anyone who saw a post
+// ID can sign a post or tombstone of their own under it, so the author is half
+// the name: by the ID alone, a stranger's would shut out the author's.
+export function noticeKey(n: BoardPost | BoardTombstone): string {
+  return `${bytesToHex(n.postID)}:${bytesToHex(n.authorSigningKey)}`;
 }
 
 export const useBoardStore = create<BoardState>((set, get) => {
@@ -152,7 +152,7 @@ export const useBoardStore = create<BoardState>((set, get) => {
     else storage.set(STORAGE_KEY, JSON.stringify(entries));
   }
 
-  // Returns possibly-new arrays; callers set() them. Never mutates in place.
+  // Returns possibly-new arrays, which callers set(). Never mutates in place.
   function pruneArrays(
     posts: BoardPost[],
     tombstones: StoredTombstone[],
@@ -173,22 +173,18 @@ export const useBoardStore = create<BoardState>((set, get) => {
     now: number,
   ): { result: BoardIngestResult; posts: BoardPost[] } {
     if (!isLivePost(post, now)) return { result: "rejected", posts };
-    if (
-      tombstones.some(
-        (t) =>
-          sameBytes(t.tombstone.postID, post.postID) &&
-          sameBytes(t.tombstone.authorSigningKey, post.authorSigningKey),
-      )
-    ) {
+    const key = noticeKey(post);
+    if (tombstones.some((t) => noticeKey(t.tombstone) === key)) {
       return { result: "rejected", posts };
     }
-    if (posts.some((p) => sameBytes(p.postID, post.postID))) {
+    if (posts.some((p) => noticeKey(p) === key)) {
       return { result: "duplicate", posts };
     }
 
     let next = [...posts, post];
 
-    // Per-author cap, then global cap; oldest posts (by createdAt) evicted first.
+    // Per-author cap, then global cap. The oldest posts (by createdAt) are
+    // evicted first.
     const authorHex = bytesToHex(post.authorSigningKey);
     const authorPosts = next.filter(
       (p) => bytesToHex(p.authorSigningKey) === authorHex,
@@ -213,8 +209,8 @@ export const useBoardStore = create<BoardState>((set, get) => {
       .sort((a, b) => a.createdAt - b.createdAt)
       .slice(0, Math.max(0, candidates.length - keep));
     if (victims.length === 0) return all;
-    const victimIDs = new Set(victims.map((p) => bytesToHex(p.postID)));
-    return all.filter((p) => !victimIDs.has(bytesToHex(p.postID)));
+    const victimKeys = new Set(victims.map(noticeKey));
+    return all.filter((p) => !victimKeys.has(noticeKey(p)));
   }
 
   function ingestTombstone(
@@ -228,8 +224,8 @@ export const useBoardStore = create<BoardState>((set, get) => {
     posts: BoardPost[];
     tombstones: StoredTombstone[];
   } {
-    const key = tombstoneKey(tombstone);
-    if (tombstones.some((t) => tombstoneKey(t.tombstone) === key)) {
+    const key = noticeKey(tombstone);
+    if (tombstones.some((t) => noticeKey(t.tombstone) === key)) {
       return { result: "duplicate", posts, tombstones };
     }
 
@@ -244,26 +240,14 @@ export const useBoardStore = create<BoardState>((set, get) => {
     let retainUntil: number;
     let isOrphan: boolean;
     let nextPosts = posts;
-    let kept = tombstones;
 
-    const target = posts.find((p) => sameBytes(p.postID, tombstone.postID));
+    // Only the author's key can delete: the tombstone signature was already
+    // verified against its embedded key, and that key is half of this match.
+    const target = posts.find((p) => noticeKey(p) === key);
     if (target !== undefined) {
-      // Only the author's key can delete: the tombstone signature was already
-      // verified against its embedded key, so requiring that key to match the
-      // post's author key suffices.
-      if (!sameBytes(target.authorSigningKey, tombstone.authorSigningKey)) {
-        return { result: "rejected", posts, tombstones };
-      }
       retainUntil = target.expiresAt;
       isOrphan = false;
-      nextPosts = posts.filter((p) => !sameBytes(p.postID, tombstone.postID));
-      // The author has spoken for this ID, so other keys' claims on it are
-      // void, and dropping them frees the orphan slots they held.
-      kept = tombstones.filter(
-        (t) =>
-          !sameBytes(t.tombstone.postID, tombstone.postID) ||
-          sameBytes(t.tombstone.authorSigningKey, tombstone.authorSigningKey),
-      );
+      nextPosts = posts.filter((p) => p !== target);
       // A geohash post is also bridged to Nostr as a kind-1 note, and the
       // notices sheet hides that note only while this post exists. Removing the
       // post without saying so un-hides the copy. Mesh-board posts (empty
@@ -284,7 +268,7 @@ export const useBoardStore = create<BoardState>((set, get) => {
       retainUntil = Math.min(retainUntilOverride, maxRetain);
       isOrphan = false;
     } else {
-      // Post unknown (tombstone raced ahead); keep it so a late post is
+      // Post unknown (tombstone raced ahead). Keep it so a late post is
       // suppressed if it arrives later.
       retainUntil = maxRetain;
       isOrphan = true;
@@ -292,7 +276,7 @@ export const useBoardStore = create<BoardState>((set, get) => {
 
     if (retainUntil <= now) return { result: "rejected", posts, tombstones };
 
-    let nextTombstones = [...kept, { tombstone, retainUntil, isOrphan }];
+    let nextTombstones = [...tombstones, { tombstone, retainUntil, isOrphan }];
     if (isOrphan) {
       nextTombstones = enforceOrphanCaps(
         nextTombstones,
@@ -302,9 +286,9 @@ export const useBoardStore = create<BoardState>((set, get) => {
     return { result: "accepted", posts: nextPosts, tombstones: nextTombstones };
   }
 
-  // Orphan tombstones reference posts we never saw, so a peer can mint
-  // unlimited valid ones for random IDs; bound per author and globally,
-  // evicting the oldest received first (array order).
+  // Orphan tombstones reference posts we never saw from that author, so a peer
+  // can mint unlimited valid ones for random IDs. Bound them per author and
+  // globally, evicting the oldest received first (array order).
   function enforceOrphanCaps(
     tombstones: StoredTombstone[],
     author: Uint8Array,
@@ -341,9 +325,9 @@ export const useBoardStore = create<BoardState>((set, get) => {
     victims: StoredTombstone[],
   ): StoredTombstone[] {
     if (victims.length === 0) return tombstones;
-    const victimKeys = new Set(victims.map((t) => tombstoneKey(t.tombstone)));
+    const victimKeys = new Set(victims.map((t) => noticeKey(t.tombstone)));
     return tombstones.filter(
-      (t) => !t.isOrphan || !victimKeys.has(tombstoneKey(t.tombstone)),
+      (t) => !t.isOrphan || !victimKeys.has(noticeKey(t.tombstone)),
     );
   }
 

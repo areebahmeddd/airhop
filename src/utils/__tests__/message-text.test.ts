@@ -108,8 +108,8 @@ describe("activityPreview", () => {
 
   it("re-renders from the key when there is one", () => {
     // Airhop's sentence is wrapped around a person's words (a group name, a
-    // board notice's text). The wrapper may be re-rendered; the words inside
-    // it may not.
+    // board notice's text). The wrapper may be re-rendered, but the words
+    // inside it may not.
     const row = entry({
       preview: "stale",
       previewKey: "chat.group.removed_you",

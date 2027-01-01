@@ -605,7 +605,7 @@ export const strings: Strings = {
   "chat.info.today_at": "今日 {time}",
   "chat.info.sending": "送信中…",
   "chat.info.failed": "送信できませんでした",
-  "chat.info.courier": "別の人が運んでいます",
+  "chat.info.courier": "近くの人に渡しました",
   "chat.info.courier_desc": "できる限り届けるようメッシュに委ねました",
   "chat.info.sent": "送信済み",
   "chat.info.queued": "送信待ち",
@@ -1359,6 +1359,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· 移動されます",
   "wallet.mint.issued_by": "発行元",
   "wallet.mint.test_badge": "テスト",
+  "wallet.mint.notice": "{mint} からのメッセージ",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhopウォレットへのチャージ",
@@ -2207,8 +2208,6 @@ export const strings: Strings = {
     "Torを開始できませんでした。しばらくしてからもう一度お試しください。",
   "settings.conn.tor_bad_bridges":
     "Torはこれらのブリッジ行を使えませんでした。内容を確認するか、別の接続方法を選んでください。",
-  "settings.conn.tor_port_busy":
-    "Torが必要とするポートを別のアプリが使っています。多くはTorを動かしている別のアプリです。そのアプリを閉じてから、もう一度お試しください。",
   "settings.tor.status": "Torの状態",
   "settings.tor.connection": "接続方法",
   "settings.tor.mode_off": "直接",
@@ -2536,16 +2535,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "プライバシーポリシーを開く",
 
   // ---- Settings: support ----
-  "settings.support.card": "カードまたはUPI",
-  "settings.support.card_desc": "ネットバンキングとウォレット、世界中から",
-  "settings.support.card_a11y":
-    "カード、UPI、ネットバンキング、ウォレットで支援",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "毎月または一回だけ、プラットフォーム手数料なし",
   "settings.support.sponsors_a11y": "GitHub Sponsorsで支援",
   "settings.support.note":
-    "Airhopは空いた時間に作っています。出資者も広告もありません。役に立っているなら、支援は開発を続ける大きな助けになります。どちらにしても、すべての機能は無料のままです。",
+    "Airhopは空いた時間に作っています。出資者も広告もありません。役に立っているなら、支援が開発を続ける力になります。どちらにしても、すべての機能は無料のままです。",
 
   // ---- Settings: about and version ----
   "settings.about.version": "バージョン",

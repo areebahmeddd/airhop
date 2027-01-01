@@ -1,8 +1,8 @@
 // Round-trip + structural tests for bitchat's nip44-v2 Nostr DM encryption. A
-// real bitchat ciphertext is opened in nostr-dm-interop.test.ts; these lock
-// in the scheme's shape and self-consistency. Peers are addressed by their
-// BIP-340 x-only key, the one a Nostr event carries, so a raw scalar that lands
-// on odd Y still has to round-trip.
+// real bitchat ciphertext is opened in nostr-dm-interop.test.ts. These lock in
+// the scheme's shape and self-consistency. Peers are addressed by their BIP-340
+// x-only key, the one a Nostr event carries, so a raw scalar that lands on odd
+// Y still has to round-trip.
 import { schnorr, secp256k1 } from "@noble/curves/secp256k1.js";
 import {
   bitchatNip44Decrypt,

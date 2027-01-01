@@ -223,8 +223,8 @@ describe("messageMatchesFilter", () => {
 });
 
 // A snippet is shown to the reader, so it is cut from the text as written.
-// Matching folds case and normalizes encoding; showing must not. Cutting from
-// the folded string renders every result lowercase, which a test that only
+// Matching folds case and normalizes encoding, but showing must not. Cutting
+// from the folded string renders every result lowercase, which a test that only
 // checks the hit was found cannot see.
 describe("snippets read as written", () => {
   it("keeps the capitals of the message it came from", () => {

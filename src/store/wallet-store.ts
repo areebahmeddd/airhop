@@ -2,12 +2,12 @@
 // are bearer value, so the MMKV file is encrypted under a keychain key: AES-256
 // in CFB mode, MMKV's own, for confidentiality only. Its CRC detects
 // corruption, not tampering, which is accepted: writing the app's files takes
-// the same access that reads the keychain. No network here; mint calls live
-// in wallet-service.
+// the same access that reads the keychain. No network here. Mint calls live in
+// wallet-service.
 //
 // Keyed by account, a (mint URL, unit) pair: one mint can issue sat, usd and
 // eur, and units are never summed. Proofs are in one of three states:
-//   spendable + verified    swapped or minted by us; nobody else holds them.
+//   spendable + verified    swapped or minted by us. Nobody else holds them.
 //   spendable + unverified  received offline, or a reclaimed send. DLEQ (when
 //                           we hold the keys) proves the mint signed it, never
 //                           that the sender has not spent it elsewhere.
@@ -91,7 +91,7 @@ export interface WalletTx {
   // Mint: the mint marks the quote ISSUED on its side of /v1/mint, so a lost
   // response leaves paid-for coins only these can rebuild.
   mintOutputs?: unknown;
-  // Swap: the one operation with no quote to ask about afterwards; a lost
+  // Swap: the one operation with no quote to ask about afterwards. A lost
   // response spends the inputs while the outputs exist nowhere. The stored
   // preview (swap-preview.ts) is replayed (NUT-19 returns the same signatures)
   // or, failing that, restored (NUT-09).
@@ -103,7 +103,7 @@ export interface WalletTx {
   // value really left.
   spentRemoved?: boolean;
   // Why the row failed or is waiting. `errorKey` names Airhop's words, which
-  // re-read in the language the wallet is opened in; without one, `error` is
+  // re-read in the language the wallet is opened in. Without one, `error` is
   // shown verbatim, which is right for a mint's own text. `error` is always
   // written beside a key as the plain fallback, and clearing it clears the
   // reason: see `txErrorText`.
@@ -120,6 +120,10 @@ export interface StoredMint {
   description?: string;
   // NUT-06: the mint says its ecash is not backed by real funds.
   demo?: boolean;
+  // NUT-06 `motd`: the mint's notice to its users, such as a closing date.
+  motd?: string;
+  // The notice the user closed. A changed one shows again.
+  dismissedMotd?: string;
   units?: string[];
   supportedNuts?: number[];
   // cashu-ts `keyChain.cache`, verbatim. Public keys only, so not secret, but
@@ -156,7 +160,8 @@ interface WalletState {
   mints: Record<string, StoredMint>;
   // Newest first, capped at MAX_HISTORY.
   history: WalletTx[];
-  // 33-byte compressed P2PK key for kind 10019; private half in the keychain.
+  // 33-byte compressed P2PK key for kind 10019, with the private half in the
+  // keychain.
   nutzapPubkey?: string;
   // Kind 9321 events already dealt with (redeemed, or refused for good), so a
   // relay replay neither credits twice nor costs another mint request.
@@ -168,7 +173,7 @@ interface WalletState {
   claimedTokens: string[];
 
   // The user has seen the phrase. A phrase is generated with the wallet, so
-  // secrets derive regardless; this gates only the claim made to the user.
+  // secrets derive regardless. This gates only the claim made to the user.
   backupEnabled: boolean;
   // The user proved they wrote it down. Tracked apart because a phrase never
   // copied out is the worst state: the wallet looks protected and is not.
@@ -348,7 +353,7 @@ type MMKVLike = ReturnType<typeof createMMKV>;
 let instance: MMKVLike | null = null;
 let ready: Promise<MMKVLike> | null = null;
 // Never reset. MMKV hands every later open the instance it first created, with
-// the key it was first opened under; a reopen after a wipe must re-key it.
+// the key it was first opened under. A reopen after a wipe must re-key it.
 let openedThisProcess = false;
 // Bumped on reset, so a bootstrap straddling a wipe cannot install its handle.
 let storageGeneration = 0;
@@ -445,11 +450,12 @@ export function resetWalletStorage(): void {
   for (const waiter of hydrationWaiters.splice(0)) waiter();
 }
 
-// Opening the file is step one; zustand then reads it asynchronously and
+// Opening the file is step one. Zustand then reads it asynchronously and
 // overwrites the store, discarding any write made before it lands (a nutzap
-// credited one tick early would be erased, a balance check would say empty).
-// So money paths gate on this, not just on `instance`. False on failure (an
-// unreadable keychain, a corrupt file), so the wallet reads as locked, not empty.
+// credited one tick early would be erased, a balance check would say empty). So
+// money paths gate on this, not just on `instance`. False on failure (an
+// unreadable keychain, a corrupt file), so the wallet reads as locked, not
+// empty.
 let hydrated = false;
 let hydrationSettled = false;
 const hydrationWaiters: (() => void)[] = [];
@@ -555,7 +561,7 @@ export async function importWalletState(raw: string): Promise<void> {
   await useWalletStore.persist.rehydrate();
 }
 
-// Through the one handle this module owns; zero while not open.
+// Through the one handle this module owns. Zero while not open.
 export function walletStorageByteSize(): number {
   if (instance === null) return 0;
   try {
@@ -581,7 +587,7 @@ export type WalletData = Pick<
   | "counters"
 >;
 
-// Coins derive from the phrase from first launch; `unbacked` is reported only
+// Coins derive from the phrase from first launch. `unbacked` is reported only
 // once `backupEnabled` says the user has seen the words.
 export function selectAccounts(
   state: Pick<WalletData, "proofs" | "reserved" | "mints"> &
@@ -675,7 +681,7 @@ export function visibleAccountsOf(
 
 // Sends with a token still to hand over. A normal send is reserved and
 // reclaimable. A nutzap whose relay publish failed is locked to the recipient,
-// so has no reservation, but still needs delivering; leaving it out would
+// so has no reservation, but still needs delivering. Leaving it out would
 // strand the value.
 export function selectPendingSends(
   state: Pick<WalletData, "history" | "reserved">,
@@ -697,8 +703,8 @@ export function selectPendingSends(
 // requires, since an unresolved id means the proof can be neither verified nor
 // fee-priced. The unit is what a token's own label is checked against.
 // Decoding is offline, so the answer comes from here, not the mint. Takes
-// `mints` so a component can memoize on it; the fresh array would re-render on
-// every store write.
+// `mints` so a component can memoize on it, since the fresh array would
+// re-render on every store write.
 export function keysetRefsOf(
   mints: Record<string, StoredMint>,
 ): { id: string; unit: string }[] {

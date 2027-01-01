@@ -252,7 +252,7 @@ export default function ContactInfoSheet({
   // Why there is no Ring button, or what became of the last ring. Shown for the
   // same people the grant switch is shown for. A tap the mesh could not carry
   // (the peer store's 60 s window outlives the registry's 45 s for a direct
-  // peer) reads as "nearby only"; keyed by peer, since this sheet is reused for
+  // peer) reads as "nearby only". Keyed by peer, since this sheet is reused for
   // everyone.
   const [ringFailedFor, setRingFailedFor] = useState<string | null>(null);
   const ringHint: string | null = !ringGrantable

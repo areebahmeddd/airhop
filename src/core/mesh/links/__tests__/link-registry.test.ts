@@ -19,7 +19,7 @@ interface Recorder {
   readonly ttls: number[];
   readonly writers: Record<TransportKind, LinkWriteFn>;
   fail(linkID: string): void;
-  // The queue depth a link's writes resolve to; 0 unless set.
+  // The queue depth a link's writes resolve to, 0 unless set.
   queue(linkID: string, depth: number): void;
 }
 

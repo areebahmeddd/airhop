@@ -51,14 +51,14 @@ import {
 import { GeohashPicker, globeAvailable } from "./geohash-picker";
 
 // How long typing has to stop before the cell's name is looked up. Long enough
-// that a six-character geohash costs one lookup rather than six.
+// that a 6-character geohash costs one lookup rather than six.
 const NAME_LOOKUP_DEBOUNCE_MS = 500;
 
 const REMOVE_ICON_SIZE = 15;
 
 // Keyed the way `geohashNeighbors` names the eight cells. The chip shows the
-// short point; the label is a whole sentence per direction, since the
-// direction word takes a different case or preposition in most languages.
+// short point. The label is a whole sentence per direction, since the direction
+// word takes a different case or preposition in most languages.
 const DIRECTION_KEYS: Record<
   NeighborDirection,
   { short: TranslationKey; open: TranslationKey }
@@ -154,7 +154,7 @@ export function GeohashJumpSheet({
   const typedName = valid ? placeNames[placeNameKey(input)] : undefined;
   // If the entered cell is one the user is already standing in, "Go" opens that
   // existing channel rather than a duplicate teleported room. Read live from
-  // the mesh service; it only changes when the user physically moves.
+  // the mesh service. It only changes when the user physically moves.
   const localChannel = valid
     ? (getMeshService()?.localGeoChannelFor(input) ?? null)
     : null;
@@ -255,8 +255,8 @@ export function GeohashJumpSheet({
         <Pressable
           style={({ pressed }) => [styles.globeRow, pressed && styles.pressed]}
           onPress={() => {
-            // Typing stays in the field; the keyboard would otherwise sit
-            // over the globe.
+            // Typing stays in the field. The keyboard would otherwise sit over
+            // the globe.
             Keyboard.dismiss();
             setGlobeSlides(true);
             setPicking(true);

@@ -10,19 +10,19 @@
 //   flags 0x01 (START):    payload = [codec: u8], exactly
 //   flags 0x00 (DATA):     payload = [len: u16 BE][AAC frame]... (1 to 8 frames)
 //   flags 0x02 (END):      payload = [totalDataPackets: u16 BE][durationMs: u32 BE], exactly
-//   flags 0x04 (CANCELED): payload empty, exactly; receivers discard the burst
+//   flags 0x04 (CANCELED): payload empty, exactly. Receivers discard the burst
 //
 // Bit 0x80 (GROUP_SCOPED) may be ORed onto any of those kinds. When set, the
 // 16-byte group ID sits between the flags byte and the payload, and the burst
 // belongs to that group's thread rather than the one-to-one DM it arrived in.
 // A group burst only ever travels inside a member's Noise session, one copy per
-// member; unset, the bytes are the original one-to-one and public format.
+// member. Unset, the bytes are the original one-to-one and public format.
 //
 // seq 0 is reserved for the START packet. DATA packets start at seq 1.
 // Codec 0x01 = AAC-LC 16 kHz mono.
 //
-// START is sent with the first captured frame, not when the button goes down;
-// see sendStartIfNeeded.
+// START is sent with the first captured frame, not when the button goes down
+// (see sendStartIfNeeded).
 //
 // DATA packets batch multiple encoded frames (each prefixed with a u16 length)
 // into a single VOICE_FRAME packet up to PTT_MAX_BURST_BYTES (210 bytes) so
@@ -54,7 +54,7 @@ export const BurstFlags = {
   CANCELED: 0x04, // Session aborted
 } as const;
 
-// Modifier bit on the flags byte: a 16-byte group ID follows it. The low seven
+// Modifier bit on the flags byte: a 16-byte group ID follows it. The low 7
 // bits still name the kind.
 export const BURST_GROUP_SCOPED = 0x80;
 const BURST_KIND_MASK = 0x7f;
@@ -80,10 +80,10 @@ const MAX_FRAMES_PER_PACKET = 8;
 export const MAX_BURST_MS = 120_000;
 
 // Ceiling on the finalized voice note kept for a burst. At ~130 bytes a frame
-// and 64 ms per frame this is a little over four minutes, about the 512 KiB
+// and 64 ms per frame this is a little over 4 minutes, about the 512 KiB
 // the file transfer would accept anyway. MAX_BURST_MS stops capture long before
-// that on the wall clock; the cap holds if the clock is wound back mid-burst, so
-// the array cannot grow without bound.
+// that on the wall clock. The cap holds if the clock is wound back mid-burst,
+// so the array cannot grow without bound.
 const MAX_RECORDED_FRAMES = 4096;
 
 // Fixed burst packet header size: burstID(8) + seq(2) + flags(1) = 11 bytes.
@@ -167,7 +167,7 @@ export class VoiceCaptureSession {
   // early (not a peer walking out of range, not a Noise session going away),
   // because the hold is also a recording, and stopping it with the radio would
   // lose half the message without telling the talker. The wire is best-effort
-  // on top of that; see emit().
+  // on top of that (see emit()).
   //
   // Starts false, so a release or a cancel that arrives before the mic was ever
   // opened is a no-op rather than an END or a CANCELED for a zeroed burst ID.
@@ -226,7 +226,7 @@ export class VoiceCaptureSession {
   }
 
   // Begin a PTT burst: opens the microphone. Nothing goes on the wire until the
-  // first frame arrives; see sendStartIfNeeded.
+  // first frame arrives (see sendStartIfNeeded).
   //
   // Throws if the microphone could not be opened. The burst is left closable
   // either way: the caller still has a finger on the button, and cancelPtt()
@@ -244,7 +244,7 @@ export class VoiceCaptureSession {
       PacketType.VOICE_FRAME,
       this.config.getDegree?.() ?? 0,
     );
-    // seq 0 belongs to START, which is emitted with the first frame; DATA
+    // seq 0 belongs to START, which is emitted with the first frame. DATA
     // packets number from 1 whether or not that has happened yet.
     this.seq = 1;
     this.dataPacketCount = 0;
@@ -327,9 +327,9 @@ export class VoiceCaptureSession {
     if (performance.now() - this.burstStartMs >= MAX_BURST_MS) return;
 
     const frameCost = 2 + frameData.length; // u16 length prefix + data
-    // A single frame that cannot fit a packet on its own is dropped rather
-    // than emitted oversize. The encoder's ~130-byte frames never reach this;
-    // it stops a misconfigured encoder from pushing every voice packet into the
+    // A single frame that cannot fit a packet on its own is dropped rather than
+    // emitted oversize. The encoder's ~130-byte frames never reach this. It
+    // stops a misconfigured encoder from pushing every voice packet into the
     // fragment scheduler.
     if (this.headerSize + frameCost > PTT_MAX_BURST_BYTES) return;
     // Before anything carrying audio can go out ahead of it.
@@ -350,9 +350,9 @@ export class VoiceCaptureSession {
   }
 
   // The burst as a standalone, playable file, or null when nothing was
-  // captured. Read after stopPtt; cancelPtt discards it, because a canceled
-  // burst should leave nothing behind even though the live audio already
-  // played on the far side.
+  // captured. Read after stopPtt. cancelPtt discards it, because a canceled
+  // burst should leave nothing behind even though the live audio already played
+  // on the far side.
   finalizedRecording(): Uint8Array | null {
     if (this.recorded.length === 0) return null;
     return framesToAdtsFile(this.recorded);
@@ -456,7 +456,7 @@ export class VoiceCaptureSession {
 }
 
 // ---- VoiceBurstPacket encode/decode ----
-// Each encoder takes an optional 16-byte group ID; without one the bytes are
+// Each encoder takes an optional 16-byte group ID. Without one the bytes are
 // the one-to-one and public form.
 
 function assertGroupID(groupID: Uint8Array): void {
@@ -554,7 +554,7 @@ export function encodeBurstCanceled(
 //
 // The frames on the wire are bare AAC: no container and no header, because the
 // codec byte already says what they are. A file needs to be self-describing,
-// and ADTS is the cheapest way: seven bytes in front of each frame carrying the
+// and ADTS is the cheapest way: 7 bytes in front of each frame carrying the
 // profile, sample rate and channel count. Every player on both platforms reads
 // it, and audio/aac is on bitchat's MIME allow-list, so the result travels as
 // an ordinary voice note.

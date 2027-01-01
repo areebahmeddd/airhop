@@ -348,7 +348,7 @@ describe("teardown, replacement and races", () => {
     v.check(
       "and the mesh is still scanning, quieter rather than stopped",
       native.scanning && native.advertising,
-      "a duty cycle is invisible above the native boundary; JS asked for scanning and must still have it",
+      "a duty cycle is invisible above the native boundary. JS asked for scanning and must still have it",
     );
 
     // Battery falls to critical while pocketed.

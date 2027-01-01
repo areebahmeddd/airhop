@@ -28,7 +28,7 @@
       </intent-filter>
     </activity>
 
-    <!-- exported=true for Google Play services; WearableListenerService refuses
+    <!-- exported=true for Google Play services. WearableListenerService refuses
          any other caller. -->
     <service
       android:name=".StateListenerService"

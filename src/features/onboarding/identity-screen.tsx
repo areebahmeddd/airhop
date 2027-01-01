@@ -119,7 +119,7 @@ export default function IdentityScreen({
     setAttempt((n) => n + 1);
   }, []);
 
-  // The failure live region below is Android's; this is VoiceOver's.
+  // The failure live region below is Android's. This is VoiceOver's.
   useAnnounce(
     failed
       ? `${T("onboarding.identity.failed_heading")}\n${T("onboarding.identity.failed_body")}`

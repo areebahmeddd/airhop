@@ -27,8 +27,8 @@ export const CACHE_FILE_PREFIX = "airhop_";
 export const INCOMING_FILE_PREFIX = `${CACHE_FILE_PREFIX}in_`;
 
 // The most received media kept on disk. Retention is the age bound and this the
-// size bound; whichever is reached first wins. Without it anyone who announces
-// once could fill the phone's storage, a 1 MiB file at a time.
+// size bound, and whichever is reached first wins. Without it anyone who
+// announces once could fill the phone's storage, a 1 MiB file at a time.
 const INCOMING_QUOTA_BYTES = 100 * 1024 * 1024;
 
 // Received in a DM. Kept apart so a busy public room cannot evict a contact's
@@ -36,7 +36,7 @@ const INCOMING_QUOTA_BYTES = 100 * 1024 * 1024;
 export const INCOMING_PRIVATE_FILE_PREFIX = `${INCOMING_FILE_PREFIX}dm_`;
 
 // Make room for a received file of `reservingBytes` before every save. A public
-// arrival evicts only public files, oldest first; a private one evicts public
+// arrival evicts only public files, oldest first. A private one evicts public
 // files first, then the oldest private ones. Sent files are never touched: the
 // person chose to keep those. When only private files are left, a public file
 // is written anyway: the next public arrival evicts it, so the overrun is one
@@ -129,7 +129,7 @@ export function discardPickerCopy(uri: string): void {
 
 // Attachment files still in use outside any row, by URI, with a count of
 // holds. A send reads its file after the row is added, a forward transcodes
-// another row's file, and a receive writes its file before the row exists; a
+// another row's file, and a receive writes its file before the row exists. A
 // row that goes meanwhile must not take the file from under any of them.
 const heldFiles = new Map<string, number>();
 // Held files whose last row went while they were held, checked again on
@@ -206,7 +206,7 @@ let cleanupStarted = false;
 // Delete a row's files once the row is gone and nothing else points at them,
 // for every way a row leaves the chat store: a removed message, a cleared or
 // left conversation, the history trim and disappearing messages. Started
-// with the app and with the boot start; a second call does nothing.
+// with the app and with the boot start. A second call does nothing.
 export function startAttachmentCleanup(): void {
   if (cleanupStarted) return;
   cleanupStarted = true;
@@ -388,7 +388,8 @@ export async function wipeCacheDirectory(): Promise<void> {
   const progress = { deleted: 0 };
   await emptyDirectory(dir, progress, 0);
   // iOS tmp holds the pickers' other copies (see temporaryDirectory). A wipe
-  // takes all of it; nothing of the app's own is mid-write while one runs.
+  // takes all of it, since nothing of the app's own is mid-write while one
+  // runs.
   const tmp = temporaryDirectory();
   if (tmp !== null) await emptyDirectory(tmp, progress, 0);
 }

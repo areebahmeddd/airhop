@@ -5,9 +5,10 @@
 // from live ANNOUNCE traffic and forgets everything on restart. This is where
 // "Add Contact" writes the keys and name that must survive a relaunch.
 //
-// A contact is a *known* identity; a peer is a *reachable* one. They are
+// A contact is a *known* identity, while a peer is a *reachable* one. They are
 // deliberately separate: someone can be a contact while out of range for days,
-// and appearing on the Mesh tab should keep meaning "actually nearby right now".
+// and appearing on the Mesh tab should keep meaning "actually nearby right
+// now".
 //
 // Storing the public keys is what makes adding a contact meaningful: it lets a
 // DM route be established without waiting to hear their ANNOUNCE, gives the
@@ -36,7 +37,7 @@ export interface Contact {
   // "qr"     scanned off the other person's screen with the camera
   // "link"   the same card delivered some other way: an airhop:// link, the
   //          photo roll, a card handed over inside a geohash DM. The keys are
-  //          equally real and equally self-consistent; what is missing is any
+  //          equally real and equally self-consistent. What is missing is any
   //          evidence about WHO sent it, since a link can be posted on a web
   //          page or pasted into a message by anyone
   // "manual" no card at all: a peer ID typed in, or someone saved by being
@@ -123,8 +124,8 @@ interface ContactsState {
   // weaken one, whichever caller writes it:
   //
   //   source           never decreases (see SOURCE_RANK)
-  //   verification     kept once earned; only a write carrying one may set it
-  //   addedAtMs        earliest wins; a re-add is not a new acquaintance
+  //   verification     kept once earned, set only by a write carrying one
+  //   addedAtMs        earliest wins, since a re-add is not a new acquaintance
   //   verifiedAtMs     kept once set
   //   localNickname    kept unless the caller supplies one
   //   nickname         a name already on file wins over one arriving now
@@ -233,7 +234,7 @@ function mergeContact(prior: Contact | undefined, next: Contact): Contact {
     SOURCE_RANK[next.source] > SOURCE_RANK[prior.source]
       ? next.source
       : prior.source;
-  // Only an in-person write may replace keys already held; anything else fills
+  // Only an in-person write may replace keys already held. Anything else fills
   // an empty slot. See addContact for why.
   const mayReplaceKeys = next.source === "qr";
   const pick = (priorKey: string, nextKey: string): string => {
@@ -271,7 +272,7 @@ function mergeContact(prior: Contact | undefined, next: Contact): Contact {
     localNickname: next.localNickname ?? prior.localNickname,
     // A re-add (e.g. re-scanning a QR) must never revoke a ring grant.
     allowRing: next.allowRing ?? prior.allowRing,
-    // A card says nothing about the app; only a proof sets this.
+    // A card says nothing about the app. Only a proof sets this.
     provenAirhop: prior.provenAirhop,
   };
 }

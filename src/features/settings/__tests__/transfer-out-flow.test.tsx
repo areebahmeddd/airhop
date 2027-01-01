@@ -1,7 +1,7 @@
-// The old phone's transfer screen around the sender: what happens to a
-// transfer when the screen goes away under it, including an erase that lands
-// after; whether a camera grant made in Settings is noticed without leaving the
-// tab; and what a camera that will not start shows.
+// The old phone's transfer screen around the sender. This covers what happens
+// to a transfer when the screen goes away under it, including an erase that
+// lands after. It also covers whether a camera grant made in Settings is
+// noticed without leaving the tab, and what a camera that will not start shows.
 
 import { t } from "@i18n";
 import { act, render, screen, userEvent } from "@testing-library/react-native";

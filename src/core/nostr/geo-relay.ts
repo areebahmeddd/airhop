@@ -1,5 +1,5 @@
 // Geographic relay directory: picks the nearest Nostr relays from the bundled
-// directory. Nothing is fetched at runtime; see geo-relay-source.ts.
+// directory. Nothing is fetched at runtime (see geo-relay-source.ts).
 //
 // Relay list source: assets/data/nostr_relays.csv, bundled at build time.
 // Rows: Relay URL,Latitude,Longitude
@@ -75,16 +75,16 @@ export function parseRelaysCsv(csv: string): RelayEntry[] {
   return entries;
 }
 
-// bitchat's four built-in relays, matched host for host: widely reachable and
-// reliable carriers of NIP-59 gift-wraps. One literal for the two roles below,
-// so an edit cannot land on only one of them.
+// bitchat's four built-in relays, matched host for host. All are reachable over
+// Tor (some large relays refuse exit nodes) and hand back the NIP-59 gift-wraps
+// they accept (some hide them). One literal for the two roles below, so an edit
+// cannot land on only one of them.
 //
-// Alphabetical, the order Settings lists them in: every client opens all four
-// wherever it is, and nearestRelays re-sorts by the query point anyway.
+// Alphabetical, the order Settings lists them in. nearestRelays re-sorts.
 const WELL_KNOWN_RELAYS: RelayEntry[] = [
-  { url: "wss://nos.lol", lat: 40.7128, lng: -74.006 },
-  { url: "wss://offchain.pub", lat: 51.5074, lng: -0.1278 },
-  { url: "wss://relay.damus.io", lat: 37.7749, lng: -122.4194 },
+  { url: "wss://nostr.bitcoiner.social", lat: 47.6743, lng: -117.112 },
+  { url: "wss://nostr.data.haus", lat: 50.4754, lng: 12.3683 },
+  { url: "wss://relay.ditto.pub", lat: 40.7357, lng: -74.1724 },
   { url: "wss://relay.primal.net", lat: 40.7128, lng: -74.006 },
 ];
 
@@ -168,9 +168,9 @@ export class GeoRelayDirectory {
 // channels interoperate with bitchat, and appends the custom relays. Off uses
 // the custom relays alone, trading interop for control.
 //
-// Off with none is unreachable while the store holds RELAY_SOURCE_INVARIANT; the
-// branch stays as the last defense against a cell with no relays, which fails
-// silently.
+// Off with none is unreachable while the store holds RELAY_SOURCE_INVARIANT.
+// The branch stays as the last defense against a cell with no relays, which
+// fails silently.
 export function mergeGeoRelays(
   nearest: readonly string[],
   custom: readonly string[],

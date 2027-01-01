@@ -1,11 +1,11 @@
 // Mesh bridge: stitch separate BLE mesh islands together over the internet.
 //
 // While bridging, this device republishes its public #bluetooth mesh messages
-// to a geohash-cell rendezvous on Nostr (a signed, unlinkable per-cell identity;
-// see bridge-event.ts). A separate island subscribed to the same cell renders
-// those into its own #bluetooth timeline, so two crowds out of Bluetooth range
-// share one public chat. Mesh-only peers (no internet) reach the rendezvous
-// through a nearby bridge peer via toBridge/fromBridge carriers.
+// to a geohash-cell rendezvous on Nostr, signed by an unlinkable per-cell
+// identity (see bridge-event.ts). A separate island subscribed to the same cell
+// renders those into its own #bluetooth timeline, so two crowds out of
+// Bluetooth range share one public chat. Mesh-only peers (no internet) reach
+// the rendezvous through a nearby bridge peer via toBridge/fromBridge carriers.
 //
 // The bridged copy's timeline row is keyed by its signed event and names the
 // radio copy's row in an unsigned hint. The signed radio copy wins: a later
@@ -15,10 +15,10 @@
 //   - Receiving fromBridge carriers over the radio is passive and leaks
 //     nothing, so it runs whatever the toggle and the internet switch say:
 //     two phones side by side should not disagree about what the room said.
-//   - Everything that touches the network (subscribing, which tells relays the
-//     cell; publishing; accepting deposits; carrying remote messages onto the
-//     radio) needs the toggle AND a Nostr client, which exists only while the
-//     internet switch is on.
+//   - Everything that touches the network needs the toggle AND a Nostr client,
+//     which exists only while the internet switch is on. That is publishing,
+//     accepting deposits, carrying remote messages onto the radio, and
+//     subscribing, which tells relays the cell.
 //
 // One instance lives as long as its MeshService, and the Nostr client under it
 // is swapped on every transport rebuild (a network handoff, a Tor toggle). The
@@ -122,7 +122,7 @@ export const ID_SET_CAP = 512;
 const RENDEZVOUS_IDENTITY_PREFIX = "bridge|";
 
 // The key every accepted-event count is held under. One limiter instance is the
-// total; the per-signer one keys by pubkey.
+// total, and the per-signer one keys by pubkey.
 const ALL = "all";
 
 // A remote-island message to render into the local #bluetooth timeline.
@@ -153,8 +153,8 @@ export interface BridgeHooks {
   advertisedBridgeCell(): string | undefined;
   // Send a directed, signed toBridge carrier to a bridge peer.
   sendCarrierToBridge(payload: Uint8Array, peerID: string): void;
-  // Broadcast a fromBridge carrier onto the mesh (unsigned; receivers verify the
-  // carried event's own signature).
+  // Broadcast a fromBridge carrier onto the mesh (unsigned, since receivers
+  // verify the carried event's own signature).
   broadcastCarrierFromBridge(payload: Uint8Array): void;
   // Whether any Nostr relay is currently live.
   relaysConnected(): boolean;
@@ -285,7 +285,7 @@ export class BridgeService {
   }
 
   // Resolve the rendezvous cell and (re)open its subscription. Safe to call
-  // repeatedly; only re-subscribes when the cell changes.
+  // repeatedly, since it only re-subscribes when the cell changes.
   async refresh(): Promise<void> {
     if (!this.networkAllowed()) return;
     const cell = await this.resolveCell();
@@ -312,7 +312,7 @@ export class BridgeService {
     this.openSubscription();
   }
 
-  // Mesh stopped (Away, a panic wipe). Everything transient goes; the loop
+  // Mesh stopped (Away, a panic wipe). Everything transient goes, but the loop
   // caches stay, since a return to Online replays the same relay backlog.
   stop(): void {
     this.closeNetwork();
@@ -485,7 +485,7 @@ export class BridgeService {
       meshTimestampMs: timestampMs,
     });
     this.publishedEventIDs.add(event.id);
-    // Our own radio copy is already on our timeline; note its stable ID so the
+    // Our own radio copy is already on our timeline. Note its stable ID so the
     // event coming back from our own subscription is recognized as a local copy.
     this.seenRadioStableIDs.add(
       bridgeStableID(senderPeerID, timestampMs, content),

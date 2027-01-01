@@ -90,7 +90,7 @@ export default function MessageActionSheet({
     message.liveVideo === undefined &&
     !carriesMediaKey;
 
-  // Photos and videos have somewhere to go (the system gallery); everything
+  // Photos and videos have somewhere to go (the system gallery). Everything
   // else goes out through the share sheet, so the row says what will happen.
   const isGallery =
     message.attachment?.type === "image" ||

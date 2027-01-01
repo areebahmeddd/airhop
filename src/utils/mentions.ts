@@ -57,7 +57,7 @@ export function activeSlashQuery(draft: string): string | null {
 
 // Replace the mention ending at the caret with "@<nickname>", keeping the text
 // after it, and say where the caret goes. A space follows only at the end of
-// the draft; mid-draft, whatever came next (a space, a comma) stays as it was.
+// the draft. Mid-draft, whatever came next (a space, a comma) stays as it was.
 export function applyMention(
   draft: string,
   nickname: string,
@@ -84,8 +84,8 @@ function continuesName(after: string): boolean {
 // script's punctuation ("。", "،", "।"), so "@ana" never matches "@anabelle".
 //
 // In a location channel bitchat writes "@name#abcd", the end of that person's
-// cell key, since names there repeat. With `ownSuffix`, a different suffix is
-// a namesake; with none on either side, the name decides.
+// cell key, since names there repeat. With `ownSuffix`, a different suffix is a
+// namesake. With none on either side, the name decides.
 export function mentionsNickname(
   text: string,
   nickname: string,

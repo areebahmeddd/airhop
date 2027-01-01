@@ -8,6 +8,7 @@
 @interface RCT_EXTERN_REMAP_MODULE(AirhopVideo, AirhopVideoModule, RCTEventEmitter)
 
 RCT_EXTERN_METHOD(decodeVideo:(NSString *)surfaceKey
+                  codec:(NSString *)codec
                   dataBase64:(NSString *)dataBase64
                   keyframe:(BOOL)keyframe)
 
@@ -15,6 +16,7 @@ RCT_EXTERN_METHOD(releaseDecoder:(NSString *)surfaceKey)
 
 RCT_EXTERN_METHOD(startRecording:(NSString *)recordingKey
                   path:(NSString *)path
+                  codec:(NSString *)codec
                   width:(double)width
                   height:(double)height
                   hasAudio:(BOOL)hasAudio
@@ -35,6 +37,13 @@ RCT_EXTERN_METHOD(finishRecording:(NSString *)recordingKey
                   rejecter:(RCTPromiseRejectBlock)reject)
 
 RCT_EXTERN_METHOD(cancelRecording:(NSString *)recordingKey)
+
+RCT_EXTERN_METHOD(transcodeOpus:(NSString *)key
+                  packetsBase64:(NSArray<NSString *> *)packetsBase64
+                  resolver:(RCTPromiseResolveBlock)resolve
+                  rejecter:(RCTPromiseRejectBlock)reject)
+
+RCT_EXTERN_METHOD(releaseOpus:(NSString *)key)
 
 RCT_EXTERN_METHOD(probeVideo:(NSString *)uri
                   resolver:(RCTPromiseResolveBlock)resolve

@@ -119,8 +119,8 @@ export class NativeAudioCapture implements AudioCaptureBackend {
     errorSub?.remove();
     if (this.frameSub === frameSub) this.frameSub = null;
     if (this.errorSub === errorSub) this.errorSub = null;
-    // The meter is fed by the frames, so it has to be told the audio stopped;
-    // otherwise the bars freeze at whatever the last syllable measured.
+    // The meter is fed by the frames, so it has to be told the audio stopped,
+    // or the bars freeze at whatever the last syllable measured.
     this.onLevel(0);
   }
 }
@@ -134,7 +134,7 @@ export class NativeAudioCapture implements AudioCaptureBackend {
 export class NativeAudioPlayback implements AudioPlaybackBackend {
   private openBurst: string | null = null;
   // The burst the speaker last refused. Its remaining batches are dropped, not
-  // retried; a later burst asks again.
+  // retried, and a later burst asks again.
   private refusedBurst: string | null = null;
   // Whether audio should be heard at all right now. Asked every batch rather
   // than once per burst, so leaving the thread or backgrounding the app stops
@@ -216,7 +216,7 @@ export class NativeAudioPlayback implements AudioPlaybackBackend {
       ]);
     } catch {
       // The speaker is unavailable (a call, a route change). Give up on this
-      // burst rather than retrying into a device that is not listening; the
+      // burst rather than retrying into a device that is not listening. The
       // finalized voice note still arrives and is playable.
       this.refusedBurst = burstIDHex;
       this.openBurst = null;

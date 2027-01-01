@@ -595,7 +595,7 @@ export const strings: Strings = {
   "chat.info.today_at": "আজ {time}",
   "chat.info.sending": "পাঠানো হচ্ছে…",
   "chat.info.failed": "পাঠানো যায়নি",
-  "chat.info.courier": "এক বন্ধু বয়ে নিয়েছে",
+  "chat.info.courier": "কাছের একজনকে দেওয়া হয়েছে",
   "chat.info.courier_desc": "যথাসাধ্য পৌঁছে দিতে মেশের হাতে তুলে দেওয়া হয়েছে",
   "chat.info.sent": "পাঠানো হয়েছে",
   "chat.info.queued": "পাঠানোর অপেক্ষায়",
@@ -863,7 +863,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "কেবল আপনি লিঙ্ক দিয়ে যাদের আমন্ত্রণ জানান তারাই পড়তে পারে। বাকি সবার কাছে এটি লুকানো থাকে, কাছের পিয়ারদের কাছেও।",
   "chat.info.public_privacy":
-    "যে কেউ যোগ দিলে প্রতিটি বার্তা পড়তে পারে। ব্যক্তিগত কথার জন্য ব্যক্তিগত বার্তা ব্যবহার করুন; সেগুলো প্রান্ত থেকে প্রান্ত এনক্রিপ্ট করা।",
+    "যে কেউ যোগ দিলে প্রতিটি বার্তা পড়তে পারে। ব্যক্তিগত কথার জন্য ব্যক্তিগত বার্তা ব্যবহার করুন। সেগুলো প্রান্ত থেকে প্রান্ত এনক্রিপ্ট করা।",
   "chat.info.remove_member": "সদস্য সরান",
   "chat.info.remove_member_body":
     "{name}-কে গ্রুপ থেকে সরাবেন? গ্রুপের কী বদলে যাবে, তাই তারা আর নতুন বার্তা পড়তে পারবে না।",
@@ -1194,7 +1194,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "আপনার কাছে থাকা ecash থেকে অফলাইনে বানানো। টোকেনটি পৌঁছেছে বলে নিশ্চিত না করা পর্যন্ত ব্যালেন্স থেকে কিছুই স্থায়ীভাবে যায় না।",
   "wallet.send.fee_note":
-    "{spend} {unit} আপনার ব্যালেন্স থেকে যায়; বাড়তি {fee} তাদের যে মিন্ট ফি দিতে হতো তা মিটিয়ে দেয়",
+    "{spend} {unit} আপনার ব্যালেন্স থেকে যায়। বাড়তি {fee} তাদের যে মিন্ট ফি দিতে হতো তা মিটিয়ে দেয়।",
   "wallet.send.qr_too_big":
     "এই টোকেনটি এত বেশি মুদ্রায় ভাগ যে একটি QR কোডে আঁটে না। বরং ভাগ করুন বা কপি করুন, অথবা একত্র করতে মিন্টে সতেজ করুন।",
   "wallet.send.bearer_note":
@@ -1255,12 +1255,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "নেওয়া গেল না",
   "wallet.receive.title": "ecash নিন",
   "wallet.receive.body":
-    "একটি Cashu টোকেন পেস্ট করুন। অনলাইনে থাকলে এটি সঙ্গে সঙ্গে মিন্টে ভাঙানো হয়; অফলাইনে রাখা হয় আর আবার অনলাইনে এলে মিন্টের সঙ্গে আপনাআপনি নিশ্চিত হয়।",
+    "একটি Cashu টোকেন পেস্ট করুন। অনলাইনে থাকলে এটি সঙ্গে সঙ্গে মিন্টে ভাঙানো হয়। অফলাইনে রাখা হয় আর আবার অনলাইনে এলে মিন্টের সঙ্গে আপনাআপনি নিশ্চিত হয়।",
   "wallet.receive.scan": "একটি ecash QR কোড স্ক্যান করুন",
   "wallet.receive.receiving": "নেওয়া হচ্ছে…",
   "wallet.receive.paste": "ক্লিপবোর্ড থেকে পেস্ট করুন",
   "wallet.receive.trust_mint_body":
-    "যিনি চালান তাঁকে বিশ্বাস করলেই কেবল {mint} যোগ করুন: মিন্ট আপনার ecash-এর পেছনের Bitcoin ধরে রাখে। যোগ করতে একবার ইন্টারনেট লাগে; এরপর এর টোকেন ইন্টারনেট ছাড়াই নেওয়া যায়।",
+    "যিনি চালান তাঁকে বিশ্বাস করলেই কেবল {mint} যোগ করুন: মিন্ট আপনার ecash-এর পেছনের Bitcoin ধরে রাখে। যোগ করতে একবার ইন্টারনেট লাগে। এরপর এর টোকেন ইন্টারনেট ছাড়াই নেওয়া যায়।",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1325,6 +1325,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· সরানো হবে",
   "wallet.mint.issued_by": "ইস্যু করেছে",
   "wallet.mint.test_badge": "পরীক্ষামূলক",
+  "wallet.mint.notice": "{mint} থেকে বার্তা",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop ওয়ালেটে টাকা ভরা",
@@ -1346,7 +1347,7 @@ export const strings: Strings = {
     "এই ইনভয়েসের মেয়াদ শেষ। আগেই মিটিয়ে থাকলে ব্যালেন্স নিজে থেকেই জমা হবে।",
   "wallet.ln.waiting_expires": "পেমেন্টের অপেক্ষায় · {countdown} পরে মেয়াদ শেষ",
   "wallet.ln.withdraw_body":
-    "একটি bolt11 ইনভয়েস পেস্ট করুন আর মিন্ট আপনার ecash থেকে সেটি মেটাবে। আগে আপনাকে রাউটিংয়ের জন্য সরিয়ে রাখা অঙ্ক জানানো হয়; রাউটিং যা ব্যবহার করে না তা ব্যালেন্সে ফিরে আসে।",
+    "একটি bolt11 ইনভয়েস পেস্ট করুন আর মিন্ট আপনার ecash থেকে সেটি মেটাবে। আগে আপনাকে রাউটিংয়ের জন্য সরিয়ে রাখা অঙ্ক জানানো হয়। রাউটিং যা ব্যবহার করে না তা ব্যালেন্সে ফিরে আসে।",
   "wallet.ln.up_to": "সর্বোচ্চ {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "{amount} {unit} মেটান",
@@ -1591,7 +1592,7 @@ export const strings: Strings = {
   "wallet.scan.camera_failed":
     "ক্যামেরা চালু করা গেল না। অন্য ক্যামেরা অ্যাপ বন্ধ করে আবার চেষ্টা করুন।",
   "wallet.scan.close": "স্ক্যানার বন্ধ করুন",
-  "wallet.scan.on_device": "এটি এই ডিভাইসেই পড়া হয়; কিছুই কোথাও পাঠানো হয় না।",
+  "wallet.scan.on_device": "এটি এই ডিভাইসেই পড়া হয়। কিছুই কোথাও পাঠানো হয় না।",
   "wallet.scan.aim_token": "একটি ecash QR কোডের দিকে ধরুন।",
   "wallet.scan.aim_invoice": "একটি Lightning ইনভয়েসের QR কোডের দিকে ধরুন।",
   "wallet.scan.title_token": "ecash স্ক্যান করুন",
@@ -1722,7 +1723,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "সেই ইনভয়েসের মেয়াদ শেষ।",
   "wallet.svc.invoice_unpaid": "ইনভয়েসটি এখনো মেটানো হয়নি।",
   "wallet.svc.payment_unknown_after":
-    "{reason} পেমেন্টের অবস্থা অজানা; পরের বার সতেজ করলে আবার দেখা হবে।",
+    "{reason} পেমেন্টের অবস্থা অজানা। পরের বার সতেজ করলে আবার দেখা হবে।",
   "wallet.svc.melt_change_pending": "আপনার ইনভয়েস মেটানো হয়েছে।",
   "wallet.svc.melt_change_pending_body":
     "মিন্ট ব্যবহার না হওয়া রাউটিং ফি এখনো ফেরত দেয়নি। পরের বার সতেজ করলে সেটি নিজে থেকেই নেওয়া হয়, আর এর মাঝে কিছুই হারায় না।",
@@ -1765,7 +1766,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "সেই পেমেন্ট এমন একটি মিন্টের নাম বলছে যা আপনি ব্যবহার করেন না।",
   "wallet.svc.unknown_mint_body":
-    "বিশ্বাস করলে আগে নিজেই মিন্টটি যোগ করুন; আপনি বাছেননি এমন মিন্ট থেকে কিছুই ভাঙানো হয় না।",
+    "বিশ্বাস করলে আগে নিজেই মিন্টটি যোগ করুন। আপনি বাছেননি এমন মিন্ট থেকে কিছুই ভাঙানো হয় না।",
   "wallet.svc.locked_undelivered":
     "তাদের কী-তে তালাবদ্ধ কিন্তু এখনো পৌঁছায়নি। শেষ করতে এই লেনদেন থেকে টোকেনটি ভাগ করুন।",
   "wallet.svc.swap_lost":
@@ -2149,12 +2150,10 @@ export const strings: Strings = {
     "Nostr-এর যাতায়াত আপনার সাধারণ সংযোগে ফিরে যায়, তাই রিলে আবার আপনার IP ঠিকানা দেখে। যেভাবেই হোক ব্লুটুথে কিছু বদলায় না।",
   "settings.conn.tor_unavailable": "এই বিল্ডে Tor রাউটিং নেই।",
   "settings.conn.tor_timeout":
-    "Tor এখনো যুক্ত হয়নি। এটি চালু থেকে চেষ্টা করে যায়; মেশ ট্যাব জানাবে কখন এটি ঘোরাচ্ছে, বা এই নেটওয়ার্ক এটি আটকাচ্ছে কিনা।",
+    "Tor এখনো যুক্ত হয়নি। এটি চালু থেকে চেষ্টা করে যায়। মেশ ট্যাব জানাবে কখন এটি ঘোরাচ্ছে, বা এই নেটওয়ার্ক এটি আটকাচ্ছে কিনা।",
   "settings.conn.tor_failed": "Tor চালু করা যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
   "settings.conn.tor_bad_bridges":
     "Tor এই ব্রিজ লাইনগুলো ব্যবহার করতে পারেনি। সেগুলো যাচাই করুন, বা অন্য একটি সংযোগ বাছুন।",
-  "settings.conn.tor_port_busy":
-    "Tor-এর যে পোর্ট দরকার সেটি অন্য একটি অ্যাপ ব্যবহার করছে, প্রায়ই Tor চালানো অন্য কোনো অ্যাপ। সেটি বন্ধ করে আবার চেষ্টা করুন।",
   "settings.tor.status": "Tor স্ট্যাটাস",
   "settings.tor.connection": "সংযোগ",
   "settings.tor.mode_off": "সরাসরি",
@@ -2177,7 +2176,7 @@ export const strings: Strings = {
   "settings.tor.retry": "আবার চেষ্টা করুন",
   "settings.conn.mint_clearnet": "খোলা নেটে মিন্টের যাতায়াতের অনুমতি দিন",
   "settings.conn.mint_clearnet_desc":
-    "iOS-এ Tor কেবল Nostr ঢাকে। মিন্টের অনুরোধ আটকাতে বন্ধ রাখুন; যেভাবেই হোক মেশে ecash চলতেই থাকে।",
+    "iOS-এ Tor কেবল Nostr ঢাকে। মিন্টের অনুরোধ আটকাতে বন্ধ রাখুন। যেভাবেই হোক মেশে ecash চলতেই থাকে।",
   "settings.conn.gateway": "ইন্টারনেট গেটওয়ে",
   "settings.conn.gateway_desc":
     "কাছের অফলাইন ফোনকে আপনার সংযোগ ধার দিন যাতে সেটি তবুও অবস্থান চ্যানেলে পৌঁছাতে পারে",
@@ -2469,15 +2468,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "গোপনীয়তা নীতি খুলুন",
 
   // ---- Settings: support ----
-  "settings.support.card": "কার্ড বা UPI",
-  "settings.support.card_desc": "নেটব্যাংকিং ও ওয়ালেট, বিশ্বজুড়ে",
-  "settings.support.card_a11y":
-    "কার্ড, UPI, নেটব্যাংকিং বা ওয়ালেট দিয়ে সহায়তা করুন",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "মাসিক বা একবার, প্ল্যাটফর্ম ফি ছাড়াই",
   "settings.support.sponsors_a11y": "GitHub Sponsors-এর মাধ্যমে সহায়তা করুন",
   "settings.support.note":
-    "আমি অবসর সময়ে Airhop বানাই। কোনো বিনিয়োগকারী নেই, বিজ্ঞাপনও নেই। এটি আপনার কাজে লাগলে একটি অবদান উন্নয়ন চালু রাখতে অনেকখানি সাহায্য করে। যেভাবেই হোক প্রতিটি সুবিধা বিনামূল্যেই থাকে।",
+    "আমি অবসর সময়ে Airhop বানাই। কোনো বিনিয়োগকারী নেই, বিজ্ঞাপনও নেই। এটি আপনার কাজে লাগলে একটি অবদান আমাকে এর কাজ চালিয়ে যেতে সাহায্য করে। যেভাবেই হোক প্রতিটি সুবিধা বিনামূল্যেই থাকে।",
 
   // ---- Settings: about and version ----
   "settings.about.version": "সংস্করণ",

@@ -390,8 +390,8 @@ describe("bitchat group state", () => {
 
     test("a member who names itself signer and admin is refused", () => {
       // Self-promotion: Airhop's member signs a state listing itself as admin.
-      // On first contact the state vouches for itself, as on bitchat; a
-      // held group refuses it.
+      // On first contact the state vouches for itself, as on bitchat. A held
+      // group refuses it.
       const forged = decodeGroupState(
         swiftState({ ...args, admins: [creator, airhop], signer: airhop }),
       )!;
@@ -696,7 +696,7 @@ describe("bitchat group message", () => {
   );
 
   test("a renamed copy re-sealed by another member is refused", () => {
-    // The v1 signature does not cover the name, so it still verifies; the v2
+    // The v1 signature does not cover the name, so it still verifies. The v2
     // one does, and fails.
     const original = splitTLV(swiftInner(base));
     const renamed = concatBytes(

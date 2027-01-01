@@ -69,13 +69,13 @@ interface Props {
   animated: boolean;
   // A valid geohash to open on (the one typed into the sheet), or null.
   initialGeohash: string | null;
-  // The cells this phone is standing in; the coarsest is the fallback start.
+  // The cells this phone is standing in. The coarsest is the fallback start.
   nearby: readonly string[];
   onSelect: (geohash: string) => void;
   onClose: () => void;
 }
 
-// Mounted with the sheet and shown by `visible`; its content mounts fresh on
+// Mounted with the sheet and shown by `visible`. Its content mounts fresh on
 // every open, since a Modal renders nothing while hidden.
 export function GeohashPicker({
   visible,
@@ -85,10 +85,10 @@ export function GeohashPicker({
   onSelect,
   onClose,
 }: Props): React.JSX.Element {
-  // The live switch resolves after mount; Reanimated's value is read at app
+  // The live switch resolves after mount. Reanimated's value is read at app
   // start and is there on the first render, when the modal and the opening
   // flight need it. Turning the setting off mid-session therefore waits for a
-  // restart; turning it on applies at once, the direction that matters.
+  // restart. Turning it on applies at once, the direction that matters.
   const live = useReducedMotion();
   const startup = useStartupReducedMotion();
   const still = live || startup;

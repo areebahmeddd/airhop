@@ -112,9 +112,9 @@ export const Colors = {
 
   // ---- Overlays ----
   overlay: "rgba(0,0,0,0.45)",
-  // Behind white text and glyphs laid over a photo or video. At 0.6 white
-  // text holds 4.5:1 even over a white picture; `overlay`, which dims a
-  // screen behind a sheet, does not in this theme.
+  // Behind white text and glyphs laid over a photo or video. At 0.6 white text
+  // holds 4.5:1 even over a white picture. `overlay`, which dims a screen
+  // behind a sheet, does not in this theme.
   mediaScrim: "rgba(0,0,0,0.6)",
   // Behind a video frame: the bars around a picture that does not fill its
   // box, and the dark before the first frame. Black in both themes, as every
@@ -141,7 +141,7 @@ export const DarkColors = {
   // theirBubble #232323, which is also the lightest: textPrimary 14.4:1,
   // textSecondary 6.5:1, textMuted 4.55:1 (5.7 on bg, 5.2 on surface, 4.8 on
   // surfaceRaised). A gray tuned on bg alone, such as #787878 at 4.46, falls to
-  // 3.6 on a bubble. Muted sits closer to secondary here than in light; the
+  // 3.6 on a bubble. Muted sits closer to secondary here than in light, but the
   // step between them still reads.
   textPrimary: "#F5F5F5",
   textSecondary: "#A6A6A6",
@@ -274,8 +274,8 @@ export const MaxFontScale = {
 // Shared motion durations, in ms, so a list reorder, a sheet dismissal and a
 // toast fade read as the same app moving.
 //
-// Anything built on these must also respect the OS "reduce motion" switch
-// (WCAG 2.3.3). Reanimated does so on its own; `Animated` goes through
+// Anything built on these must also respect the OS "reduce motion" switch (WCAG
+// 2.3.3). Reanimated does so on its own. `Animated` goes through
 // `useReducedMotion()` in ui/hooks/use-reduced-motion.ts.
 export const Duration = {
   base: 180, // fades, enters
@@ -330,8 +330,8 @@ export const DISABLED_OPACITY = 0.4;
 export const PRESSED_OPACITY = 0.85;
 
 // The wash under a reaction that is already yours, on a message's chips and in
-// its menu alike. The accent edge it backs carries the signal; this alone is
-// too faint to read on either theme.
+// its menu alike. The accent edge it backs carries the signal. The wash alone
+// is too faint to read on either theme.
 export const OWN_REACTION_WASH_ALPHA = 0.12;
 
 // Secondary text on the inverse (own-message) bubble: 0.75 of textInverse
@@ -357,7 +357,7 @@ export const BUTTON_HEIGHT = 50;
 
 // A circular icon button in a screen header: the app header's pills and the
 // thread header's actions, one size everywhere it appears in chrome. Under
-// MIN_TOUCH so the header stays slim; each carries hitSlopFor() to make it up.
+// MIN_TOUCH so the header stays slim. Each carries hitSlopFor() to make it up.
 export const HEADER_ICON_SIZE = 32;
 
 // A pill that sits in a row of its own kind: a reaction chip, an expiry chip.

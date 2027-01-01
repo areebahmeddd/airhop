@@ -1,6 +1,6 @@
 // A file shared through a Blossom server, sealed in bitchat's format:
 // AES-256-GCM under a fresh key per file, stored as nonce (12) || ciphertext ||
-// tag (16). The server holds only that blob; the key and both digests travel
+// tag (16). The server holds only that blob. The key and both digests travel
 // inside the end-to-end encrypted message that points at it.
 //
 // The checks run in order: the server's bytes against the ciphertext digest

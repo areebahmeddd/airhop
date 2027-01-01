@@ -1,5 +1,5 @@
 // What the attachment cache's retention sweep deletes and what it must keep,
-// and the cache clears beside it; when the sweep runs is
+// and the cache clears beside it. When the sweep runs is covered in
 // media-retention.test.ts.
 
 interface FakeFile {
@@ -264,7 +264,7 @@ describe("sweepExpiredAttachments", () => {
     expect(fresh.deleted).toBe(false);
   });
 
-  // Other libraries keep work in flight under tmp; only the top level and the
+  // Other libraries keep work in flight under tmp. Only the top level and the
   // Inbox are the pickers'.
   it("on iOS, never walks any other directory in tmp", () => {
     const busy = put({ name: "upload.part", ageMs: 10 * DAY });
@@ -435,7 +435,7 @@ describe("wipeCacheDirectory", () => {
     // inside that subtree, not destroying it.
     const buried = put({ name: "buried.bin" });
     globalThis.__disk = globalThis.__disk.filter((f) => f !== buried);
-    // dirs[k] is d<k>; d10 sits in the cache root, d0 holds the file.
+    // dirs[k] is d<k>, with d10 in the cache root and d0 holding the file.
     const dirs = [putDir("d0", [buried])];
     globalThis.__disk = globalThis.__disk.filter((f) => f !== dirs[0]);
     for (let depth = 1; depth <= 10; depth++) {

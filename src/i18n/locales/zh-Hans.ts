@@ -385,7 +385,7 @@ export const strings: Strings = {
   "chat.timer.peer_set_30": "{name} 将限时消息设为 30 天",
   "chat.timer.peer_off": "{name} 关闭了限时消息",
   "chat.timer.sheet_shared":
-    "适用于从现在起发送的消息，两部手机都会执行。在发送方的手机上，每条消息从发送时开始计时；在另一部手机上，从首次阅读时开始计时。无法阻止截图。",
+    "适用于从现在起发送的消息，两部手机都会执行。在发送方的手机上，每条消息从发送时开始计时。在另一部手机上，从首次阅读时开始计时。无法阻止截图。",
   "chat.timer.sheet_pending":
     "已在此手机上设置。下次你们连接时会同步给 {name}，之后在两台手机上生效。",
   "chat.timer.sheet_bitchat": "仅此手机。{name} 的应用不支持共享计时。",
@@ -566,7 +566,7 @@ export const strings: Strings = {
   "chat.info.today_at": "今天 {time}",
   "chat.info.sending": "发送中…",
   "chat.info.failed": "发送失败",
-  "chat.info.courier": "由一位朋友捎带",
+  "chat.info.courier": "已转交给附近的人",
   "chat.info.courier_desc": "已交给网状网络尽力送达",
   "chat.info.sent": "已发送",
   "chat.info.queued": "等待发送",
@@ -829,7 +829,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "只有你用链接邀请的人能读到。对其他所有人都是隐藏的，附近的节点也一样。",
   "chat.info.public_privacy":
-    "任何加入的人都能读到每一条消息。私下交谈请用私信；私信是端到端加密的。",
+    "任何加入的人都能读到每一条消息。私下交谈请用私信。私信是端到端加密的。",
   "chat.info.remove_member": "移除成员",
   "chat.info.remove_member_body":
     "把 {name} 移出群组？群组密钥会轮换，对方将无法再读到新消息。",
@@ -1145,7 +1145,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "用你已经持有的 ecash 离线构建。在你确认代币已送达之前，余额不会被永久扣除。",
   "wallet.send.fee_note":
-    "{spend} {unit} 从你的余额中扣除；多出的 {fee} 用于抵消对方本来要付的铸币厂手续费",
+    "{spend} {unit} 从你的余额中扣除。多出的 {fee} 用于抵消对方本来要付的铸币厂手续费。",
   "wallet.send.qr_too_big":
     "这个代币拆成的币太多，装不进一个二维码。请改用分享或复制，或者在铸币厂刷新以合并。",
   "wallet.send.bearer_note":
@@ -1205,7 +1205,7 @@ export const strings: Strings = {
   "wallet.receive.failed": "无法接收",
   "wallet.receive.title": "接收 ecash",
   "wallet.receive.body":
-    "粘贴一个 Cashu 代币。联网时它会立刻在铸币厂兑付；离线时它会被存下来，等你重新联网后自动与铸币厂确认。",
+    "粘贴一个 Cashu 代币。联网时它会立刻在铸币厂兑付。离线时它会被存下来，等你重新联网后自动与铸币厂确认。",
   "wallet.receive.scan": "扫描 ecash 二维码",
   "wallet.receive.receiving": "接收中…",
   "wallet.receive.paste": "从剪贴板粘贴",
@@ -1274,6 +1274,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· 将被转移",
   "wallet.mint.issued_by": "发行方",
   "wallet.mint.test_badge": "测试",
+  "wallet.mint.notice": "来自 {mint} 的消息",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop 钱包充值",
@@ -1295,7 +1296,7 @@ export const strings: Strings = {
     "这张发票已过期。如果你已经付过了，余额会自动入账。",
   "wallet.ln.waiting_expires": "等待付款 · {countdown} 后过期",
   "wallet.ln.withdraw_body":
-    "粘贴一张 bolt11 发票，铸币厂会用你的 ecash 去付。系统先给你报出路由预留额；路由没用掉的部分会退回你的余额。",
+    "粘贴一张 bolt11 发票，铸币厂会用你的 ecash 去付。系统先给你报出路由预留额。路由没用掉的部分会退回你的余额。",
   "wallet.ln.up_to": "最多 {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "支付 {amount} {unit}",
@@ -1479,7 +1480,7 @@ export const strings: Strings = {
   "wallet.xfer.route_queued":
     "现在还联系不上对方。它已排队，等对方可达时立刻发出。",
   "wallet.xfer.route_too_large_airhop":
-    "太大了，无法通过互联网或由其他设备捎带送出。对方回到范围内时会通过蓝牙发出；也可以从动态中分享代币，现在就付给对方。",
+    "太大了，无法通过互联网或由其他设备捎带送出。对方回到范围内时会通过蓝牙发出，也可以从动态中分享代币，现在就付给对方。",
   "wallet.xfer.route_too_large":
     "太大了，没有任何路径能送到对方：这么大的代币只能通过蓝牙送到装有 Airhop 的手机。请从动态中分享它来付给对方。",
   "wallet.xfer.mesh_offline_body":
@@ -1529,7 +1530,7 @@ export const strings: Strings = {
   "wallet.scan.unreadable": "无法读取那张图。",
   "wallet.scan.camera_failed": "无法启动相机。请关闭其他相机应用后重试。",
   "wallet.scan.close": "关闭扫描器",
-  "wallet.scan.on_device": "它在这台设备上读取；任何内容都不会发往别处。",
+  "wallet.scan.on_device": "它在这台设备上读取。任何内容都不会发往别处。",
   "wallet.scan.aim_token": "对准一个 ecash 二维码。",
   "wallet.scan.aim_invoice": "对准一个 Lightning 发票二维码。",
   "wallet.scan.title_token": "扫描 ecash",
@@ -1653,7 +1654,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "那张发票已过期。",
   "wallet.svc.invoice_unpaid": "这张发票还没有被支付。",
   "wallet.svc.payment_unknown_after":
-    "{reason} 付款状态未知；下次刷新时会再查一遍。",
+    "{reason} 付款状态未知。下次刷新时会再查一遍。",
   "wallet.svc.melt_change_pending": "你的发票已支付。",
   "wallet.svc.melt_change_pending_body":
     "铸币厂还没有退回没用掉的路由费。它会在下次刷新时自动领回，这期间不会有任何损失。",
@@ -1690,7 +1691,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "该铸币厂没有声明支持 NUT-{nut}。",
   "wallet.svc.unknown_mint": "那笔付款指明的铸币厂你并没有在用。",
   "wallet.svc.unknown_mint_body":
-    "如果你信任它，请先自己把这个铸币厂添加上；不会从你没有选择过的铸币厂兑付任何东西。",
+    "如果你信任它，请先自己把这个铸币厂添加上。不会从你没有选择过的铸币厂兑付任何东西。",
   "wallet.svc.locked_undelivered":
     "已锁定到对方的密钥但尚未送达。从这笔交易分享代币即可完成。",
   "wallet.svc.swap_lost":
@@ -2058,12 +2059,10 @@ export const strings: Strings = {
     "Nostr 流量会回到你的普通连接上，中继又能看到你的 IP 地址了。无论哪种方式，蓝牙都不受影响。",
   "settings.conn.tor_unavailable": "这个版本不支持 Tor 路由。",
   "settings.conn.tor_timeout":
-    "Tor 还没有连上。它会保持开启并继续尝试；网状网络标签页会告诉你它何时开始转发，或者这个网络是否在拦截它。",
+    "Tor 还没有连上。它会保持开启并继续尝试。网状网络标签页会告诉你它何时开始转发，或者这个网络是否在拦截它。",
   "settings.conn.tor_failed": "无法启动 Tor。请稍后重试。",
   "settings.conn.tor_bad_bridges":
     "Tor 无法使用这些网桥。请检查一下，或者选择其他连接方式。",
-  "settings.conn.tor_port_busy":
-    "另一个应用正在占用 Tor 需要的端口，通常是另一个运行 Tor 的应用。请关闭它，然后重试。",
   "settings.tor.status": "Tor 状态",
   "settings.tor.connection": "连接方式",
   "settings.tor.mode_off": "直连",
@@ -2086,7 +2085,7 @@ export const strings: Strings = {
   "settings.tor.retry": "再试一次",
   "settings.conn.mint_clearnet": "允许铸币厂流量走明网",
   "settings.conn.mint_clearnet_desc":
-    "iOS 上的 Tor 只覆盖 Nostr。保持关闭即可拦截铸币厂请求；无论如何，通过网状网络收发 ecash 都照常可用。",
+    "iOS 上的 Tor 只覆盖 Nostr。保持关闭即可拦截铸币厂请求。无论如何，通过网状网络收发 ecash 都照常可用。",
   "settings.conn.gateway": "互联网网关",
   "settings.conn.gateway_desc":
     "把你的连接借给附近离线的手机，让它仍然能连上位置频道",
@@ -2371,14 +2370,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "打开隐私政策",
 
   // ---- Settings: support ----
-  "settings.support.card": "银行卡或 UPI",
-  "settings.support.card_desc": "网银和电子钱包，全球通用",
-  "settings.support.card_a11y": "用银行卡、UPI、网银或电子钱包支持",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "按月或一次性，平台不抽成",
   "settings.support.sponsors_a11y": "通过 GitHub Sponsors 支持",
   "settings.support.note":
-    "我利用业余时间开发 Airhop。没有投资人，也没有广告。如果它对你有用，一份贡献能让开发持续下去。无论如何，每一项功能都会一直免费。",
+    "我利用业余时间开发 Airhop。没有投资人，也没有广告。如果它对你有用，你的支持能帮助我继续开发下去。无论如何，每一项功能都会一直免费。",
 
   // ---- Settings: about and version ----
   "settings.about.version": "版本",

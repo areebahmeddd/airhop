@@ -186,8 +186,9 @@ test("RG04 a refused ring is answered with the reason, never left ringing", asyn
   bob.allowRing(alice.peerID, true);
   await waitFor(s.world, () => alice.peerAcceptsRing(bob.peerID), 10_000);
 
-  // A ring inside the receiver's cooldown: alice rings, bob accepts; a wiped
-  // or reinstalled alice (modeled by clearing her ring store) rings again.
+  // A ring inside the receiver's cooldown: alice rings, bob accepts, and a
+  // wiped or reinstalled alice (modeled by clearing her ring store) rings
+  // again.
   const first = alice.ring(bob.peerID);
   s.check("first ring went out", first !== null);
   await waitFor(s.world, () => bob.ringsReceived(`dm:${alice.peerID}`) === 1);
@@ -230,7 +231,7 @@ test("RG04 a refused ring is answered with the reason, never left ringing", asyn
 test("RG05 a saved contact walking into range is proven before anyone types", async () => {
   const s = (scenario = new Scenario({
     id: "RG05",
-    title: "both relaunch; the grant shows up with no message sent",
+    title: "both relaunch, and the grant shows up with no message sent",
   }));
   const { alice, bob } = await acquainted(s);
   bob.allowRing(alice.peerID, true);
@@ -303,7 +304,7 @@ test("RG06 a grant made while the other phone is out of earshot is told when it 
   s.assert();
 });
 
-test("RG07 ring, answer, ring again; snooze, ring again, snooze over, ring again", async () => {
+test("RG07 ring, answer, ring again, then snooze, ring again, snooze over, ring again", async () => {
   const s = (scenario = new Scenario({
     id: "RG07",
     title: "the repeat cycles a doorbell goes through in a day",

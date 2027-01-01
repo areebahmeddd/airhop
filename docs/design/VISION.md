@@ -24,7 +24,7 @@ These do not change under schedule pressure or feature requests.
 
 1. **Security first.** Every design decision passes a security lens before a product lens. If it can't be done securely, it doesn't ship.
 
-2. **Offline first.** Every feature must work with zero internet connectivity. Internet bridges _enhance_ the experience; they never _enable_ it.
+2. **Offline first.** Every feature must work with zero internet connectivity. Internet bridges _enhance_ the experience and never _enable_ it.
 
 3. **No accounts, ever.** Identity is a cryptographic key pair generated on-device and stored in the OS keychain. Nothing registers anywhere.
 
@@ -47,7 +47,7 @@ What each feature is for, and when someone would reach for it.
 - Private channels. An invite-only room where the key rides inside the invite link, so anyone you send it to can read. No member cap. Put a QR on a flyer and a few hundred people join through the day.
 - Public channels. Open rooms anyone nearby can join. `#bluetooth` stays inside Bluetooth range.
 - Location channels. Rooms scoped to a cell, from a block to a region, bridged over the internet, so `#city` works when you are the only person on your street with the app. Open any cell by its geohash to follow a place you are not in.
-- Bulletin board. Signed notices that outlive a conversation, pinned to your mesh or your area for 1 to 7 days, with an urgent flag. "Water station at the south entrance," left for whoever walks past an hour later.
+- Bulletin board. Signed notices that outlive a conversation, pinned to your mesh or your area for up to 7 days, with an urgent flag. "Water station at the south entrance," left for whoever walks past an hour later.
 - Ring. A doorbell for someone in range, for when a message may sit unseen. Their phone rings for 45 seconds or until they look, and only contacts they have allowed can do it. You have lost your friend in the crowd, so you ring them instead of typing "where are you" again.
 
 ### Sharing
@@ -63,7 +63,7 @@ What each feature is for, and when someone would reach for it.
 
 - No account, so a stranger can be messaging within a minute.
 - Human-readable names. Your key decides your name, so nobody chooses or registers one. A name is a label, not proof: scanning a contact's QR code is what binds it to a person.
-- QR contacts. A scanned card carries public keys, and the peer ID is checked against them before anything is trusted. A card arriving by `airhop://` link is recorded as unverified; only an in-person scan counts.
+- QR contacts. A scanned card carries public keys, and the peer ID is checked against them before anything is trusted. A card arriving by `airhop://` link is recorded as unverified. Only an in-person scan counts.
 - End-to-end encryption. Live sessions use Noise XX. Nobody in the middle, including relaying phones, can read a private message.
 - Forward secrecy. Double Ratchet for live chats, and single-use prekeys for mail left with a courier and for messages over the internet between Airhop phones, so an old message stays protected even if a key leaks later.
 - Transfer to a new phone. The new phone shows a code, the old one scans it, and your name, contacts, chats and wallet move across over Wi-Fi or a hotspot. Contacts notice nothing, and the old phone erases itself, so the identity is moved, never copied.
@@ -81,7 +81,7 @@ What each feature is for, and when someone would reach for it.
 ### Internet
 
 - Nostr bridging. Picks up where Bluetooth range ends, without a server we own.
-- Photos and voice notes over the internet. One for someone out of range, or a voice note to a group, is encrypted on the phone and left on a public media server. Only the people in the conversation get the key.
+- Photos and voice notes over the internet. A photo or voice note for someone out of range, or a voice note to a group, is encrypted on the phone and left on a public media server. Only the people in the conversation get the key.
 - Geo-relay discovery. Location channels pick relays near that place, so people in one city converge on the same ones.
 - Mesh bridge. Joins your local `#bluetooth` room to another crowd too far away to reach by radio.
 - Internet gateway. Off by default. Turn it on and your phone carries public location traffic for nearby people who have no connection of their own.
@@ -89,7 +89,7 @@ What each feature is for, and when someone would reach for it.
 
 ### Optional
 
-- Cashu ecash. Send value device to device with no internet and no payment company. Settle a shared bill in a dead zone; the recipient redeems whenever they are back online.
+- Cashu ecash. Send value device to device with no internet and no payment company. Settle a shared bill in a dead zone. The recipient redeems whenever they are back online.
 - Lightning. Top up and cash out through a mint you pick, whenever you have a connection.
 - Nutzaps. Pay a Nostr identity in ecash when you do have a connection, locked to their key so only they can spend it.
 - Wallet recovery. Off by default. Turn it on and 12 words rebuild your balance on a new phone.
@@ -109,7 +109,7 @@ What each feature is for, and when someone would reach for it.
 - A message crosses 5 hops of strangers' phones in a city with no internet
 - An iPhone and an Android carry the mesh to each other over a shared Wi-Fi network, with the Bluetooth radio idle
 - Live voice stays intelligible across a three-device relay chain
-- 500 sats reach a contact with no connection on either phone, and redeem when one of them is back online
+- 500 sats reach a contact with no connection on either phone, and redeem when the recipient is back online
 - Someone who has never heard of Noise or Nostr installs it and sends a message, in their own language, without being taught
 - Noise XX and Double Ratchet pass an independent audit, and the report is published in full
 - Someone in a blackout, a protest, or a disaster reaches the person they were looking for

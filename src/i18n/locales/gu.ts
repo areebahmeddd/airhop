@@ -583,7 +583,7 @@ export const strings: Strings = {
   "chat.info.today_at": "આજે {time}",
   "chat.info.sending": "મોકલાઈ રહ્યું છે…",
   "chat.info.failed": "મોકલી શકાયું નહીં",
-  "chat.info.courier": "મિત્ર દ્વારા પહોંચાડાય છે",
+  "chat.info.courier": "નજીકની એક વ્યક્તિને અપાયો",
   "chat.info.courier_desc": "શક્ય હોય ત્યારે પહોંચાડવા મેશને સોંપાયો, ખાતરી નથી",
   "chat.info.sent": "મોકલેલ",
   "chat.info.queued": "મોકલવાની રાહ",
@@ -851,7 +851,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "તમે લિંક દ્વારા આમંત્રિત કરો તે લોકો જ તેને વાંચી શકે છે. તે બીજા બધાથી છુપી રહે છે, નજીકના લોકોથી પણ.",
   "chat.info.public_privacy":
-    "જોડાનાર કોઈપણ દરેક સંદેશ વાંચી શકે છે. ખાનગી વાતચીત માટે સીધો સંદેશ વાપરો; સીધા સંદેશા એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ હોય છે.",
+    "જોડાનાર કોઈપણ દરેક સંદેશ વાંચી શકે છે. ખાનગી વાતચીત માટે સીધો સંદેશ વાપરો. સીધા સંદેશા એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ હોય છે.",
   "chat.info.remove_member": "સભ્યને દૂર કરો",
   "chat.info.remove_member_body":
     "{name} ને ગ્રુપમાંથી દૂર કરીએ? ગ્રુપની કી બદલાય છે, જેથી તેઓ નવા સંદેશા વાંચી ન શકે.",
@@ -1176,7 +1176,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "તમારી પાસે પહેલેથી રહેલા ecash માંથી ઑફલાઇન બને છે. ટોકન પહોંચી ગયું છે તેની તમે પુષ્ટિ ન કરો ત્યાં સુધી તમારા બૅલેન્સમાંથી કંઈ કાયમ માટે જતું નથી.",
   "wallet.send.fee_note":
-    "{spend} {unit} તમારા બૅલેન્સમાંથી જાય છે; વધારાના {fee} ટંકશાળની એ ફી ભરે છે જે અન્યથા તેમણે ભરવી પડત",
+    "{spend} {unit} તમારા બૅલેન્સમાંથી જાય છે. વધારાના {fee} ટંકશાળની એ ફી ભરે છે જે અન્યથા તેમણે ભરવી પડત.",
   "wallet.send.qr_too_big":
     "આ ટોકન એટલા બધા સિક્કામાં વહેંચાયેલું છે કે તે QR કોડમાં સમાતું નથી. તેના બદલે તેને શેર કે કૉપિ કરો, અથવા એકત્ર કરવા માટે ટંકશાળ પર રિફ્રેશ કરો.",
   "wallet.send.bearer_note":
@@ -1237,12 +1237,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "પ્રાપ્ત કરી શકાયું નહીં",
   "wallet.receive.title": "ecash પ્રાપ્ત કરો",
   "wallet.receive.body":
-    "Cashu ટોકન પેસ્ટ કરો. ઑનલાઇન હો તો તે તરત જ ટંકશાળ પર રિડીમ થાય છે; ઑફલાઇન હો તો તે સંગ્રહિત થાય છે અને તમે ફરી ઑનલાઇન થાઓ એટલે ટંકશાળ સાથે તેની આપમેળે પુષ્ટિ થાય છે.",
+    "Cashu ટોકન પેસ્ટ કરો. ઑનલાઇન હો તો તે તરત જ ટંકશાળ પર રિડીમ થાય છે. ઑફલાઇન હો તો તે સંગ્રહિત થાય છે અને તમે ફરી ઑનલાઇન થાઓ એટલે ટંકશાળ સાથે તેની આપમેળે પુષ્ટિ થાય છે.",
   "wallet.receive.scan": "ecash QR કોડ સ્કૅન કરો",
   "wallet.receive.receiving": "પ્રાપ્ત થઈ રહ્યું છે…",
   "wallet.receive.paste": "ક્લિપબોર્ડમાંથી પેસ્ટ કરો",
   "wallet.receive.trust_mint_body":
-    "{mint} ને ફક્ત ત્યારે જ ઉમેરો જ્યારે તમે તેને ચલાવનાર પર વિશ્વાસ કરતા હો: ટંકશાળ તમારા ecash ના આધાર રૂપ બિટકૉઇન રાખે છે. તેને ઉમેરવા માટે એક વાર ઇન્ટરનેટ જરૂરી છે; તે પછી તેના ટોકન ઑફલાઇન પ્રાપ્ત કરી શકાય છે.",
+    "{mint} ને ફક્ત ત્યારે જ ઉમેરો જ્યારે તમે તેને ચલાવનાર પર વિશ્વાસ કરતા હો: ટંકશાળ તમારા ecash ના આધાર રૂપ બિટકૉઇન રાખે છે. તેને ઉમેરવા માટે એક વાર ઇન્ટરનેટ જરૂરી છે. તે પછી તેના ટોકન ઑફલાઇન પ્રાપ્ત કરી શકાય છે.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1306,6 +1306,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· ખસેડાશે",
   "wallet.mint.issued_by": "જારી કરનાર",
   "wallet.mint.test_badge": "પરીક્ષણ",
+  "wallet.mint.notice": "{mint} તરફથી સંદેશ",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop વૉલેટ ટૉપ-અપ",
@@ -1328,7 +1329,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "ચુકવણીની રાહ જોવાય છે · {countdown} માં સમયસીમા સમાપ્ત",
   "wallet.ln.withdraw_body":
-    "bolt11 ઇન્વૉઇસ પેસ્ટ કરો અને ટંકશાળ તેને તમારા ecash માંથી ચૂકવે છે. તમને પહેલાં રૂટિંગ અનામત જણાવવામાં આવે છે; રૂટિંગમાં જે ન વપરાય તે તમારા બૅલેન્સમાં પાછું આવે છે.",
+    "bolt11 ઇન્વૉઇસ પેસ્ટ કરો અને ટંકશાળ તેને તમારા ecash માંથી ચૂકવે છે. તમને પહેલાં રૂટિંગ અનામત જણાવવામાં આવે છે. રૂટિંગમાં જે ન વપરાય તે તમારા બૅલેન્સમાં પાછું આવે છે.",
   "wallet.ln.up_to": "વધુમાં વધુ {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "{amount} {unit} ચૂકવો",
@@ -1573,7 +1574,7 @@ export const strings: Strings = {
   "wallet.scan.camera_failed":
     "કૅમેરા શરૂ કરી શકાયો નહીં. કૅમેરા વાપરતી બીજી ઍપ બંધ કરો અને ફરી પ્રયાસ કરો.",
   "wallet.scan.close": "સ્કૅનર બંધ કરો",
-  "wallet.scan.on_device": "તે આ ડિવાઇસ પર જ વંચાય છે; ક્યાંય કંઈ મોકલાતું નથી.",
+  "wallet.scan.on_device": "તે આ ડિવાઇસ પર જ વંચાય છે. ક્યાંય કંઈ મોકલાતું નથી.",
   "wallet.scan.aim_token": "ecash QR કોડ તરફ કૅમેરા રાખો.",
   "wallet.scan.aim_invoice": "Lightning ઇન્વૉઇસના QR કોડ તરફ કૅમેરા રાખો.",
   "wallet.scan.title_token": "ecash સ્કૅન કરો",
@@ -1703,7 +1704,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "તે ઇન્વૉઇસની સમયસીમા સમાપ્ત થઈ ગઈ.",
   "wallet.svc.invoice_unpaid": "ઇન્વૉઇસ હજી ચૂકવાયું નથી.",
   "wallet.svc.payment_unknown_after":
-    "{reason} ચુકવણીની સ્થિતિ અજાણ છે; આગલા રિફ્રેશ પર ફરી ચકાસાશે.",
+    "{reason} ચુકવણીની સ્થિતિ અજાણ છે. આગલા રિફ્રેશ પર ફરી ચકાસાશે.",
   "wallet.svc.melt_change_pending": "તમારું ઇન્વૉઇસ ચૂકવાયું.",
   "wallet.svc.melt_change_pending_body":
     "ટંકશાળે હજી ન વપરાયેલી રૂટિંગ ફી પાછી આપી નથી. તે આગલા રિફ્રેશ પર આપમેળે મેળવાય છે, અને ત્યાં સુધી કંઈ ગુમાવાતું નથી.",
@@ -1744,7 +1745,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "ટંકશાળ NUT-{nut} ના સપોર્ટની જાણ કરતી નથી.",
   "wallet.svc.unknown_mint": "તે ચુકવણીમાં એવી ટંકશાળ છે જે તમે વાપરતા નથી.",
   "wallet.svc.unknown_mint_body":
-    "જો તમે તેના પર વિશ્વાસ કરતા હો, તો પહેલાં જાતે ટંકશાળ ઉમેરો; તમે પસંદ ન કરેલી ટંકશાળમાંથી કંઈ રિડીમ થતું નથી.",
+    "જો તમે તેના પર વિશ્વાસ કરતા હો, તો પહેલાં જાતે ટંકશાળ ઉમેરો. તમે પસંદ ન કરેલી ટંકશાળમાંથી કંઈ રિડીમ થતું નથી.",
   "wallet.svc.locked_undelivered":
     "તેમની કી સાથે લૉક છે પરંતુ હજી પહોંચાડાયું નથી. તેને પૂરું કરવા માટે આ વ્યવહારમાંથી ટોકન શેર કરો.",
   "wallet.svc.swap_lost":
@@ -2128,8 +2129,6 @@ export const strings: Strings = {
     "Tor શરૂ કરી શકાયું નહીં. થોડી વાર પછી ફરી પ્રયાસ કરો.",
   "settings.conn.tor_bad_bridges":
     "Tor આ બ્રિજ લાઇન વાપરી શક્યું નહીં. તેમને તપાસો, અથવા બીજું કનેક્શન પસંદ કરો.",
-  "settings.conn.tor_port_busy":
-    "Tor ને જોઈતો પોર્ટ બીજી ઍપ વાપરી રહી છે, ઘણી વાર Tor ચલાવતી બીજી ઍપ. તેને બંધ કરો, પછી ફરી પ્રયાસ કરો.",
   "settings.tor.status": "Tor ની સ્થિતિ",
   "settings.tor.connection": "કનેક્શન",
   "settings.tor.mode_off": "સીધું",
@@ -2443,14 +2442,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "ગોપનીયતા નીતિ ખોલો",
 
   // ---- Settings: support ----
-  "settings.support.card": "કાર્ડ અથવા UPI",
-  "settings.support.card_desc": "નેટબૅન્કિંગ અને વૉલેટ, વિશ્વભરમાં",
-  "settings.support.card_a11y": "કાર્ડ, UPI, નેટબૅન્કિંગ અથવા વૉલેટથી સમર્થન આપો",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "માસિક અથવા એક વાર, કોઈ પ્લેટફોર્મ ફી નહીં",
   "settings.support.sponsors_a11y": "GitHub Sponsors દ્વારા સમર્થન આપો",
   "settings.support.note":
-    "હું મારા ફાજલ સમયમાં Airhop બનાવું છું. કોઈ રોકાણકારો નથી અને કોઈ જાહેરાતો નથી. જો તે તમને ઉપયોગી હોય, તો તમારું યોગદાન વિકાસ ચાલુ રાખવામાં ઘણી મદદ કરે છે. કોઈ પણ રીતે દરેક સુવિધા મફત જ રહે છે.",
+    "હું મારા ફાજલ સમયમાં Airhop બનાવું છું. કોઈ રોકાણકારો નથી અને કોઈ જાહેરાતો નથી. જો તે તમને ઉપયોગી હોય, તો તમારું યોગદાન મને તેના પર કામ ચાલુ રાખવામાં મદદ કરે છે. કોઈ પણ રીતે દરેક સુવિધા મફત જ રહે છે.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "વર્ઝન",

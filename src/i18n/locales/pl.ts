@@ -613,7 +613,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Dziś {time}",
   "chat.info.sending": "Wysyłanie…",
   "chat.info.failed": "Nie udało się wysłać",
-  "chat.info.courier": "Niesione przez znajomego",
+  "chat.info.courier": "Oddane komuś w pobliżu",
   "chat.info.courier_desc":
     "Przekazane sieci mesh z dostawą w miarę możliwości",
   "chat.info.sent": "Wysłane",
@@ -896,7 +896,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Czytać mogą go tylko ludzie zaproszeni przez ciebie linkiem. Przed resztą pozostaje ukryty, nawet przed peerami w pobliżu.",
   "chat.info.public_privacy":
-    "Każdy, kto dołączy, może przeczytać każdą wiadomość. Do prywatnej rozmowy użyj wiadomości bezpośredniej; te są szyfrowane na całej trasie.",
+    "Każdy, kto dołączy, może przeczytać każdą wiadomość. Do prywatnej rozmowy użyj wiadomości bezpośredniej. Te są szyfrowane na całej trasie.",
   "chat.info.remove_member": "Usuń członka",
   "chat.info.remove_member_body":
     "Usunąć {name} z grupy? Klucz grupy zostanie wymieniony, więc ta osoba nie przeczyta już nowych wiadomości.",
@@ -1245,7 +1245,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Zbudowany offline z ecash, który już masz. Nic nie znika z salda na dobre, dopóki nie potwierdzisz, że token dotarł.",
   "wallet.send.fee_note":
-    "{spend} {unit} znika z twojego salda; dodatkowe {fee} pokrywa opłatę mennicy, którą inaczej zapłaciliby oni",
+    "{spend} {unit} znika z twojego salda. Dodatkowe {fee} pokrywa opłatę mennicy, którą inaczej zapłaciliby oni.",
   "wallet.send.qr_too_big":
     "Ten token jest rozbity na zbyt wiele monet, żeby zmieścił się w kodzie QR. Udostępnij go albo skopiuj, albo odśwież w mennicy, żeby go scalić.",
   "wallet.send.bearer_note":
@@ -1307,12 +1307,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Nie udało się odebrać",
   "wallet.receive.title": "Odbierz ecash",
   "wallet.receive.body":
-    "Wklej token Cashu. Przy internecie realizuje się w mennicy od razu; offline zostaje zapisany i automatycznie potwierdzony w mennicy, gdy znów będziesz online.",
+    "Wklej token Cashu. Przy internecie realizuje się w mennicy od razu. Offline zostaje zapisany i automatycznie potwierdzony w mennicy, gdy znów będziesz online.",
   "wallet.receive.scan": "Zeskanuj kod QR z ecash",
   "wallet.receive.receiving": "Odbieranie…",
   "wallet.receive.paste": "Wklej ze schowka",
   "wallet.receive.trust_mint_body":
-    "Dodaj {mint} tylko wtedy, gdy ufasz temu, kto ją prowadzi: mennica trzyma bitcoiny stojące za twoim ecashem. Dodanie wymaga raz internetu; potem tokeny z niej da się odbierać offline.",
+    "Dodaj {mint} tylko wtedy, gdy ufasz temu, kto ją prowadzi: mennica trzyma bitcoiny stojące za twoim ecashem. Dodanie wymaga raz internetu. Potem tokeny z niej da się odbierać offline.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1377,6 +1377,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· zostanie przeniesione",
   "wallet.mint.issued_by": "Wydane przez",
   "wallet.mint.test_badge": "Test",
+  "wallet.mint.notice": "Wiadomość od {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Doładowanie portfela Airhop",
@@ -1398,7 +1399,7 @@ export const strings: Strings = {
     "Ta faktura wygasła. Jeśli już ją opłaciłeś, saldo zostanie dopisane automatycznie.",
   "wallet.ln.waiting_expires": "Czekanie na płatność · wygasa za {countdown}",
   "wallet.ln.withdraw_body":
-    "Wklej fakturę bolt11, a mennica opłaci ją z twojego ecasha. Najpierw dostajesz wycenę rezerwy na trasowanie; czego trasowanie nie zużyje, wraca na twoje saldo.",
+    "Wklej fakturę bolt11, a mennica opłaci ją z twojego ecasha. Najpierw dostajesz wycenę rezerwy na trasowanie. Czego trasowanie nie zużyje, wraca na twoje saldo.",
   "wallet.ln.up_to": "do {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Zapłać {amount} {unit}",
@@ -1651,7 +1652,7 @@ export const strings: Strings = {
     "Nie udało się uruchomić aparatu. Zamknij inne aplikacje aparatu i spróbuj ponownie.",
   "wallet.scan.close": "Zamknij skaner",
   "wallet.scan.on_device":
-    "Odczyt odbywa się na tym urządzeniu; nic nigdzie nie jest wysyłane.",
+    "Odczyt odbywa się na tym urządzeniu. Nic nigdzie nie jest wysyłane.",
   "wallet.scan.aim_token": "Wyceluj w kod QR z ecash.",
   "wallet.scan.aim_invoice": "Wyceluj w kod QR faktury Lightning.",
   "wallet.scan.title_token": "Skanowanie ecash",
@@ -1787,7 +1788,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Ta faktura wygasła.",
   "wallet.svc.invoice_unpaid": "Faktura nie została jeszcze opłacona.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Stan płatności nieznany; sprawdzony ponownie przy następnym odświeżeniu.",
+    "{reason} Stan płatności nieznany. Sprawdzony ponownie przy następnym odświeżeniu.",
   "wallet.svc.melt_change_pending": "Twoja faktura została opłacona.",
   "wallet.svc.melt_change_pending_body":
     "Mennica nie zwróciła jeszcze niewykorzystanej opłaty za trasowanie. Zostanie odebrana automatycznie przy następnym odświeżeniu i nic w międzyczasie nie ginie.",
@@ -1830,7 +1831,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Ta płatność wskazuje mennicę, z której nie korzystasz.",
   "wallet.svc.unknown_mint_body":
-    "Dodaj tę mennicę sam, jeśli jej ufasz; nic nie jest realizowane w mennicy, której nie wybrałeś.",
+    "Dodaj tę mennicę sam, jeśli jej ufasz. Nic nie jest realizowane w mennicy, której nie wybrałeś.",
   "wallet.svc.locked_undelivered":
     "Przypisane do ich klucza, ale jeszcze niedostarczone. Udostępnij token z tej transakcji, żeby ją dokończyć.",
   "wallet.svc.swap_lost":
@@ -2230,13 +2231,11 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Trasowanie przez Tor jest niedostępne w tej kompilacji.",
   "settings.conn.tor_timeout":
-    "Tor jeszcze się nie połączył. Zostaje włączony i próbuje dalej; zakładka Mesh powie, kiedy trasuje ruch albo czy ta sieć go blokuje.",
+    "Tor jeszcze się nie połączył. Zostaje włączony i próbuje dalej. Zakładka Mesh powie, kiedy trasuje ruch albo czy ta sieć go blokuje.",
   "settings.conn.tor_failed":
     "Nie udało się uruchomić Tor. Spróbuj ponownie za chwilę.",
   "settings.conn.tor_bad_bridges":
     "Tor nie mógł użyć tych linii mostków. Sprawdź je albo wybierz inne połączenie.",
-  "settings.conn.tor_port_busy":
-    "Port potrzebny Tor zajmuje inna aplikacja, często inna aplikacja z Tor. Zamknij ją i spróbuj ponownie.",
   "settings.tor.status": "Status Tor",
   "settings.tor.connection": "Połączenie",
   "settings.tor.mode_off": "Bezpośrednie",
@@ -2259,7 +2258,7 @@ export const strings: Strings = {
   "settings.tor.retry": "Spróbuj ponownie",
   "settings.conn.mint_clearnet": "Zezwól na ruch do mennicy przez otwartą sieć",
   "settings.conn.mint_clearnet_desc":
-    "Tor na iOS obejmuje tylko Nostr. Zostaw wyłączone, żeby blokować zapytania do mennicy; ecash przez sieć mesh działa tak czy inaczej.",
+    "Tor na iOS obejmuje tylko Nostr. Zostaw wyłączone, żeby blokować zapytania do mennicy. Ecash przez sieć mesh działa tak czy inaczej.",
   "settings.conn.gateway": "Brama internetowa",
   "settings.conn.gateway_desc":
     "Użycz swojego połączenia telefonowi bez internetu w pobliżu, żeby wciąż sięgał kanałów lokalizacyjnych",
@@ -2570,17 +2569,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Otwórz politykę prywatności",
 
   // ---- Settings: support ----
-  "settings.support.card": "Karta albo UPI",
-  "settings.support.card_desc":
-    "Bankowość internetowa i portfele, na całym świecie",
-  "settings.support.card_a11y":
-    "Wesprzyj kartą, przez UPI, bankowość internetową albo portfel",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Co miesiąc albo jednorazowo, bez prowizji platformy",
   "settings.support.sponsors_a11y": "Wesprzyj przez GitHub Sponsors",
   "settings.support.note":
-    "Buduję Airhop po godzinach. Nie ma inwestorów ani reklam. Jeśli aplikacja ci się przydaje, wpłata bardzo pomaga utrzymać rozwój w toku. Każda funkcja i tak zostaje darmowa.",
+    "Buduję Airhop po godzinach. Nie ma inwestorów ani reklam. Jeśli aplikacja ci się przydaje, wpłata pomaga mi dalej nad nią pracować. Każda funkcja i tak zostaje darmowa.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Wersja",

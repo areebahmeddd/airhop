@@ -55,7 +55,8 @@ export default function LanguageSuggestion() {
           transition={{ duration: 0.2, ease: "easeOut" }}
           className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4"
         >
-          <div
+          <aside
+            aria-label={T("settings.language.label")}
             lang={spec.code}
             dir={spec.direction}
             className="pointer-events-auto flex max-w-full items-center gap-2 rounded-full border border-line bg-card py-1.5 ps-4 pe-1.5 text-[13px] text-secondary"
@@ -88,7 +89,7 @@ export default function LanguageSuggestion() {
             >
               <X size={14} aria-hidden="true" />
             </button>
-          </div>
+          </aside>
         </motion.div>
       )}
     </AnimatePresence>

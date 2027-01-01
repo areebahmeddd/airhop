@@ -4,7 +4,7 @@
 // It counts nothing itself. background-notice.ts pushes a snapshot through
 // AirhopAppModule into the App Group, and asks WidgetKit to reload, so this
 // and the Mesh tab cannot disagree. MeshWidgetState.swift decides what a
-// snapshot means; Android draws the same states from the same rules.
+// snapshot means. Android draws the same states from the same rules.
 //
 // Drawn to match the Android widget and the app: theme.ts colors, the pixel
 // mark, the count as the app draws a display figure.

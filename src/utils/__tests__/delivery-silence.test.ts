@@ -6,7 +6,7 @@
 // a lost phone look the same, so one rule covers them all.
 //
 // It must not be called failure. Gift wraps sit on relays and the inbox asks
-// for them with no lower time bound, so a peer returning after three weeks
+// for them with no lower time bound, so a peer returning after 3 weeks
 // still receives everything.
 
 import type { ChatMessage } from "@store/chat-store";
@@ -65,8 +65,8 @@ describe("unconfirmedSince", () => {
     expect(unconfirmedSince(messages, NOW)).toBeNull();
   });
 
-  // So is a reply. Someone reading and not answering is a normal conversation;
-  // what matters is whether anything reaches them.
+  // So is a reply. Someone reading and not answering is a normal conversation.
+  // What matters is whether anything reaches them.
   it("restarts from an inbound message", () => {
     const messages = [
       mine({ timestampMs: NOW - 30 * DAY }),

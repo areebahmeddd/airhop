@@ -37,7 +37,7 @@ export interface LanPort {
   // The app asked to open a link to a peer it was told about.
   connect(serviceName: string): void;
   listenPort(): number;
-  // The app dialed an address under a link ID of its own choosing; returns
+  // The app dialed an address under a link ID of its own choosing. Returns
   // whether anything answered.
   connectAddress(host: string, port: number, linkID: string): boolean;
   closeLink(linkID: string): void;
@@ -117,7 +117,7 @@ export class LanFabric {
         return address === undefined ? [] : [{ address, prefixLength: 24 }];
       },
       write: (linkID, dataBase64) => this.onWrite(node.id, linkID, dataBase64),
-      // Replaced by the device when it attaches; this default keeps the type
+      // Replaced by the device when it attaches. This default keeps the type
       // honest for a node that never wires an emitter.
       emit: () => undefined,
     };

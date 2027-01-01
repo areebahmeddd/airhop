@@ -38,8 +38,8 @@ export function classifyScan(
   return null;
 }
 
-// With or without the NIP-21 `nostr:` scheme. Shape only; the zap sheet
-// decodes it.
+// With or without the NIP-21 `nostr:` scheme. Checks the shape only, since the
+// zap sheet decodes it.
 function bareNpub(raw: string): string | null {
   const trimmed = raw.trim().replace(/^nostr:/i, "");
   return /^npub1[02-9ac-hj-np-z]{58}$/i.test(trimmed)
@@ -48,10 +48,11 @@ function bareNpub(raw: string): string | null {
 }
 
 // bolt11 is bech32, so wallets encode it in either case, often behind a
-// `lightning:` scheme; normalized to the lowercase bare form the mint expects.
+// `lightning:` scheme. Normalized to the lowercase bare form the mint expects.
 // Only the network prefix is checked (`lnbc` mainnet, `lntb`/`lntbs` testnet,
-// `lnbcrt` regtest), all four accepted: the mint validates the invoice properly,
-// and a stricter local check would only reject invoices that are fine.
+// `lnbcrt` regtest), all four accepted: the mint validates the invoice
+// properly, and a stricter local check would only reject invoices that are
+// fine.
 //
 // A unified QR (a BIP21 `bitcoin:` URI with a `lightning` parameter, which
 // most wallets and payment processors print) carries an invoice beside an

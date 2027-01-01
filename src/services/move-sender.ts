@@ -64,10 +64,10 @@ export type SenderState =
   | { phase: "connecting" }
   // Connected, nothing frozen: the person compares these with the new phone's.
   | { phase: "verify"; words: string[] }
-  // Transfer tapped; the new phone has not said its words match yet.
+  // Transfer tapped, but the new phone has not said its words match yet.
   | { phase: "awaiting" }
   | { phase: "sending"; progress: number }
-  // Everything sent; the new phone is installing it.
+  // Everything sent, and the new phone is installing it.
   | { phase: "finishing" }
   | { phase: "erasing" }
   | { phase: "done"; keysDestroyed: boolean }
@@ -233,7 +233,7 @@ export class MoveSender {
     this.commitTimer = setTimeout(() => this.unconfirmed(), COMMIT_TIMEOUT_MS);
   }
 
-  // Only until the stream ends; after that the new phone may have committed.
+  // Only until the stream ends. After that the new phone may have committed.
   cancel(): void {
     if (this.ended || this.settled) return;
     this.canceled = true;
@@ -241,7 +241,7 @@ export class MoveSender {
       this.fail("canceled", false);
       return;
     }
-    // Settled first so the stream stops; torn down once the abort has left.
+    // Settled first so the stream stops, and torn down once the abort has left.
     this.settled = true;
     void settleOr(
       this.send(encodeAbort(MoveAbortReason.CANCELED)),
@@ -304,8 +304,8 @@ export class MoveSender {
   }
 
   // Stops every writer to the stores about to be read. A mint call in flight
-  // drops its answer on the new wallet epoch; it recorded its outputs first, so
-  // the new phone's reconcile recovers them.
+  // drops its answer on the new wallet epoch, but it recorded its outputs
+  // first, so the new phone's reconcile recovers them.
   private freeze(): void {
     setMoveMarker("sending");
     this.frozen = true;

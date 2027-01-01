@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useInView<T extends HTMLElement>(rootMargin = "300px") {
+export function useInView<T extends Element>(rootMargin = "300px") {
   const ref = useRef<T | null>(null);
   const [inView, setInView] = useState(false);
 

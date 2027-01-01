@@ -1,6 +1,6 @@
 // The trimmer in the caption sheet: a preview above a filmstrip, with a handle
 // at each end of the part that will be sent. Drag a handle to move that end,
-// or the part between them to slide it along a long video; the preview shows
+// or the part between them to slide it along a long video. The preview shows
 // the frame under the finger and plays the chosen part on a loop.
 //
 // The handles move on the UI thread and report the range to the sheet only
@@ -60,7 +60,7 @@ const HANDLE_SLOP = (MIN_TOUCH - HANDLE_WIDTH) / 2;
 const FRAME_BORDER = 2;
 // A portrait-ish cell per still, about as many as fit without squeezing.
 const FRAME_CELL_WIDTH = 36;
-// Seeking on every frame of a drag outruns the decoder; a few times a second
+// Seeking on every frame of a drag outruns the decoder. A few times a second
 // keeps the preview on the finger.
 const SCRUB_INTERVAL_MS = 80;
 // A screen reader moves a handle a second at a time.
@@ -71,7 +71,7 @@ type Edge = "start" | "end" | "slide";
 interface Props {
   uri: string;
   durationMs: number;
-  // Where the handles start; later moves are reported through onChange.
+  // Where the handles start. Later moves are reported through onChange.
   initialRange: TranscodeRange;
   onChange: (range: TranscodeRange) => void;
   // Whether the preview holds the thread's one sound, and how it takes it.
@@ -413,7 +413,7 @@ export default function VideoTrimmer({
   );
 }
 
-// The player is a native handle whose properties are its API; there is no
+// The player is a native handle whose properties are its API, so there is no
 // setter method to call instead.
 function seek(player: VideoPlayer, ms: number): void {
   player.currentTime = ms / 1000;

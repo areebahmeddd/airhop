@@ -186,7 +186,7 @@ test("losing the network is never acted on", async () => {
   expect(mockRevalidateTor).not.toHaveBeenCalled();
 });
 
-// The pool is being built at launch; the first reading is a baseline only.
+// The pool is being built at launch, so the first reading is only a baseline.
 test("the first reading after launch never nudges", async () => {
   await watch(null);
   emit(WIFI);

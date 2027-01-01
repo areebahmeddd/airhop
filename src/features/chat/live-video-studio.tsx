@@ -3,7 +3,7 @@
 //
 // The route picks the quality (liveVideoQualityFor): once as the camera opens,
 // and again at Go live, since peers come and go while the preview runs. Before
-// going live the camera and the microphone can be changed; once live only the
+// going live the camera and the microphone can be changed. Once live, only the
 // camera can, since START has told viewers what the stream carries. End, close
 // and system back ask first (End, Discard or Keep streaming). Every other way
 // out (the app going to the background, the camera being taken, the thread
@@ -375,8 +375,8 @@ export default function LiveVideoStudio({
           </Pressable>
           {live ? (
             <View style={styles.liveRow}>
-              {/* Announced once, on going live; the timer below changes
-                  every second and would be read out every second. */}
+              {/* Announced once, on going live. The timer below changes every
+                  second and would be read out every second. */}
               <LiveBadge accessibilityLiveRegion="polite" />
               <Text style={styles.timer}>
                 {formatDuration(Math.floor((stats?.elapsedMs ?? 0) / 1000))}

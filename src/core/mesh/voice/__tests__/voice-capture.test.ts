@@ -466,11 +466,11 @@ describe("CANCELED is repeated", () => {
     jest.useRealTimers();
   });
 
-  it("sends the same retraction three times inside half a second", async () => {
+  it("sends the same retraction 3 times inside half a second", async () => {
     const { packets, session, feed } = makeSession();
     await session.startPtt();
     // Enough audio for the burst to have been announced. A retraction only
-    // exists for a burst somebody was told about; see the empty-burst case.
+    // exists for a burst somebody was told about (see the empty-burst case).
     hold(feed);
     await session.cancelPtt();
 
@@ -591,7 +591,7 @@ describe("framesToAdtsFile", () => {
 });
 
 describe("burst duration ceiling", () => {
-  it("stops emitting once the burst passes two minutes", async () => {
+  it("stops emitting once the burst passes 2 minutes", async () => {
     const now = jest.spyOn(performance, "now");
     try {
       now.mockReturnValue(1_000_000);
@@ -625,7 +625,7 @@ describe("burst duration ceiling", () => {
       hold(feed);
       await session.stopPtt();
 
-      // The END is what tells every listener the burst is over; suppressing
+      // The END is what tells every listener the burst is over. Suppressing
       // frames must never suppress that, or the far side waits for a timeout.
       const last = decodeBurstPacket(packets[packets.length - 1].payload);
       expect(last?.kind).toBe("end");
@@ -767,7 +767,7 @@ describe("exact control packet lengths", () => {
       expect(decodeBurstPacket(plusOne(start))).toBeNull();
     });
 
-    it(`END takes exactly six bytes (${label})`, () => {
+    it(`END takes exactly 6 bytes (${label})`, () => {
       const end = encodeBurstEnd(burstID, 9, 8, 512, scope);
       expect(decodeBurstPacket(end)?.kind).toBe("end");
       expect(decodeBurstPacket(end.slice(0, -1))).toBeNull();

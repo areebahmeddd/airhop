@@ -58,7 +58,7 @@ Aliases are declared in `tsconfig.json` and mirrored in `package.json` under `je
 
 `core/` contains the protocol implementation and is free of React, radios and native modules. It persists only through `crypto/keychain.ts` and the MMKV handles in `store/mmkv.ts`, and its one network piece is the Nostr relay client. That keeps the protocol deterministic and fully testable in CI without requiring a React Native runtime.
 
-Code that communicates with the outside world, such as BLE, Nostr relays, or Cashu mints, lives in `services/`, which wires the pure protocol into the runtime.
+Other code that communicates with the outside world, such as BLE or Cashu mints, lives in `services/`, which wires the pure protocol into the runtime.
 
 ## Testing
 

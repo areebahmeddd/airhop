@@ -38,8 +38,8 @@ final class AirhopTorModule: RCTEventEmitter {
 
   // MARK: - JS-callable methods
 
-  /// Enable and start Arti. Resolves when the start has been initiated
-  /// (not necessarily when bootstrap is complete; use awaitTorReady for that).
+  /// Enable and start Arti. Resolves when the start has been initiated, not
+  /// when bootstrap is complete. Use awaitTorReady for that.
   @objc
   func startTor(
     _ bridgeLines: NSString,
@@ -73,9 +73,8 @@ final class AirhopTorModule: RCTEventEmitter {
   }
 
   /// The rejection codes tor-routing.ts branches on, matching TorStartFailure
-  /// in ArtiNative.kt. Only the failures with a different remedy are told
-  /// apart: bridge lines Arti refused, which retrying cannot fix, and a SOCKS
-  /// port another Tor client holds.
+  /// in ArtiNative.kt. Bridge lines Arti refused are told apart because
+  /// retrying cannot fix them.
   private static func rejection(
     for failure: AirhopTorStartFailure
   ) -> (code: String, message: String) {
@@ -86,8 +85,6 @@ final class AirhopTorModule: RCTEventEmitter {
       switch rc {
       case AirhopTorRC.bridgeLine, AirhopTorRC.bridgeTransport:
         return ("tor_bridge_rejected", "arti refused the bridge lines (rc=\(rc))")
-      case AirhopTorRC.bind:
-        return ("tor_port_busy", "the Tor port is in use (rc=\(rc))")
       default:
         return ("tor_start_failed", "arti start failed (rc=\(rc))")
       }
@@ -121,7 +118,7 @@ final class AirhopTorModule: RCTEventEmitter {
     }
   }
 
-  /// A no-op here. Android holds its HTTP stack on a dead proxy; on iOS only
+  /// A no-op here. Android holds its HTTP stack on a dead proxy. On iOS only
   /// the Nostr WebSocket is proxied, and it is held in JS, while the wallet and
   /// Blossom media already refuse while Tor is on.
   @objc
@@ -170,7 +167,6 @@ final class AirhopTorModule: RCTEventEmitter {
       // "starting": the banner has to be able to say the network refused
       // rather than spinning forever.
       "isStarting": status.running && !status.ready && !status.blocked,
-      "port": status.ready ? AirhopTorEndpoint.socksPort : 0,
       "progress": status.progress,
       "bootstrapSummary": ArtiStatus.summary,
     ]

@@ -4,7 +4,7 @@
 // nowhere, since their blinding factors lived only in memory. cashu-ts splits
 // prepare from `completeSwap`, which builds its request purely from the
 // preview, so a stored preview can be replayed. NUT-19 makes a replay of the
-// same request return the same signatures rather than "already spent"; NUT-09
+// same request return the same signatures rather than "already spent". NUT-09
 // restore of the stored blinded messages is the backstop.
 //
 // Stored with cashu-ts's own `serializeSwapPreview`, inside a version of ours:
@@ -26,7 +26,7 @@ import {
 // not half-read.
 const SWAP_PREVIEW_VERSION = 2;
 
-// A swap is a handful of proofs and outputs; anything this large is corruption.
+// A swap is a handful of proofs and outputs. Anything this large is corruption.
 const MAX_PREVIEW_ENTRIES = 512;
 
 export interface StoredSwapPreview {
@@ -64,8 +64,8 @@ export function swapPreviewOutputs(preview: SwapPreview): OutputDataLike[] {
   return [...(preview.keepOutputs ?? []), ...(preview.sendOutputs ?? [])];
 }
 
-// Outputs past this count belong to someone else (for example P2PK-locked);
-// recovery must not credit them to our balance.
+// Outputs past this count belong to someone else (for example P2PK-locked).
+// Recovery must not credit them to our balance.
 export function swapPreviewKeepCount(preview: SwapPreview): number {
   return preview.keepOutputs?.length ?? 0;
 }

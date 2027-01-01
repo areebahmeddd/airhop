@@ -570,7 +570,7 @@ export const strings: Strings = {
   "chat.info.today_at": "วันนี้ {time}",
   "chat.info.sending": "กำลังส่ง…",
   "chat.info.failed": "ส่งไม่สำเร็จ",
-  "chat.info.courier": "มีเพื่อนช่วยขนไป",
+  "chat.info.courier": "ส่งต่อให้คนที่อยู่ใกล้แล้ว",
   "chat.info.courier_desc": "ส่งมอบให้เมชเพื่อพยายามนำส่งอย่างดีที่สุด",
   "chat.info.sent": "ส่งแล้ว",
   "chat.info.queued": "รอส่ง",
@@ -1276,6 +1276,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· จะถูกย้าย",
   "wallet.mint.issued_by": "ออกโดย",
   "wallet.mint.test_badge": "ทดสอบ",
+  "wallet.mint.notice": "ข้อความจาก {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "เติมเงินกระเป๋า Airhop",
@@ -2064,8 +2065,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "เริ่ม Tor ไม่สำเร็จ ลองอีกครั้งในอีกสักครู่",
   "settings.conn.tor_bad_bridges":
     "Tor ใช้บรรทัดบริดจ์เหล่านี้ไม่ได้ ตรวจสอบบรรทัดเหล่านั้น หรือเลือกการเชื่อมต่อแบบอื่น",
-  "settings.conn.tor_port_busy":
-    "แอปอื่นกำลังใช้พอร์ตที่ Tor ต้องการ ซึ่งมักเป็นแอปอื่นที่รัน Tor อยู่ ปิดแอปนั้นแล้วลองอีกครั้ง",
   "settings.tor.status": "สถานะ Tor",
   "settings.tor.connection": "การเชื่อมต่อ",
   "settings.tor.mode_off": "ตรง",
@@ -2374,14 +2373,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "เปิดนโยบายความเป็นส่วนตัว",
 
   // ---- Settings: support ----
-  "settings.support.card": "บัตรหรือ UPI",
-  "settings.support.card_desc": "เน็ตแบงกิงและกระเป๋าเงินดิจิทัล ทั่วโลก",
-  "settings.support.card_a11y": "สนับสนุนด้วยบัตร UPI เน็ตแบงกิง หรือกระเป๋าเงินดิจิทัล",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "รายเดือนหรือครั้งเดียว ไม่มีค่าธรรมเนียมแพลตฟอร์ม",
   "settings.support.sponsors_a11y": "สนับสนุนผ่าน GitHub Sponsors",
   "settings.support.note":
-    "ผมสร้าง Airhop ในเวลาว่าง ไม่มีนักลงทุนและไม่มีโฆษณา หากมันมีประโยชน์กับคุณ การสนับสนุนจะช่วยให้การพัฒนาดำเนินต่อไปได้อีกยาว ไม่ว่าทางใดทุกฟีเจอร์ก็ยังคงใช้ฟรี",
+    "ผมสร้าง Airhop ในเวลาว่าง ไม่มีนักลงทุนและไม่มีโฆษณา หากมันมีประโยชน์กับคุณ การสนับสนุนจะช่วยให้ผมพัฒนามันต่อไปได้ ไม่ว่าทางใดทุกฟีเจอร์ก็ยังคงใช้ฟรี",
 
   // ---- Settings: about and version ----
   "settings.about.version": "เวอร์ชัน",

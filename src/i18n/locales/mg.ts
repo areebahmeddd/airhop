@@ -622,7 +622,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Androany {time}",
   "chat.info.sending": "Alefa…",
   "chat.info.failed": "Tsy voalefa",
-  "chat.info.courier": "Nentin'ny namana",
+  "chat.info.courier": "Nomena olona akaiky",
   "chat.info.courier_desc":
     "Natolotra ny harato mba hoentina araka izay azo atao",
   "chat.info.sent": "Nalefa",
@@ -907,7 +907,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Izay asainao amin'ny rohy ihany no mahavaky azy. Mijanona miafina amin'ny hafa rehetra izy, na dia amin'ny teboka akaiky aza.",
   "chat.info.public_privacy":
-    "Izay miditra rehetra dia mahavaky ny hafatra rehetra. Ampiasao ny hafatra mivantana ho an'ny resaka manokana; voafono tanteraka izy ireny.",
+    "Izay miditra rehetra dia mahavaky ny hafatra rehetra. Ampiasao ny hafatra mivantana ho an'ny resaka manokana. Voafono tanteraka izy ireny.",
   "chat.info.remove_member": "Esory ny mpikambana",
   "chat.info.remove_member_body":
     "Hesorina amin'ny vondrona i {name}? Hovaina ny lakilen'ny vondrona, ka tsy ho vakiny intsony ny hafatra vaovao.",
@@ -1271,7 +1271,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Naorina tsy misy Internet avy amin'ny ecash efa anananao. Tsy misy mivoaka ny volanao raha tsy efa nohamarininao fa tonga ny tapakila.",
   "wallet.send.fee_note":
-    "{spend} {unit} no mivoaka amin'ny volanao; ny {fee} fanampiny dia manefa ny saran'ny mpamoaka izay tokony haloany",
+    "{spend} {unit} no mivoaka amin'ny volanao. Ny {fee} fanampiny dia manefa ny saran'ny mpamoaka izay tokony haloany.",
   "wallet.send.qr_too_big":
     "Zaraina amin'ny vola madinika be loatra ity tapakila ity ka tsy mifanentana amin'ny kaody QR. Zarao na adikao, na havaozy any amin'ny mpamoaka mba hampiraisana azy.",
   "wallet.send.bearer_note":
@@ -1335,12 +1335,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Tsy voaray",
   "wallet.receive.title": "Mandray ecash",
   "wallet.receive.body":
-    "Apetaho ny tapakila Cashu. Rehefa an-tserasera dia vidina avy hatrany any amin'ny mpamoaka izy; raha tsy misy Internet dia tehirizina ary hamarinina ho azy amin'ny mpamoaka raha vao miverina an-tserasera ianao.",
+    "Apetaho ny tapakila Cashu. Rehefa an-tserasera dia vidina avy hatrany any amin'ny mpamoaka izy. Raha tsy misy Internet dia tehirizina ary hamarinina ho azy amin'ny mpamoaka raha vao miverina an-tserasera ianao.",
   "wallet.receive.scan": "Alaivo sary ny kaody QR ecash",
   "wallet.receive.receiving": "Raisina…",
   "wallet.receive.paste": "Apetaho avy amin'ny takelaka fitehirizana",
   "wallet.receive.trust_mint_body":
-    "Ampio i {mint} raha matoky ny mpitantana azy ihany ianao: ny mpamoaka no mitana ny Bitcoin manohana ny ecash-nao. Mila Internet indray mandeha ny fampidirana azy; aorian'izay dia azo raisina na tsy misy Internet aza ny tapakila avy aminy.",
+    "Ampio i {mint} raha matoky ny mpitantana azy ihany ianao: ny mpamoaka no mitana ny Bitcoin manohana ny ecash-nao. Mila Internet indray mandeha ny fampidirana azy. Aorian'izay dia azo raisina na tsy misy Internet aza ny tapakila avy aminy.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1405,6 +1405,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· hafindra",
   "wallet.mint.issued_by": "Navoakan'i",
   "wallet.mint.test_badge": "Andrana",
+  "wallet.mint.notice": "Hafatra avy amin'ny {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Fanampiana vola ao amin'ny kitapom-bola Airhop",
@@ -1427,7 +1428,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "Miandry fandoavam-bola · lany daty afaka {countdown}",
   "wallet.ln.withdraw_body":
-    "Apetaho ny faktiora bolt11 dia haloan'ny mpamoaka amin'ny ecash-nao izy. Homena tolotra momba ny tahiry saran-dalana aloha ianao; izay tsy lanin'ny lalana dia miverina amin'ny volanao.",
+    "Apetaho ny faktiora bolt11 dia haloan'ny mpamoaka amin'ny ecash-nao izy. Homena tolotra momba ny tahiry saran-dalana aloha ianao. Izay tsy lanin'ny lalana dia miverina amin'ny volanao.",
   "wallet.ln.up_to": "hatramin'ny {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Aloavy {amount} {unit}",
@@ -1684,7 +1685,7 @@ export const strings: Strings = {
     "Tsy afaka nandefa ny fakan-tsary. Akatony ny rindranasa fakan-tsary hafa ary andramo indray.",
   "wallet.scan.close": "Akatony ny mpaka sary",
   "wallet.scan.on_device":
-    "Vakiana eto amin'ity fitaovana ity izy; tsy misy alefa na aiza na aiza.",
+    "Vakiana eto amin'ity fitaovana ity izy. Tsy misy alefa na aiza na aiza.",
   "wallet.scan.aim_token": "Atodiho amin'ny kaody QR ecash.",
   "wallet.scan.aim_invoice":
     "Atodiho amin'ny kaody QR-n'ny faktiora Lightning.",
@@ -1832,7 +1833,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Lany daty io faktiora io.",
   "wallet.svc.invoice_unpaid": "Tsy mbola voaloa ny faktiora.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Tsy fantatra ny toe-javatry ny fandoavam-bola; hojerena indray amin'ny fanavaozana manaraka.",
+    "{reason} Tsy fantatra ny toe-javatry ny fandoavam-bola. Hojerena indray amin'ny fanavaozana manaraka.",
   "wallet.svc.melt_change_pending": "Voaloa ny faktiorao.",
   "wallet.svc.melt_change_pending_body":
     "Tsy mbola namerina ny saran-dalana tsy lany ny mpamoaka. Raisina ho azy izy amin'ny fanavaozana manaraka, ary tsy misy very mandritra izany.",
@@ -1877,7 +1878,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Manonona mpamoaka tsy ampiasainao io fandoavam-bola io.",
   "wallet.svc.unknown_mint_body":
-    "Ampio ny tenanao aloha io mpamoaka io raha matoky azy ianao; tsy misy vidina avy amin'ny mpamoaka tsy nofidinao.",
+    "Ampio ny tenanao aloha io mpamoaka io raha matoky azy ianao. Tsy misy vidina avy amin'ny mpamoaka tsy nofidinao.",
   "wallet.svc.locked_undelivered":
     "Mihidy amin'ny lakiley fa tsy mbola voatatitra. Zarao ny tapakila avy amin'ity fifanakalozana ity mba hamitana.",
   "wallet.svc.swap_lost":
@@ -2289,13 +2290,11 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Tsy misy ny fitondrana amin'ny Tor amin'ity kinova ity.",
   "settings.conn.tor_timeout":
-    "Tsy mbola mifandray i Tor. Mijanona mandeha izy ary manohy manandrana; hilaza ny takelaka Harato rehefa mitondra izy, na raha misakana azy ity tambajotra ity.",
+    "Tsy mbola mifandray i Tor. Mijanona mandeha izy ary manohy manandrana. Hilaza ny takelaka Harato rehefa mitondra izy, na raha misakana azy ity tambajotra ity.",
   "settings.conn.tor_failed":
     "Tsy afaka nanomboka ny Tor. Andramo indray afaka kelikely.",
   "settings.conn.tor_bad_bridges":
     "Tsy afaka nampiasa ireo tsipika tetezana ireo ny Tor. Hamarino izy ireo, na misafidiana fifandraisana hafa.",
-  "settings.conn.tor_port_busy":
-    "Misy rindranasa hafa mampiasa ny seranana ilain'ny Tor, matetika rindranasa hafa mampandeha Tor. Akatony izy, dia andramo indray.",
   "settings.tor.status": "Toetran'ny Tor",
   "settings.tor.connection": "Fifandraisana",
   "settings.tor.mode_off": "Mivantana",
@@ -2321,7 +2320,7 @@ export const strings: Strings = {
   "settings.conn.mint_clearnet":
     "Avelao ny fifamoivoizan'ny mpamoaka amin'ny tambajotra misokatra",
   "settings.conn.mint_clearnet_desc":
-    "Amin'ny iOS dia ny Nostr ihany no rakofan'ny Tor. Avelao vonoina mba hisakanana ny fangatahana any amin'ny mpamoaka; na ahoana na ahoana dia mbola mandeha ny ecash amin'ny harato.",
+    "Amin'ny iOS dia ny Nostr ihany no rakofan'ny Tor. Avelao vonoina mba hisakanana ny fangatahana any amin'ny mpamoaka. Na ahoana na ahoana dia mbola mandeha ny ecash amin'ny harato.",
   "settings.conn.gateway": "Vavahady Internet",
   "settings.conn.gateway_desc":
     "Ampindramo ny fifandraisanao amin'ny findy akaiky tsy misy Internet mba hahatratrarany ny fantsonan-toerana",
@@ -2633,18 +2632,13 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Sokafy ny Politikan'ny fiainana manokana",
 
   // ---- Settings: support ----
-  "settings.support.card": "Karatra na UPI",
-  "settings.support.card_desc":
-    "Banky an-tserasera sy kitapom-bola, manerantany",
-  "settings.support.card_a11y":
-    "Manohana amin'ny karatra, UPI, banky an-tserasera na kitapom-bola",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Isam-bolana na indray mandeha, tsy misy saran'ny sehatra",
   "settings.support.sponsors_a11y":
     "Manohana amin'ny alalan'ny GitHub Sponsors",
   "settings.support.note":
-    "Amboariko amin'ny fotoana malalaka ny Airhop. Tsy misy mpampiasa vola ary tsy misy dokambarotra. Raha mahasoa anao izy, dia manampy be ny fanomezana mba tsy hijanona ny fampandrosoana. Na ahoana na ahoana, maimaim-poana foana ny fiasa rehetra.",
+    "Amboariko amin'ny fotoana malalaka ny Airhop. Tsy misy mpampiasa vola ary tsy misy dokambarotra. Raha mahasoa anao izy, dia manampy ahy hanohy ny asa aminy ny fanomezana. Na ahoana na ahoana, maimaim-poana foana ny fiasa rehetra.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Kinova",

@@ -243,7 +243,7 @@ export default function ProfileScreen({
 
   // The QR encodes a full contact card (peer ID, the Noise, Ed25519 and Nostr
   // public keys, and the nickname), not just the peer ID. A bare ID carries
-  // nothing a scanner can verify or encrypt to; the card lets the other device
+  // nothing a scanner can verify or encrypt to. The card lets the other device
   // confirm the ID really is the fingerprint of these keys and open an
   // encrypted session immediately. The mesh service signs it with the identity
   // it already holds, so nobody can swap the Nostr key in a forwarded copy and
@@ -400,7 +400,7 @@ export default function ProfileScreen({
     }
   }
 
-  // A single tap opens the confirm sheet; three quick taps wipe at once with no
+  // A single tap opens the confirm sheet. Three quick taps wipe at once with no
   // confirmation, for when there is no time to read a sheet.
   const wipeTapCount = useRef(0);
   const wipeTapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -664,7 +664,7 @@ export default function ProfileScreen({
               pressed && styles.headerBtnPressed,
             ]}
             onPress={() => {
-              // A fresh start; only coming back from a result keeps the query.
+              // A fresh start. Only coming back from a result keeps the query.
               setSearchQuery("");
               openSection("search");
             }}

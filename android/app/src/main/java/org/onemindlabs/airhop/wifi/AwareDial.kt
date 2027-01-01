@@ -6,7 +6,7 @@ internal enum class Role {
     RESPONDER,
 }
 
-//   IDLE          known, nothing in flight; the tick decides when to dial
+//   IDLE          known, nothing in flight until the tick decides to dial
 //   REQUESTED     REQUEST sent, waiting for READY
 //   PATH_PENDING  a requestNetwork() is outstanding, in either role
 //   CONNECTED     a socket is open and registered
@@ -32,7 +32,7 @@ internal object AwareDial {
     const val MSG_BYTES = 1 + 8 + 1
 
     // The tiebreak token is regenerated per attach so it never identifies the
-    // device across sessions; the instance id is per process so a peer is
+    // device across sessions. The instance id is per process so a peer is
     // recognized while its app runs and unlinkable once it restarts. Both
     // travel in serviceSpecificInfo, token first.
     const val TOKEN_BYTES = 8
@@ -87,7 +87,8 @@ internal object AwareDial {
     }
 
     // Lower token dials first. A tie is a 1-in-2^64 coincidence, and dialing
-    // on it beats both sides waiting; so does a peer whose token is unknown.
+    // on it beats both sides waiting, and so does a peer whose token is
+    // unknown.
     fun prefersInitiator(mine: ByteArray, theirs: ByteArray?): Boolean {
         if (theirs == null) return true
         if (mine.size != TOKEN_BYTES || theirs.size != TOKEN_BYTES) return true
@@ -108,7 +109,7 @@ internal object AwareDial {
     // Whether a hello on an accepted socket may claim a link for its peer. Only
     // a responder receives inbound sockets, and its state is set when the
     // connect request arrives, before the data path exists, so a genuine hello
-    // always finds it. This ties an inbound socket to a path we opened; it does
+    // always finds it. This ties an inbound socket to a path we opened. It does
     // not tell a real peer's socket from another one naming that peer while it
     // is ours, which the interface check and radio range bound instead.
     fun acceptsInboundHello(role: Role?, state: DialState): Boolean =

@@ -10,8 +10,8 @@ describe("sharedRowID", () => {
     );
   });
 
-  // Anyone who read the ID can send other words under it; those must not
-  // take the genuine message's row.
+  // Anyone who read the ID can send other words under it. Those must not take
+  // the genuine message's row.
   it("gives other text under the same ID its own row", () => {
     expect(sharedRowID("m-1", "the gate is closed")).not.toBe(
       sharedRowID("m-1", "the gate is open"),

@@ -18,13 +18,13 @@ export const BITCHAT_URL = "https://bitchat.free";
 
 export const SOCIAL_LINKS = {
   x: "https://x.com/areebahmeddd",
-  instagram: "https://instagram.com/areebahmeddd",
+  nostr:
+    "https://njump.me/npub1zcly06ze70cy8qquza868wzmurlhqlrvvfgzrjrtnws8h6utmlxqztmn0p",
   linkedin: "https://linkedin.com/in/areebahmeddd",
 } as const;
 
 export const STORE_LINKS = {
   appStore: "https://apps.apple.com/app/airhop/id000000000",
-  testFlight: "https://testflight.apple.com/join/airhop",
   playStore:
     "https://play.google.com/store/apps/details?id=org.onemindlabs.airhop",
   zapstore: "https://zapstore.dev/apps/org.onemindlabs.airhop",

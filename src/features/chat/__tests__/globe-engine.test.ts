@@ -1,6 +1,6 @@
 // The globe engine's sequencing: the opening flight, the frame clock, when a
 // frame republishes the camera, and how touches end. The rules it sequences
-// are tested in src/utils/__tests__/globe-camera.test.ts; this pins the loop
+// are tested in src/utils/__tests__/globe-camera.test.ts. This pins the loop
 // that runs them on the UI thread, driven here by a fake clock.
 
 import { encodeGeohash, geohashCenter } from "@utils/geohash-grid";

@@ -873,7 +873,7 @@ test("C09b a genuine old LEAVE dressed as a sync reply is refused", async () => 
   );
   stop();
 
-  // A recording of alice's real, signed departure from ten minutes ago, and
+  // A recording of alice's real, signed departure from 10 minutes ago, and
   // an equally old message of hers, both re-tagged as replies. Neither ttl nor
   // IS_RSR is signed, so both signatures still verify.
   const at = s.world.wallClock() - 10 * 60_000;
@@ -949,12 +949,12 @@ function decodeWrite(dataBase64: string): Packet | null {
   return decodePacket(base64ToBytes(dataBase64));
 }
 
-// How many inbound msg1 a minute the limiter lets through, read off the limiter
-// itself so the scenario follows the constant.
+// How many inbound msg1 a minute the limiter lets through from one link, read
+// off the limiter itself so the scenario follows the constant.
 function inboundInitiationBudget(): number {
   const limiter = new HandshakeRateLimiter();
   let n = 0;
-  while (limiter.allowInboundInitiation(`budget-${String(n)}`, 0)) n++;
+  while (limiter.allowInitiation("one link", 0)) n++;
   return n;
 }
 
@@ -1057,22 +1057,21 @@ test("C12 a msg1 flood under random IDs stays bounded and first contact still co
   );
   s.check("bob's own first-contact DM completes during the flood", outbound);
 
-  // An inbound first contact waits out the minute, then completes from the
-  // outbox without anyone doing anything.
+  // Nor does the flood spend anyone else's: carol comes in over her own link.
   carol.send(`dm:${bob.peerID}`, "carol, first contact");
   const inbound = await waitFor(
     s.world,
     () => bob.texts(`dm:${carol.peerID}`).includes("carol, first contact"),
-    180_000,
+    10_000,
   );
   s.check(
-    "an inbound first-contact DM still lands once the window slides",
+    "an inbound first-contact DM lands during the flood too",
     inbound,
     `landed after ${String(s.world.now - floodStart)} ms`,
   );
   s.check(
     "expired handshakes do not accumulate",
-    pendingHandshakes(bob).size <= budget + 1,
+    pendingHandshakes(bob).size <= budget,
     `pending = ${String(pendingHandshakes(bob).size)}`,
   );
 
@@ -1358,7 +1357,10 @@ test("C14 after a restart, whoever announces first as a saved contact speaks for
     20_000,
   );
   s.check("bob saved alice with her proven signing key", saved);
-  s.world.say("TOPOLOGY_CHANGE", "alice leaves; bob restarts beside mallory");
+  s.world.say(
+    "TOPOLOGY_CHANGE",
+    "alice leaves and bob restarts beside mallory",
+  );
   radio.setTopology([["bob", "mallory"]]);
   bob.relaunch();
   bob.joinChannel(channel);
@@ -1614,7 +1616,7 @@ test("C14b a contact key from a forged link card gives way to a session proof", 
 test("C14c a session proof does not move a key a human verified", async () => {
   // C14b's other half. Bob scanned a card in person, so its key is his to
   // replace and nobody else's, even when a session proves possession of the
-  // Noise key it names. Here the scanned card was the forged one; the real
+  // Noise key it names. Here the scanned card was the forged one. The real
   // alice opens a session and proves hers, and bob keeps what he verified.
   const s = (scenario = new Scenario({
     id: "C14c",
@@ -1836,7 +1838,7 @@ test("C11b a genuine ratchet message replayed past dedup does not evict the sess
   // The frame is alice's own, sealed under the live session, so only the
   // session's replay window stands between it and a spent message key. Dedup
   // holds 1000 packet IDs and anyone in range can push that many inside the
-  // two-minute freshness window. Tearing a session down on that failure would
+  // 2-minute freshness window. Tearing a session down on that failure would
   // let any listener evict it at will.
   const s = (scenario = new Scenario({
     id: "C11b",
@@ -1865,7 +1867,7 @@ test("C11b a genuine ratchet message replayed past dedup does not evict the sess
   for (const d of cast) d.launch();
   await waitFor(s.world, () => bob.peers().includes(alice.peerID), 20_000);
 
-  // The first message opens the session and rides plain Noise; the ratchet is
+  // The first message opens the session and rides plain Noise. The ratchet is
   // seeded once each side has proven itself inside it, so the next one is a
   // ratchet message worth replaying.
   alice.send(`dm:${bob.peerID}`, "zero");
@@ -2187,7 +2189,7 @@ test("C16 a copied message ID cannot displace a room message", async () => {
 
 test("C15 a stranger in a location DM cannot hand over a friend's card", async () => {
   // Every field of alice's card is public. A stranger, known to bob only by a
-  // per-cell pseudonym, forwards it; bob has already shared his own, so an
+  // per-cell pseudonym, forwards it. Bob has already shared his own, so an
   // accepted card would fold the stranger's thread into alice's and every
   // later word from the pseudonym would read as hers. The card must carry
   // alice's own proof over this very conversation.
@@ -2420,7 +2422,7 @@ test("C18 a replayed announce on a silent link takes no carried mail", async () 
     await waitFor(s.world, () => bag.size > 0, 60_000),
   );
 
-  // Bob is across town, heard only by the ear; the pole is beside the carrier.
+  // Bob is across town, heard only by the ear. The pole is beside the carrier.
   radio.setTopology([
     ["carrier", "pole"],
     ["bob", "ear"],

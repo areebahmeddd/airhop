@@ -1,6 +1,8 @@
+import { useInView } from "@/hooks/useInView";
 import { FILL, INK, LINE, MONO, MUTED, SOFT } from "./primitives";
 
 export function FloodPropagation() {
+  const { ref, inView } = useInView<SVGSVGElement>("-60px");
   const nodes = [
     { x: 70, y: 150, ttl: "7", label: "you", sub: "" },
     { x: 250, y: 80, ttl: "6", label: "", sub: "" },
@@ -28,14 +30,17 @@ export function FloodPropagation() {
   ];
   return (
     <svg
+      ref={ref}
       viewBox="0 0 900 320"
       className="h-auto w-full"
       role="img"
       aria-label="A message flooding across the mesh, spending one hop at each phone, with duplicate copies dropped where paths rejoin"
     >
       <style>{`
-        @keyframes floodPulse { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
-        .flood-edge { animation: floodPulse 3s ease-in-out infinite; }
+        @keyframes floodReach { from { opacity: .25 } }
+        @media (prefers-reduced-motion: no-preference) {
+          .flood-edge { animation: floodReach 1.5s ease-in-out both; }
+        }
       `}</style>
       {edges.map((e, i) => {
         const from = nodes[e.a];
@@ -54,7 +59,10 @@ export function FloodPropagation() {
               strokeWidth={1.2}
               strokeDasharray="4 4"
               className="flood-edge"
-              style={{ animationDelay: `${i * 0.22}s` }}
+              style={{
+                animationDelay: `${i * 0.22}s`,
+                animationPlayState: inView ? undefined : "paused",
+              }}
             />
             {e.dup && (
               <g stroke={MUTED} strokeWidth={1.4} strokeLinecap="round">

@@ -617,7 +617,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Oggi alle {time}",
   "chat.info.sending": "Invio…",
   "chat.info.failed": "Invio non riuscito",
-  "chat.info.courier": "Trasportato da un amico",
+  "chat.info.courier": "Passato a qualcuno nelle vicinanze",
   "chat.info.courier_desc":
     "Affidato alla mesh perché faccia del suo meglio per consegnarlo",
   "chat.info.sent": "Inviato",
@@ -899,7 +899,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Possono leggerlo solo le persone che inviti tramite il link. Resta nascosto a tutti gli altri, anche ai peer vicini.",
   "chat.info.public_privacy":
-    "Chiunque si unisca può leggere ogni messaggio. Per parlare in privato usa un messaggio diretto; i messaggi diretti sono cifrati da un capo all’altro.",
+    "Chiunque si unisca può leggere ogni messaggio. Per parlare in privato usa un messaggio diretto. I messaggi diretti sono cifrati da un capo all’altro.",
   "chat.info.remove_member": "Rimuovi il membro",
   "chat.info.remove_member_body":
     "Rimuovere {name} dal gruppo? La chiave del gruppo ruota, così non potrà più leggere i nuovi messaggi.",
@@ -1253,7 +1253,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Costruito offline dall’ecash che possiedi già. Nulla lascia il tuo saldo in via definitiva finché non confermi che il token è arrivato.",
   "wallet.send.fee_note":
-    "{spend} {unit} lasciano il tuo saldo; i {fee} in più coprono la commissione del mint che altrimenti pagherebbe il destinatario",
+    "{spend} {unit} lasciano il tuo saldo. I {fee} in più coprono la commissione del mint che altrimenti pagherebbe il destinatario.",
   "wallet.send.qr_too_big":
     "Questo token è suddiviso tra troppe monete per entrare in un codice QR. Condividilo o copialo, oppure aggiorna presso il mint per consolidarlo.",
   "wallet.send.bearer_note":
@@ -1315,12 +1315,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Non è stato possibile ricevere",
   "wallet.receive.title": "Ricevi ecash",
   "wallet.receive.body":
-    "Incolla un token Cashu. Online viene riscosso subito presso il mint; offline viene conservato e confermato automaticamente con il mint appena torni online.",
+    "Incolla un token Cashu. Online viene riscosso subito presso il mint. Offline viene conservato e confermato automaticamente con il mint appena torni online.",
   "wallet.receive.scan": "Scansiona un codice QR ecash",
   "wallet.receive.receiving": "Ricezione…",
   "wallet.receive.paste": "Incolla dagli appunti",
   "wallet.receive.trust_mint_body":
-    "Aggiungi {mint} solo se ti fidi di chi lo gestisce: un mint custodisce il Bitcoin che garantisce il tuo ecash. Aggiungerlo richiede internet una volta; poi i suoi token si possono ricevere anche offline.",
+    "Aggiungi {mint} solo se ti fidi di chi lo gestisce: un mint custodisce il Bitcoin che garantisce il tuo ecash. Aggiungerlo richiede internet una volta. Poi i suoi token si possono ricevere anche offline.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1385,6 +1385,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· verrà spostato",
   "wallet.mint.issued_by": "Emesso da",
   "wallet.mint.test_badge": "Prova",
+  "wallet.mint.notice": "Messaggio da {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Ricarica del portafoglio Airhop",
@@ -1407,7 +1408,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "In attesa del pagamento · scade tra {countdown}",
   "wallet.ln.withdraw_body":
-    "Incolla una fattura bolt11 e il mint la paga con il tuo ecash. Prima ti viene indicata la riserva di instradamento; tutto ciò che l’instradamento non usa torna nel tuo saldo.",
+    "Incolla una fattura bolt11 e il mint la paga con il tuo ecash. Prima ti viene indicata la riserva di instradamento. Tutto ciò che l’instradamento non usa torna nel tuo saldo.",
   "wallet.ln.up_to": "fino a {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Paga {amount} {unit}",
@@ -1661,7 +1662,7 @@ export const strings: Strings = {
     "Non è stato possibile avviare la fotocamera. Chiudi le altre app che la usano e riprova.",
   "wallet.scan.close": "Chiudi lo scanner",
   "wallet.scan.on_device":
-    "Viene letto su questo dispositivo; nulla viene inviato da nessuna parte.",
+    "Viene letto su questo dispositivo. Nulla viene inviato da nessuna parte.",
   "wallet.scan.aim_token": "Inquadra un codice QR ecash.",
   "wallet.scan.aim_invoice": "Inquadra il codice QR di una fattura Lightning.",
   "wallet.scan.title_token": "Scansiona ecash",
@@ -1803,7 +1804,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Quella fattura è scaduta.",
   "wallet.svc.invoice_unpaid": "La fattura non è ancora stata pagata.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Stato del pagamento sconosciuto; verrà ricontrollato al prossimo aggiornamento.",
+    "{reason} Stato del pagamento sconosciuto. Verrà ricontrollato al prossimo aggiornamento.",
   "wallet.svc.melt_change_pending": "La tua fattura è stata pagata.",
   "wallet.svc.melt_change_pending_body":
     "Il mint non ha ancora restituito la commissione di instradamento non utilizzata. Viene riscossa automaticamente al prossimo aggiornamento e nel frattempo non si perde nulla.",
@@ -1848,7 +1849,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "Il mint non dichiara il supporto per NUT-{nut}.",
   "wallet.svc.unknown_mint": "Quel pagamento nomina un mint che non usi.",
   "wallet.svc.unknown_mint_body":
-    "Aggiungilo tu se ti fidi; non viene riscosso nulla da un mint che non hai scelto.",
+    "Aggiungilo tu se ti fidi. Non viene riscosso nulla da un mint che non hai scelto.",
   "wallet.svc.locked_undelivered":
     "Vincolato alla loro chiave ma non ancora consegnato. Condividi il token di questa transazione per completarla.",
   "wallet.svc.swap_lost":
@@ -2257,13 +2258,11 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "L’instradamento su Tor non è disponibile in questa build.",
   "settings.conn.tor_timeout":
-    "Tor non si è ancora connesso. Resta attivo e continua a provare; la scheda Mesh dirà quando sta instradando, o se questa rete lo sta bloccando.",
+    "Tor non si è ancora connesso. Resta attivo e continua a provare. La scheda Mesh dirà quando sta instradando, o se questa rete lo sta bloccando.",
   "settings.conn.tor_failed":
     "Impossibile avviare Tor. Riprova tra un momento.",
   "settings.conn.tor_bad_bridges":
     "Tor non è riuscito a usare queste righe bridge. Controllale o scegli un’altra connessione.",
-  "settings.conn.tor_port_busy":
-    "Un’altra app sta usando la porta che serve a Tor, spesso un’altra app che esegue Tor. Chiudila e poi riprova.",
   "settings.tor.status": "Stato di Tor",
   "settings.tor.connection": "Connessione",
   "settings.tor.mode_off": "Diretta",
@@ -2287,7 +2286,7 @@ export const strings: Strings = {
   "settings.conn.mint_clearnet":
     "Consenti il traffico verso il mint sulla rete in chiaro",
   "settings.conn.mint_clearnet_desc":
-    "Su iOS Tor copre solo Nostr. Lascialo disattivato per bloccare le richieste al mint; in ogni caso l’ecash sulla mesh continua a funzionare.",
+    "Su iOS Tor copre solo Nostr. Lascialo disattivato per bloccare le richieste al mint. In ogni caso l’ecash sulla mesh continua a funzionare.",
   "settings.conn.gateway": "Gateway internet",
   "settings.conn.gateway_desc":
     "Presta la tua connessione a un telefono vicino senza rete perché possa comunque raggiungere i canali di posizione",
@@ -2598,16 +2597,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Apri l’Informativa sulla privacy",
 
   // ---- Settings: support ----
-  "settings.support.card": "Carta o UPI",
-  "settings.support.card_desc": "Home banking e portafogli, in tutto il mondo",
-  "settings.support.card_a11y":
-    "Sostieni con carta, UPI, home banking o portafoglio",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Mensile o una tantum, senza commissioni di piattaforma",
   "settings.support.sponsors_a11y": "Sostieni tramite GitHub Sponsors",
   "settings.support.note":
-    "Costruisco Airhop nel tempo libero. Non ci sono investitori né pubblicità. Se ti è utile, un contributo aiuta molto a mantenere attivo lo sviluppo. In ogni caso ogni funzione resta gratuita.",
+    "Costruisco Airhop nel tempo libero. Non ci sono investitori né pubblicità. Se ti è utile, un contributo mi aiuta a continuare a lavorarci. In ogni caso ogni funzione resta gratuita.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Versione",

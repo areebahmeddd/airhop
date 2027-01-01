@@ -1,16 +1,16 @@
-// Reactions and quoted replies as a thread renders them. The wire forms are
-// message-interaction's; these are the thread's own rules on top: which rows
-// hide, which take a reaction, which message a quote opens, and how a reply's
-// header fits a DM.
+// The thread's own rules for reactions and quoted replies. Their wire forms are
+// message-interaction's.
 
 import {
   encodeReaction,
   encodeReply,
   parseReply,
+  QUICK_REACTION_PALETTE,
 } from "@core/mesh/wire/message-interaction";
 import type { ChatMessage } from "@store/chat-store";
 import {
   canReactTo,
+  doubleTapReactions,
   findQuotedMessage,
   isRetractedReaction,
   previewRow,
@@ -230,6 +230,45 @@ describe("findQuotedMessage", () => {
   it("returns null when nothing matches", () => {
     const reply = { quotedSender: "carol", quotedSnippet: "hello" };
     expect(findQuotedMessage([row()], 1, reply, preview)).toBeNull();
+  });
+});
+
+describe("doubleTapReactions", () => {
+  function doubleTap(thread: ChatMessage[], target: ChatMessage) {
+    const chips = threadReactions(thread).reactionsByMessageID.get(target.id);
+    const own = new Set(
+      (chips ?? []).filter((c) => c.includesCurrentUser).map((c) => c.emoji),
+    );
+    for (const emoji of doubleTapReactions(own)) {
+      thread.push(
+        row({ isMine: true, text: encodeReaction(emoji, target.id) }),
+      );
+    }
+    return threadReactions(thread).reactionsByMessageID.get(target.id);
+  }
+
+  it("adds the palette's heart, then takes it back", () => {
+    const target = row();
+    const thread = [target];
+    const [heart] = doubleTapReactions(undefined);
+    expect(QUICK_REACTION_PALETTE).toContain(heart);
+    expect(doubleTap(thread, target)).toEqual([
+      { emoji: heart, count: 1, includesCurrentUser: true },
+    ]);
+    expect(doubleTap(thread, target)).toBeUndefined();
+  });
+
+  it("takes back every reaction of yours and leaves other people's", () => {
+    const target = row();
+    const thread = [
+      target,
+      row({ senderID: BOB, text: encodeReaction("👍", target.id) }),
+      row({ isMine: true, text: encodeReaction("👍", target.id) }),
+      row({ isMine: true, text: encodeReaction("🔥", target.id) }),
+    ];
+    expect(doubleTap(thread, target)).toEqual([
+      { emoji: "👍", count: 1, includesCurrentUser: false },
+    ]);
   });
 });
 

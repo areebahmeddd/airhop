@@ -1,7 +1,7 @@
 // Jest mock for expo-network.
 //
 // The real module resolves a native module at import time, which throws under
-// jest-expo. The surface is what services/reachability uses; tests that need
+// jest-expo. The surface is what services/reachability uses. Tests that need
 // the listener drive `emit` themselves.
 const listeners = new Set();
 

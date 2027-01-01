@@ -58,7 +58,7 @@ final class SurfaceRegistryTests: XCTestCase {
 
   func testASurfaceBackInTheWindowWaitsForAKeyframe() {
     // A full-screen presentation takes the thread out of the window and puts
-    // it back; its layer missed every unit in between.
+    // it back. Its layer missed every unit in between.
     let registry = SurfaceRegistry<Surface>()
     let bubble = Surface()
     registry.attach(bubble, key: key)

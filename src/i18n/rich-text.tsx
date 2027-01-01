@@ -27,8 +27,8 @@ const PLACEHOLDER = /\{(\w+)\}/g;
 
 // Renders a translated string with some placeholders filled by React nodes.
 //
-// Plain-text vars go in `vars` and are substituted exactly as `t()` does them;
-// node vars go in `nodes`. A placeholder with no match is left visible rather
+// Plain-text vars go in `vars` and are substituted exactly as `t()` does them.
+// Node vars go in `nodes`. A placeholder with no match is left visible rather
 // than blanked, so a missing value shows up in a screenshot instead of reading
 // as a dropped word.
 //

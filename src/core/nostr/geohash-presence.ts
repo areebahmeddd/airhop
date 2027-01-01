@@ -127,7 +127,7 @@ export interface PresenceConfig {
 // Whether presence may be broadcast into a cell of this precision.
 //
 // A heartbeat is a public statement that you are inside a cell. At precision 6
-// and finer that cell is a neighborhood, a block, a building; region, province
+// and finer that cell is a neighborhood, a block, a building. Region, province
 // and city are coarse enough that "someone is here" says little about who.
 //
 // The spec states the UI consequence: a fine-grained channel showing "0 people"

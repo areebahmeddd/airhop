@@ -36,7 +36,7 @@ export interface OwedGroupState {
 export const OWED_STATE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Per-peer cap. A creator repeatedly re-keying a group a member never joins
-// would otherwise grow this without bound; only the newest states can still be
+// would otherwise grow this without bound. Only the newest states can still be
 // at a live epoch, so the oldest are the ones to drop.
 const MAX_PER_PEER = 8;
 

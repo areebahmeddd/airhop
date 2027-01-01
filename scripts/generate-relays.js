@@ -14,7 +14,7 @@
 //
 // Rows are canonicalized, not copied: the feed lists many hosts twice, bare and
 // with an explicit :443, and those are one relay. The CSV stays byte-identical
-// to upstream so it can be diffed against the source; this module is the form
+// to upstream so it can be diffed against the source. This module is the form
 // the app loads.
 //
 // Run after updating that CSV:

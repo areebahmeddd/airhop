@@ -22,8 +22,8 @@ import type { AttachmentType } from "./chat-store";
 export type TransferDirection = "send" | "receive";
 // "stalled" means the transfer was progressing but has gone quiet: no bytes
 // moved for a while, usually because the peer drifted out of Bluetooth range.
-// It is not terminal. If progress resumes it flips back to "active"; if the
-// silence continues it is declared "failed".
+// It is not terminal. If progress resumes it flips back to "active". If the
+// silence continues, it is declared "failed".
 export type TransferStatus =
   "active" | "stalled" | "done" | "failed" | "canceled";
 
@@ -192,10 +192,10 @@ export const useTransferStore = create<TransferState>()((set, get) => ({
     setTimeout(() => get().dismiss(id), SETTLE_MS);
   },
 
-  // A send the user stopped. FileTransferService drops its queued fragments;
-  // this reflects it on the card, then clears the card quickly since a
-  // canceled transfer needs no lingering "done" state. A receive cannot be
-  // stopped, so its card is dismissed instead.
+  // A send the user stopped. FileTransferService drops its queued fragments.
+  // This reflects it on the card, then clears the card quickly since a canceled
+  // transfer needs no lingering "done" state. A receive cannot be stopped, so
+  // its card is dismissed instead.
   cancel(id) {
     set((state) => {
       const existing = state.transfers[id];

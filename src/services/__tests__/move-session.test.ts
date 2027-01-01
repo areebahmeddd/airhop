@@ -45,7 +45,7 @@ class LinkBus {
   private seq = 0;
   dials = 0;
   // Chaos: called with every frame the named side writes. "drop-link" cuts the
-  // connection instead of delivering it; "hold" parks the frame, and every
+  // connection instead of delivering it. "hold" parks the frame, and every
   // frame after it, until release().
   intercept:
     ((from: Side, index: number) => "deliver" | "drop-link" | "hold") | null =
@@ -536,7 +536,8 @@ describe("device transfer, end to end", () => {
 
   it("the link dies mid-stream: nothing moves, the old phone runs again", async () => {
     const r = await rig();
-    // Frames 0-1 are the handshake, 2 the offer; cut on the first chunk.
+    // Frames 0-1 are the handshake and 2 the offer, so this cuts on the first
+    // chunk.
     r.bus.intercept = (from, index) =>
       from === "old" && index === 3 ? "drop-link" : "deliver";
     r.send();

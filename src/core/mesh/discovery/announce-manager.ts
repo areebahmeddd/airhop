@@ -9,11 +9,11 @@
 //   0x01  nickname           (UTF-8, up to 32 bytes)
 //   0x02  Noise static pub   (32 bytes X25519)
 //   0x03  Ed25519 signing pub (32 bytes)
-//   0x04  neighbor IDs       (bitchat; skipped, never written)
+//   0x04  neighbor IDs       (bitchat, skipped and never written)
 //   0x05  capabilities       (bitchat bitfield)
-//   0x06  bridge cell        (bitchat; the geohash a bridge serves)
-//   0xB0  firmware version   (Airlink; read, never written)
-//   0xB1  relay role         (Airlink; read, never written)
+//   0x06  bridge cell        (bitchat, the geohash a bridge serves)
+//   0xB0  firmware version   (Airlink, read but never written)
+//   0xB1  relay role         (Airlink, read but never written)
 //
 // Nothing here names the phone's Nostr key. An announce floods to everyone in
 // range, so a key in it would tie the radio identity to an internet inbox for
@@ -86,9 +86,9 @@ const MAX_GEOHASH_BYTES = 12;
 //
 // An Airlink relay holds a Noise identity and signs announces, so it lands in
 // the roster looking like a person nobody can reach. Bit 0 of 0xB1 marks it as
-// a dedicated relay; 0xB0 beside it carries the firmware's version. Both sit
-// far outside the 0x01-0x06 range bitchat assigns, and a phone that does not
-// know them skips them.
+// a dedicated relay, and 0xB0 beside it carries the firmware's version. Both
+// sit far outside the 0x01-0x06 range bitchat assigns, and a phone that does
+// not know them skips them.
 //
 // Presentation only, and it has to stay that way: a node signs its own
 // announce, so anyone can claim to be a relay. The claim draws the peer as
@@ -123,7 +123,7 @@ export const Capability = {
   // same bit inside an authenticated 0x21 decides anything.
   privateMedia: 1 << 8,
   // Stable private-media IDs are durably deduplicated by the receiver, so a
-  // sender may safely retry. Does not replace bit 8; it only adds retry.
+  // sender may safely retry. Adds retry to bit 8 rather than replacing it.
   privateMediaReceipts: 1 << 9,
   // Bit 10 is bitchat's, reserved for a test-build feature it keeps decodable
   // so the bit is never reused. bitchat allocates upward from bit 0, so
@@ -135,11 +135,11 @@ export const Capability = {
   // the peer it is talking to.
   //
   // Proven, never announced. A ring grant is per contact, so the bit only
-  // means something inside a 0x21 addressed to one peer ("I accept a ring
-  // from you"); a broadcast could only say "from somebody", which offers the
-  // action to people who would then be refused. The proof is re-sent whenever
-  // that peer's answer changes (mesh-service.reproveRingGrant). Each ring is
-  // still checked on arrival (notification-policy.ringVerdict).
+  // means something inside a 0x21 addressed to one peer ("I accept a ring from
+  // you"). A broadcast could only say "from somebody", which offers the action
+  // to people who would then be refused. The proof is re-sent whenever that
+  // peer's answer changes (mesh-service.reproveRingGrant). Each ring is still
+  // checked on arrival (notification-policy.ringVerdict).
   ring: 1 << 24,
   // Reads a location pin (NoisePayloadType.LOCATION_PIN, 0x50). Only the
   // authenticated bit counts: a pin to a peer without it would be dropped
@@ -165,7 +165,7 @@ export function encodeCapabilities(bits: number): Uint8Array {
   return new Uint8Array(bytes);
 }
 
-// Reads the low bytes into a JS-safe integer; bytes beyond the defined bits are
+// Reads the low bytes into a JS-safe integer. Bytes beyond the defined bits are
 // ignored for forward compatibility.
 export function decodeCapabilities(value: Uint8Array): number {
   let bits = 0;
@@ -179,10 +179,10 @@ export interface AnnounceInfo {
   nickname: string;
   noisePubKey: Uint8Array; // 32 bytes X25519
   signingPubKey: Uint8Array; // 32 bytes Ed25519
-  capabilities: number; // capability bits (TLV 0x05); 0 when absent
+  capabilities: number; // capability bits (TLV 0x05), 0 when absent
   bridgeGeohash?: string; // rendezvous cell a bridge peer advertises (TLV 0x06)
   firmwareVersion?: number; // relay firmware version (TLV 0xB0), packed
-  isRelay: boolean; // relay marker (TLV 0xB1 bit 0); false when absent
+  isRelay: boolean; // relay marker (TLV 0xB1 bit 0), false when absent
 }
 
 function writeTlv(buf: number[], type: number, value: Uint8Array): void {
@@ -207,7 +207,7 @@ export function encodeAnnouncePayload(
   writeTlv(buf, TLV_NOISE_PUB, identity.noiseStaticPubKey);
   writeTlv(buf, TLV_SIGNING_PUB, identity.signingPubKey);
 
-  // Only advertise capabilities when we have some; an absent TLV reads as none.
+  // Only advertise capabilities when we have some. An absent TLV reads as none.
   if (capabilities !== 0) {
     writeTlv(buf, TLV_CAPABILITIES, encodeCapabilities(capabilities));
   }
@@ -305,7 +305,7 @@ export class AnnounceManager {
   private broadcastFn: (() => void) | null = null;
   // Stamps of the announces this instance built, oldest first, for telling an
   // echo of ours from this identity on another phone. Kept for the freshness
-  // window only; ingress refuses anything older.
+  // window only, since ingress refuses anything older.
   private readonly stamped: number[] = [];
 
   // A signed ANNOUNCE ready to send. Nonzero capabilities ride TLV 0x05.
@@ -350,7 +350,7 @@ export class AnnounceManager {
   // Start broadcasting ANNOUNCE packets at the cadence above. Pass getLinkCount
   // so the manager can tell which state it is in on each tick.
   //
-  // Pass getCapabilities to include TLV 0x05; it is read on every tick so a
+  // Pass getCapabilities to include TLV 0x05. It is read on every tick, so a
   // toggled capability (e.g. the internet gateway) rides the next announce.
   start(
     identity: Identity,

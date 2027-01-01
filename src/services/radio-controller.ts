@@ -6,7 +6,7 @@
 // failures this design exists to prevent:
 //
 //   1. A permission grant is visible to the app before the Bluetooth stack
-//      honors it. A call issued in that window throws SecurityException; with
+//      honors it. A call issued in that window throws SecurityException. With
 //      the error swallowed and nothing retrying, a fresh install would sit with
 //      both radios dead until the user relaunched.
 //   2. On iOS, reporting every CBManager state callback to JS as a radio change
@@ -175,7 +175,7 @@ export class RadioController {
   // caller can say goodbye on links that are still open. `stop()` reaches the
   // native "stop scanning, stop advertising" call before it returns, so
   // anything sent afterwards goes to a transport already told to shut down.
-  // Suspending first keeps any later event from restarting the radios; the
+  // Suspending first keeps any later event from restarting the radios, and the
   // caller stops them once its farewells are on the wire.
   //
   // Safe to leave suspended: nothing restarts the radios while `running` is
@@ -219,7 +219,7 @@ export class RadioController {
     void this.reconcile();
   }
 
-  // A native adapter-state event. Reported for real transitions only; we still
+  // A native adapter-state event. Reported for real transitions only. We still
   // wait out the settle window before believing an ON, because the platform
   // announces the radio before it can accept work.
   onAdapterChanged(poweredOn: boolean): void {
@@ -367,7 +367,7 @@ export class RadioController {
       // Whatever the battery is doing, it is not why the mesh is down.
       useMeshStateStore.getState().setPowerSaving(false);
       // "unsupported" and the two permission refusals will not change without
-      // the user acting, and each has a banner asking them to; polling would
+      // the user acting, and each has a banner asking them to, so polling would
       // only burn battery. Everything else is worth waiting out.
       if (
         blocker !== "unsupported" &&
@@ -422,7 +422,7 @@ export class RadioController {
     });
     // Publish whether the user would NOTICE the reduction, which is not the same
     // as whether there is one. Backgrounded, every mode is reduced and nobody is
-    // waiting on discovery; on screen with a nearly flat battery, peers take
+    // waiting on discovery. On screen with a nearly flat battery, peers take
     // half a minute to appear and that needs saying. Recomputed on every pass,
     // not only on a change, because coming back to the foreground changes the
     // answer without necessarily changing the mode.
@@ -463,7 +463,7 @@ export class RadioController {
   // The platform refused a scan after accepting the call to start one. The one
   // failure the reconciler cannot observe for itself: startScan() resolved, so
   // `actual.scanning` is true and every later pass sees nothing to close.
-  // Android only; CoreBluetooth reports refusals as an adapter change.
+  // Android only, since CoreBluetooth reports refusals as an adapter change.
   onScanFailed(errorCode: number): void {
     this.actual.scanning = false;
     // scheduleRetry keeps the first timer it is given, so a pending 200ms

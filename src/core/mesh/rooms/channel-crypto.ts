@@ -30,7 +30,7 @@ const TAG_LEN = 16;
 
 // Domain separator so a channel key can never collide with another use.
 const NOSTR_INFO = new TextEncoder().encode("airhop-channel-nostr-v1");
-// secp256k1 group order; a valid private key is in [1, n-1].
+// secp256k1 group order. A valid private key is in [1, n-1].
 const SECP256K1_N = BigInt(
   "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
 );

@@ -6,9 +6,9 @@
 // leading or trailing dash, and no special-use name (RFC 6761, RFC 8375). An IP
 // literal is refused in every spelling. A WHATWG parser reads a host whose last
 // label "ends in a number" (decimal, 0x hex or leading-zero octal) as IPv4, so
-// 0x7f.1 is 127.0.0.1; no real TLD is numeric, so refusing those refuses
-// nothing legitimate. bitchat accepts a public IP literal; refusing all of
-// them is stricter, and leaves no private range to classify.
+// 0x7f.1 is 127.0.0.1. No real TLD is numeric, so refusing those refuses
+// nothing legitimate. bitchat accepts a public IP literal. Refusing all of them
+// is stricter and leaves no private range to classify.
 
 const SPECIAL_USE = ["localhost", "local", "internal", "home.arpa"];
 

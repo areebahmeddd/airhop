@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class Ipv4LiteralTest {
-    // A dotted quad becomes its four bytes, with nothing looked up.
+    // A dotted quad becomes its 4 bytes, with nothing looked up.
     @Test
     fun dottedQuadsParse() {
         assertArrayEquals(
@@ -17,7 +17,7 @@ class Ipv4LiteralTest {
         assertArrayEquals(byteArrayOf(10, 0, 0, 0), ipv4Literal("10.0.0.0")?.address)
     }
 
-    // Anything that would send a name to DNS, or is not four octets, is refused.
+    // Anything that would send a name to DNS, or is not 4 octets, is refused.
     @Test
     fun everythingElseIsRefused() {
         val refused =

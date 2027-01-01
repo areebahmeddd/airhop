@@ -36,7 +36,7 @@ import { useSettingsStore } from "./settings-store";
 export type AttachmentType = "image" | "voice" | "document" | "video";
 
 // Delivery lifecycle of an outgoing message (isMine only). "sent" means it left
-// the device; "delivered" and "read" are the recipient's receipts, over
+// the device, while "delivered" and "read" are the recipient's receipts, over
 // whichever transport carried them.
 export type MessageStatus =
   | "sending"
@@ -133,8 +133,8 @@ export interface ChatMessage {
   // send. Disappearing messages count from it rather than from `timestampMs`,
   // which is the sender's clock: a courier or Nostr message days late would
   // otherwise vanish on arrival, and a sender whose clock runs fast would keep
-  // theirs longer. Never sent. addMessage sets it; a row built outside it
-  // falls back to timestampMs.
+  // theirs longer. Never sent. A row built outside addMessage falls back to
+  // timestampMs.
   receivedAtMs?: number;
   isMine: boolean;
   attachment?: ChatAttachment;
@@ -158,7 +158,8 @@ export interface ChatMessage {
   //
   // `text` is still written and holds the rendering from the moment the row was
   // created, and is what the wire paths read. Read both through `messageText()`
-  // in `@utils/message-text`; never read `text` directly to put words on screen.
+  // in `@utils/message-text`. Never read `text` directly to put words on
+  // screen.
   systemKey?: CatalogKey;
   systemVars?: TranslationVars;
   // Set only on the sender's own outgoing copy of a forwarded message.
@@ -199,7 +200,7 @@ export interface ChatMessage {
   // A live stream someone is sending, rendered as a live picture until it
   // ends. Then the field goes and `attachment` holds the recording: this
   // phone's own reconstruction, replaced by the sender's file if one arrives.
-  // Only ever on a received row; a row still carrying it after a restart is
+  // Only ever on a received row. A row still carrying it after a restart is
   // stale and is dropped (see live-video-receiver.ts).
   liveVideo?: {
     // The stream ID, 16 lowercase hex.
@@ -208,8 +209,8 @@ export interface ChatMessage {
     startedAtMs: number;
     width: number;
     height: number;
-    // Whether START said the stream carries sound; a silent one offers no
-    // sound control.
+    // Whether START said the stream carries sound. A silent one offers no sound
+    // control.
     hasAudio: boolean;
   };
   // A Ring alert, tagged with a bell in message-bubble.tsx. `status` covers
@@ -241,7 +242,7 @@ interface ChatState {
   // Conversations (channels or DMs) the user has muted.
   mutedChannels: string[];
   // Per-channel end-to-end encryption keys (base64url), one per private
-  // (custom) channel. A channel with a key here is private and encrypted; a
+  // (custom) channel. A channel with a key here is private and encrypted. A
   // channel without one (the built-in location channels) is public plaintext.
   channelKeys: Record<string, string>;
   // Reach of each private channel: "ble" (local mesh only, most private) or
@@ -251,9 +252,10 @@ interface ChatState {
   channelReach: Record<string, "ble" | "ble+nostr">;
   // Threads folded into another one, `from` to `to`. A DM is keyed
   // `dm:nostr_<pubkey>` until an in-person scan or a mutual card exchange ties
-  // the key to a peer, then `dm:<peerID>`; mergeChannel folds the first into
-  // the second. Anything still holding the old name resolves through here: the
-  // open thread, the last-thread restore, a tapped notification, a bell row.
+  // the key to a peer, then `dm:<peerID>`, and mergeChannel folds the first
+  // into the second. Anything still holding the old name resolves through here:
+  // the open thread, the last-thread restore, a tapped notification, a bell
+  // row.
   channelRedirects: Record<string, string>;
   // The geohash cell a `dm:nostr_<pubkey>` conversation belongs to.
   //
@@ -337,7 +339,7 @@ interface ChatState {
   // renders it, so the two surfaces can never disagree about spelling.
   setGeoDmCell: (pubkey: string, geohash: string, displayName?: string) => void;
   // Record a half of the card exchange. `theirPeerID` is who they turned out to
-  // be; `sentMine` is that we have told them who we are.
+  // be. `sentMine` means that we have told them who we are.
   noteGeoCardExchange: (
     pubkey: string,
     half: { theirPeerID?: string; sentMine?: boolean },
@@ -424,7 +426,7 @@ interface ChatState {
 
 // Inbound-message observers, so features like notifications can react to a new
 // message from someone else without this store importing them. Fired once per
-// genuinely-new, not-mine message; suppression decisions belong to the
+// genuinely-new, not-mine message. Suppression decisions belong to the
 // observer.
 type InboundListener = (msg: ChatMessage) => void;
 const inboundListeners = new Set<InboundListener>();
@@ -476,8 +478,8 @@ function notifyRemoved(removed: readonly ChatMessage[]): void {
 }
 
 // The newest messages a thread keeps. A private chat (a DM, a group, or a
-// channel sealed with a key) is history people scroll back through and quote;
-// a public room is mostly passing traffic.
+// channel sealed with a key) is history people scroll back through and quote,
+// while a public room is mostly passing traffic.
 export const MAX_PUBLIC_THREAD_MESSAGES = 200;
 export const MAX_PRIVATE_THREAD_MESSAGES = 500;
 
@@ -521,7 +523,7 @@ export const DEFAULT_CHANNELS = [
 
 // The widest location channels are the noisiest, so they start muted on a fresh
 // install: the user opts into them by unmuting, rather than being flooded out
-// of the box. Their per-row unread still shows; muted only keeps them from
+// of the box. Their per-row unread still shows. Muting only keeps them from
 // badging the app or raising notifications.
 const DEFAULT_MUTED_CHANNELS = ["#city", "#province", "#region"];
 
@@ -557,7 +559,7 @@ function freeChannelLabel(
     const candidate = `${base}${suffix}`;
     if (!taken(candidate)) return candidate;
   }
-  // 98 rooms sharing one name is not a real scenario; fall back to the name as
+  // 98 rooms sharing one name is not a real scenario. Fall back to the name as
   // given rather than looping and letting the last one win.
   return channel;
 }
@@ -750,7 +752,7 @@ export const useChatStore = create<ChatState>()(
         // marker in the future and drop every new message in the thread.
         //
         // Callers still acknowledge a message dropped here. It reached this
-        // device and the user chose to clear that history; withholding the
+        // device and the user chose to clear that history. Withholding the
         // receipt would only make the sender retry, and be refused, until its
         // outbox gives up.
         const clearedAt = get().clearedAt[msg.channel];
@@ -851,9 +853,10 @@ export const useChatStore = create<ChatState>()(
           stored = keptNew;
           trimmed = dropped;
           // The unread messages are the newest `prevUnread` from others, so the
-          // oldest `othersBefore - prevUnread` of theirs were read long ago. Only
-          // a trimmed message past that read prefix was still unread; counting
-          // every trimmed one would pin the count at the cap's churn rate.
+          // oldest `othersBefore - prevUnread` of theirs were read long ago.
+          // Only a trimmed message past that read prefix was still unread.
+          // Counting every trimmed one would pin the count at the cap's churn
+          // rate.
           const prevUnread = state.unreadCounts[msg.channel] ?? 0;
           const othersBefore = existing.filter(countsAsUnread);
           // The bridged rows the radio copy replaces leave the count, and the
@@ -1290,7 +1293,7 @@ export const useChatStore = create<ChatState>()(
         ): Record<string, string> {
           const next: Record<string, string> = {};
           for (const [alias, target] of Object.entries(existing)) {
-            if (alias === to) continue; // `to` is live again; it is not an alias
+            if (alias === to) continue; // `to` is live again, not an alias
             next[alias] = target === from ? to : target;
           }
           next[from] = to;
@@ -1486,7 +1489,7 @@ export function settleStaleSendsOnce(): void {
   useChatStore.getState().failStaleSending(0);
 }
 
-// A location-channel message arrives over BLE and Nostr; only the first counts.
+// A location-channel message arrives over BLE and Nostr. Only the first counts.
 export function hasStoredMessage(channel: string, id: string): boolean {
   return (
     useChatStore.getState().messages[channel]?.some((m) => m.id === id) ?? false

@@ -109,7 +109,7 @@ class WatchModel(app: Application) :
                     PanicStatus.Finished(
                         if (e.statusCode == WearableStatusCodes.TARGET_NODE_NOT_CONNECTED)
                             PanicResult.PHONE_AWAY
-                        else PanicResult.UNCONFIRMED
+                        else PanicResult.UNCONFIRMED,
                     )
                 } catch (e: TimeoutCancellationException) {
                     PanicStatus.Finished(PanicResult.UNCONFIRMED)

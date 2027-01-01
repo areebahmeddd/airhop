@@ -13,7 +13,7 @@ export type AppLockPhase =
   // Asks for the phone's own screen lock before anything shows.
   | "locked";
 
-// Both clocks, read together; see awayMs in services/app-lock.
+// Both clocks, read together (see awayMs in services/app-lock).
 export interface LockClock {
   wallMs: number;
   monoMs: number;

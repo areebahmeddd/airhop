@@ -5,7 +5,9 @@
 // duplicate check are what bound how far and how long a packet travels.
 import { encodeBoardWire, signBoardPost } from "../../wire/board-packet";
 import {
-  computePacketId,
+  computeSeenKey,
+  decodePacket,
+  encodePacket,
   Flags,
   PacketType,
   type Packet,
@@ -14,7 +16,7 @@ import { FloodRouter, relayDecision, relayLimit } from "../flood-router";
 
 const LOCAL = new Uint8Array(8).fill(0xaa);
 
-// The nonce byte is the payload, so two nonces are two distinct packet IDs.
+// The nonce byte is the payload, so two nonces are two distinct packets.
 function makePacket(nonceByte: number = 0x01, ttl: number = 7): Packet {
   return {
     type: PacketType.ANNOUNCE,
@@ -25,6 +27,15 @@ function makePacket(nonceByte: number = 0x01, ttl: number = 7): Packet {
     timestamp: Date.now(),
     signature: new Uint8Array(64),
     payload: new Uint8Array([nonceByte]),
+  };
+}
+
+// A packet built here, long and repetitive enough that the encoder compresses.
+function compressible(flags: number): Packet {
+  return {
+    ...makePacket(0x01),
+    flags,
+    payload: new Uint8Array(300).fill(0x61),
   };
 }
 
@@ -54,14 +65,73 @@ describe("FloodRouter", () => {
       expect(router.receive(packet, (p) => sent.push(p))).toBe(false);
     });
 
+    // The set is asked before anything is authenticated, so a copy that a
+    // check would refuse must not stand in for the genuine packet.
+    it("takes the genuine packet after a copy altered in transit", () => {
+      const hop = new Uint8Array(8).fill(0x33);
+      const genuine: Packet = {
+        ...makePacket(0x01),
+        type: PacketType.NOISE_ENCRYPTED,
+        recipientID: new Uint8Array(8).fill(0x22),
+        route: [hop],
+      };
+      const altered: Partial<Packet>[] = [
+        { recipientID: hop },
+        { recipientID: new Uint8Array(8) },
+        { route: undefined },
+        { route: [hop, hop] },
+        { signature: new Uint8Array(64).fill(0x5a) },
+      ];
+      for (const change of altered) {
+        router.receive({ ...genuine, ...change }, () => undefined);
+      }
+      expect(router.seen(genuine)).toBe(false);
+      expect(router.receive(genuine, () => undefined)).toBe(true);
+    });
+
+    // A signature covers the version and the compressed bytes, so a copy that
+    // decodes the same but was encoded another way no longer verifies.
+    it("takes the genuine signed packet after a re-encoded copy", () => {
+      const genuine = decodePacket(encodePacket(compressible(Flags.SIGNED)))!;
+      expect(genuine.wirePayload?.compressed).toBe(true);
+      const plain = {
+        bytes: genuine.payload,
+        compressed: false,
+        forPayload: genuine.payload,
+      };
+      for (const change of [{ version: 1 }, { wirePayload: plain }]) {
+        const copy = decodePacket(encodePacket({ ...genuine, ...change }))!;
+        expect(copy.payload).toEqual(genuine.payload);
+        router.receive(copy, () => undefined);
+      }
+      expect(router.receive(genuine, () => undefined)).toBe(true);
+    });
+
+    it("knows our own packet when it echoes back compressed", () => {
+      for (const flags of [Flags.SIGNED, 0]) {
+        const own = compressible(flags);
+        router.originate(own);
+        const echo = decodePacket(encodePacket({ ...own, ttl: 6 }))!;
+        expect(echo.wirePayload?.compressed).toBe(true);
+        expect(router.seen(echo)).toBe(true);
+      }
+    });
+
+    it("knows a packet again whatever a relay changed", () => {
+      const packet = makePacket(0x01, 7);
+      router.receive(packet, () => undefined);
+      expect(router.seen({ ...packet, ttl: 3 })).toBe(true);
+      expect(router.seen({ ...packet, ttl: 0, isRSR: true })).toBe(true);
+    });
+
     // A sync reply refused for want of its author's key is offered again
-    // under the same ID once the key is pinned.
+    // unchanged once the key is pinned.
     it("takes a forgotten packet as new again, and only that one", () => {
       const forgotten = makePacket(0x01);
       const kept = makePacket(0x02);
       router.receive(forgotten, () => undefined);
       router.receive(kept, () => undefined);
-      router.forget([computePacketId(forgotten)]);
+      router.forget([computeSeenKey(forgotten)]);
       expect(router.receive(forgotten, () => undefined)).toBe(true);
       expect(router.receive(kept, () => undefined)).toBe(false);
     });
@@ -167,7 +237,7 @@ describe("FloodRouter", () => {
   });
 
   // A 1 MiB file is over two thousand fragment IDs. Sharing the 1,000-entry
-  // set with messages would push a message out long before its five minutes,
+  // set with messages would push a message out long before its 5 minutes,
   // and its late copy would be handled and relayed a second time.
   describe("fragments", () => {
     it("do not crowd message IDs out of the dedup set", () => {
@@ -193,7 +263,7 @@ describe("FloodRouter", () => {
   });
 
   // One stream plus a push-to-talk burst is about 35 IDs a second, which in
-  // the shared set would cut chat's five minutes to about thirty seconds.
+  // the shared set would cut chat's 5 minutes to about 30 seconds.
   describe("live voice and video", () => {
     it("do not crowd message IDs out of the dedup set", () => {
       const message = makePacket(0x01);
@@ -297,7 +367,7 @@ describe("FloodRouter time-critical relay policy", () => {
   // ordinary traffic. Voice is the reason: a talker emits ~15 packets a second
   // and the far side plays them out of a 350 ms jitter buffer, so the ordinary
   // window (up to 220 ms per hop) would spend the whole buffer on relaying
-  // before three hops were done.
+  // before 3 hops were done.
   function voicePacket(ttl = 7): Packet {
     return {
       type: PacketType.VOICE_FRAME,
@@ -338,7 +408,7 @@ describe("FloodRouter time-critical relay policy", () => {
     );
 
     jest.advanceTimersByTime(25);
-    expect(sent).toHaveLength(0); // still waiting; ordinary jitter starts at 100
+    expect(sent).toHaveLength(0); // still waiting: ordinary jitter starts at 100
     jest.advanceTimersByTime(220);
     expect(sent).toHaveLength(1);
     router.flush();
@@ -490,7 +560,7 @@ describe("relayDecision", () => {
     },
   );
 
-  // A recipient only makes these types directed; broadcast, they are clamped
+  // A recipient only makes these types directed. Broadcast, they are clamped
   // like anything else, and a recipient on another type changes nothing.
   it("direction is by type as well as recipient", () => {
     expectRelay(pkt(PacketType.NOISE_ENCRYPTED), 10, 4, JITTER.crowded);

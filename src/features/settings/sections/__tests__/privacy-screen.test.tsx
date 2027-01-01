@@ -2,7 +2,7 @@
 // hand-kept copy of landing/src/pages/PrivacyPage.tsx, and a copy that drifts
 // promises the reader retention and coverage the app does not have. Every
 // heading, paragraph and bullet on the site is rendered here, word for word and
-// in order; the site's "This website" section is the only one left out.
+// in order. The site's "This website" section is the only one left out.
 
 import { render, screen } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -37,9 +37,10 @@ const LANDING = path.join(
 // The section about the site itself, which the app has no part in.
 const SITE_ONLY = "This website";
 
-// JSX text as React reads it: a run spanning lines is trimmed line by line and
-// the non-empty lines joined with one space; {" "} is a space; a closing block
-// tag ends a block. Headings come back marked, to group the blocks under them.
+// JSX text as React reads it. A run spanning lines is trimmed line by line and
+// the non-empty lines joined with one space, {" "} is a space, and a closing
+// block tag ends a block. Headings come back marked, to group the blocks under
+// them.
 const HEADING = "\u0000";
 
 function landingText(): string[] {

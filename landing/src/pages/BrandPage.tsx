@@ -109,17 +109,15 @@ const BOILERPLATE_SHORT =
   "Airhop is a free, open-source messenger that works with no internet: nearby phones form a Bluetooth mesh and relay messages for each other.";
 
 const BOILERPLATE_LONG =
-  "Airhop is a free, open-source messenger for iOS and Android that keeps working when the network does not. Phones near each other form a Bluetooth mesh and pass messages along, up to 7 hops deep, with no towers, no servers and no accounts. Identity is a key pair generated on the device, direct messages are end-to-end encrypted with Noise XX and Double Ratchet, and Cashu ecash can move device to device with neither phone online. When the internet is available, Nostr relays extend location channels beyond Bluetooth range. Airhop is wire-compatible with bitchat and is maintained independently by Areeb Ahmed under the MIT license.";
+  "Airhop is a free, open-source messenger for iOS and Android that keeps working when the network does not. Phones near each other form a Bluetooth mesh and pass messages along, up to 7 hops deep, with no towers, no servers and no accounts. Identity is a key pair generated on the device, and direct messages are end-to-end encrypted with Noise XX and Double Ratchet. Cashu ecash can move device to device with neither phone online. When the internet is available, Nostr relays extend location channels beyond Bluetooth range. Airhop is wire-compatible with bitchat and is maintained independently by Areeb Ahmed under the MIT license.";
 
 const COPIED_MS = 1500;
 
 function CopyRow({
   value,
-  label = value,
   children,
 }: {
   value: string;
-  label?: string;
   children: React.ReactNode;
 }) {
   const [copied, setCopied] = useState(false);
@@ -148,8 +146,8 @@ function CopyRow({
       type="button"
       onClick={copy}
       className="group flex w-full items-center gap-3 border-b border-line py-2.5 text-start transition-colors hover:bg-card-subtle active:bg-inner"
-      aria-label={`Copy ${label}`}
     >
+      <span className="sr-only">Copy</span>
       {children}
       <span className="relative h-3.5 w-3.5 shrink-0 text-mute transition-colors group-hover:text-secondary">
         <Copy
@@ -236,7 +234,7 @@ export default function BrandPage() {
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-secondary">
-              A bird on an eleven by six pixel grid. The only mark Airhop has.
+              A bird on an 11 by 6 pixel grid, and the only mark Airhop has.
               Black on light, white on dark.
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -280,10 +278,10 @@ export default function BrandPage() {
 
           <Panel title="Color">
             <p className="text-sm leading-relaxed text-secondary">
-              Slightly cool layered neutrals, shared by the app and this site:
-              one ramp, light and dark, with depth from stepping surfaces rather
-              than shadows. These values are the source of truth for both.
-              Semantic hues are never decorative, and every value is
+              Slightly cool neutrals, shared by the app and this site. One ramp
+              covers light and dark, and depth comes from stepping surfaces, not
+              shadows. These values are the source of truth for both the app and
+              the site. Semantic hues are never decorative, and every value is
               contrast-checked against its surface.
             </p>
             <div className="mt-6 space-y-8">
@@ -415,13 +413,15 @@ export default function BrandPage() {
                   <dt className="w-32 shrink-0 text-xs text-secondary">
                     {f.k}
                   </dt>
-                  <dd className="text-xs text-ink">{f.v}</dd>
+                  <dd className="min-w-0 text-xs wrap-anywhere text-ink">
+                    {f.v}
+                  </dd>
                 </div>
               ))}
             </dl>
 
             <div className="mt-6 space-y-3">
-              <CopyRow value={BOILERPLATE_SHORT} label="one line">
+              <CopyRow value={BOILERPLATE_SHORT}>
                 <span className="min-w-0 flex-1">
                   <span className="block font-mono text-[10px] font-bold tracking-[0.18em] text-mute uppercase">
                     One line
@@ -431,7 +431,7 @@ export default function BrandPage() {
                   </span>
                 </span>
               </CopyRow>
-              <CopyRow value={BOILERPLATE_LONG} label="full paragraph">
+              <CopyRow value={BOILERPLATE_LONG}>
                 <span className="min-w-0 flex-1">
                   <span className="block font-mono text-[10px] font-bold tracking-[0.18em] text-mute uppercase">
                     Full paragraph

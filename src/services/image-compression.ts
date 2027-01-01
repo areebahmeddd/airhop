@@ -37,7 +37,7 @@ import {
 } from "./attachment-cache";
 
 // Longest edge of a sent photo. 1600 is still worth looking at full screen on a
-// phone, and is where WhatsApp and Signal settle; past it the extra pixels cost
+// phone, and is where WhatsApp and Signal settle. Past it the extra pixels cost
 // transfer minutes nobody sees.
 const MAX_EDGE = 1600;
 

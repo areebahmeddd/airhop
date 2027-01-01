@@ -7,7 +7,7 @@ export const ZWNJ = "\u200c";
 
 // NFC first: the same word typed on two keyboards can arrive composed or
 // decomposed, and those are different strings to indexOf. Isolates are the bidi
-// marks the app wraps user content in; they are never typed. The zero-width
+// marks the app wraps user content in, and are never typed. The zero-width
 // non-joiner is correct spelling in Persian and several Indic scripts, but
 // people often type the word without it.
 export function searchKey(text: string): string {
@@ -28,8 +28,8 @@ const MIN_MIDWORD_QUERY_LENGTH = 4;
 const WORD_BOUNDARY = /[^\p{L}\p{M}\p{N}_]/u;
 
 // Scripts written without spaces between words, where every match is mid-word
-// and two characters are a whole word: "预览" (preview) inside "隐藏通知预览".
-// Korean is not one of them; it spaces its words.
+// and 2 characters are a whole word: "预览" (preview) inside "隐藏通知预览".
+// Korean is not one of them, since it spaces its words.
 const UNSPACED_SCRIPT =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 

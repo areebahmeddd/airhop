@@ -22,7 +22,7 @@ import type { WifiFastPath } from "@store/mesh-state-store";
 const BACKOFF_MS = [500, 1500, 4000, 10_000, 30_000] as const;
 
 // Retries of a permission refusal before the ladder stops: every rung short of
-// the 30 s cap, about sixteen seconds in all.
+// the 30 s cap, about 16 seconds in all.
 const PERMISSION_RETRIES = BACKOFF_MS.length - 1;
 
 // A run shorter than this that ends reads as flapping, and the ladder keeps
@@ -30,12 +30,12 @@ const PERMISSION_RETRIES = BACKOFF_MS.length - 1;
 const STABLE_RUN_MS = 60_000;
 
 // The breaker. Some chips reset when an Aware data path is opened, which drops
-// the router connection and Aware with it; Aware comes back seconds later and a
+// the router connection and Aware with it. Aware comes back seconds later and a
 // plain retry resets the chip again, once a minute, for as long as the app
-// runs. Three runs ended by the framework within three minutes of attaching,
-// inside a quarter of an hour, is that loop. Longer than STABLE_RUN_MS on
-// purpose: the first path attempt waits on discovery, which can take over a
-// minute on its own.
+// runs. Three runs ended by the framework within 3 minutes of attaching, inside
+// a quarter of an hour, is that loop. Longer than STABLE_RUN_MS on purpose: the
+// first path attempt waits on discovery, which can take over a minute on its
+// own.
 const UNSTABLE_RUN_MS = 3 * 60_000;
 const UNSTABLE_RUNS = 3;
 const UNSTABLE_WINDOW_MS = 15 * 60_000;
@@ -76,8 +76,8 @@ function classify(error: unknown): WiFiFailure {
 }
 
 export class WiFiController {
-  // Told on transitions only; the ladder would otherwise re-report "still off"
-  // every few seconds.
+  // Told on transitions only, since the ladder would otherwise re-report "still
+  // off" every few seconds.
   constructor(private readonly onState?: (state: WifiFastPath) => void) {}
 
   private reported: WifiFastPath = "unknown";
@@ -180,7 +180,7 @@ export class WiFiController {
     void this.reconcile();
   }
 
-  // A drop means the attach is gone or has to be rebuilt; anything native
+  // A drop means the attach is gone or has to be rebuilt. Anything native
   // recovers from on its own never reaches here. Forgetting `started` is what
   // lets the next pass do real work rather than returning at the guard.
   onAvailabilityChanged(available: boolean, reason?: WiFiDropReason): void {
@@ -202,12 +202,12 @@ export class WiFiController {
       // the attach on a device whose Wi-Fi is on. The retry answers within half
       // a second with a code that says which it was.
       this.generation += 1;
-      // Idempotent; native has usually torn it down already.
+      // Idempotent, and native has usually torn it down already.
       void NativeAirhopWiFi?.stopWiFi().catch(() => {});
-      // Android says when the radio is back, so the ladder is a backstop there;
-      // iOS reports only the falling edge, so the ladder is its recovery. Only a
-      // run that lasted resets it: a flapping transport pinned to the first rung
-      // is radio churn some Wi-Fi stacks do not survive.
+      // Android says when the radio is back, so the ladder is a backstop there.
+      // On iOS only the falling edge is reported, so the ladder is its
+      // recovery. Only a run that lasted resets it: a flapping transport pinned
+      // to the first rung is radio churn some Wi-Fi stacks do not survive.
       if (ranStably) this.attempt = 0;
       if (this.shortRunsAtMs.length >= UNSTABLE_RUNS) {
         this.unstable = true;
@@ -360,7 +360,7 @@ export class WiFiController {
     this.report("active");
 
     // stop() and dispose() are synchronous and can land while the attach is in
-    // flight; the loop does not run again once disposed.
+    // flight. The loop does not run again once disposed.
     if (!this.desiredRunning || this.disposed) {
       await this.releaseNative();
     }

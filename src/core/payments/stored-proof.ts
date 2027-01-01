@@ -16,8 +16,8 @@ export interface StoredProof {
   dleq?: SerializedDleq; // NUT-12 discrete-log-equality witness, when present
   witness?: string; // NUT-11 P2PK / NUT-14 HTLC witness, when present
   // True only for outputs the mint signed for us (a swap, mint or melt): the
-  // sender holds no copy. A state check is not enough; NUT-07 calls a coin it
-  // has never seen unspent.
+  // sender holds no copy. A state check is not enough, since NUT-07 calls a
+  // coin it has never seen unspent.
   verified?: boolean;
   // Secret derived from the recovery phrase, so restorable. Received proofs
   // carry the sender's secrets until swapped.

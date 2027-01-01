@@ -45,7 +45,7 @@ export function nextHopFor(packet: Packet, myPeerIDHex: string): string | null {
   if (index === hops.length - 1) {
     // A broadcast has no single next hop, so flood it. isBroadcast() covers the
     // omitted field, the all-zero form and the all-0xFF sentinel other
-    // implementations send; missing the last one would unicast to a peer ID
+    // implementations send. Missing the last one would unicast to a peer ID
     // that cannot exist.
     if (isBroadcast(packet)) return null;
     return bytesToHex(packet.recipientID.slice(0, SENDER_ID_SIZE));

@@ -1,6 +1,6 @@
 // The pixel bird's easter egg: three quick taps and it flaps twice with a small
 // hop (a nod to "airhop"). Shared so every bird answers the same way. Local
-// delight only; nothing persists.
+// delight only, so nothing persists.
 
 import { useEffect, useRef, useState } from "react";
 import { Animated, Easing } from "react-native";
@@ -9,8 +9,8 @@ import { useReducedMotion } from "./use-reduced-motion";
 const TAPS = 3;
 // Longest pause between taps that still counts toward the three.
 const TAP_GAP_MS = 450;
-// A wing frame holds this long. Much slower reads as a slideshow; 80 looks
-// like one motion and still lets each frame register.
+// A wing frame holds this long. Much slower reads as a slideshow, while 80
+// looks like one motion and still lets each frame register.
 const FLAP_MS = 80;
 // Downstroke, glide, downstroke. Settling back on the glide is the final
 // timer's job, so the bird unlocks the moment the wings are back up rather
@@ -51,7 +51,7 @@ export function useBirdFlap(hopHeight: number): {
         beatTimers.current = [];
       }, BEATS.length * FLAP_MS),
     );
-    // The wing beats stay under reduce-motion; only the travel goes.
+    // The wing beats stay under reduce-motion, and only the travel goes.
     if (reduceMotion) return;
     // The lift rides the two downstrokes and springs back as the wings come
     // up, so the hop and the flap finish together.

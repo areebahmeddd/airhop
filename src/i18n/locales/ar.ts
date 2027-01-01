@@ -589,7 +589,7 @@ export const strings: Strings = {
   "chat.info.today_at": "اليوم {time}",
   "chat.info.sending": "جارٍ الإرسال…",
   "chat.info.failed": "فشل الإرسال",
-  "chat.info.courier": "حملها شخص آخر",
+  "chat.info.courier": "مُرّرت إلى شخص قريب",
   "chat.info.courier_desc": "سُلّمت إلى الشبكة للتوصيل قدر المستطاع",
   "chat.info.sent": "أُرسلت",
   "chat.info.queued": "بانتظار الإرسال",
@@ -853,7 +853,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "من تدعوهم بالرابط وحدهم يمكنهم القراءة. وتبقى مخفية عن الجميع، حتى عن النظراء القريبين.",
   "chat.info.public_privacy":
-    "أي شخص ينضم يمكنه قراءة كل رسالة. استخدم رسالة مباشرة للحديث الخاص؛ الرسائل المباشرة مشفّرة من طرف إلى طرف.",
+    "أي شخص ينضم يمكنه قراءة كل رسالة. استخدم رسالة مباشرة للحديث الخاص. الرسائل المباشرة مشفّرة من طرف إلى طرف.",
   "chat.info.remove_member": "إزالة عضو",
   "chat.info.remove_member_body":
     "إزالة {name} من المجموعة؟ يتغير مفتاح المجموعة فلا يعود بإمكانه قراءة الرسائل الجديدة.",
@@ -1180,7 +1180,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "بُني دون اتصال من نقد إلكتروني تملكه بالفعل. لا شيء يغادر رصيدك نهائيًا حتى تؤكد أن التوكن سُلّم.",
   "wallet.send.fee_note":
-    "{spend} {unit} تغادر رصيدك؛ والـ {fee} الإضافية تغطي رسوم دار السك التي كانوا سيدفعونها",
+    "{spend} {unit} تغادر رصيدك. والـ {fee} الإضافية تغطي رسوم دار السك التي كانوا سيدفعونها.",
   "wallet.send.qr_too_big":
     "هذا التوكن مقسّم على عملات أكثر من أن تتسع في رمز استجابة سريعة. شاركه أو انسخه بدلًا من ذلك، أو حدّثه عند دار السك لتجميعه.",
   "wallet.send.bearer_note":
@@ -1241,7 +1241,7 @@ export const strings: Strings = {
   "wallet.receive.failed": "تعذّر الاستقبال",
   "wallet.receive.title": "استقبال نقد إلكتروني",
   "wallet.receive.body":
-    "الصق توكن Cashu. مع الاتصال يُصرف عند دار السك فورًا؛ ودونه يُخزَّن ويُؤكَّد مع دار السك تلقائيًا عند عودتك إلى الاتصال.",
+    "الصق توكن Cashu. مع الاتصال يُصرف عند دار السك فورًا. ودونه يُخزَّن ويُؤكَّد مع دار السك تلقائيًا عند عودتك إلى الاتصال.",
   "wallet.receive.scan": "مسح رمز استجابة سريعة لنقد إلكتروني",
   "wallet.receive.receiving": "جارٍ الاستقبال…",
   "wallet.receive.paste": "لصق من الحافظة",
@@ -1310,6 +1310,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· ستُنقل",
   "wallet.mint.issued_by": "صادرة عن",
   "wallet.mint.test_badge": "تجريبية",
+  "wallet.mint.notice": "رسالة من {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "شحن محفظة Airhop",
@@ -1331,7 +1332,7 @@ export const strings: Strings = {
     "انتهت صلاحية هذه الفاتورة. إن كنت قد دفعتها بالفعل، يُضاف الرصيد تلقائيًا.",
   "wallet.ln.waiting_expires": "بانتظار الدفع · تنتهي خلال {countdown}",
   "wallet.ln.withdraw_body":
-    "الصق فاتورة bolt11 وتدفعها دار السك من نقدك الإلكتروني. يُعرض عليك احتياطي التوجيه أولًا؛ وما لا يستهلكه التوجيه يعود إلى رصيدك.",
+    "الصق فاتورة bolt11 وتدفعها دار السك من نقدك الإلكتروني. يُعرض عليك احتياطي التوجيه أولًا. وما لا يستهلكه التوجيه يعود إلى رصيدك.",
   "wallet.ln.up_to": "حتى {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "دفع {amount} {unit}",
@@ -1571,7 +1572,7 @@ export const strings: Strings = {
   "wallet.scan.camera_failed":
     "تعذّر تشغيل الكاميرا. أغلق تطبيقات الكاميرا الأخرى وحاول مرة أخرى.",
   "wallet.scan.close": "إغلاق الماسح",
-  "wallet.scan.on_device": "تُقرأ على هذا الجهاز؛ ولا يُرسل شيء إلى أي مكان.",
+  "wallet.scan.on_device": "تُقرأ على هذا الجهاز. ولا يُرسل شيء إلى أي مكان.",
   "wallet.scan.aim_token": "وجّه الكاميرا نحو رمز استجابة سريعة لنقد إلكتروني.",
   "wallet.scan.aim_invoice":
     "وجّه الكاميرا نحو رمز استجابة سريعة لفاتورة Lightning.",
@@ -1705,7 +1706,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "انتهت صلاحية تلك الفاتورة.",
   "wallet.svc.invoice_unpaid": "لم تُدفع الفاتورة بعد.",
   "wallet.svc.payment_unknown_after":
-    "{reason} حالة الدفع غير معروفة؛ ستُفحص مرة أخرى عند التحديث القادم.",
+    "{reason} حالة الدفع غير معروفة. ستُفحص مرة أخرى عند التحديث القادم.",
   "wallet.svc.melt_change_pending": "دُفعت فاتورتك.",
   "wallet.svc.melt_change_pending_body":
     "لم تُعد دار السك رسوم التوجيه غير المستخدمة بعد. تُطلب تلقائيًا عند التحديث القادم، ولا يضيع شيء في هذه الأثناء.",
@@ -1743,7 +1744,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "لا تعلن دار السك دعم NUT-{nut}.",
   "wallet.svc.unknown_mint": "تذكر تلك الدفعة دار سك لا تستخدمها.",
   "wallet.svc.unknown_mint_body":
-    "أضف دار السك بنفسك أولًا إن كنت تثق بها؛ فلا يُصرف شيء من دار لم تخترها.",
+    "أضف دار السك بنفسك أولًا إن كنت تثق بها. لا يُصرف شيء من دار لم تخترها.",
   "wallet.svc.locked_undelivered":
     "مقفلة على مفتاحهم لكنها لم تُسلَّم بعد. شارك التوكن من هذه المعاملة لإتمامها.",
   "wallet.svc.swap_lost":
@@ -2126,12 +2127,10 @@ export const strings: Strings = {
     "تعود حركة Nostr عبر اتصالك العادي، فترى المُرحِّلات عنوان IP الخاص بك مرة أخرى. والبلوتوث لا يتأثر في الحالتين.",
   "settings.conn.tor_unavailable": "توجيه Tor غير متاح في هذه النسخة.",
   "settings.conn.tor_timeout":
-    "لم يتصل Tor بعد. يبقى مفعّلًا ويواصل المحاولة؛ وسيخبرك تبويب الشبكة متى بدأ التوجيه، أو إن كانت هذه الشبكة تحجبه.",
+    "لم يتصل Tor بعد. يبقى مفعّلًا ويواصل المحاولة. وسيخبرك تبويب الشبكة متى بدأ التوجيه، أو إن كانت هذه الشبكة تحجبه.",
   "settings.conn.tor_failed": "تعذّر بدء Tor. أعد المحاولة بعد قليل.",
   "settings.conn.tor_bad_bridges":
     "تعذّر على Tor استخدام أسطر الجسور هذه. تحقق منها، أو اختر اتصالًا آخر.",
-  "settings.conn.tor_port_busy":
-    "تطبيق آخر يستخدم المنفذ الذي يحتاجه Tor، وغالبًا ما يكون تطبيقًا آخر يشغّل Tor. أغلقه، ثم حاول مرة أخرى.",
   "settings.tor.status": "حالة Tor",
   "settings.tor.connection": "الاتصال",
   "settings.tor.mode_off": "مباشر",
@@ -2154,7 +2153,7 @@ export const strings: Strings = {
   "settings.tor.retry": "حاول مرة أخرى",
   "settings.conn.mint_clearnet": "السماح بحركة دار السك عبر الشبكة المكشوفة",
   "settings.conn.mint_clearnet_desc":
-    "لا يغطي Tor على iOS سوى Nostr. اتركه معطّلًا لحجب طلبات دار السك؛ والنقد الإلكتروني عبر الشبكة يعمل في الحالتين.",
+    "لا يغطي Tor على iOS سوى Nostr. اتركه معطّلًا لحجب طلبات دار السك. والنقد الإلكتروني عبر الشبكة يعمل في الحالتين.",
   "settings.conn.gateway": "بوابة الإنترنت",
   "settings.conn.gateway_desc":
     "أعِر اتصالك لهاتف قريب دون إنترنت ليتمكن من الوصول إلى قنوات الموقع",
@@ -2447,15 +2446,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "فتح سياسة الخصوصية",
 
   // ---- Settings: support ----
-  "settings.support.card": "بطاقة أو UPI",
-  "settings.support.card_desc": "الخدمات المصرفية الإلكترونية والمحافظ، عالميًا",
-  "settings.support.card_a11y":
-    "الدعم ببطاقة أو UPI أو خدمة مصرفية إلكترونية أو محفظة",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "شهريًا أو مرة واحدة، دون رسوم منصة",
   "settings.support.sponsors_a11y": "الدعم عبر GitHub Sponsors",
   "settings.support.note":
-    "أبني Airhop في وقت فراغي. لا مستثمرين ولا إعلانات. إن كان مفيدًا لك، فالمساهمة تقطع شوطًا طويلًا في إبقاء التطوير نشطًا. وتبقى كل ميزة مجانية في الحالتين.",
+    "أبني Airhop في وقت فراغي. لا مستثمرين ولا إعلانات. إن كان مفيدًا لك، فمساهمتك تساعدني على مواصلة العمل عليه. وتبقى كل ميزة مجانية في الحالتين.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "الإصدار",

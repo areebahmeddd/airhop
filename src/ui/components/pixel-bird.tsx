@@ -6,7 +6,7 @@
 import React from "react";
 import { View } from "react-native";
 
-// Frame 0 is the glide, the mark itself; frame 1 is the downstroke useBirdFlap
+// Frame 0 is the glide, the mark itself. Frame 1 is the downstroke useBirdFlap
 // swaps in. Both are 11 x 6, so the box never resizes mid-flap.
 const FRAMES = [
   [

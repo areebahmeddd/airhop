@@ -151,7 +151,7 @@ export const strings: Strings = {
   // ---- Onboarding: the author's note ----
   "onboarding.hello.title": "Welkom bij Airhop!",
   "onboarding.hello.p1":
-    "Airhop is bovenop bitchat gebouwd als een onafhankelijk, opensource nevenproject. Het is niet verbonden aan of goedgekeurd door het bitchat-project, en het is ook geen imitatie van een bestaande app of dienst; het is gewoon iets wat ik met plezier bouw en met de community deel.",
+    "Airhop is bovenop bitchat gebouwd als een onafhankelijk, opensource nevenproject. Het is niet verbonden aan of goedgekeurd door het bitchat-project, en het is ook geen imitatie van een bestaande app of dienst. Het is gewoon iets wat ik met plezier bouw en met de community deel.",
   "onboarding.hello.p2":
     "Dit is de eerste versie voor iOS en Android, dus ook al heb ik hem met vrienden getest, je loopt vast tegen een paar fouten aan. Als dat gebeurt, of als je een idee voor een functie hebt, hoor ik het graag. Open een issue op {github} of mail me op {email}.",
   "onboarding.hello.p3":
@@ -299,7 +299,7 @@ export const strings: Strings = {
   "chat.new.reach_internet_desc":
     "Bereikt leden ook via internet. Relays kunnen zien dat het kanaal actief is, nooit de berichten of wie erin zit.",
   "chat.new.reach_mesh_desc":
-    "Blijft op de lokale mesh. Het meest privé; er gaat niets buiten Bluetooth-bereik.",
+    "Blijft op de lokale mesh. Het meest privé. Er gaat niets buiten Bluetooth-bereik.",
   "chat.new.join_link":
     "Met een uitnodigingslink aan een privékanaal deelnemen",
   "chat.new.back_to_chooser": "Terug naar de keuze",
@@ -614,7 +614,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Vandaag {time}",
   "chat.info.sending": "Bezig met sturen…",
   "chat.info.failed": "Versturen mislukt",
-  "chat.info.courier": "Meegedragen door een vriend",
+  "chat.info.courier": "Doorgegeven aan iemand in de buurt",
   "chat.info.courier_desc":
     "Aan de mesh gegeven om zo goed mogelijk te bezorgen",
   "chat.info.sent": "Verstuurd",
@@ -895,7 +895,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Alleen mensen die je via de link uitnodigt kunnen het lezen. Voor de rest blijft het verborgen, ook voor peers in de buurt.",
   "chat.info.public_privacy":
-    "Iedereen die meedoet kan elk bericht lezen. Gebruik een direct bericht voor een privégesprek; directe berichten zijn end-to-end versleuteld.",
+    "Iedereen die meedoet kan elk bericht lezen. Gebruik een direct bericht voor een privégesprek. Directe berichten zijn end-to-end versleuteld.",
   "chat.info.remove_member": "Lid weghalen",
   "chat.info.remove_member_body":
     "{name} uit de groep halen? De groepssleutel wisselt, zodat diegene nieuwe berichten niet meer kan lezen.",
@@ -1244,7 +1244,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Offline gemaakt uit ecash die je al hebt. Er gaat niets definitief van je saldo af tot je bevestigt dat het token is aangekomen.",
   "wallet.send.fee_note":
-    "{spend} {unit} gaat van je saldo af; de extra {fee} dekt de mintkosten die zij anders zouden betalen",
+    "{spend} {unit} gaat van je saldo af. De extra {fee} dekt de mintkosten die zij anders zouden betalen.",
   "wallet.send.qr_too_big":
     "Dit token is over te veel munten verdeeld om in een QR-code te passen. Deel of kopieer het, of ververs bij de mint om het samen te voegen.",
   "wallet.send.bearer_note":
@@ -1306,12 +1306,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Ontvangen lukte niet",
   "wallet.receive.title": "Ecash ontvangen",
   "wallet.receive.body":
-    "Plak een Cashu-token. Online wordt het meteen bij de mint ingewisseld; offline wordt het opgeslagen en automatisch bij de mint bevestigd zodra je weer online bent.",
+    "Plak een Cashu-token. Online wordt het meteen bij de mint ingewisseld. Offline wordt het opgeslagen en automatisch bij de mint bevestigd zodra je weer online bent.",
   "wallet.receive.scan": "Een ecash-QR-code scannen",
   "wallet.receive.receiving": "Bezig met ontvangen…",
   "wallet.receive.paste": "Plakken vanaf het klembord",
   "wallet.receive.trust_mint_body":
-    "Voeg {mint} alleen toe als je de beheerder vertrouwt: een mint houdt de Bitcoin die achter je ecash zit. Toevoegen vraagt één keer internet; daarna kun je tokens ervan ook offline ontvangen.",
+    "Voeg {mint} alleen toe als je de beheerder vertrouwt: een mint houdt de Bitcoin die achter je ecash zit. Toevoegen vraagt één keer internet. Daarna kun je tokens ervan ook offline ontvangen.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1376,6 +1376,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· wordt verplaatst",
   "wallet.mint.issued_by": "Uitgegeven door",
   "wallet.mint.test_badge": "Test",
+  "wallet.mint.notice": "Bericht van {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop-portemonnee opwaarderen",
@@ -1398,7 +1399,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "Wachten op betaling · verloopt over {countdown}",
   "wallet.ln.withdraw_body":
-    "Plak een bolt11-factuur en de mint betaalt hem uit je ecash. Je krijgt eerst de routeringsreserve te horen; wat de routering niet gebruikt komt terug op je saldo.",
+    "Plak een bolt11-factuur en de mint betaalt hem uit je ecash. Je krijgt eerst de routeringsreserve te horen. Wat de routering niet gebruikt komt terug op je saldo.",
   "wallet.ln.up_to": "tot {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "{amount} {unit} betalen",
@@ -1649,7 +1650,7 @@ export const strings: Strings = {
     "De camera kon niet starten. Sluit andere camera-apps en probeer het opnieuw.",
   "wallet.scan.close": "Scanner sluiten",
   "wallet.scan.on_device":
-    "Het wordt op dit toestel gelezen; er gaat niets ergens naartoe.",
+    "Het wordt op dit toestel gelezen. Er gaat niets ergens naartoe.",
   "wallet.scan.aim_token": "Richt op een ecash-QR-code.",
   "wallet.scan.aim_invoice": "Richt op de QR-code van een Lightning-factuur.",
   "wallet.scan.title_token": "Ecash scannen",
@@ -1793,7 +1794,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Die factuur is verlopen.",
   "wallet.svc.invoice_unpaid": "De factuur is nog niet betaald.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Betaalstatus onbekend; wordt bij de volgende keer verversen opnieuw gecontroleerd.",
+    "{reason} Betaalstatus onbekend. Wordt bij de volgende keer verversen opnieuw gecontroleerd.",
   "wallet.svc.melt_change_pending": "Je factuur is betaald.",
   "wallet.svc.melt_change_pending_body":
     "De mint heeft de ongebruikte routeringskosten nog niet teruggegeven. Ze worden bij de volgende keer verversen vanzelf opgehaald, en er gaat ondertussen niets verloren.",
@@ -1838,7 +1839,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Die betaling noemt een mint die je niet gebruikt.",
   "wallet.svc.unknown_mint_body":
-    "Voeg de mint zelf toe als je hem vertrouwt; er wordt niets ingewisseld bij een mint die je niet hebt gekozen.",
+    "Voeg de mint zelf toe als je hem vertrouwt. Er wordt niets ingewisseld bij een mint die je niet hebt gekozen.",
   "wallet.svc.locked_undelivered":
     "Vastgezet aan hun sleutel maar nog niet afgeleverd. Deel het token van deze transactie om het af te ronden.",
   "wallet.svc.swap_lost":
@@ -2236,13 +2237,11 @@ export const strings: Strings = {
     "Nostr-verkeer gaat weer over je gewone verbinding, dus relays zien je IP-adres weer. Bluetooth verandert hoe dan ook niet.",
   "settings.conn.tor_unavailable": "Routeren via Tor zit niet in deze build.",
   "settings.conn.tor_timeout":
-    "Tor is nog niet verbonden. Het blijft aan en blijft proberen; het Mesh-tabblad laat weten wanneer het routeert, of dat dit netwerk het blokkeert.",
+    "Tor is nog niet verbonden. Het blijft aan en blijft proberen. Het Mesh-tabblad laat weten wanneer het routeert, of dat dit netwerk het blokkeert.",
   "settings.conn.tor_failed":
     "Tor kon niet worden gestart. Probeer het zo opnieuw.",
   "settings.conn.tor_bad_bridges":
     "Tor kon deze bridge-regels niet gebruiken. Controleer ze of kies een andere verbinding.",
-  "settings.conn.tor_port_busy":
-    "Een andere app gebruikt de poort die Tor nodig heeft, vaak een andere app die Tor draait. Sluit die en probeer het dan opnieuw.",
   "settings.tor.status": "Tor-status",
   "settings.tor.connection": "Verbinding",
   "settings.tor.mode_off": "Direct",
@@ -2266,7 +2265,7 @@ export const strings: Strings = {
   "settings.tor.retry": "Opnieuw proberen",
   "settings.conn.mint_clearnet": "Mintverkeer over het open net toestaan",
   "settings.conn.mint_clearnet_desc":
-    "Tor op iOS dekt alleen Nostr. Laat dit uit om mintverzoeken te blokkeren; ecash over de mesh blijft hoe dan ook werken.",
+    "Tor op iOS dekt alleen Nostr. Laat dit uit om mintverzoeken te blokkeren. Ecash over de mesh blijft hoe dan ook werken.",
   "settings.conn.gateway": "Internetgateway",
   "settings.conn.gateway_desc":
     "Leen je verbinding uit aan een telefoon in de buurt zonder net, zodat die de locatiekanalen toch bereikt",
@@ -2576,16 +2575,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Privacybeleid openen",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kaart of UPI",
-  "settings.support.card_desc": "Internetbankieren en wallets, wereldwijd",
-  "settings.support.card_a11y":
-    "Steun met kaart, UPI, internetbankieren of wallet",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Maandelijks of eenmalig, zonder platformkosten",
   "settings.support.sponsors_a11y": "Steunen via GitHub Sponsors",
   "settings.support.note":
-    "Ik bouw Airhop in mijn vrije tijd. Er zijn geen investeerders en geen advertenties. Als het nuttig voor je is, helpt een bijdrage enorm om de ontwikkeling op gang te houden. Elke functie blijft hoe dan ook gratis.",
+    "Ik bouw Airhop in mijn vrije tijd. Er zijn geen investeerders en geen advertenties. Als het nuttig voor je is, helpt een bijdrage me om eraan te blijven werken. Elke functie blijft hoe dan ook gratis.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Versie",

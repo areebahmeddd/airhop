@@ -3,7 +3,7 @@
 // uploaded (blossom-upload.ts), and pointed at by a marker that leaves as an
 // ordinary private message or group post.
 //
-// The row keeps its file and caption; only the wire text is the marker, so the
+// The row keeps its file and caption. Only the wire text is the marker, so the
 // outbox resends it like any DM and a receipt lands on the same row.
 
 import { sealRemoteMediaBlob } from "@core/crypto/remote-media-blob";

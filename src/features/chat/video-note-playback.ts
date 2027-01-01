@@ -7,7 +7,7 @@
 import { isVideoNoteName } from "@core/mesh/wire/file-packet";
 import type { ChatMessage } from "@store/chat-store";
 
-// Decoding costs battery even muted. The newest notes on screen move; the
+// Decoding costs battery even muted. The newest notes on screen move, and the
 // others hold still.
 const MAX_LOOPING_NOTES = 2;
 

@@ -237,7 +237,7 @@ export class IosBleModule implements BleNativeModule {
     };
   }
 
-  // No such API on iOS; the caller falls back to Settings.
+  // No such API on iOS, so the caller falls back to Settings.
   async requestEnableBluetooth(): Promise<boolean> {
     return false;
   }
@@ -395,7 +395,7 @@ export class IosBleModule implements BleNativeModule {
   // Once the app leaves the foreground CoreBluetooth moves the service UUID
   // into the advertisement overflow area and drops the local name, so only
   // another iOS device scanning for that exact UUID can still see it. A
-  // property of this radio, so it is modeled here; the medium only asks whether
+  // property of this radio, so it is modeled here. The medium only asks whether
   // the scanner is an Android phone.
   get discoverable(): boolean {
     return this.advertising;

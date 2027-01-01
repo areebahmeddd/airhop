@@ -269,7 +269,7 @@ describe("Reply and Mark as read", () => {
   });
 
   // An iOS reply can launch the app in the background before the mesh is up,
-  // and the process can end before it is; the answer waits on disk.
+  // and the process can end before it is, so the answer waits on disk.
   test("wait for a handler, then run once", async () => {
     answer("reply", { channel: "dm:abc" }, "hi");
     await settle();

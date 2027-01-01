@@ -17,7 +17,6 @@ const mockGetTorStatus = jest.fn<
   Promise<{
     isReady: boolean;
     isStarting: boolean;
-    port: number;
     progress: number;
     bootstrapSummary: string;
   }>,
@@ -184,7 +183,6 @@ function status(over: Partial<{ isReady: boolean; isStarting: boolean }> = {}) {
   return {
     isReady: false,
     isStarting: false,
-    port: 0,
     progress: 0,
     bootstrapSummary: "",
     ...over,
@@ -274,19 +272,6 @@ describe("enabling Tor on Android", () => {
     expect(mockStopTor).toHaveBeenCalled();
     expect(mockSetTorEnabled).toHaveBeenLastCalledWith(false);
     expect(useMeshStateStore.getState().torActive).toBe(false);
-  });
-
-  // Another Tor client holding the port is not a network blocking Tor, and
-  // waiting will not clear it.
-  test("a port another client holds is reported as such", async () => {
-    mockStartTor.mockRejectedValue(
-      Object.assign(new Error("rc=-5"), { code: "tor_port_busy" }),
-    );
-
-    const result = await setTorRouting(true);
-
-    expect(result).toEqual({ ok: false, reason: "port-busy" });
-    expect(mockStopTor).toHaveBeenCalledWith(false);
   });
 
   test("consent withdrawn during the bootstrap is not overridden", async () => {
@@ -649,7 +634,7 @@ describe("startup priming on Android", () => {
     primeTorRoutingOnStartup();
     mockTorEnabled = false;
 
-    refuse(new Error("port busy"));
+    refuse(new Error("start failed"));
     await Promise.resolve();
     await Promise.resolve();
 
@@ -669,7 +654,7 @@ describe("startup priming on Android", () => {
     primeTorRoutingOnStartup();
     mockInternetEnabled = false;
 
-    refuse(new Error("port busy"));
+    refuse(new Error("start failed"));
     await Promise.resolve();
     await Promise.resolve();
 
@@ -692,7 +677,7 @@ describe("startup priming on Android", () => {
     applyInternetAvailability(true);
     expect(mockStartTor).toHaveBeenCalledTimes(2);
 
-    refuseFirst(new Error("port busy"));
+    refuseFirst(new Error("start failed"));
     await Promise.resolve();
     await Promise.resolve();
 

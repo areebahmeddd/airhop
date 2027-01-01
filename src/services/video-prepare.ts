@@ -12,7 +12,7 @@
 // into the H.264 MP4 every receiver plays. A video note (our own recorder, H.264
 // with no location) or a forward is re-encoded only when it does not fit.
 //
-// The plan is core/mesh/video/transcode-plan; native runs one pass of it at a
+// The plan is core/mesh/video/transcode-plan. Native runs one pass of it at a
 // time and decides nothing. A pass that misses the budget gets one retry at a
 // bitrate scaled by the overshoot, and a second miss is reported rather than
 // looped.
@@ -20,7 +20,7 @@
 // Nothing a pass writes outlives it unless it succeeds: cancel, a panic wipe
 // and, on iOS, a trip to the background all stop the pass, and native deletes
 // the partial file before it answers. iOS denies a backgrounded app the GPU the
-// video composition renders on, so a pass there could only fail; Android keeps
+// video composition renders on, so a pass there could only fail. Android keeps
 // encoding, as the user would expect of a send they already tapped.
 
 import NativeAirhopVideo from "@bridge/NativeAirhopVideo";
@@ -73,7 +73,7 @@ export interface VideoToSend {
   name?: string;
   mimeType?: string;
   sizeBytes?: number;
-  // The part chosen in the trimmer; without one, the first minute.
+  // The part chosen in the trimmer. Without one, the first minute.
   trim?: TranscodeRange;
 }
 
@@ -121,7 +121,7 @@ export function needsTranscode(video: VideoToSend): boolean {
   const budget = videoBudgetBytes(video.toAirhop);
   const size = video.sizeBytes ?? fileSize(video.uri);
   if (size === undefined || size > budget) return true;
-  // bitchat opens only an MP4 as a video; anything else is an unopenable file.
+  // bitchat opens only an MP4 as a video. Anything else is an unopenable file.
   return !video.toAirhop && resolveMimeType(video.mimeType, video.name) !== MP4;
 }
 
@@ -185,8 +185,8 @@ export async function cancelAllVideoPreparation(): Promise<void> {
 
 // Stills for the trimmer's filmstrip, `count` of them spread evenly along the
 // video, each an empty string where the phone could not grab one. Written to
-// the shrink's own folder, so a launch or a wipe takes any the caller leaves;
-// `discard` is for the caller to free them sooner.
+// the shrink's own folder, so a launch or a wipe takes any the caller leaves,
+// and `discard` lets the caller free them sooner.
 export async function filmstripFrames(
   uri: string,
   durationMs: number,
@@ -299,7 +299,7 @@ async function transcode(job: Job, video: VideoToSend): Promise<PreparedVideo> {
 }
 
 // A pass native gave up on. A source the device cannot decode comes back as
-// UNREADABLE, which no retry can fix; anything else may go on a second try.
+// UNREADABLE, which no retry can fix. Anything else may work on a second try.
 function passFailure(error: unknown): VideoPrepFailure {
   const code = (error as { code?: unknown } | undefined)?.code;
   return failureReason(code === "UNREADABLE" ? "unreadable" : "failed");

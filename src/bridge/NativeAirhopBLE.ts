@@ -24,9 +24,10 @@ export interface Spec extends TurboModule {
   // redundant on iOS where `supported` is already false.
   //
   // Asked mid-reset (CoreBluetooth `.resetting` or `.unknown`), iOS records the
-  // intent, rejects, then starts once the adapter settles; Android only rejects.
-  // So the controller can briefly believe advertising is off while it is on, and
-  // the next reconcile corrects it. Kept because it recovers without a retry tick.
+  // intent, rejects, then starts once the adapter settles. Android only
+  // rejects. So the controller can briefly believe advertising is off while it
+  // is on, and the next reconcile corrects it. Kept because it recovers without
+  // a retry tick.
   startAdvertising(serviceUUID: string, localName: string): Promise<void>;
   stopAdvertising(): Promise<void>;
 
@@ -38,18 +39,17 @@ export interface Spec extends TurboModule {
   // Each link has its own FIFO queue in native, released as the radio takes
   // each write.
   //
-  // `ttlMs` is how long the write may wait in that queue: greater than 0, it
-  // is dropped unsent once it has waited longer, at the head or when a later
-  // write is queued; 0 never expires.
-  // TypeScript sets it from the packet type (core/mesh/links/write-deadline.ts),
-  // so native never reads the bytes.
+  // `ttlMs` is how long the write may wait in that queue. Above 0, it is
+  // dropped unsent once it has waited longer, at the head or when a later write
+  // is queued. 0 never expires. TypeScript sets it from the packet type
+  // (core/mesh/links/write-deadline.ts), so native never reads the bytes.
   //
   // Resolves on enqueue, not on transmit, with the number of writes on that
   // link not yet handed to the radio, this one included: 0 when it was handed
   // over at once. That depth is what a live stream paces itself by. Rejects
-  // WRITE_BUSY only when that link's queue is full (Android 256 entries or
-  // 1 MiB, iOS 128 entries); a link that is unknown or not ready rejects with
-  // its own code.
+  // WRITE_BUSY only when that link's queue is full (Android 256 entries or 1
+  // MiB, iOS 128 entries). A link that is unknown or not ready rejects with its
+  // own code.
   writeToLink(
     linkID: string,
     dataBase64: string,
@@ -96,16 +96,16 @@ export interface Spec extends TurboModule {
   setPowerMode(mode: string): Promise<void>;
 
   // Ask the OS to enable Bluetooth, so the Mesh banner can offer a one-tap fix
-  // rather than describing where to go. Android shows the system dialog; iOS has
-  // no such API and resolves false, leaving the caller to open Settings.
+  // rather than describing where to go. Android shows the system dialog. iOS
+  // has no such API and resolves false, leaving the caller to open Settings.
   requestEnableBluetooth(): Promise<boolean>;
 
   // Hold the process up so BLE and the relay socket survive backgrounding.
   //
   // Deliberately not tied to advertising: driving it from startAdvertising would
-  // break "Invisible", which stops advertising while still scanning and relaying.
-  // Android runs a foreground service; iOS is a no-op, since background BLE comes
-  // from UIBackgroundModes.
+  // break "Invisible", which stops advertising while still scanning and
+  // relaying. Android runs a foreground service. iOS is a no-op, since
+  // background BLE comes from UIBackgroundModes.
   //
   // What the service's notice says belongs to AirhopApp, beside the home
   // screen widget that shows the same count.
@@ -132,10 +132,10 @@ export interface Spec extends TurboModule {
 //
 // linkConnected's maxFrame is the longest frame the link delivers whole, a raw
 // number TypeScript sizes fragments by. A central link takes long writes, so at
-// least 512; a peripheral link notifies, which cannot be a long write, so only
+// least 512. A peripheral link notifies, which cannot be a long write, so only
 // its central's negotiated MTU less 3: often under 512, and 20 before any
 // exchange. Android never reports past 512, since from API 33 its write and
-// notify calls throw on a longer value; iOS reports what CoreBluetooth allows,
+// notify calls throw on a longer value. iOS reports what CoreBluetooth allows,
 // which an MTU of 517 puts a little past 512, and only relayed fragments cut by
 // a peer ever use that. A link reporting none is taken at 512.
 //

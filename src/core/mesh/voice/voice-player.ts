@@ -41,23 +41,23 @@ const MAX_CONCURRENT_SESSIONS = 8;
 // Total audio bytes one burst may deliver before it is cut off, and the rate it
 // may deliver them at.
 //
-// The buffer cap above bounds memory; these bound time. Without them a peer in
-// range can hold the floor indefinitely, since a hostile client does not apply
-// the sender's own 120 s limit. Real speech arrives at about 2 kB/s (16 kbps),
-// so a burst crossing the rate ceiling is not speech.
+// The buffer cap above bounds memory, and these bound time. Without them a peer
+// in range can hold the floor indefinitely, since a hostile client does not
+// apply the sender's own 120 s limit. Real speech arrives at about 2 kB/s
+// (16 kbps), so a burst crossing the rate ceiling is not speech.
 const MAX_BURST_BYTES = 384 * 1024;
 const MAX_BYTES_PER_SECOND = 6_000;
 
 // How long an END waits for DATA it counts but this side has not heard. Each
-// relay hop jitters every packet on its own, so the last DATA and the END,
-// sent in one tick, can swap places on a relayed path; the straggler is tens of
+// relay hop jitters every packet on its own, so the last DATA and the END, sent
+// in one tick, can swap places on a relayed path. The straggler is tens of
 // milliseconds behind, and one lost for good costs only this wait.
 const END_GRACE_MS = 500;
 
 // How many closed bursts are remembered: ended, canceled, or cut off for
 // breaking a cap. A straggler after END would otherwise open a fresh session
-// that clips the real tail and holds the floor for the idle timeout; one after
-// CANCELED would play the words the talker took back; and a cut-off burst's
+// that clips the real tail and holds the floor for the idle timeout. One after
+// CANCELED would play the words the talker took back, and a cut-off burst's
 // next packet would hand a flooding peer a fresh budget. Bounded by count
 // alone: an entry only has to outlive the stragglers and floods of its own
 // burst, and a burst is identified by 8 random bytes, so a talker starting a
@@ -407,7 +407,7 @@ export class VoicePlayer {
   // packet, or sealed inside a peer's Noise session as a DM.
   //
   // A group burst (`groupID` set) is accepted here as it is, so the caller has
-  // to have checked the roster and the thread first; see decodeBurstPacket.
+  // to have checked the roster and the thread first (see decodeBurstPacket).
   handleBurstPayload(payload: Uint8Array, senderPeerID: string): void {
     const burst = decodeBurstPacket(payload);
     if (!burst) return;
@@ -506,7 +506,7 @@ export class VoicePlayer {
         const doneKey = `${senderPeerID}:${id}`;
         this.sessions.delete(doneKey);
         // The burst finished on its own, so its tail is already queued and
-        // playing out. Only the floor is given up; whoever was waiting behind
+        // playing out. Only the floor is given up. Whoever was waiting behind
         // it is heard from their next batch on.
         this.releaseFloor(doneKey);
         this.onSessionsChanged();

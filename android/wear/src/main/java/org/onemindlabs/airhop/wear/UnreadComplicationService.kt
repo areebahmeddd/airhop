@@ -43,7 +43,7 @@ class UnreadComplicationService : SuspendingComplicationDataSourceService() {
             )
             .setMonochromaticImage(
                 MonochromaticImage.Builder(Icon.createWithResource(this, R.drawable.ic_mark))
-                    .build()
+                    .build(),
             )
             .setTapAction(openApp)
             .build()

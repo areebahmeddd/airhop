@@ -31,7 +31,6 @@ jest.mock("@bridge/NativeAirhopTor", () => {
   const stalled = {
     isReady: false,
     isStarting: true,
-    port: 0,
     progress: 5,
     bootstrapSummary: "connecting to a relay",
   };
@@ -232,8 +231,8 @@ test("F02 a bulletin notice outlives the conversation and reaches a latecomer", 
       .join(" | ")}]`,
   );
 
-  // Now the latecomer walks in. Nobody re-posts anything; gossip sync is what
-  // has to carry it.
+  // Now the latecomer walks in. Nobody re-posts anything, so gossip sync is
+  // what has to carry it.
   radio.setTopology([
     ["alice", "bob"],
     ["bob", "latecomer"],
@@ -509,7 +508,7 @@ test("F07 a group you left, or declined, stays left through the creator's next r
       carol.acceptGroupInvite(groupID),
   );
 
-  // Bob leaves after joining; erin declines, which the invite bar does by
+  // Bob leaves after joining. Erin declines, which the invite bar does by
   // leaving.
   for (const d of [bob, erin]) {
     (d.store("groupStore").getState().leave as (groupIDHex: string) => void)(
@@ -898,7 +897,7 @@ test("F08 a message for someone long gone is carried, past one frame, from the c
 test("F09 carried mail is not flooded at peers heard only through relays", async () => {
   // Spray-and-wait splits a budget of four copies among the carriers it meets.
   // A carrier that also sprayed every peer it heard through relays would spend
-  // nothing, since a flood confirms no carrier, and every phone within seven
+  // nothing, since a flood confirms no carrier, and every phone within 7
   // hops would end up holding a copy, re-flooded on each of their announces.
   // Only the recipient's own mail goes toward a relayed peer, once per
   // cooldown, and it still reaches them.

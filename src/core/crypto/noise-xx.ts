@@ -46,7 +46,8 @@ export interface NoiseSession {
   // chaining key, so it depends on the ephemeral DH outputs and cannot be
   // recomputed by an observer. It is the third HKDF output of the same split
   // that produces the transport keys, so k1/k2 are bit-identical to a two-output
-  // split and bitchat transport interop is unaffected.
+  // split and bitchat transport interop is unaffected. Whoever derives from it
+  // erases it afterward.
   readonly exporterSecret: Uint8Array;
   // Encrypt `plaintext` -> [4-byte BE nonce][ciphertext+tag]
   encrypt(plaintext: Uint8Array): Uint8Array;
@@ -123,6 +124,8 @@ class ReplayWindow {
 
 // ---- Transport session ----
 
+// Keeps the keys it is given rather than copying them, so erasing
+// `exporterSecret` leaves no second copy behind.
 function makeTransportSession(
   sendKey: Uint8Array,
   recvKey: Uint8Array,
@@ -132,20 +135,18 @@ function makeTransportSession(
 ): NoiseSession {
   let sendCounter = 0;
   const recvReplay = new ReplayWindow();
-  const sk = sendKey.slice();
-  const rk = recvKey.slice();
 
   return {
     remoteStaticPubKey: remoteStaticPubKey.slice(),
     handshakeHash: handshakeHash.slice(),
-    exporterSecret: exporterSecret.slice(),
+    exporterSecret,
 
     encrypt(plaintext: Uint8Array): Uint8Array {
       if (sendCounter > 0xffffffff)
         throw new Error("Noise: send nonce exhausted");
       const n = sendCounter++;
       const ciphertextWithTag = chachaEncrypt(
-        sk,
+        sendKey,
         n,
         new Uint8Array(0),
         plaintext,
@@ -168,7 +169,7 @@ function makeTransportSession(
       ); // BE
       if (!recvReplay.isValid(n)) throw new Error("Noise: replay detected");
       const payload = message.slice(TRANSPORT_NONCE_PREFIX_LEN);
-      const plaintext = chachaDecrypt(rk, n, new Uint8Array(0), payload);
+      const plaintext = chachaDecrypt(recvKey, n, new Uint8Array(0), payload);
       recvReplay.markSeen(n);
       return plaintext;
     },

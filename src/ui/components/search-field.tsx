@@ -68,7 +68,7 @@ export default function SearchField({
         // A name or content scan, never an address or a sentence.
         autoCorrect={false}
         autoCapitalize="none"
-        // iOS has a native clear affordance; the button below covers Android,
+        // iOS has a native clear affordance. The button below covers Android,
         // so only one of the two ever renders.
         clearButtonMode={Platform.OS === "ios" ? "while-editing" : "never"}
       />

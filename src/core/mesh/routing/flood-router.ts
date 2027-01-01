@@ -2,10 +2,10 @@
 // with deduplication.
 //
 // Rules per PROTOCOLS.md section 4:
-//   - Every packet whose ID has not been seen is handed to the caller, relayed
-//     or not. relayDecision says whether it goes further, at what TTL.
+//   - Every packet not seen before is handed to the caller, relayed or not.
+//     relayDecision says whether it goes further, at what TTL.
 //   - Relay is delayed by a random jitter so the room's relays do not collide.
-//   - Duplicate packets (same ID within 5 min) are dropped silently. Unlike
+//   - Duplicate packets (same key within 5 min) are dropped silently. Unlike
 //     bitchat, which cancels its pending relay on a duplicate once it has
 //     more than 2 neighbors, a duplicate never cancels this node's: Bluetooth
 //     links are point to point, so a neighbor's copy reaching us says nothing
@@ -13,13 +13,13 @@
 //
 // The router verifies no signature. The few types that must be checked before
 // they are relayed are checked by the caller first (mesh-service mayRelay),
-// between a `seen` peek and the `receive` that records the ID.
+// between a `seen` peek and the `receive` that records it.
 import { equalBytes } from "@noble/curves/utils.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
 import { isLiveMedia } from "../links/write-deadline";
 import { boardUrgentFlag } from "../wire/board-packet";
 import {
-  computePacketId,
+  computeSeenKey,
   isBroadcast,
   PacketType,
   type Packet,
@@ -34,8 +34,8 @@ const DEFAULT_TTL = 7;
 // Neighbor count at which the mesh counts as dense.
 const HIGH_DEGREE_THRESHOLD = 6;
 
-// Media fragments and live voice, whose jitter live video shares. A stream
-// emits 15 to 24 packets a second into a 350 ms jitter buffer, so the ordinary
+// Media fragments and live voice, whose jitter live video shares. A talker
+// emits 15 packets a second into a 350 ms jitter buffer, so the ordinary
 // window (up to 220 ms a hop) would spend the buffer in 3 hops.
 const STREAM_TTL_CAP = 7;
 const STREAM_TTL_CAP_DENSE = 5;
@@ -52,18 +52,18 @@ const BROADCAST_TTL_CAP_DENSE = 5;
 const BROADCAST_TTL_CAP_MID = 6;
 const BROADCAST_TTL_CAP_MID_PRIORITY = 7;
 
-// Live voice and video IDs, in a set of their own so a room stream cannot
-// push chat out of the 5 minute window (a DM stream is `NOISE_ENCRYPTED`, its
+// Live voice and video, in a set of their own so a room stream cannot push
+// chat out of the 5 minute window (a DM stream is `NOISE_ENCRYPTED`, its
 // type unknown until decrypted, and shares the message set). Held for 150 s:
 // the 30 s past which mayRelay refuses a live frame (PTT_FRAME_MAX_AGE_MS)
 // plus the 2 minutes a sender's clock may run ahead (PACKET_MAX_SKEW_MS),
 // since only the past is bounded and a frame dated ahead stays fresh that much
-// longer. A copy replayed after the ID left would otherwise be handled and
+// longer. A copy replayed after its key left would otherwise be handled and
 // relayed again.
-// 10,000 holds that window at Bluetooth rates (about 35 IDs a second for a
-// stream plus a push-to-talk burst); a Wi-Fi-rate stream evicts sooner, and
-// the voice player's and receiver's own memories of finished bursts and
-// streams stop a replay from playing.
+// 10,000 holds that window at Bluetooth rates (about 35 packets a second for a
+// stream plus a push-to-talk burst). A Wi-Fi-rate stream evicts sooner, and the
+// voice player's and receiver's own memories of finished bursts and streams
+// stop a replay from playing.
 const LIVE_DEDUP_MAX = 10_000;
 const LIVE_DEDUP_EXPIRY_MS = 150_000;
 
@@ -196,7 +196,7 @@ export function relayDecision(
 export class FloodRouter {
   private readonly dedup = new Deduplicator();
   // Fragments in a set of their own. One 1 MiB file is over two thousand of
-  // them, which in the shared set would push every message ID out in about
+  // them, which in the shared set would push every message out in about
   // half a minute instead of five. A set is still needed, since fragments are
   // relayed and a loop must end.
   private readonly fragmentDedup = new Deduplicator();
@@ -212,31 +212,31 @@ export class FloodRouter {
     private readonly localPeerID: Uint8Array,
     private readonly getDegree: () => number = () => 0,
   ) {}
-  // Scheduled relay timers, keyed by packet ID hex, held for flush().
+  // Scheduled relay timers, by hex seen key, held for flush().
   private readonly pending: Map<string, ReturnType<typeof setTimeout>> =
     new Map();
 
-  // Whether this packet's ID is already recorded, without recording it, so the
+  // Whether this packet is already recorded, without recording it, so the
   // caller can drop a duplicate before paying for its signature check and
-  // record the ID only once that check passes (receive).
+  // record it only once that check passes (receive).
   seen(packet: Packet): boolean {
-    return this.dedupFor(packet).has(computePacketId(packet));
+    return this.dedupFor(packet).has(computeSeenKey(packet));
   }
 
-  // Records the ID and returns true for a new packet, which the caller then
-  // handles, scheduling a relay through `send` when relayDecision allows. A
-  // duplicate returns false and is dropped silently.
+  // Records a new packet and returns true, for the caller to handle, scheduling
+  // a relay through `send` when relayDecision allows. A duplicate returns false
+  // and is dropped silently.
   receive(packet: Packet, send: SendFn): boolean {
-    const pid = computePacketId(packet);
+    const seenKey = computeSeenKey(packet);
     const dedup = this.dedupFor(packet);
-    if (dedup.has(pid)) return false;
-    dedup.add(pid);
+    if (dedup.has(seenKey)) return false;
+    dedup.add(seenKey);
 
     const decision = relayDecision(packet, this.getDegree(), this.localPeerID);
     if (decision !== null) {
       this.scheduleRelay(
         { ...packet, ttl: decision.ttl },
-        pid,
+        seenKey,
         send,
         decision.delayMs,
       );
@@ -250,26 +250,26 @@ export class FloodRouter {
   // relayed. Returns true if the packet is new. Recording it also means a whole
   // copy arriving later over another radio is dropped rather than handled twice.
   admit(packet: Packet): boolean {
-    const pid = computePacketId(packet);
+    const seenKey = computeSeenKey(packet);
     const dedup = this.dedupFor(packet);
-    if (dedup.has(pid)) return false;
-    dedup.add(pid);
+    if (dedup.has(seenKey)) return false;
+    dedup.add(seenKey);
     return true;
   }
 
-  // Originate a packet from this node. Records the ID so we do not relay
-  // our own broadcasts back to ourselves.
+  // Originate a packet from this node. Records it so we do not relay our own
+  // broadcasts back to ourselves.
   originate(packet: Packet): void {
-    this.dedupFor(packet).add(computePacketId(packet));
+    this.dedupFor(packet).add(computeSeenKey(packet));
   }
 
-  // Let whole packets already seen be handled again. For sync replies refused
-  // only for want of their author's key: once it is pinned, peers offer them
-  // again under the same IDs, which would otherwise be dropped as duplicates
-  // for the rest of the dedup window. Never fragment IDs, which a re-offered
-  // packet does not reuse (its fragments carry a fresh stream ID).
-  forget(packetIds: readonly Uint8Array[]): void {
-    for (const pid of packetIds) this.dedup.delete(pid);
+  // Let whole packets already seen be handled again, by their computeSeenKey.
+  // For sync replies refused only for want of their author's key: once it is
+  // pinned, peers offer the same packets again, which would otherwise be
+  // dropped as duplicates for the rest of the dedup window. Never fragments,
+  // since a packet offered again is cut into new ones with a fresh stream ID.
+  forget(seenKeys: readonly Uint8Array[]): void {
+    for (const key of seenKeys) this.dedup.delete(key);
   }
 
   private dedupFor(packet: Packet): Deduplicator {
@@ -279,18 +279,18 @@ export class FloodRouter {
 
   private scheduleRelay(
     packet: Packet,
-    pid: Uint8Array,
+    seenKey: Uint8Array,
     send: SendFn,
     delayMs: number,
   ): void {
-    const idKey = bytesToHex(pid);
+    const key = bytesToHex(seenKey);
 
     const timer = setTimeout(() => {
-      this.pending.delete(idKey);
+      this.pending.delete(key);
       send(packet);
     }, delayMs);
 
-    this.pending.set(idKey, timer);
+    this.pending.set(key, timer);
   }
 
   // Cancel all pending relay timers, for when the mesh stops.

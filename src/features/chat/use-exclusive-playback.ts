@@ -1,6 +1,6 @@
 // A video player with native controls, brought under the thread's rule that
 // one thing is heard at a time. Starting it claims the speaker, as tapping a
-// voice note does; anything else claiming it (another note, a stream given
+// voice note does. Anything else claiming it (another note, a stream given
 // sound, live voice, a microphone opening) pauses it.
 //
 // The claim is released when the video ends, when the person pauses it, and

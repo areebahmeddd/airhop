@@ -152,7 +152,7 @@ export const strings: Strings = {
   // ---- Onboarding: the author's note ----
   "onboarding.hello.title": "Airhop'a hoş geldin!",
   "onboarding.hello.p1":
-    "Airhop, bitchat üzerine kurulmuş bağımsız ve açık kaynaklı bir yan projedir. bitchat projesiyle bağlantılı değildir, onun tarafından desteklenmez ve mevcut herhangi bir uygulamanın ya da hizmetin taklidi de değildir; yalnızca geliştirmekten ve toplulukla paylaşmaktan keyif aldığım bir şeydir.",
+    "Airhop, bitchat üzerine kurulmuş bağımsız ve açık kaynaklı bir yan projedir. bitchat projesiyle bağlantılı değildir, onun tarafından desteklenmez ve mevcut herhangi bir uygulamanın ya da hizmetin taklidi de değildir, yalnızca geliştirmekten ve toplulukla paylaşmaktan keyif aldığım bir şeydir.",
   "onboarding.hello.p2":
     "Bu, iOS ve Android için ilk sürüm. Arkadaşlarımla denemiş olsam da muhtemelen birkaç hatayla karşılaşacaksın. Karşılaşırsan ya da bir özellik fikrin varsa duymak isterim. {github} üzerinde bir konu aç ya da bana {email} adresinden yaz.",
   "onboarding.hello.p3":
@@ -610,7 +610,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Bugün {time}",
   "chat.info.sending": "Gönderiliyor…",
   "chat.info.failed": "Gönderilemedi",
-  "chat.info.courier": "Bir dost tarafından taşındı",
+  "chat.info.courier": "Yakındaki birine verildi",
   "chat.info.courier_desc":
     "Elden gelenin en iyisiyle teslim için mesh'e devredildi",
   "chat.info.sent": "Gönderildi",
@@ -665,7 +665,7 @@ export const strings: Strings = {
   "chat.attach.send_anyway": "Yine de gönder",
   "chat.attach.bitchat_unopenable": "Bunu açamayabilirler",
   "chat.attach.bitchat_unopenable_body":
-    "{name} bitchat kullanıyor; fotoğrafları ve sesli notları gösterir ama diğer her şeyi açamadığı bir dosya olarak listeler. Ulaşacak, yalnızca görüntüleyemeyebilirler.",
+    "{name} bitchat kullanıyor. bitchat fotoğrafları ve sesli notları gösterir ama diğer her şeyi açamadığı bir dosya olarak listeler. Ulaşacak, yalnızca görüntüleyemeyebilirler.",
   "chat.attach.file": "Bir dosya ekle",
   "chat.attach.unavailable": "Ekler burada kullanılamıyor",
   "chat.attach.not_sent": "Ek gönderilmedi",
@@ -730,9 +730,9 @@ export const strings: Strings = {
   "media.blocked.nostr_only":
     "Bu kişiyi yalnızca bir aktarıcı üzerinden tanıyorsun. Yalnızca metin gönderilebilir. Fotoğraflar, dosyalar ve sesli notlar Bluetooth gerektirir.",
   "media.blocked.private_channel":
-    "Yayınlanan bir ek imzalanır ama şifrelenmez, bu yüzden onu özel bir kanala göndermek açıkta bırakırdı; buradaki metin ise şifreli kalır.",
+    "Yayınlanan bir ek imzalanır ama şifrelenmez, bu yüzden onu özel bir kanala göndermek açıkta bırakırdı, buradaki metin ise şifreli kalır.",
   "media.blocked.private_group":
-    "Yayınlanan bir ek imzalanır ama şifrelenmez, bu yüzden onu özel bir gruba göndermek açıkta bırakırdı; buradaki metin ise şifreli kalır.",
+    "Yayınlanan bir ek imzalanır ama şifrelenmez, bu yüzden onu özel bir gruba göndermek açıkta bırakırdı, buradaki metin ise şifreli kalır.",
   "media.blocked.group_voice":
     "Canlı ses, Bluetooth menzilindeki grup üyelerine ulaşır. Şu anda bu gruptan kimse menzilde değil. Bir gruba sesli not göndermek için internet gerekir.",
   "media.blocked.group_voice_tor":
@@ -887,7 +887,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Yalnızca bağlantıyla davet ettiğin kişiler okuyabilir. Diğer herkesten, yakındaki eşlerden bile gizli kalır.",
   "chat.info.public_privacy":
-    "Katılan herkes her mesajı okuyabilir. Özel konuşma için doğrudan mesaj kullan; doğrudan mesajlar uçtan uca şifrelidir.",
+    "Katılan herkes her mesajı okuyabilir. Özel konuşma için doğrudan mesaj kullan. Doğrudan mesajlar uçtan uca şifrelidir.",
   "chat.info.remove_member": "Üyeyi çıkar",
   "chat.info.remove_member_body":
     "{name} gruptan çıkarılsın mı? Grup anahtarı değişir, böylece yeni mesajları artık okuyamazlar.",
@@ -1230,7 +1230,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Halihazırda elindeki ecash'ten çevrimdışı oluşturuldu. Jetonun ulaştığını onaylayana kadar bakiyenden kalıcı olarak hiçbir şey çıkmaz.",
   "wallet.send.fee_note":
-    "Bakiyenden {spend} {unit} çıkar; fazladan {fee}, aksi hâlde onların ödeyeceği darphane ücretini karşılar",
+    "Bakiyenden {spend} {unit} çıkar. Fazladan {fee}, aksi hâlde onların ödeyeceği darphane ücretini karşılar.",
   "wallet.send.qr_too_big":
     "Bu jeton bir QR koda sığamayacak kadar çok jetona bölünmüş. Bunun yerine paylaş ya da kopyala, ya da birleştirmek için darphanede yenile.",
   "wallet.send.bearer_note":
@@ -1291,12 +1291,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Alınamadı",
   "wallet.receive.title": "Ecash al",
   "wallet.receive.body":
-    "Bir Cashu jetonu yapıştır. Çevrimiçiyken darphanede hemen bozdurulur; çevrimdışıyken kaydedilir ve yeniden çevrimiçi olduğunda darphaneyle otomatik olarak onaylanır.",
+    "Bir Cashu jetonu yapıştır. Çevrimiçiyken darphanede hemen bozdurulur. Çevrimdışıyken kaydedilir ve yeniden çevrimiçi olduğunda darphaneyle otomatik olarak onaylanır.",
   "wallet.receive.scan": "Bir ecash QR kodu tara",
   "wallet.receive.receiving": "Alınıyor…",
   "wallet.receive.paste": "Panodan yapıştır",
   "wallet.receive.trust_mint_body":
-    "{mint} darphanesini yalnızca işletenine güveniyorsan ekle: darphane ecash'ini karşılayan Bitcoin'i tutar. Eklemek bir kez internet ister; sonrasında jetonları internetsiz de alınabilir.",
+    "{mint} darphanesini yalnızca işletenine güveniyorsan ekle: darphane ecash'ini karşılayan Bitcoin'i tutar. Eklemek bir kez internet ister. Sonrasında jetonları internetsiz de alınabilir.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1315,7 +1315,7 @@ export const strings: Strings = {
   "wallet.zap.pubkey_placeholder": "npub1… ya da 64 karakter onaltılık",
   "wallet.zap.sending": "Gönderiliyor…",
   "wallet.nostr.copied_body":
-    "Bunu birine ver, sana Airhop'tan ya da başka herhangi bir Nostr cüzdanından zap gönderebilsin; Bluetooth gerekmez.",
+    "Bunu birine ver, sana Airhop'tan ya da başka herhangi bir Nostr cüzdanından zap gönderebilsin. Bluetooth gerekmez.",
   "wallet.nostr.copy_key":
     "İnsanların sana zap gönderebilmesi için Nostr anahtarını kopyala",
   "wallet.nostr.your_key": "Nostr anahtarın",
@@ -1362,6 +1362,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· taşınacak",
   "wallet.mint.issued_by": "Çıkaran",
   "wallet.mint.test_badge": "Test",
+  "wallet.mint.notice": "{mint} tarafından mesaj",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop cüzdan yüklemesi",
@@ -1384,7 +1385,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "Ödeme bekleniyor · {countdown} içinde süresi dolar",
   "wallet.ln.withdraw_body":
-    "Bir bolt11 faturası yapıştır, darphane onu ecash'inden ödesin. Önce yönlendirme karşılığı sana bildirilir; yönlendirmenin kullanmadığı bakiyene geri döner.",
+    "Bir bolt11 faturası yapıştır, darphane onu ecash'inden ödesin. Önce yönlendirme karşılığı sana bildirilir. Yönlendirmenin kullanmadığı bakiyene geri döner.",
   "wallet.ln.up_to": "{amount} {unit} kadar",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "{amount} {unit} öde",
@@ -1458,7 +1459,7 @@ export const strings: Strings = {
   "wallet.backup.exact_order":
     "On iki kelime, tam olarak bu sırayla. Onlara sahip olan bakiyene sahiptir.",
   "wallet.backup.verify_body":
-    "Kimsenin yazmadığı bir ifade, hiç ifade olmamasından kötüdür; çünkü var olmayan bir güvenlik ağı gibi görünür. Onaylamak için iki kelime.",
+    "Kimsenin yazmadığı bir ifade, hiç ifade olmamasından kötüdür, çünkü var olmayan bir güvenlik ağı gibi görünür. Onaylamak için iki kelime.",
   "wallet.backup.verify_mismatch": "Bu uyuşmuyor. Yazılı kopyanı denetle.",
   "wallet.backup.restore_body":
     "On iki kelimeyi gir. Airhop jetonlarını yeniden türetir ve her darphaneye bunlardan hangilerini imzaladığını sorar, böylece bakiye darphanenin tuttuğu kayıtlardan geri gelir.",
@@ -1635,7 +1636,7 @@ export const strings: Strings = {
     "Kamera başlatılamadı. Diğer kamera uygulamalarını kapatıp yeniden dene.",
   "wallet.scan.close": "Tarayıcıyı kapat",
   "wallet.scan.on_device":
-    "Bu cihazda okunur; hiçbir yere hiçbir şey gönderilmez.",
+    "Bu cihazda okunur. Hiçbir yere hiçbir şey gönderilmez.",
   "wallet.scan.aim_token": "Bir ecash QR koduna doğrult.",
   "wallet.scan.aim_invoice": "Bir Lightning faturası QR koduna doğrult.",
   "wallet.scan.title_token": "Ecash tara",
@@ -1652,7 +1653,7 @@ export const strings: Strings = {
   // ---- Wallet: what is Cashu ----
   "wallet.explain.title": "Cashu nedir?",
   "wallet.explain.intro":
-    "Cashu, Bitcoin için ecash'tir. Bir jeton, elinde tutan için para değeri taşıyan bir dizedir; darphane kimin ne harcadığını göremesin diye körlemesine imzalanır. Hesap yok, oturum açma yok. Airhop paranı asla tutmaz: jetonların bu telefonda durur ve onları seçtiğin darphaneler çıkarır.",
+    "Cashu, Bitcoin için ecash'tir. Bir jeton, elinde tutan için para değeri taşıyan bir dizedir. Darphane kimin ne harcadığını göremesin diye körlemesine imzalanır. Hesap yok, oturum açma yok. Airhop paranı asla tutmaz: jetonların bu telefonda durur ve onları seçtiğin darphaneler çıkarır.",
   "wallet.explain.send": "Gönder",
   "wallet.explain.send_desc":
     "Bir tutarı, Bluetooth üzerinden yakındaki bir eşe verebileceğin ya da metin olarak paylaşabileceğin bir jetona dönüştürür. İnternetsiz çalışır. Ulaştığını onaylayana kadar jetonlar ayrılmış kalır.",
@@ -1667,7 +1668,7 @@ export const strings: Strings = {
     "Ecash'ini çıkaran ve bozan darphaneyi kaydeder ve ondan gelen jetonlar çevrimdışı doğrulanabilsin diye açık anahtarlarını saklar. Orada tuttuğun bakiyeyi emanet edeceğin bir darphane seç.",
   "wallet.explain.phrase": "Kurtarma ifadesi",
   "wallet.explain.phrase_desc":
-    "Jetonların, cüzdanın en başta ürettiği on iki kelimeden türetilir; böylece yeni bir telefon, darphanelerine hangi jetonları imzaladıklarını sorarak bakiyeyi yeniden kurabilir. Sen onları görüntüleyip yazana kadar yalnızca bu telefonda varlar.",
+    "Jetonların, cüzdanın en başta ürettiği on iki kelimeden türetilir, böylece yeni bir telefon, darphanelerine hangi jetonları imzaladıklarını sorarak bakiyeyi yeniden kurabilir. Sen onları görüntüleyip yazana kadar yalnızca bu telefonda varlar.",
 
   // ---- Wallet: failures ----
   "wallet.err.locked": "Cüzdan kilitli",
@@ -1773,7 +1774,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "O faturanın süresi doldu.",
   "wallet.svc.invoice_unpaid": "Fatura henüz ödenmedi.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Ödeme durumu bilinmiyor; bir sonraki yenilemede yeniden denetlenecek.",
+    "{reason} Ödeme durumu bilinmiyor. Bir sonraki yenilemede yeniden denetlenecek.",
   "wallet.svc.melt_change_pending": "Faturan ödendi.",
   "wallet.svc.melt_change_pending_body":
     "Darphane kullanılmayan yönlendirme ücretini henüz geri vermedi. Bir sonraki yenilemede kendiliğinden alınır ve bu arada hiçbir şey kaybolmaz.",
@@ -1816,7 +1817,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "Darphane NUT-{nut} duyurmuyor.",
   "wallet.svc.unknown_mint": "O ödeme, kullanmadığın bir darphane belirtiyor.",
   "wallet.svc.unknown_mint_body":
-    "Güveniyorsan darphaneyi önce kendin ekle; seçmediğin bir darphaneden hiçbir şey bozdurulmaz.",
+    "Güveniyorsan darphaneyi önce kendin ekle. Seçmediğin bir darphaneden hiçbir şey bozdurulmaz.",
   "wallet.svc.locked_undelivered":
     "Anahtarlarına kilitlendi ama henüz teslim edilmedi. Tamamlamak için bu işlemdeki jetonu paylaş.",
   "wallet.svc.swap_lost":
@@ -1831,7 +1832,7 @@ export const strings: Strings = {
   "wallet.svc.send_spent_by_swap":
     "Bu paralar, jeton alınmadan önce cüzdanına geri takas edildi, bu yüzden artık alınamaz. Tutar bakiyende.",
   "wallet.svc.payment_in_doubt_body":
-    "Darphane sonucu onaylayana kadar paralar bekletiliyor; bu, bir sonraki yenilemede yeniden kontrol edilir. O zamana kadar bu faturayı yeniden ödeme.",
+    "Darphane sonucu onaylayana kadar paralar bekletiliyor. Bu, bir sonraki yenilemede yeniden kontrol edilir. O zamana kadar bu faturayı yeniden ödeme.",
   "wallet.svc.mint_removed":
     "Bu darphaneyi kaldırdın, bu yüzden bu artık izlenmiyor.",
 
@@ -2050,7 +2051,7 @@ export const strings: Strings = {
   "settings.general.message_retention_confirm_30":
     "Odalar, kanallar, gruplar ve bir konum kanalından başlatılan sohbetlerdeki 30 günden eski mesajlar, medyalarıyla birlikte şimdi bu telefondan silinecek. Diğer doğrudan mesajlar kendi zamanlayıcılarını korur. Bu geri alınamaz.",
   "settings.general.reset_desc":
-    "Tercihleri varsayılanlarına döndürür; kimliğine, mesajlarına, kişilerine ve cüzdanına dokunmaz",
+    "Tercihleri varsayılanlarına döndürür, kimliğine, mesajlarına, kişilerine ve cüzdanına dokunmaz",
   "settings.general.reset_title": "Ayarlar sıfırlansın mı?",
   "settings.general.reset_body":
     "Görünüm, dil, bildirimler, göndermeyi geri alma ve bağlantı (geçit, mesh köprüsü, aktarıcılar) dahil tercihler varsayılanlarına döner. Airhop kilidi, mesajların ve medyanın ne kadar saklanacağı, internet anahtarı, Tor ve köprüleri ile durumun ayarladığın gibi kalır. Kimliğin, mesajların, kişilerin ve cüzdanın dokunulmadan kalır.",
@@ -2101,7 +2102,7 @@ export const strings: Strings = {
     "Mesh eşleri menzil dışındayken Nostr aktarıcıları üzerinden devam et",
   "settings.network.internet_off_title": "İnternet kapatılsın mı?",
   "settings.network.internet_off_body":
-    "Airhop yalnızca Bluetooth üzerinde çalışacak. Hiçbir Nostr aktarıcısıyla iletişim kurmayı bırakır; Tor, internet geçidi ve mesh köprüsü internet yeniden açılana kadar duraklar. Yakındaki Bluetooth sohbeti çalışmayı sürdürür.",
+    "Airhop yalnızca Bluetooth üzerinde çalışacak. Hiçbir Nostr aktarıcısıyla iletişim kurmayı bırakır. Tor, internet geçidi ve mesh köprüsü internet yeniden açılana kadar duraklar. Yakındaki Bluetooth sohbeti çalışmayı sürdürür.",
   "settings.network.turn_off": "Kapat",
   "settings.network.discovery": "Coğrafi aktarıcı keşfi",
   "settings.network.discovery_desc":
@@ -2211,12 +2212,10 @@ export const strings: Strings = {
     "Nostr trafiği olağan bağlantına döner, dolayısıyla aktarıcılar IP adresini yeniden görür. Bluetooth her iki durumda da etkilenmez.",
   "settings.conn.tor_unavailable": "Tor yönlendirmesi bu yapıda yok.",
   "settings.conn.tor_timeout":
-    "Tor henüz bağlanmadı. Açık kalır ve denemeyi sürdürür; Mesh sekmesi yönlendirmenin başladığını ya da bu ağın engellediğini söyleyecek.",
+    "Tor henüz bağlanmadı. Açık kalır ve denemeyi sürdürür. Mesh sekmesi yönlendirmenin başladığını ya da bu ağın engellediğini söyleyecek.",
   "settings.conn.tor_failed": "Tor başlatılamadı. Birazdan yeniden dene.",
   "settings.conn.tor_bad_bridges":
     "Tor bu köprü satırlarını kullanamadı. Satırları kontrol et ya da başka bir bağlantı seç.",
-  "settings.conn.tor_port_busy":
-    "Tor'un ihtiyaç duyduğu bağlantı noktasını başka bir uygulama kullanıyor, çoğu zaman Tor çalıştıran başka bir uygulama. Onu kapat, sonra yeniden dene.",
   "settings.tor.status": "Tor durumu",
   "settings.tor.connection": "Bağlantı",
   "settings.tor.mode_off": "Doğrudan",
@@ -2240,13 +2239,13 @@ export const strings: Strings = {
   "settings.conn.mint_clearnet":
     "Darphane trafiğine açık ağ üzerinden izin ver",
   "settings.conn.mint_clearnet_desc":
-    "iOS'ta Tor yalnızca Nostr'ı kapsar. Darphane isteklerini engellemek için kapalı bırak; mesh üzerinden ecash her iki durumda da çalışır.",
+    "iOS'ta Tor yalnızca Nostr'ı kapsar. Darphane isteklerini engellemek için kapalı bırak. Mesh üzerinden ecash her iki durumda da çalışır.",
   "settings.conn.gateway": "İnternet geçidi",
   "settings.conn.gateway_desc":
     "Bağlantını yakındaki çevrimdışı bir telefona ödünç ver, böylece konum kanallarına yine de ulaşabilsin",
   "settings.conn.gateway_on_title": "İnternet geçidi açılsın mı?",
   "settings.conn.gateway_on_body":
-    "Kendi bağlantısı olmayan yakındaki telefonlar konum kanalı mesajlarını seninki üzerinden gönderip alacak. Bu senin mobil verini ve pilini kullanır. Bu mesajlar yazarlarınca imzalanmış herkese açık gönderilerdir; üzerinden geçeni okuyabilirsin ama değiştiremezsin.",
+    "Kendi bağlantısı olmayan yakındaki telefonlar konum kanalı mesajlarını seninki üzerinden gönderip alacak. Bu senin mobil verini ve pilini kullanır. Bu mesajlar yazarlarınca imzalanmış herkese açık gönderilerdir. Üzerinden geçeni okuyabilirsin ama değiştiremezsin.",
   "settings.conn.gateway_off_title": "İnternet geçidi kapatılsın mı?",
   "settings.conn.gateway_off_body":
     "Yakındaki çevrimdışı telefonlar konum kanallarına seninki üzerinden ulaşmayı bırakır. Kendi mesajların etkilenmez.",
@@ -2283,7 +2282,7 @@ export const strings: Strings = {
   "settings.storage.clear": "Temizle",
   "settings.storage.clear_title": "Önbellekteki medya temizlensin mi?",
   "settings.storage.clear_body":
-    "Fotoğraflar, videolar, sesli notlar ve dosyalar bu cihazdan kaldırılır; gönderilenler de alınanlar da. Yeniden indirilemezler: baloncukları bunu söyler ve gönderenden yeniden göndermesini isteyebilirsin. Mesajlar ve cüzdan dokunulmadan kalır.",
+    "Fotoğraflar, videolar, sesli notlar ve dosyalar bu cihazdan kaldırılır, gönderilenler de alınanlar da. Yeniden indirilemezler: baloncukları bunu söyler ve gönderenden yeniden göndermesini isteyebilirsin. Mesajlar ve cüzdan dokunulmadan kalır.",
   "settings.storage.cleared": "Önbellek temizlendi",
   "settings.storage.freed": "{size} boşaltıldı.",
 
@@ -2541,17 +2540,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Gizlilik Politikası'nı aç",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kart ya da UPI",
-  "settings.support.card_desc":
-    "İnternet bankacılığı ve cüzdanlar, dünya genelinde",
-  "settings.support.card_a11y":
-    "Kart, UPI, internet bankacılığı ya da cüzdanla destek ol",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Aylık ya da tek seferlik, platform ücreti yok",
   "settings.support.sponsors_a11y": "GitHub Sponsors üzerinden destek ol",
   "settings.support.note":
-    "Airhop'u boş vaktimde geliştiriyorum. Yatırımcı yok, reklam yok. İşine yarıyorsa bir katkı, geliştirmenin sürmesine çok yardım eder. Her özellik yine de ücretsiz kalır.",
+    "Airhop'u boş vaktimde geliştiriyorum. Yatırımcı yok, reklam yok. İşine yarıyorsa bir katkı, üzerinde çalışmaya devam etmeme yardım eder. Her özellik yine de ücretsiz kalır.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Sürüm",

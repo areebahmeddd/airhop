@@ -10,7 +10,7 @@
 //
 // Swift counts in grapheme clusters (`String.count`) and trims with Foundation
 // character sets, neither of which JavaScript has. `graphemes` and the two trim
-// sets below stand in for them; Hermes has no `Intl.Segmenter`.
+// sets below stand in for them, since Hermes has no `Intl.Segmenter`.
 
 import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex } from "@noble/hashes/utils.js";
@@ -112,7 +112,7 @@ function trimWhitespaceAndNewlines(text: string): string {
 // UAX #29 extended grapheme clusters, close enough for the bounds here: CR LF,
 // controls, Hangul syllables, marks, emoji modifiers and tags, ZWJ emoji
 // sequences and flag pairs. Indic conjuncts (GB9c) and Prepend letters are not
-// modeled; both only merge what is already in one word.
+// modeled. Both only merge what is already in one word.
 type Gcb =
   | "cr"
   | "lf"
@@ -136,7 +136,7 @@ const PREPEND = new Set([
   0x0891, 0x08e2, 0x110bd, 0x110cd,
 ]);
 // Extended_Pictographic as ranges rather than `\p{Extended_Pictographic}`,
-// which not every Hermes build parses. Slightly wider than the property; it
+// which not every Hermes build parses. Slightly wider than the property. It
 // only decides whether a ZWJ joins, and nothing joins to unassigned points.
 const PICTOGRAPHIC: readonly (readonly [number, number])[] = [
   [0x00a9, 0x00a9],
@@ -492,7 +492,7 @@ function emojiKey(emoji: string): string {
 
 // Each (sender, emoji) toggles: the first token adds the reaction, the next
 // removes it, and so on. One sender may hold several different emoji on one
-// message; they do not replace each other. Chips keep the order their emoji
+// message, and they do not replace each other. Chips keep the order their emoji
 // were first added, and a later message wins a short-ID collision.
 export function aggregateReactions(
   entries: readonly ReactionTimelineEntry[],
@@ -620,7 +620,7 @@ export function makeReplySnippet(previewText: string): string {
 }
 
 // The text of a reply. The quoted name loses its line breaks, every ": " (so
-// the header still splits at the right colon) and any leading "> "; with no
+// the header still splits at the right colon) and any leading "> ". With no
 // name or no snippet left, the body goes alone.
 export function encodeReply(
   quotedSender: string,
@@ -774,8 +774,8 @@ export function parseRemoteMediaDescriptor(
 }
 
 // The marker for a file this node shared, keys sorted. The caller has the
-// descriptor from its own upload, so it is not validated again here; the
-// parser is what guards what arrives.
+// descriptor from its own upload, so it is not validated again here. The parser
+// is what guards what arrives.
 export function encodeRemoteMediaMarker(media: RemoteMediaDescriptor): string {
   const json = JSON.stringify({
     h: media.cipherSha256,
@@ -852,7 +852,7 @@ const MAX_REPLY_HEADER_CODE_POINTS =
 
 // A reply whose header is no longer than a real one could be: the name fits a
 // nickname, the snippet fits makeReplySnippet, and the header holds at most
-// two characters of padding beyond them. Anything else is judged as plain
+// 2 characters of padding beyond them. Anything else is judged as plain
 // text, so a forged header cannot carry a payload past a content check.
 export function parseBoundedReply(content: string): ParsedReply | null {
   if (!content.startsWith(REPLY_PREFIX)) return null;

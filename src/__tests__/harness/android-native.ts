@@ -98,7 +98,7 @@ export class AndroidBleModule implements BleNativeModule {
   private receiverRegistered = false;
 
   constructor(private readonly os: DeviceOS) {
-    // The adapter is resolved lazily and may be null; nothing here throws.
+    // The adapter is resolved lazily and may be null, and nothing here throws.
     // Constructing this module on a device with no Bluetooth would otherwise take
     // the whole app down inside createNativeModules.
     this.os.log(
@@ -274,7 +274,7 @@ export class AndroidBleModule implements BleNativeModule {
   }
 
   // How many times JS has asked. A device that can never advertise must be
-  // asked once, not on a five-second loop for the life of the process.
+  // asked once, not on a 5-second loop for the life of the process.
   advertiseAttempts = 0;
   // While set, the stack takes startAdvertising and then refuses it through
   // AdvertiseCallback.onStartFailure with this code: 2 while another app holds
@@ -309,8 +309,8 @@ export class AndroidBleModule implements BleNativeModule {
       );
     }
     try {
-      // The stack enforces the grant independently of what the app can see;
-      // this is the window a fresh install lands in.
+      // The stack enforces the grant independently of what the app can see.
+      // This is the window a fresh install lands in.
       this.os.requirePermission("android.permission.BLUETOOTH_ADVERTISE");
     } catch {
       return rejectWith(

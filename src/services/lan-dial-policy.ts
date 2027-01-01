@@ -30,7 +30,7 @@ export const MAX_LAN_LINKS = 8;
 // lan-controller.ts). Anything durable published here would be linkable across
 // networks.
 //
-// Sort every name, our own included, into one ring; link to the
+// Sort every name, our own included, into one ring, and link to the
 // `MAX_LAN_LINKS / 2` peers either side. Both ends compute the same ring from
 // the same list, so they agree without negotiating, and each dials only the
 // pairs sorting after its own name so nobody dials a peer already dialing

@@ -7,6 +7,7 @@ import { sha256 } from "@noble/hashes/sha2.js";
 import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
 import {
   computePacketId,
+  computeSeenKey,
   decodePacket,
   encodePacket,
   Flags,
@@ -44,7 +45,7 @@ function makeIdentity() {
 
 // Sync candidates are age-bounded per type, so a packet's timestamp has to be
 // relative to now rather than a fixed literal. `ageMs` is how long ago it was
-// sent; 0 means "just now".
+// sent, and 0 means "just now".
 function makePacket(
   type: PacketType,
   ageMs: number,
@@ -282,7 +283,7 @@ describe("GossipSync: candidate age bounds", () => {
     expect(gs.handleFilter(emptyFilterPacket())).toHaveLength(0);
   });
 
-  // bitchat serves and accepts six hours of public history.
+  // bitchat serves and accepts 6 hours of public history.
   test("a public message stays a candidate for 6 hours", () => {
     const gs = new GossipSync();
     gs.track(
@@ -351,7 +352,7 @@ describe("GossipSync: candidate age bounds", () => {
     expect(gs.handleFilter(emptyFilterPacket())).toHaveLength(0);
   });
 
-  // Ingress shows and relays a packet up to two minutes ahead, so sync must
+  // Ingress shows and relays a packet up to 2 minutes ahead, so sync must
   // keep serving it too, or a fast sender's message is never backfilled.
   test("a packet inside the ingress skew is still carried", () => {
     const gs = new GossipSync();
@@ -382,7 +383,7 @@ describe("isSyncReplyInWindow", () => {
   const hour = 60 * 60_000;
   const day = 24 * hour;
 
-  test("public and group messages: six hours", () => {
+  test("public and group messages: 6 hours", () => {
     for (const type of [
       PacketType.CHANNEL_MSG,
       PacketType.CHANNEL_MSG_AIRHOP,
@@ -398,7 +399,7 @@ describe("isSyncReplyInWindow", () => {
     expect(at(PacketType.ANNOUNCE, 60_001)).toBe(false);
   });
 
-  test("board posts and fragments: seven days", () => {
+  test("board posts and fragments: 7 days", () => {
     for (const type of [PacketType.BOARD_POST, PacketType.FRAGMENT]) {
       expect(at(type, 7 * day)).toBe(true);
       expect(at(type, 7 * day + 1)).toBe(false);
@@ -747,9 +748,9 @@ describe("GossipSync: replies not kept", () => {
       );
     expect(offered()).toHaveLength(0);
 
-    // The IDs come back for the caller's deduplicator, which still holds them.
+    // The keys come back for the caller's deduplicator, which still holds them.
     const forgotten = requester.forgetDeclinedFrom(bytesToHex(absent.senderID));
-    expect(forgotten).toEqual([computePacketId({ ...absent, ttl: 0 })]);
+    expect(forgotten).toEqual([computeSeenKey({ ...absent, ttl: 0 })]);
 
     expect(offered().map((p) => p.payload)).toEqual([Uint8Array.of(1)]);
   });

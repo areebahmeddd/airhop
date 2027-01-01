@@ -123,7 +123,7 @@ describe("emoteLine", () => {
   });
 });
 
-// NFC reorders a run of combining marks in quadratic time; a public message
+// NFC reorders a run of combining marks in quadratic time, and a public message
 // can hold 64 KiB of them.
 describe("a message too long to be an action line", () => {
   const marked = `* 🫂 bob hugs a${"\u0316\u0301".repeat(16_000)} *`;

@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'IPtProxy'
-  s.version          = '5.10.0'
+  s.version          = '5.11.0'
   s.summary          = "Airhop's pluggable transports"
   s.description      = <<~DESC
     Binary xcframework wrapping Lyrebird (obfs4, WebTunnel) and Snowflake as a
@@ -22,6 +22,6 @@ Pod::Spec.new do |s|
   s.source             = { :path => '.' }
   s.vendored_frameworks = 'Frameworks/IPtProxy.xcframework'
 
-  # Go's runtime resolver needs these; the framework itself declares no others.
+  # Go's runtime resolver needs these. The framework itself declares no others.
   s.libraries = 'resolv'
 end

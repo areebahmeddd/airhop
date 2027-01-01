@@ -145,7 +145,7 @@ describe("replaying a lost swap", () => {
     await reconcile();
 
     for (const secret of secrets) expect(fabric.isSpent(secret)).toBe(false);
-    // The receive stands as the offline receive it was; the send is untouched.
+    // The receive stands as the offline receive it was. The send is untouched.
     expect(tx(receipt!.id)?.swapPreview).toBeUndefined();
     expect(tx(receipt!.id)?.status).toBe("pending");
     expect(tx(forwarded.txId)?.status).toBe("pending");

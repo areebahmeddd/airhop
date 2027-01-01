@@ -10,8 +10,8 @@
 // rotation flag. Source metadata is stripped at the muxer, since Transformer
 // otherwise copies the source's location into the output.
 //
-// Threading: Transformer is driven from its own looper thread, which this owns;
-// probes and frame grabs block, so they run on a separate one.
+// Threading: Transformer is driven from its own looper thread, which this owns.
+// Probes and frame grabs block, so they run on a separate one.
 package org.onemindlabs.airhop.video
 
 import android.content.Context
@@ -224,7 +224,7 @@ internal class VideoTranscoder(context: Context) {
                         .setiFrameIntervalSeconds(plan.keyframeIntervalSeconds.toFloat())
                         // No reordering: every frame decodes as it arrives.
                         .setMaxBFrames(0)
-                        .build()
+                        .build(),
                 )
                 .apply {
                     if (plan.audioBitrate > 0) {
@@ -232,7 +232,7 @@ internal class VideoTranscoder(context: Context) {
                             AudioEncoderSettings.Builder()
                                 .setBitrate(plan.audioBitrate)
                                 .setProfile(MediaCodecInfo.CodecProfileLevel.AACObjectLC)
-                                .build()
+                                .build(),
                         )
                     }
                 }
@@ -269,7 +269,7 @@ internal class VideoTranscoder(context: Context) {
                             ),
                         )
                     }
-                }
+                },
             )
             .build()
     }
@@ -285,7 +285,7 @@ internal class VideoTranscoder(context: Context) {
                     MediaItem.ClippingConfiguration.Builder()
                         .setStartPositionMs(plan.startMs)
                         .setEndPositionMs(plan.startMs + plan.keepMs)
-                        .build()
+                        .build(),
                 )
                 .build()
         val withAudio = plan.audioBitrate > 0

@@ -1,8 +1,8 @@
 // Disappearing messages: when a message leaves this phone, and that every copy
 // goes with it. Timed from when it reached this phone, never the sender's
-// clock, and never on a clock that went back; swept at each deadline, never
-// taking a token the wallet has not claimed, and never let back in by a
-// resend. Uses the real stores over the in-memory MMKV mock, and
+// clock, and never on a clock that went back. It is swept at each deadline,
+// which never takes a token the wallet has not claimed, and a resend never lets
+// it back in. Uses the real stores over the in-memory MMKV mock, and
 // attachment-cache's reference-counted cleanup over a fake disk.
 
 declare global {
@@ -412,7 +412,7 @@ describe("a received token", () => {
     expect(ids()).toEqual([]);
   });
 
-  // The kept token was read long ago; only the two messages after it were
+  // The kept token was read long ago. Only the two messages after it were
   // unread, and both went.
   it("holds up no unread badge or tray card once what was unread is gone", () => {
     setDays(1);

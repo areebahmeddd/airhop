@@ -30,7 +30,7 @@ class UnreadTileService :
     Material3TileService(allowDynamicTheme = false, defaultColorScheme = tileScheme) {
 
     override suspend fun MaterialScope.tileResponse(
-        requestParams: RequestBuilders.TileRequest
+        requestParams: RequestBuilders.TileRequest,
     ): TileBuilders.Tile {
         val unread = PhoneLink.readState(this@UnreadTileService)?.unread
         val name = getString(R.string.app_name).layoutString
@@ -42,9 +42,9 @@ class UnreadTileService :
                             ActionBuilders.AndroidActivity.Builder()
                                 .setPackageName(packageName)
                                 .setClassName(MainActivity::class.java.name)
-                                .build()
+                                .build(),
                         )
-                        .build()
+                        .build(),
                 )
                 .build()
         val layout =
@@ -73,14 +73,14 @@ class UnreadTileService :
                                     unread.toString().layoutString,
                                     typography = Typography.DISPLAY_LARGE,
                                     color = colorScheme.onSurface,
-                                )
+                                ),
                             )
                             .addContent(
                                 text(
                                     getString(R.string.watch_unread).layoutString,
                                     typography = Typography.LABEL_MEDIUM,
                                     color = colorScheme.onSurfaceVariant,
-                                )
+                                ),
                             )
                             .build()
                     }

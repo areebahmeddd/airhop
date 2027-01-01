@@ -603,7 +603,7 @@ export const strings: Strings = {
   "chat.info.today_at": "نن {time}",
   "chat.info.sending": "لېږل کېږي…",
   "chat.info.failed": "ونه لېږل شو",
-  "chat.info.courier": "یو ملګري یې وړي",
+  "chat.info.courier": "یو نږدې کس ته ورکړل شو",
   "chat.info.courier_desc": "مېش ته وسپارل شو، تر وسه وسه رسول کېږي",
   "chat.info.sent": "ولېږل شو",
   "chat.info.queued": "د لېږلو په تمه",
@@ -879,7 +879,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "یوازې هغه کسان یې لوستلای شي چې تاسو یې د لینک له لارې بلئ. له نورو ټولو پټ پاتې کېږي، حتی له نږدې کسانو.",
   "chat.info.public_privacy":
-    "هر څوک چې یوځای شي، هر پیغام لوستلای شي. د خصوصي خبرو لپاره خصوصي پیغام وکاروئ؛ خصوصي پیغامونه له سره تر پایه کوډ شوي دي.",
+    "هر څوک چې یوځای شي، هر پیغام لوستلای شي. د خصوصي خبرو لپاره خصوصي پیغام وکاروئ. خصوصي پیغامونه له سره تر پایه کوډ شوي دي.",
   "chat.info.remove_member": "غړی لرې کړئ",
   "chat.info.remove_member_body":
     "{name} له ډلې لرې شي؟ د ډلې کیلي بدلېږي، نو هغوی به نور نوي پیغامونه ونه شي لوستلای.",
@@ -1220,7 +1220,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "له هغه ecash څخه بې انټرنېټه جوړېږي چې دمخه یې لرئ. تر هغه چې تاسو تایید نه کړئ چې ټوکن ورسېد، هېڅ شی د تل لپاره ستاسو له بیلانس نه وځي.",
   "wallet.send.fee_note":
-    "{spend} {unit} ستاسو له بیلانس وځي؛ اضافي {fee} د ضرابخانې هغه فیس پوره کوي چې کنه به یې هغوی ورکاوه",
+    "{spend} {unit} ستاسو له بیلانس وځي. اضافي {fee} د ضرابخانې هغه فیس پوره کوي چې کنه به یې هغوی ورکاوه.",
   "wallet.send.qr_too_big":
     "دا ټوکن په ډېرو سکو وېشل شوی او په QR کوډ کې نه ځایېږي. پر ځای یې شریک یا کاپي کړئ، یا یې د یوځای کولو لپاره په ضرابخانه کې تازه کړئ.",
   "wallet.send.bearer_note":
@@ -1281,12 +1281,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "ترلاسه نه شو",
   "wallet.receive.title": "د ecash ترلاسه کول",
   "wallet.receive.body":
-    "یو Cashu ټوکن پېسټ کړئ. آنلاین سمدستي په ضرابخانه کې نغدېږي؛ آفلاین ساتل کېږي او کله چې بېرته آنلاین شئ، له ضرابخانې سره په خپله تایید کېږي.",
+    "یو Cashu ټوکن پېسټ کړئ. آنلاین سمدستي په ضرابخانه کې نغدېږي. آفلاین ساتل کېږي او کله چې بېرته آنلاین شئ، له ضرابخانې سره په خپله تایید کېږي.",
   "wallet.receive.scan": "د ecash QR کوډ سکن کړئ",
   "wallet.receive.receiving": "ترلاسه کېږي…",
   "wallet.receive.paste": "له کلیپ بورډ څخه پېسټ کړئ",
   "wallet.receive.trust_mint_body":
-    "{mint} یوازې هغه وخت ورزیات کړئ چې په چلوونکي یې باور لرئ: ضرابخانه هغه بټ کوین ساتي چې ستاسو ecash پرې ولاړ دی. ورزیاتول یې یو ځل انټرنېټ ته اړتیا لري؛ له هغې وروسته، د هغې ټوکنونه بې انټرنېټه ترلاسه کېدای شي.",
+    "{mint} یوازې هغه وخت ورزیات کړئ چې په چلوونکي یې باور لرئ: ضرابخانه هغه بټ کوین ساتي چې ستاسو ecash پرې ولاړ دی. ورزیاتول یې یو ځل انټرنېټ ته اړتیا لري. له هغې وروسته، د هغې ټوکنونه بې انټرنېټه ترلاسه کېدای شي.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1346,11 +1346,12 @@ export const strings: Strings = {
   "wallet.mint.nothing_moved": "هېڅ ونه لېږدول شو",
   "wallet.mint.move_pending": "په لاره کې دی",
   "wallet.mint.deposit_pending":
-    "{amount} {unit} له {mint} څخه ووتل او {target} ته په لاره کې دي. کله چې لېږد واخیستل شي، رسېږي؛ بټوه د اخیستلو هڅه بیا بیا کوي.",
+    "{amount} {unit} له {mint} څخه ووتل او {target} ته په لاره کې دي. کله چې لېږد واخیستل شي، رسېږي. بټوه د اخیستلو هڅه بیا بیا کوي.",
   "wallet.mint.destination": "· منزل",
   "wallet.mint.will_move": "· لېږدول کېږي",
   "wallet.mint.issued_by": "صادروونکې",
   "wallet.mint.test_badge": "ازمېښتي",
+  "wallet.mint.notice": "د {mint} له خوا پیغام",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "د Airhop بټوې ته پیسې ورزیاتول",
@@ -1373,7 +1374,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "د تادیې په تمه · موده یې په {countdown} کې پای ته رسېږي",
   "wallet.ln.withdraw_body":
-    "د bolt11 د تادیې غوښتنه پېسټ کړئ او ضرابخانه یې ستاسو له ecash تادیه کوي. لومړی تاسو ته د لارې زېرمه ویل کېږي؛ هر څه چې لاره ونه کاروي، بېرته ستاسو بیلانس ته راځي.",
+    "د bolt11 د تادیې غوښتنه پېسټ کړئ او ضرابخانه یې ستاسو له ecash تادیه کوي. لومړی تاسو ته د لارې زېرمه ویل کېږي. هر څه چې لاره ونه کاروي، بېرته ستاسو بیلانس ته راځي.",
   "wallet.ln.up_to": "تر {amount} {unit} پورې",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "{amount} {unit} تادیه کړئ",
@@ -1623,7 +1624,7 @@ export const strings: Strings = {
     "کمره پیل نه شوه. د کمرې نور اپونه بند کړئ او بیا هڅه وکړئ.",
   "wallet.scan.close": "سکنر بند کړئ",
   "wallet.scan.on_device":
-    "په همدې وسیله کې لوستل کېږي؛ هېڅ شی چېرته نه لېږل کېږي.",
+    "په همدې وسیله کې لوستل کېږي. هېڅ شی چېرته نه لېږل کېږي.",
   "wallet.scan.aim_token": "کمره د ecash QR کوډ ته ونیسئ.",
   "wallet.scan.aim_invoice": "کمره د Lightning د تادیې غوښتنې QR کوډ ته ونیسئ.",
   "wallet.scan.title_token": "د ecash سکن کول",
@@ -1759,7 +1760,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "د هغې غوښتنې موده پای ته ورسېده.",
   "wallet.svc.invoice_unpaid": "د تادیې غوښتنه لا نه ده تادیه شوې.",
   "wallet.svc.payment_unknown_after":
-    "{reason} د تادیې حالت معلوم نه دی؛ په راتلونکي تازه کولو کې بیا کتل کېږي.",
+    "{reason} د تادیې حالت معلوم نه دی. په راتلونکي تازه کولو کې بیا کتل کېږي.",
   "wallet.svc.melt_change_pending": "ستاسو د تادیې غوښتنه تادیه شوه.",
   "wallet.svc.melt_change_pending_body":
     "ضرابخانې لا د لارې ناکارول شوی فیس نه دی بېرته ورکړی. په راتلونکي تازه کولو کې په خپله اخیستل کېږي، او تر هغه پورې هېڅ شی نه ورکېږي.",
@@ -1803,7 +1804,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "په هغه تادیه کې د داسې ضرابخانې نوم دی چې تاسو یې نه کاروئ.",
   "wallet.svc.unknown_mint_body":
-    "که په ضرابخانه باور لرئ، لومړی یې په خپله ورزیاته کړئ؛ له هغې ضرابخانې چې تاسو نه وي ټاکلې هېڅ شی نه نغدېږي.",
+    "که په ضرابخانه باور لرئ، لومړی یې په خپله ورزیاته کړئ. له هغې ضرابخانې چې تاسو نه وي ټاکلې هېڅ شی نه نغدېږي.",
   "wallet.svc.locked_undelivered":
     "د هغوی په کیلي قفل شوی خو لا نه دی رسېدلی. د بشپړولو لپاره یې د دې راکړې ورکړې ټوکن شریک کړئ.",
   "wallet.svc.swap_lost":
@@ -2194,12 +2195,10 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "د Tor له لارې لېږد په دې نسخه کې شتون نه لري.",
   "settings.conn.tor_timeout":
-    "Tor لا نه دی وصل شوی. فعال پاتې کېږي او هڅې ته دوام ورکوي؛ د مېش ټب به ووايي کله چې ترافیک د Tor له لارې ځي، یا که دا شبکه یې بندوي.",
+    "Tor لا نه دی وصل شوی. فعال پاتې کېږي او هڅې ته دوام ورکوي. د مېش ټب به ووايي کله چې ترافیک د Tor له لارې ځي، یا که دا شبکه یې بندوي.",
   "settings.conn.tor_failed": "Tor پیل نه شو. یوه شېبه وروسته بیا هڅه وکړئ.",
   "settings.conn.tor_bad_bridges":
     "Tor دا د پل کرښې نه شي کارولای. وې ګورئ، یا بله نښلېدنه وټاکئ.",
-  "settings.conn.tor_port_busy":
-    "بل اپ هغه پورټ کاروي چې Tor ورته اړتیا لري، ډېری وخت بل اپ چې Tor چلوي. هغه بند کړئ، بیا بیا هڅه وکړئ.",
   "settings.tor.status": "د Tor حالت",
   "settings.tor.connection": "نښلېدنه",
   "settings.tor.mode_off": "مستقیم",
@@ -2222,7 +2221,7 @@ export const strings: Strings = {
   "settings.tor.retry": "بیا هڅه وکړئ",
   "settings.conn.mint_clearnet": "په ښکاره انټرنېټ د ضرابخانې ترافیک ته اجازه",
   "settings.conn.mint_clearnet_desc":
-    "په iOS کې Tor یوازې Nostr پوښي. د ضرابخانې د ترافیک د بندولو لپاره یې بند پرېږدئ؛ د مېش له لارې ecash په هر حال کار کوي.",
+    "په iOS کې Tor یوازې Nostr پوښي. د ضرابخانې د ترافیک د بندولو لپاره یې بند پرېږدئ. د مېش له لارې ecash په هر حال کار کوي.",
   "settings.conn.gateway": "د انټرنېټ دروازه",
   "settings.conn.gateway_desc":
     "خپله نښلېدنه یوه نږدې آفلاین تلیفون ته په پور ورکړئ، تر څو بیا هم د موقعیت چینلونو ته ورسېږي",
@@ -2525,15 +2524,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "د محرمیت تګلاره پرانیزئ",
 
   // ---- Settings: support ----
-  "settings.support.card": "کارت یا UPI",
-  "settings.support.card_desc": "آنلاین بانکداري او بټوې، په ټوله نړۍ کې",
-  "settings.support.card_a11y":
-    "د کارت، UPI، آنلاین بانکدارۍ یا بټوې له لارې ملاتړ وکړئ",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "میاشتنی یا یو ځلي، د پلاتفورم فیس نشته",
   "settings.support.sponsors_a11y": "د GitHub Sponsors له لارې ملاتړ وکړئ",
   "settings.support.note":
-    "زه Airhop په خپل وزګار وخت کې جوړوم. نه پانګوال شته او نه تبلیغات. که دا ستاسو لپاره ګټور وي، ستاسو مرسته د پراختیا په روان ساتلو کې ډېره اغېزمنه ده. هره ځانګړتیا په هر حال وړیا پاتې کېږي.",
+    "زه Airhop په خپل وزګار وخت کې جوړوم. نه پانګوال شته او نه تبلیغات. که دا ستاسو لپاره ګټور وي، ستاسو ونډه له ما سره مرسته کوي چې پرې کار ته دوام ورکړم. هره ځانګړتیا په هر حال وړیا پاتې کېږي.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "نسخه",

@@ -15,7 +15,7 @@
 // OkHttp client every socket is built from.
 //
 // Pings catch a socket that went silent without closing, which reconnect alone
-// never notices; on React Native they run as a cheap REQ every 29 s.
+// never notices. On React Native they run as a cheap REQ every 29 s.
 //
 // Auto-reconnect covers a relay that drops after connecting, and only that.
 // nostr-tools never retries a relay whose first connect fails: it is dropped,
@@ -65,7 +65,7 @@ const PUBLISH_TIMEOUT_MS = 8_000;
 
 // A relay that misses its first connect is dropped for good (see the header),
 // so this covers the slowest honest connect, not the typical one: TLS across a
-// three-hop Tor circuit, or a congested cellular link. nostr-tools allows 3 s.
+// 3-hop Tor circuit, or a congested cellular link. nostr-tools allows 3 s.
 const CONNECT_TIMEOUT_MS = 10_000;
 
 // Ceiling on a one-shot read (querySync). Without it a query resolves only
@@ -97,7 +97,7 @@ const MAX_DELIVERED_IDS = 4_000;
 // nostr-tools reports a connect it was asked for through the pool's hooks, but
 // a live socket dropping, and the relay's own reconnect after it, reach no hook
 // at all, so without this the callback never sees either. The library retries a
-// dropped relay no sooner than every 10 s; half that keeps each transition
+// dropped relay no sooner than every 10 s, and half that keeps each transition
 // visible within one retry.
 const CONNECTION_POLL_MS = 5_000;
 
@@ -116,7 +116,7 @@ const AUTH_REQUIRED = "auth-required:";
 
 // A relay's challenge is signed into the proof and sent back, so an outsized
 // one is refused rather than echoed. Real challenges are a few dozen
-// characters; this leaves room for any relay's format and none for abuse.
+// characters. This leaves room for any relay's format and none for abuse.
 const MAX_CHALLENGE_LENGTH = 4_096;
 
 const THROWAWAY = "throwaway";
@@ -136,7 +136,7 @@ interface SignIn {
   // to sign again after one means the connection is a new one.
   accepted: boolean;
   // Whether the relay answered the proof. nostr-tools stops waiting after
-  // 4.4 s, which a slow Tor circuit outlasts; a proof it gave up on may yet be
+  // 4.4 s, which a slow Tor circuit outlasts. A proof it gave up on may yet be
   // accepted, so the same key may send it again, and no other key may.
   answered: boolean;
 }
@@ -183,7 +183,7 @@ export class NostrClient {
     this.pool.maxWaitForConnection = CONNECT_TIMEOUT_MS;
     // Set as properties: the SimplePool constructor does not accept these in its
     // options. The connection hooks report only a connect the pool was asked
-    // for; the poll below catches a live socket dropping (see
+    // for. The poll below catches a live socket dropping (see
     // CONNECTION_POLL_MS). The verifier is read as each relay is opened, so it
     // is set before any.
     this.pool.verifyEvent = idMatchesBody;
@@ -244,7 +244,7 @@ export class NostrClient {
 
   // Resolve an optional per-call relay override. Everything reaching here is
   // already a wss:// URL (the geo directory and the custom list both come
-  // through validateRelayUrl); normalizeRelayUrl is the backstop for a caller
+  // through validateRelayUrl). normalizeRelayUrl is the backstop for a caller
   // passing a bare hostname. An empty or all-invalid override falls back to the
   // default pool, so no caller can accidentally publish to nothing.
   private resolveRelays(relays?: string[]): string[] {
@@ -275,7 +275,7 @@ export class NostrClient {
   // itself, as withholding them would.)
   //
   // Where a reconnect resumes is set here, as each verified event lands,
-  // through nostr-tools' `lastEmitted` (see resumeCursor); dedup absorbs the
+  // through nostr-tools' `lastEmitted` (see resumeCursor). Dedup absorbs the
   // replay.
   subscribe(
     filters: Filter[],
@@ -336,14 +336,14 @@ export class NostrClient {
     // reopening happen here rather than through nostr-tools' `onauth`, whose
     // reopened subscription is never handed back to the closer, so it would
     // outlive the call (a location's feed running on after leaving the cell).
-    // Reopened at once, once per connection; refused again on the same one, it
+    // Reopened at once, once per connection. Refused again on the same one, it
     // backs off like any other close. nostr-tools ends a refused read's
     // backfill just before reporting the close, so that end is held for a
     // moment: a refusal that signs in hands it to the reopened read, whose own
     // backfill then ends it, and EOSE does not fire ahead of what that relay
-    // serves. A refusal arriving after nostr-tools' own EOSE timeout (4.4 s,
-    // a slow Tor circuit) finds the end already given, and the signed-in
-    // backfill then arrives after it, as live events do.
+    // serves. A refusal arriving after nostr-tools' own EOSE timeout (4.4 s, a
+    // slow Tor circuit) finds the end already given, and the signed-in backfill
+    // then arrives after it, as live events do.
     let active = true;
     const closers = new Map<string, SubCloser>();
     const reopenedUnder = new Map<string, SignIn>();
@@ -489,7 +489,7 @@ export class NostrClient {
 
   // Publish an event. Resolves when at least one relay ACKs OK, or rejects after
   // PUBLISH_TIMEOUT_MS with no ACK. `relays` targets a specific relay set (see
-  // subscribe); omit it for DM / gift-wrap traffic on the default pool.
+  // subscribe). Omit it for DM / gift-wrap traffic on the default pool.
   //
   // A relay that was live and has dropped is skipped. nostr-tools would open a
   // connect of its own on it in the middle of its reconnect backoff, and when
@@ -587,8 +587,8 @@ export class NostrClient {
   // sent again by the same key. A throwaway key stands for no one, so a post
   // that brought one goes out on a connection signed in as anyone.
   //
-  // nostr-tools keeps a sign-in for its connection and drops it on reconnect;
-  // the record here is dropped once the relay is seen down (noteStatus), or
+  // nostr-tools keeps a sign-in for its connection and drops it on reconnect.
+  // The record here is dropped once the relay is seen down (noteStatus), or
   // once nostr-tools asks again after an accepted one. Whichever operation is
   // refused first on a connection signs it in: on a reconnect that is a read
   // still open (nostr-tools resends those the moment it opens), but on a first
@@ -731,13 +731,13 @@ export class NostrClient {
 // clock runs slow is not skipped. The 15 minutes allowed elsewhere.
 const RECONNECT_SKEW_SECONDS = 15 * 60;
 
-// Where a reconnect resumes a subscription (nostr-tools' `lastEmitted`; it
-// caps the value at now itself). Left to nostr-tools it is the newest
-// `created_at` seen, so one validly signed event from a fast clock would have
-// every reconnect skip what was sent meanwhile; it trails the newest by the
+// Where a reconnect resumes a subscription (nostr-tools' `lastEmitted`, which
+// it caps at now itself). Left to nostr-tools it is the newest `created_at`
+// seen, so one validly signed event from a fast clock would have every
+// reconnect skip what was sent meanwhile. The cursor trails the newest by the
 // skew instead, and never asks for more than the caller's `since`. A gift wrap
 // gets none: its `created_at` is blurred on purpose (15 minutes either side
-// here, up to two days back under NIP-59), so a wrap sent after the newest one
+// here, up to 2 days back under NIP-59), so a wrap sent after the newest one
 // seen can carry an older stamp, and a reconnect repeats the opening `since`.
 function resumeCursor(filter: Filter, newest: number): number | undefined {
   if (filter.kinds?.includes(KIND_GIFT_WRAP) === true) return undefined;

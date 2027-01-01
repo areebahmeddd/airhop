@@ -9,7 +9,7 @@ import ImageIO
 enum VideoFrames {
   private static let jpegQuality = 0.7
 
-  // A frame that cannot be grabbed or written is skipped; the strip shows its
+  // A frame that cannot be grabbed or written is skipped. The strip shows its
   // background there.
   static func write(source: URL, timesMs: [Double], maxEdge: Int, outputs: [URL]) async {
     let generator = AVAssetImageGenerator(asset: AVURLAsset(url: source))

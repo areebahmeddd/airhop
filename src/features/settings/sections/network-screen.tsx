@@ -116,7 +116,7 @@ export default function NetworkScreen({ onBack }: Props): React.JSX.Element {
   const [relaysExpanded, setRelaysExpanded] = useState(false);
   const [dmRelaysExpanded, setDmRelaysExpanded] = useState(false);
   // Read the live pool where there is one, so this cannot drift from what the
-  // client opened; fall back to the constant it is built from when the
+  // client opened. Fall back to the constant it is built from when the
   // transport is down.
   const dmRelays = getMeshService()?.getNostrClient()?.activeRelays ?? [
     ...DEFAULT_DM_RELAYS,
@@ -137,9 +137,9 @@ export default function NetworkScreen({ onBack }: Props): React.JSX.Element {
     getMeshService()?.applyInternetEnabled(value);
   }
 
-  // Off disables a lot (relays, Tor, gateway, bridge), so it confirms first; on
-  // does not prompt. Canceling leaves the switch on, because it is driven by
-  // the persisted setting, which never changed.
+  // Turning it off disables a lot (relays, Tor, gateway, bridge), so it
+  // confirms first. Turning it on does not prompt. Canceling leaves the switch
+  // on, because it is driven by the persisted setting, which never changed.
   function handleInternetToggle(value: boolean): void {
     if (value) {
       setInternet(true);

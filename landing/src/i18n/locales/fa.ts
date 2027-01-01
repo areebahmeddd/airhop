@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "ناوبری اصلی",
   "nav.home": "صفحهٔ خانهٔ Airhop",
   "nav.skip": "پرش به محتوا",
-  "nav.menu.open": "باز کردن منو",
-  "nav.menu.close": "بستن منو",
-  "nav.how_it_works": "چطور کار می‌کند",
   "nav.architecture": "معماری",
+  "nav.whitepaper": "وایت‌پیپر",
   "nav.faq": "پرسش‌های متداول",
 
   "footer.aria": "پاورقی",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "معماری",
   "footer.link.brand": "بستهٔ برند",
-  "footer.link.faq": "پرسش‌های متداول",
+  "footer.link.blog": "وبلاگ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "شرایط استفاده",
   "footer.link.privacy": "سیاست حریم خصوصی",
@@ -66,11 +64,11 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "پروتکل انتقال",
   "home.about.link.security_model": "مدل امنیتی",
   "home.about.body.built":
-    "‏Airhop یک اپلیکیشن متن‌باز برای iOS و Android است برای پیام‌رسانی خصوصی نظیربه‌نظیر روی {mesh}. این اپلیکیشن بر پایهٔ {bitchat} ساخته شده، {wire_protocol} و {security_model} آن را دوباره به کار می‌گیرد. بدون هیچ اتصال اینترنتی کار می‌کند و پیام‌ها به‌طور خودکار میان دستگاه‌های نزدیک جابه‌جا می‌شوند (حدود ۳۰ تا ۵۰ متر در هر پرش در فضای بسته و بیشتر در فضای باز)، تا ۷ پرش.",
+    "‏Airhop یک اپلیکیشن متن‌باز و چندسکویی است برای پیام‌رسانی خصوصی نظیربه‌نظیر روی {mesh}. این اپلیکیشن بر پایهٔ {bitchat} ساخته شده، {wire_protocol} و {security_model} آن را دوباره به کار می‌گیرد. بدون هیچ اتصال اینترنتی کار می‌کند و پیام‌ها به‌طور خودکار میان دستگاه‌های نزدیک جابه‌جا می‌شوند (حدود ۳۰ تا ۵۰ متر در هر پرش در فضای بسته و بیشتر در فضای باز)، تا ۷ پرش.",
   "home.about.body.identity":
-    "هویت شما یک جفت‌کلید {ed25519} است که روی دستگاه خودتان ساخته و در {ios_keychain} یا {android_keystore} نگهداری می‌شود. نه حسابی هست، نه ثبت‌نامی، و نه چیزی که به سروری برسد؛ یعنی با حذف اپلیکیشن هیچ ردی از شما باقی نمی‌ماند.",
+    "هویت شما یک جفت‌کلید {ed25519} است که روی دستگاه خودتان ساخته و در {ios_keychain} یا {android_keystore} نگهداری می‌شود. نه حسابی هست، نه ثبت‌نامی، و نه چیزی که به سروری برسد، یعنی با حذف اپلیکیشن هیچ ردی از شما باقی نمی‌ماند.",
   "home.about.body.crypto":
-    "هر نشست برای دست‌دادن احرازهویت‌شده از پروتکل {noise} استفاده می‌کند. پیام‌های مستقیم زنده از الگوریتم {ratchet} استفاده می‌کنند؛ یعنی حتی اگر کلیدی بعدها لو برود، پیام‌های ازپیش‌فرستاده‌شده با آن باز نمی‌شوند. پاک‌سازی اضطراری همهٔ کلیدها و پیام‌ها را در کمتر از یک ثانیه از بین می‌برد.",
+    "هر نشست برای دست‌دادن احرازهویت‌شده از پروتکل {noise} استفاده می‌کند. پیام‌های مستقیم زنده از الگوریتم {ratchet} استفاده می‌کنند، یعنی حتی اگر کلیدی بعدها لو برود، پیام‌های ازپیش‌فرستاده‌شده با آن باز نمی‌شوند. پاک‌سازی اضطراری همهٔ کلیدها و پیام‌ها را در کمتر از یک ثانیه از بین می‌برد.",
   "home.about.body.internet":
     "وقتی شما و مخاطبتان بیرون از برد Bluetooth هستید، رله‌های {nostr} نقش پل اینترنتی را بازی می‌کنند و از پیام‌های مستقیم بسته‌بندی‌شده به شکل {nip17} استفاده می‌کنند، پس تا وقتی هر دو آنلاین باشید مش تا سراسر جهان گسترش می‌یابد. پشتیبانی از {tor} روی iOS و Android از طریق {arti} در دسترس است، همراه با پل‌های {obfs4}، {snowflake} و {webtunnel} برای شبکه‌هایی که Tor را مسدود می‌کنند.",
   "home.about.optional.title":
@@ -132,8 +130,6 @@ const strings: Strings = {
   "home.how.title": "مش خودش شکل می‌گیرد.",
   "home.how.sub":
     "گره‌های نزدیک روی Bluetooth یک مش خودترمیم می‌سازند. وقتی اینترنت باشد، رله‌های Nostr آن را گسترش می‌دهند، بدون زیرساختی که در اختیار کسی باشد.",
-  "home.how.cta": "خواندن معماری",
-  "home.how.paper": "خواندن وایت\u200cپیپر",
   "home.how.discover.title": "کشف",
   "home.how.discover.line":
     "گوشی‌هایی که Airhop یا bitchat دارند خودکار روی Bluetooth همدیگر را پیدا می‌کنند. بدون جفت‌سازی، بدون تنظیمات.",
@@ -316,12 +312,15 @@ const strings: Strings = {
   "home.contribute.title": "مستقل، و در فضای باز.",
   "home.contribute.sub":
     "نه سرمایه‌گذاری هست، نه تبلیغی، نه نسخهٔ پولی. همهٔ قابلیت‌ها در هر حال رایگان می‌مانند، و این کار را کسانی تأمین می‌کنند که آن را مفید می‌دانند.",
-  "home.contribute.sponsor.donate": "کمک یک‌باره",
   "home.contribute.sponsor.github": "پشتیبانی در GitHub",
 
   "page.architecture.eyebrow": "مستندات",
   "page.architecture.title": "معماری",
   "page.architecture.toc": "در این صفحه",
+
+  "page.blog.title": "وبلاگ",
+  "page.blog.meta": "نوشته‌هایی دربارهٔ شبکه، رمزنگاری، پرداخت آفلاین و رادیو.",
+  "page.blog.back": "بازگشت به وبلاگ",
 
   "page.faq.eyebrow": "پرسش‌های متداول",
   "page.faq.title": "پرسش‌های پرتکرار",
@@ -358,6 +357,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "تفکیک فنی کامل Airhop: هویت، بسترهای انتقال، مش Bluetooth، رمزنگاری، لایهٔ اینترنت Nostr، Tor، کیف پول Cashu، و قالب انتقال.",
 
+  "seo.blog.title": "وبلاگ — Airhop",
   "seo.faq.title": "پرسش‌های پرتکرار — Airhop",
   "seo.faq.description":
     "پاسخ‌هایی دربارهٔ پیام‌رسانی مش Bluetooth در Airhop، رمزنگاری، پرداخت آفلاین، لایهٔ اینترنت Nostr و سازگاری با bitchat.",

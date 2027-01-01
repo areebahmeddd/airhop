@@ -218,10 +218,10 @@ export default function GeneralScreen({ onBack }: Props): React.JSX.Element {
 
   function doReset(): void {
     // Gateway and bridge react to their own settings via MeshService
-    // subscriptions; Tor and the internet switch are kept, so nothing else in
+    // subscriptions. Tor and the internet switch are kept, so nothing else in
     // the runtime has to follow.
     useSettingsStore.getState().reset(KEPT_BY_RESET);
-    // Lives outside this store; AirhopBootReceiver reads it with no JS up.
+    // Lives outside this store. AirhopBootReceiver reads it with no JS up.
     syncAutoStartOnBoot(false);
   }
 

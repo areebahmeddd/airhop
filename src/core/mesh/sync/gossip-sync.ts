@@ -12,7 +12,7 @@
 // Three rules:
 //
 //   * REQUEST_SYNC is link-local (ttl 0). It asks what the peer on the far end
-//     of this link is missing; relaying it asks the wrong node.
+//     of this link is missing, so relaying it asks the wrong node.
 //   * Responses are link-local (ttl 0) and tagged IS_RSR. Without ttl 0 the
 //     requester's flood router treats each replayed packet as new, which it
 //     is, and re-floods it. One peer rejoining after a partition would push
@@ -35,6 +35,7 @@ import { bytesToHex, concatBytes, hexToBytes } from "@noble/hashes/utils.js";
 import { SlidingWindowLimiter } from "../routing/sliding-window-limiter";
 import {
   computePacketId,
+  computeSeenKey,
   Flags,
   isBroadcast,
   PacketType,
@@ -53,7 +54,7 @@ const GCS_MAX_P = 32;
 
 // One store per kind of packet, so one kind flooding cannot evict another's
 // history. Group messages are opaque to anyone outside the group and so carried
-// unverified. Board posts take the board store's own cap; a post is a control
+// unverified. Board posts take the board store's own cap. A post is a control
 // frame, so 200 need no byte budget.
 const MESSAGE_CAPACITY = 1000;
 const MESSAGE_BUDGET_BYTES = 8 * 1024 * 1024;
@@ -83,7 +84,7 @@ const MAX_AGE_ANNOUNCE_MS = 60_000;
 // refused to a peer backfilling it.
 const MAX_FUTURE_SKEW_MS = 2 * 60 * 1000;
 // Carrying the room's recent history across a partition is the point of gossip.
-// bitchat serves and accepts six hours of it. A shorter window here would
+// bitchat serves and accepts 6 hours of it. A shorter window here would
 // refuse the backfill it sends.
 export const MAX_AGE_MESSAGE_MS = 6 * 60 * 60 * 1000;
 // Board posts carry their own author-chosen expiry (max 7 days, PROTOCOLS.md
@@ -167,7 +168,7 @@ export interface SyncRound {
 // One request per round rather than one filter over everything. Each round
 // gets the whole 400-byte filter and its own since-cursor. In one filter a busy
 // room's messages push board posts behind the cursor, where nobody offers them
-// again, and with six hours of messages held that takes minutes rather than
+// again, and with 6 hours of messages held that takes minutes rather than
 // days.
 //
 // Announces, public and group messages go together every 15 s, with Airhop's
@@ -276,7 +277,7 @@ function deriveP(fpr: number): number {
 }
 
 // Roughly how many elements fit in a filter of this size at this P:
-// N_max ~= floor((8 * sizeBytes) / (P + 2)). An estimate only; the encoder
+// N_max ~= floor((8 * sizeBytes) / (P + 2)). An estimate only. The encoder
 // below trims further if the real encoding overflows.
 function estimateMaxElements(sizeBytes: number, p: number): number {
   return Math.max(1, Math.floor((8 * sizeBytes) / (p + 2)));
@@ -561,7 +562,7 @@ export function decodeGossipFilterPayload(
 
   if (p === undefined || m === undefined || data === undefined) return null;
   // m 0 would make every membership test a division by zero, and a p outside
-  // 1..32 is no filter anyone built. m 1 stays valid; it is the empty filter
+  // 1..32 is no filter anyone built. m 1 stays valid: it is the empty filter
   // meaning "I hold nothing".
   if (p < 1 || p > GCS_MAX_P || m === 0) return null;
   return { p, m, data, types, since };
@@ -590,7 +591,7 @@ export interface GossipSyncWiring {
 
 // Holds the recent accepted packets offered to peers in gossip reconciliation.
 // Only ANNOUNCE, CHANNEL_MSG, CHANNEL_MSG_AIRHOP, BOARD_POST and GROUP_MESSAGE
-// are gossiped; syncBitForType is the single place that decides.
+// are gossiped. syncBitForType is the single place that decides.
 export class GossipSync {
   private readonly messages = new PacketStore(
     MESSAGE_CAPACITY,
@@ -664,8 +665,8 @@ export class GossipSync {
     wiring.sendToPeer(peerID, pkt);
   }
 
-  // Drop candidates past their per-type window, and response budgets nobody
-  // has spent inside theirs. Idempotent; driven from the sync tick rather than
+  // Drop candidates past their per-type window, and response budgets nobody has
+  // spent inside theirs. Idempotent, and driven from the sync tick rather than
   // a timer of its own.
   prune(now: number = Date.now()): void {
     for (const store of this.stores) {
@@ -747,6 +748,7 @@ export class GossipSync {
       timestamp: packet.timestamp,
       id,
       sender: bytesToHex(packet.senderID),
+      seenKey: computeSeenKey(packet),
     });
     for (const oldest of this.declined.keys()) {
       if (this.declined.size <= DECLINED_CAPACITY) break;
@@ -756,16 +758,16 @@ export class GossipSync {
 
   // This author's key was just pinned, so the replies refused for want of it
   // would now verify. Off our filters, peers offer them again on the next
-  // round; left on, the author's history stays hidden for the whole window,
-  // even from the author. Returns the forgotten packet IDs, which the caller's
-  // deduplicator still holds: left there, the copies peers offer again are
-  // dropped as already seen and noted as declined all over again.
+  // round. Left on, the author's history stays hidden for the whole window,
+  // even from the author. Returns the forgotten packets' seen keys, which the
+  // caller's deduplicator still holds: left there, the copies peers offer again
+  // are dropped as already seen and noted as declined all over again.
   forgetDeclinedFrom(peerID: string): Uint8Array[] {
     const forgotten: Uint8Array[] = [];
     for (const [key, entry] of this.declined) {
       if (entry.sender !== peerID) continue;
       this.declined.delete(key);
-      forgotten.push(entry.id);
+      forgotten.push(entry.seenKey);
     }
     return forgotten;
   }
@@ -907,7 +909,9 @@ interface FilterEntry {
   id: Uint8Array;
 }
 
-// Plus who wrote it, so their entries can go once their key is known.
+// Plus who wrote it, so their entries can go once their key is known, and the
+// key the flood router holds the packet under, so it can be let in again.
 interface DeclinedEntry extends FilterEntry {
   sender: string;
+  seenKey: Uint8Array;
 }

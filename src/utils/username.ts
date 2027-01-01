@@ -336,8 +336,8 @@ export function peerIDToUsername(peerID: string): string {
 // reads as an attack.
 //
 // Adjective and noun alternate rather than drawing from one list. Six nouns
-// read as a list to memorize; "swift falcon amber river" reads as a phrase, and
-// the pairs are what someone repeats back.
+// read as a list to memorize, while "swift falcon amber river" reads as a
+// phrase, and the pairs are what someone repeats back.
 //
 // Bit extraction lives in core/crypto/fingerprint.ts, where the two devices have
 // to agree on it. This only maps indices to strings.

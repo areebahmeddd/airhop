@@ -8,10 +8,8 @@ const strings: Strings = {
   "nav.aria": "ቀንዲ",
   "nav.home": "ቀንዲ ገጽ Airhop",
   "nav.skip": "ናብ ትሕዝቶ ሕለፍ",
-  "nav.menu.open": "ዝርዝር ክፈት",
-  "nav.menu.close": "ዝርዝር ዕጸው",
-  "nav.how_it_works": "ከመይ ይሰርሕ",
   "nav.architecture": "ኣወቓቕራ",
+  "nav.whitepaper": "ጻዕዳ ወረቐት",
   "nav.faq": "ተደጋገምቲ ሕቶታት",
 
   "footer.aria": "ታሕተዋይ ክፋል",
@@ -25,9 +23,9 @@ const strings: Strings = {
   "footer.link.zapstore": "Zapstore",
   "footer.link.architecture": "ኣወቓቕራ",
   "footer.link.brand": "ናውቲ ምልክት",
-  "footer.link.faq": "ተደጋገምቲ ሕቶታት",
+  "footer.link.blog": "ብሎግ",
   "footer.link.x": "X",
-  "footer.link.instagram": "Instagram",
+  "footer.link.nostr": "Nostr",
   "footer.link.linkedin": "LinkedIn",
   "footer.link.terms": "ውዕል ኣጠቓቕማ",
   "footer.link.privacy": "ፖሊሲ ብሕትውና",
@@ -66,13 +64,13 @@ const strings: Strings = {
   "home.about.link.wire_protocol": "ፕሮቶኮል ምልውዋጥ",
   "home.about.link.security_model": "ሞዴል ድሕንነቱ",
   "home.about.body.built":
-    "Airhop ኣብ iOS ከምኡ እውን Android ዝሰርሕ፣ ብመገዲ {mesh} ካብ ሰብ ናብ ሰብ ዝተመስጠረ መልእኽትታት ዘመሓላልፍ ክፉት ምንጪ ኣፕ እዩ። ኣብ መሰረት {bitchat} ዝተሃንጸ ኮይኑ፣ ነቲ {wire_protocol} ከምኡ እውን {security_model} ዳግማይ ይጥቀመሉ። ብዘይ ዋላ ሓንቲ ምትእስሳር ኢንተርነት ይሰርሕ፣ መልእኽትታት ድማ ብኣውቶማቲክ ብመገዲ ኣብ ቀረባ ዘለዉ መሳርሒታት ይመሓላለፉ (ኣብ ውሽጢ ህንጻ ንነፍሲ ወከፍ ስጉምቲ ጋዳ 30 ክሳብ 50 ሜትሮ፣ ኣብ ክፉት ቦታ ድማ ዝያዳ)፣ ክሳብ 7 ስጉምትታት።",
+    "Airhop ኣብ ዝተፈላለዩ መድረኻት ዝሰርሕ፣ ብመገዲ {mesh} ካብ ሰብ ናብ ሰብ ዝተመስጠረ መልእኽትታት ዘመሓላልፍ ክፉት ምንጪ ኣፕ እዩ። ኣብ መሰረት {bitchat} ዝተሃንጸ ኮይኑ፣ ነቲ {wire_protocol} ከምኡ እውን {security_model} ዳግማይ ይጥቀመሉ። ብዘይ ዋላ ሓንቲ ምትእስሳር ኢንተርነት ይሰርሕ፣ መልእኽትታት ድማ ብኣውቶማቲክ ብመገዲ ኣብ ቀረባ ዘለዉ መሳርሒታት ይመሓላለፉ (ኣብ ውሽጢ ህንጻ ንነፍሲ ወከፍ ስጉምቲ ጋዳ 30 ክሳብ 50 ሜትሮ፣ ኣብ ክፉት ቦታ ድማ ዝያዳ)፣ ክሳብ 7 ስጉምትታት።",
   "home.about.body.identity":
-    "መንነትኩም ኣብ መሳርሒኹም ዝፍጠር፣ ኣብ {ios_keychain} ወይ {android_keystore} ዝዕቀብ ጽምዲ መፍትሕታት {ed25519} እዩ። ሕሳብ የለን፣ ምዝገባ የለን፣ ንዝኾነ ሰርቨር ዝትንክፍ ነገር እውን የለን፤ ስለዚ ኣፕ ምስ ደምሰስኩም ናባኹም ዝመርሕ ዋላ ሓደ ኣሰር ኣይተርፍን።",
+    "መንነትኩም ኣብ መሳርሒኹም ዝፍጠር፣ ኣብ {ios_keychain} ወይ {android_keystore} ዝዕቀብ ጽምዲ መፍትሕታት {ed25519} እዩ። ሕሳብ የለን፣ ምዝገባ የለን፣ ንዝኾነ ሰርቨር ዝትንክፍ ነገር እውን የለን። ስለዚ ኣፕ ምስ ደምሰስኩም ናባኹም ዝመርሕ ዋላ ሓደ ኣሰር ኣይተርፍን።",
   "home.about.body.crypto":
     "ነፍሲ ወከፍ ምትእስሳር ንዝተረጋገጸ ምልላይ ፕሮቶኮል {noise} ይጥቀም። ኣብ ግዜኡ ዝልውወጡ ቀጥታዊ መልእኽትታት ስልቲ {ratchet} ይጥቀሙ፣ ስለዚ ደሓር ዝሰለኸ መፍትሕ ነቶም ድሮ ዝተሰዱ መልእኽትታት ክኸፍቶም ኣይክእልን። ህጹጽ ምጽራግ ንኹሎም መፍትሕታትን መልእኽትታትን ኣብ ትሕቲ ሓንቲ ካልኢት የዕንዎም።",
   "home.about.body.internet":
-    "ንስኹምን ርክብኩምን ካብ ክሊ Bluetooth ወጻኢ ምስ እትኾኑ፣ ናይ {nostr} ሪለያት ከም ድልድል ኢንተርነት ኮይኖም የገልግሉ፣ ብቕዲ {nip17} ከም ህያብ ዝተጠቕለሉ ቀጥታዊ መልእኽትታት ብምጥቃም፤ ስለዚ ክልቴኹም ኣብ መስመር ኣብ እትህልዉሉ ግዜ መርበብ ናብ ኩሉ ዓለም ይዝርጋሕ። ደገፍ {tor} ኣብ iOS ከምኡ እውን Android ኣሎ፣ ብመገዲ {arti}፣ ምስ ድልድላት {obfs4}፣ {snowflake} ከምኡ እውን {webtunnel} ነቶም Tor ዝዓግቱ ኔትዎርካት።",
+    "ንስኹምን ርክብኩምን ካብ ክሊ Bluetooth ወጻኢ ምስ እትኾኑ፣ ናይ {nostr} ሪለያት ከም ድልድል ኢንተርነት ኮይኖም የገልግሉ፣ ብቕዲ {nip17} ከም ህያብ ዝተጠቕለሉ ቀጥታዊ መልእኽትታት ብምጥቃም። ስለዚ ክልቴኹም ኣብ መስመር ኣብ እትህልዉሉ ግዜ መርበብ ናብ ኩሉ ዓለም ይዝርጋሕ። ደገፍ {tor} ኣብ iOS ከምኡ እውን Android ኣሎ፣ ብመገዲ {arti}፣ ምስ ድልድላት {obfs4}፣ {snowflake} ከምኡ እውን {webtunnel} ነቶም Tor ዝዓግቱ ኔትዎርካት።",
   "home.about.optional.title": "Airhop ከተብርሕዎም እትኽእሉ ኣማራጺ ባህርያት ኣለውዎ:",
   "home.about.optional.payments.label": "ብዘይ ኢንተርነት ክፍሊት:",
   "home.about.optional.payments.body":
@@ -130,8 +128,6 @@ const strings: Strings = {
   "home.how.title": "መርበብ ባዕሉ ይቐውም።",
   "home.how.sub":
     "ኣብ ቀረባ ዘለዉ መሳርሒታት ብመገዲ Bluetooth ባዕሉ ዝሕወ መርበብ ይፈጥሩ። ኢንተርነት ምስ ዝህሉ፣ ናይ Nostr ሪለያት የስፍሕዎ፣ ዝኾነ ሰብ ዝቆጻጸሮ መሰረተ ልምዓት ከይሃለወ።",
-  "home.how.cta": "ኣወቓቕራ ኣንብብ",
-  "home.how.paper": "ጻዕዳ ወረቐት ኣንብብ",
   "home.how.discover.title": "ምርካብ",
   "home.how.discover.line":
     "Airhop ወይ bitchat ዘለዎም ስልክታት ብመገዲ Bluetooth ብኣውቶማቲክ ይረኣኣዩ። ምጽማድ የለን፣ ምድላው የለን።",
@@ -279,7 +275,7 @@ const strings: Strings = {
   "home.explore.audit.chip": "ኦዲት ኣብ ምጽባይ",
   "home.explore.audit.headline": "Airhop ገና ናይ ደገ ኦዲት ድሕንነት ኣይተገብረሉን።",
   "home.explore.audit.body":
-    "{headline} ኩሉ ኮድ ቅድሚ ምዝርጋሑ ብውልቂ ይግምገም፣ ብመገዲ {review} ድማ ይሓልፍ፤ እቲ ዝጥቀመሉ ቤተ መጻሕፍቲ ምምስጣር ድማ ብትካል Cure53 ኦዲት ተገይሩሉ እዩ፣ እዚ ግን ንኣፕ ባዕሉ ዝምልከት ወግዓዊ ኦዲት ኣይትክኦን። ንሕታም {version} ኦዲት ተመዲቡ ኣሎ። ክሳብ ሽዑ ንተኣፋፊ ኣጠቓቕማ ኣይትምርኮሱሉ።",
+    "{headline} ኩሉ ኮድ ቅድሚ ምዝርጋሑ ብውልቂ ይግምገም፣ ብመገዲ {review} ድማ ይሓልፍ። እቲ ዝጥቀመሉ ቤተ መጻሕፍቲ ምምስጣር ድማ ብትካል Cure53 ኦዲት ተገይሩሉ እዩ፣ እዚ ግን ንኣፕ ባዕሉ ዝምልከት ወግዓዊ ኦዲት ኣይትክኦን። ንሕታም {version} ኦዲት ተመዲቡ ኣሎ። ክሳብ ሽዑ ንተኣፋፊ ኣጠቓቕማ ኣይትምርኮሱሉ።",
   "home.explore.audit.link.review": "ወኪል ገምጋም ድሕንነት",
   "home.explore.source.title": "ምንጪ ኮድ",
   "home.explore.source.desc":
@@ -302,12 +298,15 @@ const strings: Strings = {
   "home.contribute.title": "ናጻን ግሉጽን።",
   "home.contribute.sub":
     "ኣወፈርቲ የለዉን፣ መወዓውዒታት የለን፣ ብኽፍሊት ዝኸውን ደረጃ እውን የለን። ኩሉ ባህርያት ብዝኾነ ኩነታት ነጻ ይጸንሕ፣ እቲ ስራሕ ድማ ብቶም ጠቓሚ ኮይኑ ዝረኸብዎ ሰባት ይምወል።",
-  "home.contribute.sponsor.donate": "ሓንሳእ ለግስ",
   "home.contribute.sponsor.github": "ኣብ GitHub ደግፍ",
 
   "page.architecture.eyebrow": "ሰነዳት",
   "page.architecture.title": "ኣወቓቕራ",
   "page.architecture.toc": "ኣብዚ ገጽ",
+
+  "page.blog.title": "ብሎግ",
+  "page.blog.meta": "ብዛዕባ ኔትዎርክ፣ ምምስጣር፣ ብዘይ ኢንተርነት ክፍሊትን ሬድዮን ዝተጻሕፉ ጽሑፋት።",
+  "page.blog.back": "ናብ ብሎግ ተመለስ",
 
   "page.faq.eyebrow": "ተደጋገምቲ ሕቶታት",
   "page.faq.title": "ብተደጋጋሚ ዝሕተቱ ሕቶታት",
@@ -343,6 +342,7 @@ const strings: Strings = {
   "seo.architecture.summary":
     "ምሉእ ቴክኒካዊ መግለጺ ናይ Airhop: መንነት፣ መራኸብታት፣ መርበብ Bluetooth፣ ምምስጣር፣ ደረጃ ኢንተርነት Nostr፣ Tor፣ ቦርሳ Cashu ከምኡ እውን ቅርጺ ምትሕልላፍ።",
 
+  "seo.blog.title": "ብሎግ — Airhop",
   "seo.faq.title": "ብተደጋጋሚ ዝሕተቱ ሕቶታት — Airhop",
   "seo.faq.description":
     "ብዛዕባ መልእኽቲ ብመርበብ Bluetooth ናይ Airhop፣ ምምስጣር፣ ብዘይ ኢንተርነት ክፍሊት፣ ደረጃ ኢንተርነት Nostr ከምኡ እውን ምስ bitchat ምስምማዕ መልስታት።",

@@ -5,8 +5,8 @@
 //   node scripts/sync-bridges.js --input <moat.json> --check
 //
 // The input is the response from the Tor Project's Moat "builtin" endpoint,
-// which is where Tor Browser gets the same list. The workflow fetches it; this
-// only validates and writes, so it can be run against a saved payload.
+// which is where Tor Browser gets the same list. The workflow fetches it. This
+// script only validates and writes, so it can be run against a saved payload.
 //
 // obfs4 lines are public and are the first thing a censor enumerates, so a list
 // frozen at release time goes stale between store updates and fails exactly
@@ -19,7 +19,7 @@ const OUTPUT = path.join("src", "data", "bridges.ts");
 
 // The built-in lists Airhop uses. Moat also returns meek and meek-azure, which
 // Airhop does not run, so they are dropped rather than written to a file that
-// implies they work. Moat publishes no WebTunnel lines; those go in Custom.
+// implies they work. Moat publishes no WebTunnel lines, so those go in Custom.
 const WANTED = ["obfs4", "snowflake"];
 
 // Sanity bounds on the upstream answer. A response that parses but carries one
@@ -32,7 +32,7 @@ const LIMITS = {
 
 // Arti packs a transport's settings into the SOCKS5 username and password when
 // it dials the local proxy, 255 bytes each. Mirrors MAX_PT_SETTINGS_BYTES in
-// native/arti/src/bridges.rs; a longer line is refused there at start.
+// native/arti/src/bridges.rs. A longer line is refused there at start.
 const MAX_PT_SETTINGS_BYTES = 255 * 2;
 
 function fail(message) {
@@ -124,7 +124,7 @@ function validate(transport, lines) {
 
 // Sorted so an unchanged set produces an unchanged file whatever order
 // upstream answered in, and a diff only appears when the set really moved.
-// Moat repeats a line now and then; a copy is one more dial of the same relay,
+// Moat repeats a line now and then. A copy is one more dial of the same relay,
 // so the set is kept rather than the list. A non-string is left for validate
 // to refuse by name.
 function normalize(lines) {
@@ -187,7 +187,7 @@ function main() {
       : "";
     if (current !== rendered) {
       fail(
-        `${OUTPUT} is out of date; run node scripts/sync-bridges.js --input ${input}`,
+        `${OUTPUT} is out of date. Run node scripts/sync-bridges.js --input ${input}`,
       );
     }
     console.log(`${OUTPUT} matches upstream.`);

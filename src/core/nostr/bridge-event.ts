@@ -5,9 +5,9 @@
 // same cell sees them. Byte-compatible with bitchat's bridge events.
 //
 // A distinct `r` tag (not `g`) keeps bridge traffic out of geohash-channel
-// subscriptions, which filter on `#g`. Messages are kind 20000; presence
-// heartbeats are kind 20001. Both are signed by an unlinkable per-cell identity,
-// so a relay or gateway cannot forge them.
+// subscriptions, which filter on `#g`. Messages are kind 20000, and presence
+// heartbeats are kind 20001. Both are signed by an unlinkable per-cell
+// identity, so a relay or gateway cannot forge them.
 
 import { finalizeEvent, type Event as NostrEvent } from "nostr-tools";
 import { normalizeNickname } from "../mesh/discovery/nickname";
@@ -31,7 +31,7 @@ export function bridgeStableID(
 }
 
 // Build + sign a rendezvous copy of a public mesh message. `meshSenderID`/
-// `meshTimestampMs` are the origin coordinates of the radio send; with the
+// `meshTimestampMs` are the origin coordinates of the radio send. With the
 // content they derive the stable ID receivers dedup on. Omit them for a message
 // with no radio origin.
 export function createBridgeMeshEvent(params: {

@@ -10,17 +10,17 @@
 //
 // The address comes from a peer, so it is held to:
 // - a private address on one of this phone's own subnets, one per peer, never
-//   a sweep (lan-dial-policy.ts directDialHost);
+//   a sweep (lan-dial-policy.ts directDialHost).
 // - the peer that sent it. The link stays out of the link registry, the only
 //   place bytes are written to a link, until the announce on it names that
 //   peer, so an address that is no Airhop phone (a printer's port, say) is
-//   never sent a byte; one that does not prove itself within PROVE_WITHIN_MS,
-//   or names anyone else, is closed;
+//   never sent a byte. One that does not prove itself within PROVE_WITHIN_MS,
+//   or names anyone else, is closed.
 // - one dial per peer every DIAL_RETRY_MS, kept through a session drop, and
 //   no more than MAX_LAN_LINKS connects in that time across peers, inside
 //   MAX_LAN_LINKS with the mDNS links and the dials still open. Peers dialed
 //   longest ago go first, so addresses that never answer cannot starve one
-//   that would;
+//   that would.
 // - MAX_FAILED_DIALS dials that came to nothing, after which the address is
 //   dropped until its peer sends one again. That also retires an address
 //   carried over from a network this phone has since left, whose private
@@ -29,7 +29,7 @@
 // A new address is first dialed at the first review past MDNS_FIRST_MS after
 // it arrives (20 to 35 s): endpoints are traded the moment the listener comes
 // up, when mDNS has not yet found anyone, and on a network that lets mDNS
-// through its link would land beside this one and take a second of the eight
+// through its link would land beside this one and take a second of the 8
 // slots for the same pair. An mDNS link that lands anyway, after a slow
 // resolve, replaces the dialed one: the dialer closes its own, so only one
 // side acts.
@@ -97,8 +97,8 @@ export class LanDirectDial {
   // Every connect in the last DIAL_RETRY_MS, for the limit across peers.
   private recentDials: number[] = [];
   private readonly lastDialAt = new Map<string, number>();
-  // Peers whose dial is still finding its host; once it has one, the dial
-  // moves to `unproven`.
+  // Peers whose dial is still finding its host. Once it has one, the dial moves
+  // to `unproven`.
   private readonly dialing = new Set<string>();
   // Links dialed here and not yet proven, with the peer each must be.
   private readonly unproven = new Map<
@@ -220,7 +220,7 @@ export class LanDirectDial {
     this.lastDialAt.clear();
   }
 
-  // A dial to this peer came to nothing; enough of them drop its address.
+  // A dial to this peer came to nothing. Enough of them drop its address.
   private failed(peerID: string): void {
     const held = this.endpoints.get(peerID);
     if (held === undefined) return;

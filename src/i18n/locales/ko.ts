@@ -596,7 +596,7 @@ export const strings: Strings = {
   "chat.info.today_at": "오늘 {time}",
   "chat.info.sending": "보내는 중…",
   "chat.info.failed": "보내지 못함",
-  "chat.info.courier": "다른 기기가 실어 나름",
+  "chat.info.courier": "근처 사람에게 맡김",
   "chat.info.courier_desc": "최선 전달을 위해 메시에 넘겨짐",
   "chat.info.sent": "보냄",
   "chat.info.queued": "전송 대기 중",
@@ -1341,6 +1341,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· 옮겨질 예정",
   "wallet.mint.issued_by": "발행처",
   "wallet.mint.test_badge": "테스트",
+  "wallet.mint.notice": "{mint}에서 보낸 메시지",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop 지갑 충전",
@@ -2178,8 +2179,6 @@ export const strings: Strings = {
     "Tor를 시작할 수 없습니다. 잠시 후 다시 시도하세요.",
   "settings.conn.tor_bad_bridges":
     "Tor가 이 브리지 라인을 사용할 수 없습니다. 확인하거나 다른 연결 방식을 선택하세요.",
-  "settings.conn.tor_port_busy":
-    "Tor에 필요한 포트를 다른 앱이 사용 중이며, 대개 Tor를 실행하는 다른 앱입니다. 그 앱을 닫은 뒤 다시 시도하세요.",
   "settings.tor.status": "Tor 상태",
   "settings.tor.connection": "연결 방식",
   "settings.tor.mode_off": "직접",
@@ -2495,14 +2494,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "개인정보 처리방침 열기",
 
   // ---- Settings: support ----
-  "settings.support.card": "카드 또는 UPI",
-  "settings.support.card_desc": "인터넷뱅킹과 전자지갑, 전 세계",
-  "settings.support.card_a11y": "카드, UPI, 인터넷뱅킹, 전자지갑으로 후원하기",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "매월 또는 한 번, 플랫폼 수수료 없음",
   "settings.support.sponsors_a11y": "GitHub Sponsors로 후원하기",
   "settings.support.note":
-    "저는 여유 시간에 Airhop을 만듭니다. 투자자도 광고도 없습니다. 도움이 되었다면 여러분의 후원이 개발을 이어가는 데 큰 힘이 됩니다. 어느 쪽이든 모든 기능은 계속 무료입니다.",
+    "저는 여유 시간에 Airhop을 만듭니다. 투자자도 광고도 없습니다. 유용하게 쓰고 계신다면 여러분의 후원이 제가 개발을 이어가는 데 힘이 됩니다. 어느 쪽이든 모든 기능은 계속 무료입니다.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "버전",

@@ -3,11 +3,11 @@
 // Message flow (send):
 //   1. Build a rumor (kind 14, unsigned) containing the plaintext.
 //   2. Seal the rumor: encrypt to the recipient (bitchat's legacy cipher, or
-//      NIP-44 for a standard client, below); sign the seal with the SENDER's
-//      real key (required by NIP-17 so recipients can authenticate who sent
-//      the message).
-//   3. Gift-wrap the seal: encrypt the same way using a fresh throwaway key;
-//      sign the gift wrap with that throwaway key. This hides the sender
+//      NIP-44 for a standard client, below), then sign the seal with the
+//      SENDER's real key (required by NIP-17 so recipients can authenticate who
+//      sent the message).
+//   3. Gift-wrap the seal: encrypt the same way using a fresh throwaway key,
+//      then sign the gift wrap with that throwaway key. This hides the sender
 //      identity from relay operators.
 //
 // Message flow (receive):
@@ -31,7 +31,7 @@
 //
 // Security notes:
 //   - Relay operators see: kind 1059, recipient pubkey, and a timestamp
-//     randomized +/-15 minutes (bitchat's window), or up to two days back for
+//     randomized +/-15 minutes (bitchat's window), or up to 2 days back for
 //     a standard client (NIP-59's). They cannot read the content or the
 //     sender identity.
 //   - A legacy rumor's recipient tag is not checked: the seal is encrypted to
@@ -148,7 +148,7 @@ export function wrapDm(
 
 // A DM as a standard Nostr client writes one: NIP-17 under the published
 // NIP-44, the text bare in a rumor that names its recipient and carries its
-// own id. The seal and wrap are backdated up to NIP-59's two days, as those
+// own id. The seal and wrap are backdated up to NIP-59's 2 days, as those
 // clients date theirs. `createdAtMs` is the message's own time, so a retry is
 // the same rumor, with the same id, to a client that collapses copies by it.
 export function wrapPlainDm(
@@ -211,7 +211,7 @@ function randomizedTimestamp(): number {
 // it.
 const RUMOR_CLOCK_SKEW_SECONDS = 15 * 60;
 
-// NIP-17 lets a sender backdate the wrap two days.
+// NIP-17 lets a sender backdate the wrap 2 days.
 const WRAP_BACKDATE_SECONDS = 2 * 24 * 60 * 60;
 
 const WRAP_FUTURE_SECONDS = TIMESTAMP_JITTER_SECONDS + RUMOR_CLOCK_SKEW_SECONDS;
@@ -273,7 +273,7 @@ export function unwrapDm(
   const seal: Event = JSON.parse(sealJson) as Event;
 
   // Step 2: Verify the seal's signature. Per NIP-17 the seal is signed by the
-  // real sender key; without this check DMs are forgeable by anyone who knows
+  // real sender key. Without this check DMs are forgeable by anyone who knows
   // the recipient's pubkey.
   if (!verifyEvent(seal)) {
     throw new Error("Seal signature invalid");
@@ -386,7 +386,7 @@ function outerTagsAddressOnly(tags: string[][], me: string): boolean {
 
 // The NIP-17 rumor rules. No signature, since a signed rumor is evidence the
 // sender could not deny. A claimed `id` must be the real one, or two copies of
-// one message would file twice. Tags may be empty; if not, a `p` tag names us,
+// one message would file twice. Tags may be empty. If not, a `p` tag names us,
 // or names anyone on a copy the sender addressed to itself (a multi-device
 // self-copy).
 function isStandardRumor(

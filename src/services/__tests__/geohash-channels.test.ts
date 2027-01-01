@@ -39,7 +39,7 @@ jest.mock("../location-service", () => ({
 
 describe("which channels are geo channels", () => {
   it("never bridges #bluetooth", () => {
-    // #bluetooth is the offline-only channel; bridging it to the internet
+    // #bluetooth is the offline-only channel, so bridging it to the internet
     // would break the one guarantee it makes.
     expect(isGeoChannel("#bluetooth")).toBe(false);
   });
@@ -513,6 +513,20 @@ describe("location notes", () => {
       id: "f".repeat(64),
       tags: [["e", old.id]],
     });
+    expect(shown(geohash)).toEqual([]);
+    service.stop();
+  });
+
+  // The notices show each note's age, and formatting a time that is no date
+  // throws, so one such note would take the whole sheet down.
+  it("drops a note dated before 1970", async () => {
+    const subs: Subscription[] = [];
+    const service = newService(subs);
+    const { geohash, deliver } = await openCell(subs, service);
+
+    for (const created_at of [-1e18, -1, 0]) {
+      deliver({ ...note(geohash, "from nowhere", []), created_at });
+    }
     expect(shown(geohash)).toEqual([]);
     service.stop();
   });

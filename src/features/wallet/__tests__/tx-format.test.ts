@@ -63,7 +63,7 @@ describe("the words on an Activity row", () => {
     expect(txStatusNote(failed)).toBeUndefined();
   });
 
-  test("a completed row has no note; anything else names its status", () => {
+  test("a completed row has no note, and anything else names its status", () => {
     expect(
       txStatusNote(tx({ kind: "receive", status: "completed" })),
     ).toBeUndefined();

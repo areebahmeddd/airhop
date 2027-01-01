@@ -28,7 +28,6 @@ jest.mock("@bridge/NativeAirhopTor", () => ({
       Promise.resolve({
         isReady: false,
         isStarting: false,
-        port: 0,
         progress: 0,
         bootstrapSummary: "",
       }),
@@ -298,7 +297,7 @@ describe("cold start and permissions", () => {
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     const v = new Verdict(
       "S06",
-      "revoke kills the process; next launch must be clean",
+      "revoke kills the process, and the next launch must be clean",
       os,
     );
     let native = androidDevice(os);
@@ -363,7 +362,7 @@ describe("cold start and permissions", () => {
       os.foregroundServiceRunning,
     );
 
-    // The user taps the banner's button; Android shows the system dialog and
+    // The user taps the banner's button. Android shows the system dialog and
     // they accept.
     const enabled = await native.requestEnableBluetooth();
     await os.advance(3000);
@@ -861,8 +860,8 @@ describe("cold start and permissions", () => {
   //
   // On iOS the first startAdvertising builds the CBPeripheralManager, which is
   // not poweredOn for a moment, so that call is refused while the Bluetooth
-  // read already says all is well. JS records "not advertising"; native keeps
-  // the intent and acts on it once the manager comes up. Away inside that
+  // read already says all is well. JS records "not advertising", but native
+  // keeps the intent and acts on it once the manager comes up. Away inside that
   // window sees no advertising to stop, so only the shutdown path's forced
   // stops clear the latch, or the manager coming up announces a user who just
   // chose to be invisible.
@@ -892,7 +891,7 @@ describe("cold start and permissions", () => {
     v.check(
       "the manager coming up does NOT start advertising",
       !native.advertising,
-      "Away means invisible; the latched intent from the refused start announced this device",
+      "Away means invisible, and the latched intent from the refused start announced this device",
     );
 
     // Later, a power cycle. Nobody asked for the mesh again.
@@ -912,8 +911,8 @@ describe("cold start and permissions", () => {
 });
 
 // What launch reads from the keychain, and what it refuses to boot. The shell
-// above models the transport lifecycle; these drive the real identity read,
-// the real panic wipe and the in-memory keychain behind expo-secure-store.
+// above models the transport lifecycle. These drive the real identity read, the
+// real panic wipe and the in-memory keychain behind expo-secure-store.
 describe("launch identity: absent, unreadable, condemned", () => {
   // The in-memory mock (src/__mocks__), mapped in by jest's config.
   const secureStore = SecureStore as unknown as {
@@ -989,7 +988,7 @@ describe("launch identity: absent, unreadable, condemned", () => {
     expect(planLaunch(found, false)).toEqual({ kind: "ask" });
   });
 
-  // iOS keeps the keychain when the app is deleted; the app's storage goes.
+  // iOS keeps the keychain when the app is deleted, but the app's storage goes.
   test("K11 an identity a deleted install left behind is wiped, secrets and all", async () => {
     await saveIdentity(await generateIdentity());
     await writeSecret(KEYCHAIN_ITEMS.walletRecoveryPhrase, "abandon ability");

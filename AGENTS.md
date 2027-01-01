@@ -97,7 +97,7 @@ Then read the [skill](#skills) for the subsystem you are about to touch.
 ### Native Code
 
 - Swift lives in `ios/`, Kotlin in `android/`. They expose **raw bytes** to TypeScript: no protocol logic, no routing decisions, no crypto.
-- Each spec in `src/bridge/` has one module behind it. `AirhopBLEModule`, `AirhopVoiceModule`, `AirhopVideoModule`, `AirhopWiFiModule`, `AirhopLANModule`, `AirhopTorModule`, `AirhopAppModule` and `AirhopWatchModule` exist on both platforms; `AirhopRelaySocket` and `AirhopWiFiPairing` are iOS only. Android also runs `AirhopForegroundService`, `AirhopBootReceiver` with `AirhopBootService` for the opt-in start after a reboot, `AirhopWatchListenerService` with `AirhopWatchTaskService` for a watch's panic request, and the `AirhopMeshWidget` home screen widget; these are services and receivers, not modules.
+- Each spec in `src/bridge/` has one module behind it. `AirhopBLEModule`, `AirhopVoiceModule`, `AirhopVideoModule`, `AirhopWiFiModule`, `AirhopLANModule`, `AirhopTorModule`, `AirhopAppModule` and `AirhopWatchModule` exist on both platforms. `AirhopRelaySocket` and `AirhopWiFiPairing` are iOS only. Android also runs `AirhopForegroundService`, `AirhopBootReceiver` with `AirhopBootService` for the opt-in start after a reboot, `AirhopWatchListenerService` with `AirhopWatchTaskService` for a watch's panic request, and the `AirhopMeshWidget` home screen widget. These are services and receivers, not modules.
 - `AirhopAppModule` diverges by platform: iOS rejects `restart`, `setAutoStartOnBoot`, `copyApkToCache`, `startRingAlert` and `stopRingAlert`, since it can relaunch nothing, has no boot receiver, has no sideloading to share an APK into, and has no ringtone loop outside CallKit. `setMeshSnapshot` runs on both: the home screen widget is the Kotlin `AirhopMeshWidget` on Android and the `AirhopWidget` extension on iOS, which share their rules (`MeshWidgetState.kt`, `MeshWidgetState.swift`) and their copy (`npm run i18n:native`).
 - The watch apps (`android/wear/`, `ios/AirhopWatch/`) run no JS. They read the watch state the phone sends and confirm a panic request, and hold no keys or history.
 - `native/arti/` (Rust) and `native/iptproxy/` (Go) are the one exception to "raw bytes only": a Tor client and its pluggable transports, each owning a SOCKS5 listener and its own lifecycle. They still know nothing about mesh packets, routing or message encryption, and both platforms build the same sources.
@@ -122,13 +122,14 @@ Two kinds of files are pinned and checked in CI. Both fail the build rather than
 ### User-Facing Copy
 
 - **Never hardcode a user-facing string.** Add a key to `src/i18n/locales/en.ts` and use `T("your.key")` in a component (from `useT()`) or `t("your.key")` outside React. CI fails on a hardcoded string (`npm run i18n:audit`).
-- **Never translate at module load.** `const X = { label: t("k") }` freezes in whichever language the app started in. Module constants hold keys; the component translates on render. The audit catches this too.
-- `en.ts` is the source catalog; every other locale is generated from a translation map and checked against it. Adding a language is a new file, never a sweep of every screen.
+- **Never translate at module load.** `const X = { label: t("k") }` freezes in whichever language the app started in. Module constants hold keys, and the component translates on render. The audit catches this too.
+- `en.ts` is the source catalog. Every other locale is generated from a translation map and checked against it. Adding a language is a new file, never a sweep of every screen.
 - Placeholders are named (`{count}`), never positional. Plurals go through `tPlural`, never `count === 1` at a call site.
 - **Some strings must never be translated** because they cross the wire: the `username.ts` word lists, the transmitted `/hug` and `/slap` text (bitchat matches it as an English substring), slash command tokens, channel names. Read [`i18n.md`](.github/skills/i18n.md) before touching any of them.
 - **Text is not ASCII.** `t()` wraps every substituted value in a directional isolate, so build sentences with a placeholder rather than concatenation, and strip with `stripIsolates` before comparing its output. Normalize to NFC before matching, match a word boundary with `[^\p{L}\p{M}\p{N}_]`, and never call `toLocaleString` (use the formatters in `src/utils/format.ts`).
 - Layout uses logical properties (`marginStart`, `start`, `textAlignEnd` from `src/i18n/layout.ts`), never `marginLeft` / `left` / `textAlign: "right"`. Arabic, Kurdish (Sorani), Pashto, Persian and Urdu ship, so a physical side is a visible bug rather than a latent one. ESLint rejects the physical margin, padding and border properties and `textAlign: "left" | "right"`.
 - **No em dashes**, in copy, comments or docs, and no `--` standing in for one. Use a comma, parentheses or a full stop.
+- **No semicolons joining sentences**, in copy, comments or docs. Use two sentences, or a comma and a joining word where the second is too short to stand alone. Tables, inline lists and quoted code keep theirs, and so do scripts where the mark is native punctuation (the Greek question mark, the Ethiopic `፤`).
 - **Byte sizes follow IEC 80000-13, everywhere, copy included.** `KiB` / `MiB` are 1024-based, `KB` / `MB` are 1000-based, and the label must match the arithmetic. Every size Airhop controls is a power of two (the 1 MiB file cap, the 512 KiB photo budget, the 16 KiB envelope) and `formatBytes` divides by 1024, so all of it reads `KiB` / `MiB`. Decimal units stay only for genuinely decimal figures, such as an observed camera file size.
 
 ## TypeScript Conventions
@@ -137,7 +138,7 @@ Two kinds of files are pinned and checked in CI. Both fail the build rather than
 - No `any` in `src/core/` or `src/bridge/`.
 - Named exports only in `src/core/`. A `src/bridge/` spec default-exports its module, per React Native's spec convention, and names everything else. The exceptions are `NativeAirhopRelaySocket.ts`, a classic module that exports `AirhopRelaySocketNative` by name, and `NativeAirhopVideoViews.ts`, which declares two native views rather than a module and names both.
 - File naming: `kebab-case.ts`. The one exception is `src/bridge/Native*.ts`, which keeps React Native's spec naming. A file's name and its primary export agree (`alert-modal.tsx` exports `AlertModal`).
-- Module specifiers: leaving your top-level `src/` layer means a path alias (`@core/mesh/wire/packet-codec`); staying inside the layer stays relative (`./message-bubble`, `../shared`). Aliases are declared in `tsconfig.json` and mirrored in `package.json` for Jest.
+- Module specifiers: leaving your top-level `src/` layer means a path alias (`@core/mesh/wire/packet-codec`). Staying inside the layer stays relative (`./message-bubble`, `../shared`). Aliases are declared in `tsconfig.json` and mirrored in `package.json` for Jest.
 - Write escape sequences, never the literal byte. A regex holding a raw backspace instead of `\b` matches nothing and makes git treat the file as binary, so it is unenforced and unreviewable at once. CI runs `npm run verify:invisibles` over control characters, bidirectional overrides and zero-width characters.
 - One protocol concern per `src/core/` module, each independently testable. A file that needs "and" to describe it is two files.
 - `src/services/mesh-service.ts` and several `src/features/` screens are far past that. They are known refactor targets, **not** precedent. Add a new packet type's codec as a focused module in `src/core/mesh/wire/` and keep the mesh-service side to wiring.
@@ -151,16 +152,16 @@ Every visual value comes from a token in `src/ui/theme.ts`. [`ui-ux.md`](.github
 - `MIN_TOUCH` (44pt) is the floor. A smaller control carries `hitSlopFor(visualSize)`, and adjacent controls must not overlap slop.
 - Color carries meaning, never decoration. Green is end-to-end encrypted, blue is a verified contact, and neither is reused.
 - Reuse `BottomSheet`, `EmptyState`, `PrimaryButton`, `AlertModal` and the rows in `src/features/settings/settings-primitives.tsx` before writing a variant.
-- Motion respects the OS reduce-motion switch. Reanimated honors it already; anything on `Animated` uses `useReducedMotion()`.
+- Motion respects the OS reduce-motion switch. Reanimated honors it already. Anything on `Animated` uses `useReducedMotion()`.
 
 ## Comments and Documentation
 
 Comments here are dense on purpose. The bar for keeping one is that it says something the code cannot.
 
 - **Explain why, not what.** Justify a magic number, name a platform quirk, state an invariant. A comment restating the signature below it is noise.
-- **No history.** A file is not a changelog. Keep the rule a war story justified and drop the story; the commit message is where it belongs.
+- **No history.** A file is not a changelog. Keep the rule a war story justified and drop the story. The commit message is where it belongs.
 - **File headers stay** on every non-trivial module: one sentence on what it is, then only what a reader needs to change it safely. Length tracks load-bearing content, not the file's age.
-- **`//` everywhere**, headers and members alike. The only block comments are `{/* */}` inside JSX, which has no line comment, and tool pragmas a line comment is invisible to: knip's `@public` (an export the app never uses, such as one only a test reads, since `deadcode` also runs `knip --production`) and `@alias` (an intentional duplicate export) tags. Tests take their environment from the jest config, never a `@jest-environment` pragma.
+- **`//` everywhere**, headers and members alike. The only block comments are `{/* */}` inside JSX, which has no line comment, and pragmas for tools that do not read line comments: knip's `@public` (an export the app never uses, such as one only a test reads, since `deadcode` also runs `knip --production`) and `@alias` (an intentional duplicate export) tags. Tests take their environment from the jest config, never a `@jest-environment` pragma.
 - **Section banners** (`// ---- Name ----`) belong only in a long file or a flat data table, where they are the only navigation.
 - **Style blocks**: justify a number, a touch target or a platform quirk, or say nothing.
 - **Describe the system, not the authors.** The exception is protocol code, where "we" means _this node_ rather than the peer, a distinction the prose needs.
@@ -177,7 +178,7 @@ Comments here are dense on purpose. The bar for keeping one is that it says some
 
 ## Specialized Agents
 
-Three review agents live in `.github/agents/`. In VS Code, pick one from the agent dropdown in Copilot Chat; any other agent can read the file and follow its checklist.
+Three review agents live in `.github/agents/`. In VS Code, pick one from the agent dropdown in Copilot Chat. Any other agent can read the file and follow its checklist.
 
 | Agent                                                | When to run it                                                         |
 | ---------------------------------------------------- | ---------------------------------------------------------------------- |

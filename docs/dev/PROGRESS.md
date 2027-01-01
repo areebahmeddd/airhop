@@ -46,7 +46,7 @@ Wire decoders are fuzzed, and where bitchat publishes or implies a byte layout a
 
 Each simulated phone is a fully isolated copy of the app driven through a modeled OS and radio. A conformance suite runs a bitchat actor beside Airhop phones, with messages crossing in both directions.
 
-**Still cannot be verified without hardware:** real BLE discovery timing, MTU negotiation, CoreBluetooth on real silicon, OEM battery managers, real Tor circuits, and the watch links (WatchConnectivity and the Wear OS Data Layer). The simulation models the OS contract; it cannot prove the hardware honors it.
+**Still cannot be verified without hardware:** real BLE discovery timing, MTU negotiation, CoreBluetooth on real silicon, OEM battery managers, real Tor circuits, and the watch links (WatchConnectivity and the Wear OS Data Layer). The simulation models the OS contract but cannot prove the hardware honors it.
 
 **Built with:** Claude in Claude Code, working against bitchat's source as the protocol source of truth. The multi-device simulation, the adversarial scenarios, and the [security review](SECURITY-REVIEW.md) were produced the same way. Every claim here is meant to be checkable against the code rather than taken on trust.
 
@@ -62,7 +62,7 @@ Each simulated phone is a fully isolated copy of the app driven through a modele
 
 ## What Exists
 
-What exists, grouped by the milestone that opened each area; later work in an area is filed under it. The plan each one answered is in [ROADMAP.md](../design/ROADMAP.md#2-version-targets).
+What exists, grouped by the milestone that opened each area. Later work in an area is filed under it. The plan for each milestone is in [ROADMAP.md](../design/ROADMAP.md#2-version-targets).
 
 ### v0.5.0: Foundation
 
@@ -90,25 +90,25 @@ What exists, grouped by the milestone that opened each area; later work in an ar
 ### v0.7.0: Internet Bridge and Voice
 
 - [x] Nostr client: SimplePool, auto-reconnect, proxy config, and relay sign-in (NIP-42) with each operation's own key, one key per connection
-- [x] Forward-secret internet DMs between Airhop phones: sealed to a one-time or weekly last-resort key handed over privately; bitchat peers keep bitchat's gift wrap
+- [x] Forward-secret internet DMs between Airhop phones: sealed to a one-time or weekly last-resort key handed over privately. bitchat peers keep bitchat's gift wrap
 - [x] NIP-17/59 gift-wrap DMs, HKDF key derivation
 - [x] Plain NIP-17 DMs from other Nostr apps shown as text and answered in the form those apps read
-- [x] Geo-relays: Haversine nearest relays from the bundled CSV; the channel info sheet lists the relays carrying a cell and marks the ones the user added
+- [x] Geo-relays: Haversine nearest relays from the bundled CSV. The channel info sheet lists the relays carrying a cell and marks the ones the user added
 - [x] Geohash presence: kind 20001 heartbeats every 40 to 80 s, never finer than precision 5
 - [x] Nostr courier drops (kind 1401, NIP-40 expiry)
-- [x] Arti embedded on both platforms from one Rust crate behind `AirhopTorModule`: lifecycle, real bootstrap progress, dormancy, per-destination circuit isolation, and a SOCKS5 listener on 39050. Android installs the proxy into React Native's OkHttp client so `fetch` is covered too. iOS routes only WebSockets through Arti, so with Tor on it refuses Blossom media, and mint calls unless the clear-net setting allows them, rather than send them in the clear
-- [x] Bridges and pluggable transports: obfs4, Snowflake and WebTunnel compiled in, reached over loopback because iOS forbids the child processes Arti would otherwise manage. Built-in bridge lines are synced from the Tor Project; off by default
-- [x] Reproducible native builds: the Android container build pins Rust, the NDK and a Debian snapshot, and the Apple build produces the xcframework; both verify exported symbols, and Android also verifies 16 KiB page alignment and that no build-machine path survived ([native/README.md](../../native/README.md))
+- [x] Arti embedded on both platforms from one Rust crate behind `AirhopTorModule`: lifecycle, real bootstrap progress, dormancy, per-destination circuit isolation, and a password-protected SOCKS5 listener on a port the kernel picks. Android installs the proxy into React Native's OkHttp client so `fetch` is covered too. iOS routes only WebSockets through Arti. With Tor on, it refuses Blossom media rather than send it in the clear, and refuses mint calls too unless the clear-net setting allows them
+- [x] Bridges and pluggable transports: obfs4, Snowflake and WebTunnel compiled in, reached over loopback because iOS forbids the child processes Arti would otherwise manage. Built-in bridge lines are synced from the Tor Project. Off by default
+- [x] Reproducible native builds: the Android container build pins Rust, the NDK and a Debian snapshot, and the Apple build produces the xcframework. Both verify exported symbols, and Android also verifies 16 KiB page alignment and that no build-machine path survived ([native/README.md](../../native/README.md))
 - [x] Tor routing: the single toggle and startup choke point. Every relay connection is dialed through the proxy, so Tor fails closed
 - [x] Push-to-talk: AAC-LC 16 kHz mono with a 350 ms jitter buffer, and `AirhopVoiceModule` streaming mic and speaker off the JS thread. `VOICE_FRAME` (`0x29`) is relayed in the mesh, and DM bursts ride Noise payload `0x08`. Hold-to-talk UI with a live HUD, a floor-courtesy hint and autoplay gating
 - [x] DM delivery tries Nostr gift wrap after the radios, before the courier
 
 ### v0.8.0: Identity and Forward Secrecy
 
-- [x] Deniable DMs over the mesh: Noise transport goes unsigned, the Double Ratchet rides inside the session (`0x55`), and the time a message shows travels under it (`0x52`)
+- [x] Deniable DMs over the mesh: Noise transport goes unsigned, the Double Ratchet rides inside the session (`0x55`), and the send time shown on each message is encrypted under the ratchet too (`0x52`)
 - [x] Signal Double Ratchet, per-message forward secrecy. The root key comes from the Noise XX **exporter secret**, so it cannot be rebuilt from long-lived keys or from the public handshake bytes
 - [x] One-time prekey bundles flooded as `0x24`, never published to Nostr. **X3DH is not used**: the handshake already seeds the ratchet ([ARCHITECTURE.md section 5](../spec/ARCHITECTURE.md#5-encryption))
-- [x] Contact cards: binary card over the `airhop:v1/<base64url>` QR scheme, signed by the card's own signing key, peer ID checked against the keys it carries; a card arriving by link is recorded unverified
+- [x] Contact cards: binary card over the `airhop:v1/<base64url>` QR scheme, signed by the card's own signing key, peer ID checked against the keys it carries. A card arriving by link is recorded unverified
 - [x] Usernames: deterministic adjective-noun-suffix name from the peer ID, 128-entry word lists
 - [x] Panic wipe: clears every keychain item, all MMKV partitions, the media cache, the notification tray and Arti's data directory, and reports whether the keys were destroyed. A marker records the intent first, so a wipe killed mid-run finishes on the next launch
 

@@ -24,8 +24,8 @@ test("a new identity starts without the previous identity's prekeys", async () =
   expect((await loadIdentity())?.peerID).toBe(peerID);
 });
 
-// Writing the identity anyway would leave the old prekeys beside it; onboarding
-// shows its retry instead.
+// Writing the identity anyway would leave the old prekeys beside it, so
+// onboarding shows its retry instead.
 test("a refused prekey delete writes no identity", async () => {
   await writeSecret(KEYCHAIN_ITEMS.localPrekeys, "old-identity-prekeys");
   jest

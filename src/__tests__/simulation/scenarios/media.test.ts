@@ -268,7 +268,7 @@ test("M17 a photo reaches neighbors on narrow links, cut once for the narrowest"
   // The narrow phones only dial out (no peripheral role), so every link to
   // them is one they dialed and everything sent down it is a notification.
   // Fragments cut for a full 512-byte frame would reach only the 512
-  // neighbor; one set cut for 182 reaches all three, and the 20-byte one must
+  // neighbor. One set cut for 182 reaches all three, and the 20-byte one must
   // not shrink it to nothing.
   const s = (scenario = new Scenario({
     id: "M17",
@@ -395,7 +395,7 @@ test("M18 a relay cuts a long packet for its narrow link but never re-cuts a fra
   await waitFor(s.world, () => old.peers().includes(sender.peerID), 60_000);
   const long =
     "Water point by the old mill is dry, so we moved north past the quarry. " +
-    "Bring spare batteries and a paper map; the ridge trail forks twice " +
+    "Bring spare batteries and a paper map. The ridge trail forks twice " +
     "after the bridge, take the left both times. Medic tent opens at dawn " +
     "near the bus depot, ask for Lena or Tomas if the gate is locked. " +
     "Radios on channel six, check in every hour on the hour.";
@@ -431,7 +431,7 @@ test("M18 a relay cuts a long packet for its narrow link but never re-cuts a fra
 
 test("M19 live DM voice crosses a link too narrow for one sealed frame", async () => {
   // A sealed live frame is padded past what a 182-byte notification carries.
-  // Written whole it is refused at the link and the burst is silent; cut into
+  // Written whole it is refused at the link and the burst is silent. Cut into
   // fragments, every frame arrives.
   const s = (scenario = new Scenario({
     id: "M19",
@@ -1005,7 +1005,7 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
   // The signing preimage normalizes ttl and isRSR, so a captured VOICE_FRAME
   // replays byte for byte and verifies against the real speaker's
   // announce-bound key. The deduplicator is no defense either: its window is
-  // five minutes and its state is per device, so it knows nothing for a phone
+  // 5 minutes and its state is per device, so it knows nothing for a phone
   // that never heard the original. Without a freshness bound, someone could
   // record Alice in one room and play her voice out of a stranger's phone
   // later, attributed to her and presented as live.
@@ -1054,7 +1054,7 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
   );
   s.check("frames were captured off the air", captured.length > 0);
 
-  // 45 s on: inside the two-minute ingress window every packet gets, past the
+  // 45 s on: inside the 2-minute ingress window every packet gets, past the
   // 30 s a burst lives. Stale audio is not worth anyone's airtime either, so
   // dave neither plays nor forwards it.
   const spokenAt = s.world.wallClock();
@@ -1081,7 +1081,7 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
     `played=${String(dave.voice?.framesPlayed.length)} relayed=${daveRelayed}`,
   );
 
-  // Well past the 30 s window. Also past the deduplicator's five minutes, so
+  // Well past the 30 s window. Also past the deduplicator's 5 minutes, so
   // dedup cannot be what refuses the replay.
   await s.world.advance(10 * 60 * 1000);
 
@@ -1098,7 +1098,7 @@ test("M07 a recorded voice burst cannot be replayed later at someone else", asyn
   // A fresh burst under alice's ID signed by a stranger's key, padded past one
   // frame so it arrives as fragments. Nobody fragments a real burst, and a
   // reassembled packet is never relayed, so this is a way around the relay
-  // gate; it must meet the same check there.
+  // gate. It must meet the same check there.
   const strangerKey = ed25519.utils.randomSecretKey();
   const forgedBurst = randomBytes(8);
   const forgeFrame = (payload: Uint8Array): void => {

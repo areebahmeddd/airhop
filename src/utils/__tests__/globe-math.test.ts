@@ -98,7 +98,7 @@ describe("zoom and precision", () => {
     }
   });
 
-  // The buttons frame a precision and the pinch derives one; if they disagree,
+  // The buttons frame a precision and the pinch derives one. If they disagree,
   // the first pinch after a button press changes the cell size by itself.
   it("derives the same precision the buttons frame", () => {
     for (let p = 2; p <= MAX_PRECISION; p++) {

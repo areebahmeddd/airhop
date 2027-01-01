@@ -13,7 +13,7 @@
 // trying i = 0, 1, 2... until the result is a valid secp256k1 scalar. Nothing on
 // the wire depends on the derivation, only that each geohash gets its own
 // unlinkable key, so clients interoperate without sharing seeds (they couldn't
-// anyway; the seed never leaves the device).
+// anyway, since the seed never leaves the device).
 //
 // The seed here is derived from the existing Ed25519 signing key rather than
 // stored separately. It is a one-way HMAC, so the seed cannot be walked back to
@@ -82,8 +82,8 @@ export function deriveGeohashIdentity(
 // Display name convention: the self-asserted nickname is suffixed with the last
 // 4 hex chars of the pubkey, so two people who pick the same nickname in a
 // public channel remain distinguishable. Nicknames here are untrusted
-// decoration; the pubkey is the identity. Normalized as an announced name is,
-// so a bidi override cannot reorder the suffix that tells them apart.
+// decoration, and the pubkey is the identity. Normalized as an announced name
+// is, so a bidi override cannot reorder the suffix that tells them apart.
 export function geohashDisplayName(
   pubkeyHex: string,
   nickname?: string,

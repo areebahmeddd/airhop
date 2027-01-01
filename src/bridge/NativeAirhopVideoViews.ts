@@ -10,7 +10,7 @@
 // as a mirror would be. Neither does anything on its own.
 import { requireNativeComponent, type ViewProps } from "react-native";
 
-// The picture fills the view, cropped to it; callers size the view to the
+// The picture fills the view, cropped to it. Callers size the view to the
 // stream's aspect.
 export interface VideoSurfaceProps extends ViewProps {
   surfaceKey: string;

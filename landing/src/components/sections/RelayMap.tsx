@@ -1,4 +1,5 @@
 import { RELAY_COUNT, RELAY_SITES, type RelaySite } from "@/data/relays";
+import { useInView } from "@/hooks/useInView";
 import { useT, useTPlural } from "@/i18n";
 import { useRichText } from "@/i18n/rich-text";
 import {
@@ -194,6 +195,7 @@ function SiteDetail({ detail }: { detail: SiteDetailData }) {
 export default function RelayMap() {
   const T = useT();
   const TPlural = useTPlural();
+  const { ref, inView } = useInView<HTMLDivElement>("-60px");
   const [land, setLand] = useState<ExtendedFeature[] | null>(null);
   const [active, setActive] = useState<number | null>(null);
 
@@ -333,6 +335,7 @@ export default function RelayMap() {
       </p>
 
       <div
+        ref={ref}
         style={{ width: "100%", aspectRatio: `${WIDTH} / ${HEIGHT}` }}
         dir="ltr"
       >
@@ -348,7 +351,7 @@ export default function RelayMap() {
         >
           <style>{`
             @keyframes relayArcFlow { to { stroke-dashoffset: -16; } }
-            .relay-arc { stroke-dasharray: 3 5; animation: relayArcFlow 2.4s linear infinite; }
+            .relay-flow { animation: relayArcFlow 2.4s linear; }
             .relay-arc, .relay-dot { transition: stroke-opacity 160ms ease-out, fill-opacity 160ms ease-out, r 160ms ease-out; }
             .relay-hit { cursor: pointer; outline: none; }
           `}</style>
@@ -385,7 +388,8 @@ export default function RelayMap() {
                     : 0.08
               }
               strokeLinecap="round"
-              className="relay-arc"
+              strokeDasharray="3 5"
+              className={`relay-arc ${inView ? "relay-flow" : ""}`}
               style={{ animationDelay: `${arc.delay}s` }}
               pointerEvents="none"
             />

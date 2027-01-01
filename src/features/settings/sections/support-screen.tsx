@@ -1,13 +1,9 @@
-// Support sub-screen. Two links, both of which leave the app, on both
-// platforms.
+// Support sub-screen. One link, which leaves the app on both platforms.
 //
-// Neither goes straight to a checkout. App Store Review Guideline 3.1.1 treats
-// an in-app path to a payment sheet as a purchase that has to go through in-app
-// purchase, and the carve-outs (registered nonprofits, person-to-person gifts)
-// do not cover supporting an individual developer.
-//
-// The card option therefore points at the Support section of the site, which
-// owns the checkout itself. GitHub Sponsors stays a direct link because it is a
+// It must never go straight to a checkout. App Store Review Guideline 3.1.1
+// treats an in-app path to a payment sheet as a purchase that has to go through
+// in-app purchase, and the carve-outs (registered nonprofits, person-to-person
+// gifts) do not cover supporting an individual developer. GitHub Sponsors is a
 // third-party page the user already has an account relationship with, not a
 // checkout this app is presenting.
 
@@ -22,7 +18,6 @@ import {
 import React, { useMemo } from "react";
 import { Linking, StyleSheet, Text, View } from "react-native";
 import {
-  GroupDivider,
   SettingLinkRow,
   SettingsScroll,
   SubHeader,
@@ -32,8 +27,6 @@ import {
 interface Props {
   onBack: () => void;
 }
-
-const SUPPORT_URL = "https://airhop.1mindlabs.org/#support";
 
 const GITHUB_SPONSORS_URL = "https://github.com/sponsors/areebahmeddd";
 
@@ -48,16 +41,6 @@ export default function SupportScreen({ onBack }: Props): React.JSX.Element {
       <SettingsScroll>
         <View style={styles.section}>
           <View style={styles.settingsGroup}>
-            <SettingLinkRow
-              id="support-card"
-              icon="credit-card"
-              label={T("settings.support.card")}
-              description={T("settings.support.card_desc")}
-              onPress={() => void Linking.openURL(SUPPORT_URL)}
-              accessibilityLabel={T("settings.support.card_a11y")}
-              external
-            />
-            <GroupDivider />
             <SettingLinkRow
               id="support-sponsors"
               icon="github"

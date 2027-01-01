@@ -275,7 +275,7 @@ describe("a melt answered by something other than the mint", () => {
     await reconcile();
     expect(meltRow()?.status).toBe("completed");
     expect(reservedTotal()).toBe(0);
-    // 32 paid, 1 to the route; the unused reserve came back as change.
+    // 32 paid, 1 to the route. The unused reserve came back as change.
     expect(spendable(fabric.url)).toBe(64 - 33);
   });
 
@@ -330,7 +330,7 @@ describe("a melt answered by something other than the mint", () => {
 });
 
 describe("a melt the mint is still paying", () => {
-  // A 32 invoice with a 4 reserve, from 64 held; settled, the route costs 1.
+  // A 32 invoice with a 4 reserve, from 64 held. The route settles at 1.
   async function quoteWhileRouting(
     routing: "answered" | "gateway",
   ): Promise<Awaited<ReturnType<typeof quoteLightningWithdrawal>>> {
@@ -446,7 +446,7 @@ describe("a melt swap-down whose answer was lost", () => {
 
     await reconcile();
 
-    // Every coin is the user's own and unlocked; none sits in a row as a
+    // Every coin is the user's own and unlocked, and none sits in a row as a
     // token "locked to their key".
     expect(pendingPreviews()).toBe(0);
     expect(spendable(fabric.url)).toBe(64);

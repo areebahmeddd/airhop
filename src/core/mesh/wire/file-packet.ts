@@ -3,7 +3,7 @@
 // A whole file travels as ONE FILE_TRANSFER (0x22) packet whose payload is a TLV
 // blob, and the fragment layer splits it into frames that fit a single BLE write.
 // There is no app-level chunking and no JSON metadata. Canonical tags are
-// fileName (0x01), fileSize (0x02), mimeType (0x03) and content (0x04); Airhop
+// fileName (0x01), fileSize (0x02), mimeType (0x03) and content (0x04). Airhop
 // appends channel (0x05), duration (0x06) and caption (0x07), which bitchat
 // skips as unknown, so multi-channel routing, voice-note durations and captions
 // survive without breaking its parsing.
@@ -11,7 +11,7 @@
 import { bytesToHex } from "@noble/hashes/utils.js";
 
 // Limits. MAX_FILE_BYTES is the receive ceiling both clients share, for a file
-// of any type. The per-type figures are send-side budgets; neither client
+// of any type. The per-type figures are send-side budgets. Neither client
 // applies them on receive.
 
 export const MAX_FILE_BYTES = 1 * 1024 * 1024;
@@ -75,9 +75,9 @@ export function isVideoNoteName(name: string | undefined): boolean {
   return name !== undefined && VIDEO_NOTE_NAME.test(name);
 }
 
-// A shrunk video, under the `clip_` stem. No client shows the name; it
-// has to stay clear of `video_`, below, and carry a whole UUID where bitchat
-// writes 8 hex digits, since the UUID is what the stable ID above hashes.
+// A shrunk video, under the `clip_` stem. No client shows the name. It has to
+// stay clear of `video_`, below, and carry a whole UUID where bitchat writes 8
+// hex digits, since the UUID is what the stable ID above hashes.
 export function videoClipName(): string {
   return `clip_${uuidV4()}.mp4`;
 }
@@ -109,8 +109,8 @@ export function liveVideoStreamOf(name: string | undefined): string | null {
 //
 // The extension follows the MIME type, never the reverse. A live-voice burst
 // finalizes as ADTS AAC rather than an MP4 container, so it is `.aac` and gets
-// no stable ID (that shape requires `.m4a`); naming it `.m4a` would
-// promise a container that is not there.
+// no stable ID (that shape requires `.m4a`). Naming it `.m4a` would promise a
+// container that is not there.
 export function wireFileName(
   kind: AttachmentKind,
   provided: string | undefined,
@@ -144,7 +144,7 @@ export function wireFileName(
 export function ensureFileExtension(name: string, mimeType: string): string {
   const leaf = name.slice(name.lastIndexOf("/") + 1);
   const dot = leaf.lastIndexOf(".");
-  // A leading dot is a hidden file, not an extension; nor is a trailing one.
+  // A leading dot is a hidden file, not an extension. Nor is a trailing one.
   const hasExtension = dot > 0 && dot < leaf.length - 1;
   return hasExtension ? leaf : `${leaf}.${extensionForMime(mimeType)}`;
 }
@@ -185,13 +185,13 @@ export function receivedFileName(name: string, mimeType: string): string {
   return `${dot > 0 ? leaf.slice(0, dot) : leaf}.${extension}`;
 }
 
-// RFC 4122 version 4, from the platform CSPRNG so ids never repeat: two photos
+// RFC 9562 version 4, from the platform CSPRNG so ids never repeat: two photos
 // naming the same id would collide in the receiver's dedup and the second would
 // be discarded as a duplicate.
 function uuidV4(): string {
   const b = crypto.getRandomValues(new Uint8Array(16));
   b[6] = (b[6] & 0x0f) | 0x40; // version 4
-  b[8] = (b[8] & 0x3f) | 0x80; // RFC 4122 variant
+  b[8] = (b[8] & 0x3f) | 0x80; // RFC 9562 variant
   const hex = bytesToHex(b);
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
@@ -232,7 +232,7 @@ export function isAllowedMime(mime: string | undefined): boolean {
 }
 
 // MP4 and QuickTime are ISO base media files: a box size, then its type. Every
-// iPhone and Android recording opens with `ftyp`; older QuickTime files may
+// iPhone and Android recording opens with `ftyp`. Older QuickTime files may
 // open with one of the others.
 const ISO_BMFF_FIRST_BOXES = new Set([
   "ftyp",

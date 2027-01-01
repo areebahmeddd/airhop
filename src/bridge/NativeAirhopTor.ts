@@ -20,11 +20,9 @@ import {
 } from "react-native";
 
 export interface TorStatus {
-  // True once Arti is bootstrapped and its SOCKS5 port is reachable.
+  // True once Arti is bootstrapped and carrying traffic.
   isReady: boolean;
   isStarting: boolean;
-  // The SOCKS5 port (39050) when ready, 0 otherwise.
-  port: number;
   // Bootstrap progress, 0 to 100.
   progress: number;
   // Arti's own summary of the current bootstrap stage.
@@ -35,22 +33,21 @@ export interface Spec extends TurboModule {
   // Resolves once startup has been initiated, not once Tor is usable. Use
   // awaitTorReady for that.
   //
-  // `bridgeLines` is a newline-separated list in standard Tor format; empty is a
-  // direct connection to a public relay. Passed per start rather than set
+  // `bridgeLines` is a newline-separated list in standard Tor format. Empty is
+  // a direct connection to a public relay. Passed per start rather than set
   // separately, so a client cannot come up without stating which it is. Native
   // starts the transports the lines name before Arti, and rejects when they do
   // not come up rather than falling back to a direct route.
   //
   // A refused start rejects with a code saying why: `tor_bridge_rejected` (Arti
   // refused the bridge lines), `tor_transport_failed` (the pluggable transports
-  // did not come up), `tor_port_busy` (another client holds the SOCKS port) or
-  // `tor_start_failed` (anything else).
+  // did not come up) or `tor_start_failed` (anything else).
   startTor(bridgeLines: string): Promise<void>;
 
   // Resolves once the client and its transports are down, so a start that
   // follows cannot overlap the stop. `keepHeld` leaves Android's HTTP stack
   // held rather than routing it direct, for a bridge change that starts again
-  // straight after; iOS holds nothing natively and ignores it.
+  // straight after. iOS holds nothing natively and ignores it.
   stopTor(keepHeld: boolean): Promise<void>;
 
   // Stop Arti and delete everything it has written to disk. Panic wipe only.
@@ -63,9 +60,9 @@ export interface Spec extends TurboModule {
   wipeTorState(): Promise<void>;
 
   // Fail closed without starting anything, for a launch after a start that
-  // never answered. Android points its HTTP stack at a proxy nothing can
-  // listen on, until a later start or stop; iOS proxies nothing but the
-  // Nostr socket, which JS holds itself, so it resolves as a no-op.
+  // never answered. Android points its HTTP stack at a proxy nothing can listen
+  // on, until a later start or stop. iOS proxies nothing but the Nostr socket,
+  // which JS holds itself, so it resolves as a no-op.
   holdRoute(): Promise<void>;
 
   // Tell Arti which side of the screen the app is on, so it can sleep.

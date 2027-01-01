@@ -6,7 +6,7 @@
 // cropped to the stream's 3:4 by YuvScaler: a camera writing straight into an
 // encoder surface would hand it sideways, landscape pictures, and the stream
 // has no field for rotation. The front camera is not mirrored in the stream,
-// so text reads the right way round for viewers; only the preview mirrors.
+// so text reads the right way round for viewers. Only the preview mirrors.
 package org.onemindlabs.airhop.video
 
 import android.Manifest
@@ -176,7 +176,7 @@ internal object VideoCamera {
         return true
     }
 
-    // Flushes the encoder; every unit it held reaches onFrame before `done`.
+    // Flushes the encoder. Every unit it held reaches onFrame before `done`.
     fun stopEncoding(done: () -> Unit) {
         val current: H264Encoder
         val thread: Thread?
@@ -234,7 +234,7 @@ internal object VideoCamera {
                     ResolutionStrategy(
                         ANALYSIS_SIZE,
                         ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER,
-                    )
+                    ),
                 )
                 .build()
         val nextPreview = Preview.Builder().build()

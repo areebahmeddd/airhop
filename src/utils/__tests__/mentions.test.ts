@@ -103,7 +103,7 @@ describe("mentionsNickname", () => {
   });
 });
 
-// NFC reorders a run of combining marks in quadratic time; a public message
+// NFC reorders a run of combining marks in quadratic time, and a public message
 // can hold 64 KiB of them.
 describe("mentionsNickname on a message built to be slow", () => {
   const MARKS = "\u0316\u0301".repeat(16_000);

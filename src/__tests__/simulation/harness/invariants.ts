@@ -97,7 +97,7 @@ export function senderKeptOwnCopy(
 //
 // This is the invariant that BLE flood + gossip resync + the Nostr mirror +
 // the mesh bridge all conspire against: four independent paths can deliver the
-// same message, and only the deduplicator stops the user seeing it four times.
+// same message, and only the deduplicator stops the user seeing it 4 times.
 export function exactlyOnce(devices: SimDevice[]): Finding[] {
   const findings: Finding[] = [];
   for (const d of devices) {
@@ -271,7 +271,7 @@ export function unreadCoherent(
 }
 
 // The aggregate badge equals the sum of the parts. The badge is computed by the
-// app's own `sumUnread`, which skips muted conversations; the parts are the
+// app's own `sumUnread`, which skips muted conversations. The parts are the
 // threads that exist and are not muted, so an unread count left behind for a
 // thread that is gone shows up here too.
 export function badgeMatchesThreads(devices: SimDevice[]): Finding[] {

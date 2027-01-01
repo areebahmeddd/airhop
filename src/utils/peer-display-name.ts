@@ -11,7 +11,7 @@
 //   2. Contact nickname: what the peer called themselves when saved, on their
 //      card or in the announce heard when they were messaged.
 //   3. Announced nickname: what the peer calls themselves over the mesh.
-//   4. Generated username: deterministic from the peer ID; always available.
+//   4. Generated username: deterministic from the peer ID, so always available.
 //
 // The first two both come back from `nicknameFor`, which prefers the local one.
 // `resolvePeerOwnName` below skips it, for the one place that has to show who
@@ -40,7 +40,7 @@ function nostrPseudonym(peerID: string): string {
   const pubkey = peerID.slice(NOSTR_ID_PREFIX.length);
   // Their geohash nickname rides the `n` tag on channel messages and nothing
   // else (a geo DM carries none), so the pubkey alone can only ever produce
-  // "anon#last4". Recorded for the conversation; see geoDmNames.
+  // "anon#last4". Recorded for the conversation (see geoDmNames).
   const known = useChatStore.getState().geoDmNames[pubkey];
   if (known !== undefined && known.length > 0) return known;
   return geohashDisplayName(pubkey);

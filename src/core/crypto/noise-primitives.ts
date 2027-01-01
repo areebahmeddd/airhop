@@ -21,7 +21,7 @@ export function noiseHkdf(
     data.set(prev);
     data[prev.length] = i;
     prev = hmac(sha256, tempKey, data);
-    out.push(prev.slice());
+    out.push(prev);
   }
   return out;
 }

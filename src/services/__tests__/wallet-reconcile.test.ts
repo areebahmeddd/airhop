@@ -4,6 +4,7 @@
 // Runs the real wallet service against the simulated mint.
 
 import { getDecodedToken } from "@cashu/cashu-ts";
+import { KEYSET_TTL_MS } from "@core/payments/keyset-age";
 import { useSettingsStore } from "@store/settings-store";
 import { accountKey, keysetRefsOf, useWalletStore } from "@store/wallet-store";
 import { Platform } from "react-native";
@@ -93,6 +94,7 @@ beforeEach(async () => {
     offline: false,
     latencyMs: 0,
     swapResponseLost: false,
+    motd: undefined,
   });
   useSettingsStore.setState({
     internetEnabled: true,
@@ -105,9 +107,13 @@ beforeEach(async () => {
   await addMint(fabric.url);
 });
 
+afterEach(() => {
+  jest.restoreAllMocks();
+});
+
 describe("Tor switched on while a pass is running (iOS)", () => {
   it("lets no further mint request out once the gate closes", async () => {
-    // The gate that refuses a clear-net mint call applies on iOS only; the
+    // The gate that refuses a clear-net mint call applies on iOS only, and the
     // test environment reports iOS.
     expect(Platform.OS).toBe("ios");
 
@@ -133,7 +139,7 @@ describe("Tor switched on while a pass is running (iOS)", () => {
       watch.stop();
     }
 
-    // The replay already on the wire lands and is written; nothing follows.
+    // The replay already on the wire lands and is written, and nothing follows.
     expect(gateClosedAt).toBeGreaterThan(0);
     expect(watch.paths.length).toBe(gateClosedAt);
     expect(pendingPreviews()).toBe(1);
@@ -158,7 +164,7 @@ describe("Tor switched on while a pass is running (iOS)", () => {
       watch.stop();
     }
 
-    // The oldest receipt's swap was already on the wire; the other two wait.
+    // The oldest receipt's swap was already on the wire. The other two wait.
     expect(gateClosedAt).toBeGreaterThan(0);
     expect(watch.paths.length).toBe(gateClosedAt);
     expect(unverifiedAt(fabric.url)).toBe(48);
@@ -224,6 +230,32 @@ describe("offline receipts once the network is back", () => {
     }
     expect(swaps).toBe(1);
     expect(unverifiedAt(fabric.url)).toBe(0);
+  });
+});
+
+describe("a mint's notice to its users", () => {
+  it("arrives, and goes once withdrawn, with no refresh from the user", async () => {
+    await receiveToken(await strangersToken(16));
+    const record = () => useWalletStore.getState().mints[fabric.url];
+    // The same process throughout, so nothing but the clock makes it refetch.
+    const now = jest.spyOn(Date, "now");
+    const passADayLater = async () => {
+      now.mockReturnValue(Date.now() + KEYSET_TTL_MS);
+      await reconcile();
+    };
+
+    fabric.setConditions({ motd: " Closing on January 8.\u202E " });
+    await passADayLater();
+    expect(record()?.motd).toBe("Closing on January 8.");
+
+    fabric.setConditions({ motd: undefined });
+    await passADayLater();
+    expect(record()?.motd).toBeUndefined();
+
+    // Nutshell's sample text, left in by a mint with nothing to say.
+    fabric.setConditions({ motd: "Message to users" });
+    await passADayLater();
+    expect(record()?.motd).toBeUndefined();
   });
 });
 

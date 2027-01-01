@@ -5,8 +5,8 @@
 import { groupReach } from "../group-reach";
 
 const ME = "aaaaaaaaaaaaaaaa";
-// A roster stores fingerprints; the radio knows peer IDs, which are the first
-// 16 hex of the fingerprint.
+// A roster stores fingerprints, while the radio knows peer IDs, which are the
+// first 16 hex of the fingerprint.
 const fp = (peerID: string): string => `${peerID}${"0".repeat(48)}`;
 
 const ALICE = "1111111111111111";

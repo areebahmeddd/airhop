@@ -3,15 +3,15 @@
 // Mounted at the app root like AlertModal, and shown for every ring not
 // arriving in the thread on screen, in front or not, so somebody who opens
 // the app mid-ring finds it waiting. Out of the foreground the system tray
-// carries the same ring (raiseRingNotification); rings from other people
-// wait in incoming-ring-store's queue.
+// carries the same ring (raiseRingNotification). Rings from other people wait
+// in incoming-ring-store's queue.
 //
 // Rings for RING_ALERT_DURATION_MS from arrival: Android's ringtone loop, or
 // a haptic pulse where the loop cannot start (iOS, silent mode, Do Not
 // Disturb). With no overlay mounted, notification-pipeline starts the loop
 // instead. Only Open and Snooze answer the sender. Closing the sheet
-// silences it and sends nothing, as swiping a call banner away does; the
-// bell row and tray card stay as the record.
+// silences it and sends nothing, as swiping a call banner away does. The bell
+// row and tray card stay as the record.
 //
 // A full-screen modal (the live video studio) covers the root, and a sheet
 // drawn from the root would ring unseen beneath it, so such a modal mounts a

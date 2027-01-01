@@ -12,11 +12,11 @@
 // to them), so no contact crowds out the rest. A key a contact may still seal
 // to is never evicted for another's: a contact that finds the pool full is
 // handed the last-resort key alone, so no message fails to open for want of
-// room. One sealed to a key past its keep is not opened; the recipient answers
+// room. One sealed to a key past its keep is not opened. The recipient answers
 // with a fresh batch asking the sender's outbox to seal it again.
 //
 // Each item, base64, big-endian: nextId u32, then per key: id u32, kind u8,
-// private (32), createdAt u64, issuedTo (8 bytes, a peer ID; zero for a
+// private (32), createdAt u64, issuedTo (8 bytes, a peer ID, or zero for a
 // last-resort key), retiredAt u64 (0 while it is the contact's current batch).
 
 import { x25519 } from "@noble/curves/ed25519.js";
@@ -70,7 +70,7 @@ interface LocalKey {
   priv: Uint8Array;
   createdAt: number;
   issuedTo: string;
-  // When a newer batch to the same contact retired it; 0 while current.
+  // When a newer batch to the same contact retired it, 0 while current.
   retiredAt: number;
 }
 
@@ -178,9 +178,9 @@ export class LocalDmPrekeyStore {
     if (keys !== null && this.prune(keys)) this.save(keys);
   }
 
-  // False when any write failed. The keys stay in memory and go with the
-  // next write; a batch is never handed out on an unsaved state, since a
-  // relaunch would lose keys the contact then seals to.
+  // False when any write failed. The keys stay in memory and go with the next
+  // write. A batch is never handed out on an unsaved state, since a relaunch
+  // would lose keys the contact then seals to.
   private save(keys: LocalKey[]): boolean {
     let saved = true;
     DM_PREKEY_ITEMS.forEach((item, i) => {

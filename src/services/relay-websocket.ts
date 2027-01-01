@@ -1,8 +1,8 @@
 // A minimal WebSocket implementation backed by the AirhopRelaySocket native
 // module, which caps an incoming message and can tunnel over Arti's SOCKS5
-// proxy. nostr-tools accepts a custom WebSocket via useWebSocketImplementation();
-// tor-routing.ts installs this one on iOS and names the route with
-// setRelaySocketRoute.
+// proxy. nostr-tools accepts a custom WebSocket via
+// useWebSocketImplementation(), and tor-routing.ts installs this one on iOS and
+// names the route with setRelaySocketRoute.
 //
 // It implements exactly the surface nostr-tools' AbstractRelay touches: the
 // on* handler properties, send(), close(), readyState, and the static
@@ -22,7 +22,8 @@ let nextId = 0;
 
 // Read when a socket is constructed, so a route change reaches every socket
 // opened after it, a relay's reconnect included. Sockets already open keep
-// their route; tor-routing.ts tears the pool down on every change that matters.
+// their route, so tor-routing.ts tears the pool down on every change that
+// matters.
 let viaTor = false;
 
 export function setRelaySocketRoute(tor: boolean): void {
@@ -117,6 +118,6 @@ export class RelayWebSocket {
     this.readyState = this.CLOSING;
     AirhopRelaySocketNative?.close(this.id, code ?? 1000, reason ?? "");
     // The native close emits a "close" event, which finalizes readyState and
-    // removes the listener; no need to duplicate that here.
+    // removes the listener, so there is no need to duplicate that here.
   }
 }

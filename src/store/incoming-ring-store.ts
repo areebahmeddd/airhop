@@ -1,10 +1,10 @@
 // Backing store for the Ring overlay: the phone rings while `current` is set.
 //
 // Transient, not persisted, like alert-store. services/notification-pipeline
-// calls `show` for every ring not arriving in the thread already on
-// screen, whether or not the app is in front; out of the foreground the
-// system tray is told as well (raiseRingNotification). ring-alert-sheet.tsx
-// renders it and, while mounted, owns the ringing.
+// calls `show` for every ring not arriving in the thread already on screen,
+// whether or not the app is in front. Out of the foreground, the system tray is
+// told as well (raiseRingNotification). ring-alert-sheet.tsx renders it and,
+// while mounted, owns the ringing.
 //
 // One ring sounds at a time and the rest wait, the way a second call waits
 // behind the first. Each keeps the window it arrived with: a ring that waited
@@ -28,7 +28,7 @@ interface IncomingRingState {
   // from recents on Android, or a boot start): notification-pipeline then
   // starts the loop, and endRingAlertFor stops it.
   overlays: number;
-  // Counts an overlay in; the returned function counts it out.
+  // Counts an overlay in and returns the function that counts it out.
   attachOverlay: () => () => void;
   show: (ring: IncomingRing) => void;
   // The current ring is over: ring the next one still inside its window, or

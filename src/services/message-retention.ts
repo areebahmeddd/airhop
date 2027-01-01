@@ -7,15 +7,15 @@
 // at the next row's deadline while the process runs, since a foreground
 // service can keep it alive for days without anyone opening it, and at least
 // hourly besides, for what no deadline announces (a token claimed after its
-// row's deadline). At launch it sweeps at once; on a return to the app, at
-// once if a deadline passed meanwhile (a suspended app ran no timer), and
-// otherwise no more than hourly.
+// row's deadline). At launch it sweeps at once. On a return to the app it
+// sweeps at once if a deadline passed meanwhile (a suspended app ran no timer),
+// and otherwise no more than hourly.
 //
 // A sweep removes every copy this phone holds: the row (whose files go through
 // attachment-cache's reference-counted cleanup), its line in the bell, its
 // outbox entry once a relay holds a copy, a read receipt still owed for it, and
 // the conversation's card in the tray once nothing in it is left unread. A card
-// with unread messages left stays, since it stands for those too; a ring is
+// with unread messages left stays, since it stands for those too. A ring is
 // never ended by a sweep. What a notification already showed is past recalling.
 //
 // The window is read at each sweep. Shortening it in General sweeps at once
@@ -159,7 +159,7 @@ export function sweepMessagesNow(nowMs: number = Date.now()): void {
 }
 
 // Sweep now, then at each deadline while the process runs. Started with the
-// app and with the boot start; a second call only sweeps.
+// app and with the boot start. A second call only sweeps.
 export function startMessageRetention(expired: ExpiredHandler): void {
   onExpired = expired;
   running = true;

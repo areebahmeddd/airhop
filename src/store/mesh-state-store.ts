@@ -38,7 +38,7 @@ export type PresenceStatus = "online" | "away" | "invisible";
 export type BannerTone =
   "danger" | "caution" | "relay" | "tor" | "gateway" | "bridge" | "neutral";
 
-// How far along Airhop's Tor bootstrap is; see `torBootstrap`.
+// How far along Airhop's Tor bootstrap is (see `torBootstrap`).
 export type TorBootstrapPhase = "idle" | "starting" | "blocked";
 
 // State of the Wi-Fi Aware fast path, the high-bandwidth transport that carries
@@ -63,7 +63,7 @@ export type TorBootstrapPhase = "idle" | "starting" | "blocked";
 //   unstable     paused for this session because the transport kept dying
 //                within a minute of starting. On some phones opening an Aware
 //                data path resets the Wi-Fi chip, which drops the router
-//                connection every time we retry; stopping is the only fix the
+//                connection every time we retry. Stopping is the only fix the
 //                app has, and the switch is the user's.
 export type WifiFastPath =
   | "unknown"
@@ -95,7 +95,7 @@ export type LanState =
 //
 // Ordered loosely by how early it stops us:
 //   unsupported            no BLE hardware. Nothing will ever fix this.
-//   permission-blocked     denied for good; only the Settings app can undo it.
+//   permission-blocked     denied for good. Only the Settings app can undo it.
 //   permission-denied      denied, but the OS will still ask again.
 //   adapter-off            the radio is switched off.
 //   starting               permissions just landed and the stack has not
@@ -112,14 +112,15 @@ export type BleBlocker =
   | "permission-blocked"
   | "adapter-off";
 
-// What a banner's button does. The banner layer names the intent; app.tsx owns
-// the implementation, so the store stays free of navigation and native calls.
+// What a banner's button does. The banner layer names the intent and app.tsx
+// owns the implementation, so the store stays free of navigation and native
+// calls.
 export type BannerAction =
   | "resume"
   | "enable-bluetooth"
   | "open-app-settings"
   // Open the OEM's own background/autostart screen. Android only, and only on
-  // the brands that actually need it; see platform/battery-optimization.ts.
+  // the brands that actually need it (see platform/battery-optimization.ts).
   | "open-background-limits"
   // Airhop's own Tor screen, where a blocked or held Tor is resolved.
   | "open-tor-settings"
@@ -165,7 +166,7 @@ interface MeshStateStore {
   // both the power mode and whether anyone is looking. Never true while
   // backgrounded.
   powerSaving: boolean;
-  // Foreground location permission. Powers the geohash public channels; the BLE
+  // Foreground location permission. Powers the geohash public channels. The BLE
   // mesh works without it, so its banner is informational, not a hard blocker.
   locationGranted: boolean;
   // A panic wipe left secrets on the device. Set when a wipe reports that the
@@ -177,7 +178,7 @@ interface MeshStateStore {
   // The location cells we are currently listening for geo DMs in, or null when
   // we cannot say (no position fix, or the mesh is stopped). A conversation
   // started in a cell that is not in this list can still be written to, but
-  // nothing sent back reaches us; see publishLiveCells in
+  // nothing sent back reaches us. See publishLiveCells in
   // services/geohash-channel-service for why null is not the empty list.
   liveGeoCells: string[] | null;
   // State of the Wi-Fi Aware fast path (see services/wifi-controller).
@@ -207,9 +208,9 @@ interface MeshStateStore {
   // true, so the user knows to wait or move network.
   torBootstrap: TorBootstrapPhase;
   // Hold the Nostr transport DOWN, because Tor is wanted and no circuit can
-  // carry it. While this is true mesh-service refuses to build the transport and
-  // tears down any that exists; Bluetooth is untouched, so only the internet
-  // half pauses.
+  // carry it. While this is true mesh-service refuses to build the transport
+  // and tears down any that exists. Bluetooth is untouched, so only the
+  // internet half pauses.
   //
   // Not a safety gate. Both platforms embed Arti, which has no clearnet path, so
   // a relay dialed during a dead bootstrap fails rather than falling back and

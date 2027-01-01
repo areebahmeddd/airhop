@@ -58,7 +58,7 @@ ndk_revision="$(sed -n 's/^Pkg.Revision *= *//p' "$ANDROID_NDK_HOME/source.prope
 [ -f "$ANDROID_HOME/platforms/android-$ANDROID_PLATFORM_API/android.jar" ] \
   || fail "no android.jar for API $ANDROID_PLATFORM_API under $ANDROID_HOME"
 
-[ -d "$FETCHED" ] || fail "sources are missing; run native/iptproxy/fetch-sources.sh first"
+[ -d "$FETCHED" ] || fail "sources are missing. Run native/iptproxy/fetch-sources.sh first"
 
 READELF="$(ls "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/*/bin/llvm-readelf 2>/dev/null | head -1 || true)"
 [ -x "$READELF" ] || fail "llvm-readelf not found under the NDK; cannot verify segment alignment"
@@ -127,7 +127,7 @@ unzip -q "$AAR" -d "$STAGING"
 info "Verifying"
 
 # Exactly what the app packages. A missing ABI is what a partial target list
-# produces and only surfaces on a user's phone; an extra one is upstream's
+# produces and only surfaces on a user's phone. An extra one is upstream's
 # default list creeping back in.
 for abi in "${EXPECTED_ABIS[@]}"; do
   [ -f "$STAGING/jni/$abi/libgojni.so" ] || fail "$abi: missing libgojni.so"
@@ -147,7 +147,7 @@ done
 # which hands unzip a SIGPIPE that pipefail then reports as a failed check.
 classes="$(unzip -l "$STAGING/classes.jar")"
 grep -q "IPtProxy/Controller.class" <<<"$classes" \
-  || fail "classes.jar has no IPtProxy/Controller; the binding surface moved"
+  || fail "classes.jar has no IPtProxy/Controller, so the binding surface moved"
 
 for abi in "${EXPECTED_ABIS[@]}"; do
   lib="$STAGING/jni/$abi/libgojni.so"

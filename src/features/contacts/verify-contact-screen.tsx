@@ -17,8 +17,8 @@
 //
 // Both earn the same shield, and differ only in what else they may do. Either
 // way the shield is per phone: checking their code verifies them here, and they
-// verify you on theirs. The scan reads a bitchat user's verification QR too;
-// the words exist only between two Airhop phones.
+// verify you on theirs. The scan reads a bitchat user's verification QR too,
+// but the words exist only between two Airhop phones.
 
 import { peerFingerprint, safetyCode } from "@core/crypto/fingerprint";
 import { useT } from "@i18n";

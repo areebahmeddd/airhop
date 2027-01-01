@@ -3,7 +3,7 @@
 //
 // Arti would normally run the transports as child processes, which iOS
 // forbids. IPtProxy runs them in-process and exposes each as a SOCKS5 listener
-// on loopback; this owns their lifecycle and reports the ports they landed on.
+// on loopback. This owns their lifecycle and reports the ports they landed on.
 //
 // Not main-actor isolated, and deliberately so: starting a transport launches a
 // listener and, for Snowflake, contacts a broker over the network. Callers run
@@ -32,7 +32,7 @@ enum AirhopTransport: String {
       let trimmed = line.trimmingCharacters(in: .whitespaces)
       guard !trimmed.isEmpty, !trimmed.hasPrefix("#") else { continue }
       var words = trimmed.split(separator: " ", omittingEmptySubsequences: true)
-      // The word `Bridge` may lead the line; the transport follows it.
+      // The word `Bridge` may lead the line. The transport follows it.
       if words.first?.lowercased() == "bridge" { words.removeFirst() }
       if let first = words.first, let transport = AirhopTransport(rawValue: String(first)) {
         found.insert(transport)

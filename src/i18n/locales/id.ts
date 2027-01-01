@@ -612,7 +612,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Hari ini {time}",
   "chat.info.sending": "Mengirim…",
   "chat.info.failed": "Gagal terkirim",
-  "chat.info.courier": "Dibawa seorang teman",
+  "chat.info.courier": "Dititipkan ke seseorang di dekat sini",
   "chat.info.courier_desc": "Diserahkan ke mesh untuk pengiriman sebisanya",
   "chat.info.sent": "Terkirim",
   "chat.info.queued": "Menunggu untuk dikirim",
@@ -891,7 +891,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Hanya orang yang kamu undang lewat tautan yang bisa membacanya. Kanalnya tetap tersembunyi dari semua orang lain, bahkan dari rekan di dekat sini.",
   "chat.info.public_privacy":
-    "Siapa pun yang bergabung bisa membaca setiap pesan. Pakai pesan langsung untuk percakapan pribadi; pesan langsung terenkripsi ujung ke ujung.",
+    "Siapa pun yang bergabung bisa membaca setiap pesan. Pakai pesan langsung untuk percakapan pribadi. Pesan langsung terenkripsi ujung ke ujung.",
   "chat.info.remove_member": "Keluarkan anggota",
   "chat.info.remove_member_body":
     "Keluarkan {name} dari grup? Kunci grupnya diputar sehingga mereka tidak bisa lagi membaca pesan baru.",
@@ -1244,7 +1244,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Dirakit luring dari ecash yang sudah kamu pegang. Tidak ada yang meninggalkan saldomu untuk selamanya sampai kamu memastikan tokennya sampai.",
   "wallet.send.fee_note":
-    "{spend} {unit} keluar dari saldomu; tambahan {fee} menutup biaya mint yang seharusnya mereka bayar",
+    "{spend} {unit} keluar dari saldomu. Tambahan {fee} menutup biaya mint yang seharusnya mereka bayar.",
   "wallet.send.qr_too_big":
     "Token ini terbelah ke terlalu banyak koin untuk muat dalam kode QR. Bagikan atau salin saja, atau segarkan di mint untuk menyatukannya.",
   "wallet.send.bearer_note":
@@ -1305,12 +1305,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Tidak bisa menerima",
   "wallet.receive.title": "Terima ecash",
   "wallet.receive.body":
-    "Tempel sebuah token Cashu. Saat daring ia langsung ditukar di mint; saat luring ia disimpan dan dikonfirmasi ke mint secara otomatis begitu kamu kembali daring.",
+    "Tempel sebuah token Cashu. Saat daring ia langsung ditukar di mint. Saat luring ia disimpan dan dikonfirmasi ke mint secara otomatis begitu kamu kembali daring.",
   "wallet.receive.scan": "Pindai kode QR ecash",
   "wallet.receive.receiving": "Menerima…",
   "wallet.receive.paste": "Tempel dari papan klip",
   "wallet.receive.trust_mint_body":
-    "Tambahkan {mint} hanya kalau kamu memercayai pengelolanya: mint memegang Bitcoin yang menopang ecash-mu. Menambahkannya butuh internet sekali; setelah itu, tokennya bisa diterima tanpa internet.",
+    "Tambahkan {mint} hanya kalau kamu memercayai pengelolanya: mint memegang Bitcoin yang menopang ecash-mu. Menambahkannya butuh internet sekali. Setelah itu, tokennya bisa diterima tanpa internet.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1375,6 +1375,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· akan dipindahkan",
   "wallet.mint.issued_by": "Diterbitkan oleh",
   "wallet.mint.test_badge": "Uji",
+  "wallet.mint.notice": "Pesan dari {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Isi ulang dompet Airhop",
@@ -1397,7 +1398,7 @@ export const strings: Strings = {
   "wallet.ln.waiting_expires":
     "Menunggu pembayaran · kedaluwarsa dalam {countdown}",
   "wallet.ln.withdraw_body":
-    "Tempel sebuah faktur bolt11 dan mint akan membayarnya dari ecash-mu. Cadangan peruteannya diberitahukan lebih dulu; sisa yang tidak terpakai perutean kembali ke saldomu.",
+    "Tempel sebuah faktur bolt11 dan mint akan membayarnya dari ecash-mu. Cadangan peruteannya diberitahukan lebih dulu. Sisa yang tidak terpakai perutean kembali ke saldomu.",
   "wallet.ln.up_to": "sampai {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Bayar {amount} {unit}",
@@ -1650,7 +1651,7 @@ export const strings: Strings = {
     "Kamera tidak bisa dinyalakan. Tutup aplikasi kamera lain lalu coba lagi.",
   "wallet.scan.close": "Tutup pemindai",
   "wallet.scan.on_device":
-    "Ia dibaca di perangkat ini; tidak ada yang dikirim ke mana pun.",
+    "Ia dibaca di perangkat ini. Tidak ada yang dikirim ke mana pun.",
   "wallet.scan.aim_token": "Arahkan ke kode QR ecash.",
   "wallet.scan.aim_invoice": "Arahkan ke kode QR faktur Lightning.",
   "wallet.scan.title_token": "Pindai ecash",
@@ -1785,7 +1786,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Faktur itu kedaluwarsa.",
   "wallet.svc.invoice_unpaid": "Fakturnya belum terbayar.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Status pembayaran tidak diketahui; diperiksa lagi pada penyegaran berikutnya.",
+    "{reason} Status pembayaran tidak diketahui. Diperiksa lagi pada penyegaran berikutnya.",
   "wallet.svc.melt_change_pending": "Fakturmu sudah terbayar.",
   "wallet.svc.melt_change_pending_body":
     "Mint belum mengembalikan biaya perutean yang tidak terpakai. Ia diambil dengan sendirinya pada penyegaran berikutnya, dan tidak ada yang hilang sementara itu.",
@@ -1827,7 +1828,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Pembayaran itu menyebut mint yang tidak kamu pakai.",
   "wallet.svc.unknown_mint_body":
-    "Tambahkan sendiri mint-nya kalau kamu memercayainya; tidak ada yang ditukar di mint yang tidak kamu pilih.",
+    "Tambahkan sendiri mint-nya kalau kamu memercayainya. Tidak ada yang ditukar di mint yang tidak kamu pilih.",
   "wallet.svc.locked_undelivered":
     "Terkunci ke kunci mereka tetapi belum terkirim. Bagikan token dari transaksi ini untuk menuntaskannya.",
   "wallet.svc.swap_lost":
@@ -2231,13 +2232,11 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Perutean Tor tidak tersedia di versi rakitan ini.",
   "settings.conn.tor_timeout":
-    "Tor belum tersambung. Ia tetap menyala dan terus mencoba; tab Mesh akan memberi tahu saat perutean berjalan, atau kalau jaringan ini memblokirnya.",
+    "Tor belum tersambung. Ia tetap menyala dan terus mencoba. Tab Mesh akan memberi tahu saat perutean berjalan, atau kalau jaringan ini memblokirnya.",
   "settings.conn.tor_failed":
     "Tor tidak dapat dimulai. Coba lagi sebentar lagi.",
   "settings.conn.tor_bad_bridges":
     "Tor tidak bisa memakai baris bridge ini. Periksa lagi, atau pilih koneksi lain.",
-  "settings.conn.tor_port_busy":
-    "Aplikasi lain sedang memakai port yang dibutuhkan Tor, biasanya aplikasi lain yang menjalankan Tor. Tutup aplikasi itu, lalu coba lagi.",
   "settings.tor.status": "Status Tor",
   "settings.tor.connection": "Koneksi",
   "settings.tor.mode_off": "Langsung",
@@ -2261,7 +2260,7 @@ export const strings: Strings = {
   "settings.conn.mint_clearnet":
     "Izinkan lalu lintas mint lewat jaringan terbuka",
   "settings.conn.mint_clearnet_desc":
-    "Tor di iOS hanya menutupi Nostr. Biarkan mati untuk memblokir permintaan mint; ecash lewat mesh tetap bekerja.",
+    "Tor di iOS hanya menutupi Nostr. Biarkan mati untuk memblokir permintaan mint. Ecash lewat mesh tetap bekerja.",
   "settings.conn.gateway": "Gerbang internet",
   "settings.conn.gateway_desc":
     "Pinjamkan sambunganmu ke ponsel luring di dekat sini agar ia tetap bisa menjangkau kanal lokasi",
@@ -2567,17 +2566,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Buka Kebijakan Privasi",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kartu atau UPI",
-  "settings.support.card_desc":
-    "Perbankan daring dan dompet digital, di seluruh dunia",
-  "settings.support.card_a11y":
-    "Dukung lewat kartu, UPI, perbankan daring, atau dompet digital",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Bulanan atau sekali saja, tanpa biaya platform",
   "settings.support.sponsors_a11y": "Dukung lewat GitHub Sponsors",
   "settings.support.note":
-    "Saya membangun Airhop di waktu luang. Tidak ada investor dan tidak ada iklan. Kalau ini berguna buatmu, sumbanganmu sangat membantu agar pengembangan terus berjalan. Setiap fitur tetap gratis bagaimanapun juga.",
+    "Saya membangun Airhop di waktu luang. Tidak ada investor dan tidak ada iklan. Kalau ini berguna buatmu, sumbanganmu membantu saya terus mengerjakannya. Setiap fitur tetap gratis bagaimanapun juga.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Versi",

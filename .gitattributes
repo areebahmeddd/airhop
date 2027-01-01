@@ -38,7 +38,7 @@
 *.strings text eol=lf
 *.xcstrings text eol=lf
 *.entitlements text eol=lf
-# Keep pbxproj conflicts explicit; union merges can produce invalid projects.
+# Keep pbxproj conflicts explicit. Union merges can produce invalid projects.
 *.pbxproj text eol=lf
 
 # Rust

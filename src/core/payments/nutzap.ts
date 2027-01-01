@@ -7,7 +7,7 @@
 //               ["relay", <url>]            where to send nutzaps
 //               ["mint", <url>, <unit>...]  mints they accept
 //               ["pubkey", <hex>]           the P2PK key to lock to
-//   kind 9321   the nutzap, published by the sender; content is the comment
+//   kind 9321   the nutzap, published by the sender with the comment as content
 //               ["proof", <proof JSON>]     one tag per locked proof
 //               ["u", <mint url>]           the issuing mint
 //               ["unit", <unit>]            optional, defaults to sat

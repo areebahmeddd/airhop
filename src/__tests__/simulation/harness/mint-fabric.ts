@@ -75,7 +75,7 @@ function hashToCurve(
     try {
       return secp256k1.Point.fromHex(`02${bytesToHex(candidate)}`);
     } catch {
-      // Not on the curve; try the next counter, as the spec says.
+      // Not on the curve, so try the next counter, as the spec says.
     }
   }
   throw new Error("hash_to_curve exhausted its counter");
@@ -100,13 +100,15 @@ export interface MintConditions {
   swapResponseLost: boolean;
   // The same failure on a deposit: the mint signs the outputs and marks the
   // quote ISSUED, and the answer never reaches the wallet. There is a quote to
-  // ask afterward, but it only says ISSUED; the coins themselves need the
+  // ask afterward, but it only says ISSUED. The coins themselves need the
   // blinding factors the wallet stored before the request.
   mintResponseLost: boolean;
   // Whether the mint caches successful responses (NUT-19) and says so in
   // /v1/info. Off models the mints that do not, where an identical retry is a
   // fresh request and the inputs are already spent.
   nut19: boolean;
+  // The notice /v1/info carries for the mint's users (NUT-06), or none.
+  motd: string | undefined;
   // NUT-02 input fee, in parts per thousand PER INPUT PROOF, charged on every
   // swap and melt. Real mints charge one: Nutshell's default is 100, which is a
   // whole sat on any spend of ten proofs or fewer, because the total is rounded
@@ -155,7 +157,7 @@ export interface MintConditions {
   //               meets the refusal.
   // Paid or not, reading either as the outcome loses money.
   meltRoutesSlowly: "answered" | "gateway" | null;
-  // The NUT-00 code on that refusal. 20005 is NUT-05's; a mint sending a
+  // The NUT-00 code on that refusal. 20005 is NUT-05's. A mint sending a
   // generic code leaves only the wording, and null sends no code at all.
   meltPendingCode: number | null;
   // Whether the mint offers NUT-09 restore. Off, it is left out of /v1/info
@@ -199,6 +201,7 @@ const DEFAULT_CONDITIONS: MintConditions = {
   meltRoutesSlowly: null,
   meltPendingCode: 20005,
   nut09: true,
+  motd: undefined,
   httpFailures: {},
 };
 
@@ -251,7 +254,7 @@ interface Keyset {
 
 export class MintFabric {
   readonly url: string;
-  // Oldest first; the last is the active one. Earlier keysets are listed as
+  // Oldest first, so the last is the active one. Earlier keysets are listed as
   // inactive after a rotation and still honored as inputs, as NUT-02 says.
   private readonly keysets: Keyset[] = [];
   private readonly keysetVersion: 0 | 1;
@@ -557,6 +560,7 @@ export class MintFabric {
         ),
       ),
       version: "sim/1.0",
+      motd: this.conditions.motd,
       nuts: {
         // `description: true` is what lets a mint quote carry a memo. Moving a
         // balance between mints needs it: the destination invoice is labeled
@@ -601,7 +605,7 @@ export class MintFabric {
     });
   }
 
-  // `/v1/keys` serves the active keyset; `/v1/keys/{id}` any listed one.
+  // `/v1/keys` serves the active keyset, and `/v1/keys/{id}` any listed one.
   private keys(path: string): Response {
     const id = path.slice("/v1/keys/".length);
     const keyset =
@@ -760,7 +764,7 @@ export class MintFabric {
   }
 
   private mintQuote(path: string, body: Record<string, unknown>): Response {
-    // GET /v1/mint/quote/bolt11/<id> is a lookup; POST is a request.
+    // GET /v1/mint/quote/bolt11/<id> is a lookup, while POST is a request.
     const parts = path.split("/").filter((p) => p.length > 0);
     const maybeId = parts[parts.length - 1];
     const existing = this.quotes.get(maybeId);
@@ -860,11 +864,11 @@ export class MintFabric {
   }
 
   // NUT-09 restore. The wallet re-derives blinded messages from its seed and
-  // asks which the mint already signed; the mint answers with the matching
+  // asks which the mint already signed. The mint answers with the matching
   // subset, in the SAME order it received them, paired with their signatures.
   //
   // Says nothing about whether a returned proof is still unspent. That is
-  // NUT-07's job, and the wallet asks it separately; dropping spent proofs here
+  // NUT-07's job, and the wallet asks it separately. Dropping spent proofs here
   // would hide the case where a user restores an old phrase and thinks they are
   // richer than they are.
   private restore(body: Record<string, unknown>): Response {
@@ -1028,7 +1032,7 @@ export class MintFabric {
     if (quote !== undefined) quote.paid = true;
 
     // NUT-08: the wallet sent blank outputs to receive its change. The mint
-    // decides the amounts and signs a prefix of them; the wallet unblinds in
+    // decides the amounts and signs a prefix of them. The wallet unblinds in
     // order using the blinding factors it kept.
     //
     // Change is everything the mint was given and did not need:

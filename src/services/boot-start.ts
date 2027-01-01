@@ -47,8 +47,8 @@ async function bootStartMesh(): Promise<void> {
   const settings = useSettingsStore.getState();
   if (!settings.autoStartOnBoot) return;
   // backgroundMeshEnabled is what makes the radio controller keep
-  // AirhopForegroundService up; without it, a stale autoStartOnBoot would
-  // wake the JS runtime just for Android to kill it again moments later.
+  // AirhopForegroundService up. Without it, a stale autoStartOnBoot would wake
+  // the JS runtime just for Android to kill it again moments later.
   if (!settings.backgroundMeshEnabled) return;
   // A wipe the last session did not finish. Its keys may be gone and its
   // messages not, and only the app finishes it (see ./wipe-marker), so booting

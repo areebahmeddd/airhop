@@ -23,7 +23,7 @@ const KNOWN =
   "legal winner thank year wave sausage worth useful legal winner thank yellow";
 
 beforeEach(() => {
-  // The in-memory keychain mock; see src/__mocks__/expo-secure-store.js for why
+  // The in-memory keychain mock. See src/__mocks__/expo-secure-store.js for why
   // this is a test-only hook rather than a call the real module offers.
   (SecureStore as unknown as { __reset: () => void }).__reset();
 });

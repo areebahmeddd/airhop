@@ -1,6 +1,7 @@
 // FileTransferService receiving a file: the attachments it refuses, and what it
-// writes to the cache. Sending is file-transfer-service-send.test.ts; retention
-// and the cache clears are attachment-cache-retention.test.ts.
+// writes to the cache. Sending is covered in
+// file-transfer-service-send.test.ts, and retention and the cache clears in
+// attachment-cache-retention.test.ts.
 
 import { encodeFilePacket } from "@core/mesh/wire/file-packet";
 import {
@@ -23,8 +24,8 @@ import { FileTransferService } from "../file-transfer-service";
 import { sweepMediaIfDue } from "../media-retention";
 import { IDENTITY, makeService } from "./file-transfer-test-helpers";
 
-// When the sweep is due is media-retention.test.ts; here only that a received
-// file asks.
+// When the sweep is due is covered in media-retention.test.ts. Here, only that
+// a received file asks for it.
 jest.mock("../media-retention", () => ({ sweepMediaIfDue: jest.fn() }));
 
 // The service only touches expo-file-system on the RECEIVE path: one flat
@@ -295,7 +296,8 @@ describe("receiving a file", () => {
     expect(sweepMediaIfDue).toHaveBeenCalledTimes(1);
   });
 
-  // The shown name is the sender's word; nothing in it may disguise what it is.
+  // The shown name is the sender's word, so nothing in it may disguise what the
+  // file is.
   it("stores a received name without its bidi controls, under the validated type", async () => {
     const tlv = encodeFilePacket({
       fileName: "invoice\u202Efdp.exe",

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
   --ease-settle: cubic-bezier(0.3, 0.3, 0.5, 1);
   --ease-sweep: cubic-bezier(0.4, 0, 0.2, 1);
   --sweep-time: 0.7s;
@@ -34,6 +34,10 @@
   color-scheme: light;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 @theme inline {
   --font-sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
@@ -54,18 +58,6 @@
   --color-alert: var(--alert);
   --color-sun: var(--sun);
   --color-moon: var(--moon);
-  --color-white: var(--t-canvas);
-  --color-black: var(--t-ink);
-  --color-gray-50: var(--t-card-subtle);
-  --color-gray-100: var(--t-inner);
-  --color-gray-200: var(--t-line);
-  --color-gray-300: var(--t-line-strong);
-  --color-gray-400: var(--t-secondary);
-  --color-gray-500: var(--t-secondary);
-  --color-gray-600: var(--t-secondary);
-  --color-gray-700: var(--t-secondary);
-  --color-gray-800: var(--t-ink);
-  --color-gray-900: var(--t-ink);
 }
 
 @supports (interpolate-size: allow-keywords) {
@@ -85,6 +77,11 @@ body {
   color: var(--t-ink);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  overflow-wrap: anywhere;
 }
 
 :focus-visible {
@@ -184,6 +181,16 @@ body {
 
 .bg-card {
   background-image: linear-gradient(to bottom, var(--grad-hi), var(--grad-lo));
+}
+
+[data-theme="dark"] .post-image {
+  filter: invert(0.93) hue-rotate(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .post-image {
+    filter: invert(0.93) hue-rotate(180deg);
+  }
 }
 
 .dot-field,
@@ -396,8 +403,7 @@ body {
 
   .heart-pixel {
     fill: var(--t-ink);
-    animation-duration: 7s;
-    animation-iteration-count: infinite;
+    animation-duration: 4.8s;
     animation-timing-function: linear;
   }
 }

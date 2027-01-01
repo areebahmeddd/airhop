@@ -20,7 +20,6 @@ const mockGetTorStatus = jest.fn<
   Promise<{
     isReady: boolean;
     isStarting: boolean;
-    port: number;
     progress: number;
     bootstrapSummary: string;
   }>,
@@ -200,7 +199,6 @@ function status(over: Partial<{ isReady: boolean; isStarting: boolean }> = {}) {
   return {
     isReady: false,
     isStarting: false,
-    port: 0,
     progress: 0,
     bootstrapSummary: "",
     ...over,
@@ -247,7 +245,7 @@ describe("enabling Tor on iOS", () => {
     expect(useMeshStateStore.getState().torActive).toBe(true);
   });
 
-  // The socket stays the capped one; only its route changes.
+  // The socket stays the capped one, and only its route changes.
   it("puts the direct route back when Tor is turned off", async () => {
     await setTorRouting(true);
     expect(nextSocketViaTor()).toBe(true);

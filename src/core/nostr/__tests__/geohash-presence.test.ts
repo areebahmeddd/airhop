@@ -62,7 +62,7 @@ describe("presence", () => {
     it("decodes a single-character hash to a point inside its cell", () => {
       const hash = encodeGeohash(0, 0, 1);
       expect(hash).toBe("s");
-      // Cell "s" spans 0..45 on both axes; the decode is inside it.
+      // Cell "s" spans 0..45 on both axes, and the decode is inside it.
       const decoded = decodeGeohash(hash);
       expect(decoded.lat).toBeGreaterThan(0);
       expect(decoded.lat).toBeLessThan(45);

@@ -10,7 +10,7 @@ import NativeAirhopApp from "@bridge/NativeAirhopApp";
 // receiver to sync with, and AirhopApp rejects the call there.
 export function syncAutoStartOnBoot(enabled: boolean): void {
   void NativeAirhopApp?.setAutoStartOnBoot(enabled).catch(() => {
-    // Best effort; the next toggle or launch resyncs it.
+    // Best effort. The next toggle or launch resyncs it.
   });
 }
 

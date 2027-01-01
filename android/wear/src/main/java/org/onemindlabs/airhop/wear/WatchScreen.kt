@@ -59,7 +59,7 @@ fun WatchScreen(model: WatchModel) {
         if (result != null && result != felt) {
             haptics.performHapticFeedback(
                 if (result == PanicResult.ERASED) HapticFeedbackType.Confirm
-                else HapticFeedbackType.Reject
+                else HapticFeedbackType.Reject,
             )
         }
         felt = result

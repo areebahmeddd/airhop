@@ -156,7 +156,7 @@ function Row({
   onPress: () => void;
 }): React.JSX.Element {
   const T = useT();
-  // DMs read best under the peer's resolved contact name; a channel message or
+  // DMs read best under the peer's resolved contact name. A channel message or
   // notice keeps the sender's nickname and tags which room it came from.
   // An empty nickname means the sender announced none. Resolved here rather
   // than at record time so the stand-in is in the language being read now.

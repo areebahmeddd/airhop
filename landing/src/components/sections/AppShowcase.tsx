@@ -183,10 +183,10 @@ export default function AppShowcase() {
                 >
                   {loaded.includes(i) ? (
                     <img
-                      src={`/screens/${screen.base}-${theme}.png`}
+                      src={`/screens/${screen.base}-${theme}.webp`}
                       alt={i === active ? T(screen.altKey) : ""}
-                      width={1290}
-                      height={2796}
+                      width={1080}
+                      height={2341}
                       loading="lazy"
                       decoding="async"
                       className="absolute inset-x-0 bottom-0 w-full"

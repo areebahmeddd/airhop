@@ -59,7 +59,8 @@ private const val EVT_PLAYBACK_LEVEL = "AirhopVoice.playbackLevel"
 private const val PCM_FULL_SCALE = 32_768.0
 
 // Loudness of a block of 16-bit mono PCM, 0 (silence) to 1 (clipping). Plain
-// RMS, deliberately unshaped; NativeAirhopVoice.ts says why the curve is the UI's.
+// RMS, deliberately unshaped (NativeAirhopVoice.ts says why the curve is the
+// UI's).
 private fun rmsLevel(pcm: ByteArray, length: Int): Double {
     if (length < 2) return 0.0
     var sum = 0.0
@@ -73,7 +74,7 @@ private fun rmsLevel(pcm: ByteArray, length: Int): Double {
     return Math.sqrt(sum / (length / 2)) / PCM_FULL_SCALE
 }
 
-// Codec parameters. Fixed by the wire format; changing any of these changes
+// Codec parameters, fixed by the wire format. Changing any of these changes
 // what codec byte 0x01 means and breaks interop with bitchat and other Airhop
 // phones.
 private const val SAMPLE_RATE = 16_000
@@ -81,7 +82,7 @@ private const val CHANNELS = 1
 private const val BIT_RATE = 16_000
 private const val AAC_MIME = MediaFormat.MIMETYPE_AUDIO_AAC
 
-// One AAC-LC frame is 1024 samples; at 16-bit mono that is 2048 bytes of PCM.
+// One AAC-LC frame is 1024 samples, which at 16-bit mono is 2048 bytes of PCM.
 // Feeding the encoder exactly this much per input buffer keeps one PCM read
 // mapped to one output frame, so frame timing matches the 64 ms the receiver's
 // silence-fill assumes for a missing packet.
@@ -101,12 +102,12 @@ private val AAC_CSD0 = byteArrayOf(0x14, 0x08)
 // asked to stop.
 private const val CODEC_TIMEOUT_US = 10_000L
 
-// Ceiling on the end-of-stream flush. An AAC encoder answers in milliseconds;
-// this bounds one that never does, so it cannot hold the mic or the stop.
+// Ceiling on the end-of-stream flush. An AAC encoder answers in milliseconds.
+// This bounds one that never does, so it cannot hold the mic or the stop.
 private const val TAIL_FLUSH_TIMEOUT_MS = 300L
 
 // Cap on frames waiting to be played. At 64 ms a frame this is about 2 s of
-// audio; past that the sender is outrunning the speaker and the oldest audio is
+// audio. Past that the sender is outrunning the speaker and the oldest audio is
 // already stale, so drop rather than grow without bound.
 private const val MAX_QUEUED_FRAMES = 32
 
@@ -206,7 +207,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
             AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
                 .setAudioAttributes(voiceAttributes())
                 .setOnAudioFocusChangeListener { change ->
-                    // Ducking for a notification is not a loss; a call is.
+                    // Ducking for a notification is not a loss, but a call is.
                     if (
                         change == AudioManager.AUDIOFOCUS_LOSS ||
                             change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT
@@ -451,7 +452,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
                 val read = record.read(pcm, 0, pcm.size)
                 if (read <= 0) {
                     // A negative result is a real error (mic revoked, device
-                    // lost); zero just means nothing was ready yet.
+                    // lost). Zero just means nothing was ready yet.
                     if (read < 0) {
                         failCapture(generation, gate, "CAPTURE_FAILED", "Microphone stopped")
                         return
@@ -487,7 +488,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
 
     private fun feedEncoder(encoder: MediaCodec, pcm: ByteArray, length: Int) {
         val index = encoder.dequeueInputBuffer(CODEC_TIMEOUT_US)
-        if (index < 0) return // encoder busy; the next read carries on
+        if (index < 0) return // encoder busy, so the next read carries on
         val buffer: ByteBuffer = encoder.getInputBuffer(index) ?: return
         buffer.clear()
         buffer.put(pcm, 0, length)
@@ -554,7 +555,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
     fun startPlayback(promise: Promise) {
         // One voice at a time: an incoming burst replaces whatever was playing
         // rather than mixing with it. The thread it replaces is not joined, for
-        // the same reason capture is not; see PlaybackBursts.
+        // the same reason capture is not (see PlaybackBursts).
         val burst = playback.start()
         val thread = Thread({ runPlayback(burst) }, "AirhopVoicePlayback")
         thread.priority = Thread.MAX_PRIORITY
@@ -632,7 +633,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
                             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                             .setSampleRate(SAMPLE_RATE)
                             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                            .build()
+                            .build(),
                     )
                     .setBufferSizeInBytes(maxOf(minBuffer, PCM_BYTES_PER_FRAME * 4))
                     .setTransferMode(AudioTrack.MODE_STREAM)
@@ -781,7 +782,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
     // JS otherwise would end the burst the user is holding right now.
     //
     // Before the microphone opened, the start promise is the answer, under
-    // `code`; after, captureError is.
+    // `code`. After that, captureError is.
     private fun failCapture(generation: Int, gate: StartGate, code: String, message: String) {
         if (captureGeneration.get() != generation) return
         capturing.set(false)

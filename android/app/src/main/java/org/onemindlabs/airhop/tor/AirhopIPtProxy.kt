@@ -31,7 +31,7 @@ enum class AirhopTransport(val id: String) {
                 val line = raw.trim()
                 if (line.isEmpty() || line.startsWith("#")) continue
                 val words = line.split(" ").filter { it.isNotEmpty() }.toMutableList()
-                // The word `Bridge` may lead the line; the transport follows it.
+                // The word `Bridge` may lead the line, before the transport.
                 if (words.firstOrNull()?.lowercase() == "bridge") words.removeAt(0)
                 entries.find { it.id == words.firstOrNull() }?.let(found::add)
             }

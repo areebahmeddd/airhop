@@ -15,7 +15,7 @@ export function isLiveMedia(type: PacketType): boolean {
   return type === PacketType.VOICE_FRAME || type === PacketType.VIDEO_FRAME;
 }
 
-// The ttlMs a write of this packet type carries; 0 never expires.
+// The ttlMs a write of this packet type carries. 0 never expires.
 export function writeTtlMs(type: PacketType): number {
   return isLiveMedia(type) ? LIVE_WRITE_TTL_MS : 0;
 }

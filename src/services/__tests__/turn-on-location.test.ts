@@ -38,8 +38,8 @@ describe("turnOnLocation", () => {
     expect(mockShowBlockedAlert).not.toHaveBeenCalled();
   });
 
-  // Saying no to the dialog just shown is an answer; a second box on top of it
-  // would be nagging. The banner stays up for the next tap.
+  // Saying no to the dialog just shown is an answer, and a second box on top of
+  // it would be nagging. The banner stays up for the next tap.
   it("leaves a declined prompt alone", async () => {
     mockRequest.mockResolvedValue(false);
     await expect(turnOnLocation()).resolves.toBe(false);

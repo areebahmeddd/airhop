@@ -2,7 +2,7 @@
 // that drives flights and flings, the detail governor, and the touch handler.
 //
 // The rules (what a drag does, how far a fling goes, which cell is selected)
-// live in src/utils/globe-camera.ts and are tested there; this module only
+// live in src/utils/globe-camera.ts and are tested there. This module only
 // sequences them. It all runs in worklets so a busy JS thread (Noise
 // handshakes, a relay backlog) cannot stutter the globe under a finger.
 //

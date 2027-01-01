@@ -557,7 +557,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ມື້ນີ້ {time}",
   "chat.info.sending": "ກຳລັງສົ່ງ…",
   "chat.info.failed": "ສົ່ງບໍ່ສຳເລັດ",
-  "chat.info.courier": "ຝາກໝູ່ນຳໄປສົ່ງ",
+  "chat.info.courier": "ສົ່ງຕໍ່ໃຫ້ຄົນທີ່ຢູ່ໃກ້",
   "chat.info.courier_desc": "ຝາກໄວ້ກັບເມຊເພື່ອສົ່ງແບບພະຍາຍາມສຸດຄວາມສາມາດ",
   "chat.info.sent": "ສົ່ງແລ້ວ",
   "chat.info.queued": "ລໍຖ້າສົ່ງ",
@@ -1128,7 +1128,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "ສ້າງໂດຍບໍ່ມີອິນເຕີເນັດຈາກ ecash ທີ່ທ່ານມີຢູ່ແລ້ວ ບໍ່ມີເງິນອອກຈາກຍອດເງິນຂອງທ່ານແບບຖາວອນ ຈົນກວ່າທ່ານຈະຢືນຢັນວ່າໂທເຄັນສົ່ງເຖິງແລ້ວ",
   "wallet.send.fee_note":
-    "{spend} {unit} ອອກຈາກຍອດເງິນຂອງທ່ານ; {fee} ທີ່ເພີ່ມມາແມ່ນຄ່າທຳນຽມຜູ້ອອກເງິນ ເຊິ່ງຖ້າບໍ່ດັ່ງນັ້ນຜູ້ຮັບຈະຕ້ອງຈ່າຍເອງ",
+    "{spend} {unit} ອອກຈາກຍອດເງິນຂອງທ່ານ {fee} ທີ່ເພີ່ມມາແມ່ນຄ່າທຳນຽມຜູ້ອອກເງິນ ເຊິ່ງຖ້າບໍ່ດັ່ງນັ້ນຜູ້ຮັບຈະຕ້ອງຈ່າຍເອງ",
   "wallet.send.qr_too_big":
     "ໂທເຄັນນີ້ແບ່ງເປັນຫຼຽນຫຼາຍເກີນໄປ ຈົນໃສ່ລະຫັດ QR ບໍ່ໄດ້ ໃຫ້ແບ່ງປັນ ຫຼື ສຳເນົາແທນ ຫຼື ໂຫຼດໃໝ່ທີ່ຜູ້ອອກເງິນເພື່ອລວມຫຼຽນ",
   "wallet.send.bearer_note":
@@ -1189,12 +1189,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "ຮັບບໍ່ໄດ້",
   "wallet.receive.title": "ຮັບ ecash",
   "wallet.receive.body":
-    "ວາງໂທເຄັນ Cashu ເມື່ອອອນລາຍ ໂທເຄັນຈະຖືກແລກທີ່ຜູ້ອອກເງິນທັນທີ; ເມື່ອອອບລາຍ ມັນຈະຖືກເກັບໄວ້ ແລະ ຢືນຢັນກັບຜູ້ອອກເງິນໃຫ້ເອງເມື່ອທ່ານກັບມາອອນລາຍ",
+    "ວາງໂທເຄັນ Cashu ເມື່ອອອນລາຍ ໂທເຄັນຈະຖືກແລກທີ່ຜູ້ອອກເງິນທັນທີ ເມື່ອອອບລາຍ ມັນຈະຖືກເກັບໄວ້ ແລະ ຢືນຢັນກັບຜູ້ອອກເງິນໃຫ້ເອງເມື່ອທ່ານກັບມາອອນລາຍ",
   "wallet.receive.scan": "ສະແກນລະຫັດ QR ecash",
   "wallet.receive.receiving": "ກຳລັງຮັບ…",
   "wallet.receive.paste": "ວາງຈາກຄລິບບອດ",
   "wallet.receive.trust_mint_body":
-    "ເພີ່ມ {mint} ສະເພາະເມື່ອທ່ານໄວ້ໃຈຜູ້ທີ່ດຳເນີນການມັນ: ຜູ້ອອກເງິນຖື Bitcoin ທີ່ຄ້ຳປະກັນ ecash ຂອງທ່ານ ການເພີ່ມຕ້ອງໃຊ້ອິນເຕີເນັດຄັ້ງດຽວ; ຫຼັງຈາກນັ້ນ ຮັບໂທເຄັນຂອງມັນໄດ້ໂດຍບໍ່ມີອິນເຕີເນັດ",
+    "ເພີ່ມ {mint} ສະເພາະເມື່ອທ່ານໄວ້ໃຈຜູ້ທີ່ດຳເນີນການມັນ: ຜູ້ອອກເງິນຖື Bitcoin ທີ່ຄ້ຳປະກັນ ecash ຂອງທ່ານ ການເພີ່ມຕ້ອງໃຊ້ອິນເຕີເນັດຄັ້ງດຽວ ຫຼັງຈາກນັ້ນ ຮັບໂທເຄັນຂອງມັນໄດ້ໂດຍບໍ່ມີອິນເຕີເນັດ",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1258,6 +1258,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· ຈະຖືກຍ້າຍ",
   "wallet.mint.issued_by": "ອອກໂດຍ",
   "wallet.mint.test_badge": "ທົດສອບ",
+  "wallet.mint.notice": "ຂໍ້ຄວາມຈາກ {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "ເຕີມເງິນກະເປົາເງິນ Airhop",
@@ -1279,7 +1280,7 @@ export const strings: Strings = {
     "ໃບຮຽກເກັບເງິນນີ້ໝົດອາຍຸແລ້ວ ຖ້າທ່ານຈ່າຍໄປແລ້ວ ຍອດເງິນຈະຖືກເພີ່ມໃຫ້ເອງ",
   "wallet.ln.waiting_expires": "ລໍຖ້າການຈ່າຍ · ໝົດອາຍຸໃນ {countdown}",
   "wallet.ln.withdraw_body":
-    "ວາງໃບຮຽກເກັບເງິນ bolt11 ແລ້ວຜູ້ອອກເງິນຈະຈ່າຍມັນຈາກ ecash ຂອງທ່ານ ທ່ານຈະໄດ້ເຫັນເງິນສຳຮອງຄ່າເສັ້ນທາງກ່ອນ; ສ່ວນທີ່ບໍ່ໄດ້ໃຊ້ຈະກັບຄືນເຂົ້າຍອດເງິນຂອງທ່ານ",
+    "ວາງໃບຮຽກເກັບເງິນ bolt11 ແລ້ວຜູ້ອອກເງິນຈະຈ່າຍມັນຈາກ ecash ຂອງທ່ານ ທ່ານຈະໄດ້ເຫັນເງິນສຳຮອງຄ່າເສັ້ນທາງກ່ອນ ສ່ວນທີ່ບໍ່ໄດ້ໃຊ້ຈະກັບຄືນເຂົ້າຍອດເງິນຂອງທ່ານ",
   "wallet.ln.up_to": "ສູງສຸດ {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "ຈ່າຍ {amount} {unit}",
@@ -1509,7 +1510,7 @@ export const strings: Strings = {
   "wallet.scan.unreadable": "ອ່ານຮູບນັ້ນບໍ່ໄດ້",
   "wallet.scan.camera_failed": "ເປີດກ້ອງບໍ່ໄດ້ ປິດແອັບກ້ອງອື່ນ ແລ້ວລອງໃໝ່",
   "wallet.scan.close": "ປິດຕົວສະແກນ",
-  "wallet.scan.on_device": "ອ່ານຢູ່ໃນອຸປະກອນນີ້; ບໍ່ມີຫຍັງຖືກສົ່ງໄປບ່ອນໃດ",
+  "wallet.scan.on_device": "ອ່ານຢູ່ໃນອຸປະກອນນີ້ ບໍ່ມີຫຍັງຖືກສົ່ງໄປບ່ອນໃດ",
   "wallet.scan.aim_token": "ສ່ອງໃສ່ລະຫັດ QR ecash",
   "wallet.scan.aim_invoice": "ສ່ອງໃສ່ລະຫັດ QR ໃບຮຽກເກັບເງິນ Lightning",
   "wallet.scan.title_token": "ສະແກນ ecash",
@@ -1632,7 +1633,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "ໃບຮຽກເກັບເງິນນັ້ນໝົດອາຍຸແລ້ວ",
   "wallet.svc.invoice_unpaid": "ໃບຮຽກເກັບເງິນຍັງບໍ່ໄດ້ຖືກຈ່າຍ",
   "wallet.svc.payment_unknown_after":
-    "{reason} ບໍ່ຮູ້ສະຖານະການຈ່າຍ; ຈະກວດອີກຄັ້ງໃນການໂຫຼດໃໝ່ເທື່ອຕໍ່ໄປ",
+    "{reason} ບໍ່ຮູ້ສະຖານະການຈ່າຍ ຈະກວດອີກຄັ້ງໃນການໂຫຼດໃໝ່ເທື່ອຕໍ່ໄປ",
   "wallet.svc.melt_change_pending": "ໃບຮຽກເກັບເງິນຂອງທ່ານຖືກຈ່າຍແລ້ວ",
   "wallet.svc.melt_change_pending_body":
     "ຜູ້ອອກເງິນຍັງບໍ່ໄດ້ສົ່ງຄ່າທຳນຽມເສັ້ນທາງທີ່ບໍ່ໄດ້ໃຊ້ຄືນ ມັນຈະຖືກເກັບເອົາໃຫ້ເອງໃນການໂຫຼດໃໝ່ເທື່ອຕໍ່ໄປ ແລະ ບໍ່ມີຫຍັງເສຍໃນລະຫວ່າງນີ້",
@@ -1669,7 +1670,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "ຜູ້ອອກເງິນບໍ່ໄດ້ປະກາດຮອງຮັບ NUT-{nut}",
   "wallet.svc.unknown_mint": "ການຈ່າຍນັ້ນລະບຸຜູ້ອອກເງິນທີ່ທ່ານບໍ່ໄດ້ໃຊ້",
   "wallet.svc.unknown_mint_body":
-    "ເພີ່ມຜູ້ອອກເງິນນັ້ນເອງກ່ອນ ຖ້າທ່ານໄວ້ໃຈມັນ; ບໍ່ມີຫຍັງຖືກແລກຈາກຜູ້ອອກເງິນທີ່ທ່ານບໍ່ໄດ້ເລືອກ",
+    "ເພີ່ມຜູ້ອອກເງິນນັ້ນເອງກ່ອນ ຖ້າທ່ານໄວ້ໃຈມັນ ບໍ່ມີຫຍັງຖືກແລກຈາກຜູ້ອອກເງິນທີ່ທ່ານບໍ່ໄດ້ເລືອກ",
   "wallet.svc.locked_undelivered":
     "ລັອກກັບກະແຈຂອງເຂົາເຈົ້າແລ້ວ ແຕ່ຍັງບໍ່ໄດ້ສົ່ງເຖິງ ແບ່ງປັນໂທເຄັນຈາກທຸລະກຳນີ້ເພື່ອໃຫ້ສຳເລັດ",
   "wallet.svc.swap_lost": "ຜູ້ອອກເງິນບໍ່ເຄີຍເຮັດການແລກນີ້ໃຫ້ສຳເລັດ ຈຶ່ງບໍ່ມີຫຍັງຖືກອອກໃຫ້",
@@ -2036,8 +2037,6 @@ export const strings: Strings = {
   "settings.conn.tor_failed": "ບໍ່ສາມາດເລີ່ມ Tor ໄດ້ ລອງໃໝ່ໃນອີກຈັກໜ່ອຍ",
   "settings.conn.tor_bad_bridges":
     "Tor ບໍ່ສາມາດໃຊ້ແຖວຂົວ Tor ເຫຼົ່ານີ້ໄດ້ ກວດເບິ່ງພວກມັນ ຫຼື ເລືອກການເຊື່ອມຕໍ່ອື່ນ",
-  "settings.conn.tor_port_busy":
-    "ມີແອັບອື່ນກຳລັງໃຊ້ພອດທີ່ Tor ຕ້ອງການ ເຊິ່ງມັກແມ່ນແອັບອື່ນທີ່ກຳລັງໃຊ້ Tor ປິດມັນ ແລ້ວລອງໃໝ່",
   "settings.tor.status": "ສະຖານະ Tor",
   "settings.tor.connection": "ການເຊື່ອມຕໍ່",
   "settings.tor.mode_off": "ໂດຍກົງ",
@@ -2345,14 +2344,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "ເປີດນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ",
 
   // ---- Settings: support ----
-  "settings.support.card": "ບັດ ຫຼື UPI",
-  "settings.support.card_desc": "ອິນເຕີເນັດແບັງກິ້ງ ແລະ ກະເປົາເງິນ, ທົ່ວໂລກ",
-  "settings.support.card_a11y": "ສະໜັບສະໜູນດ້ວຍບັດ, UPI, ອິນເຕີເນັດແບັງກິ້ງ ຫຼື ກະເປົາເງິນ",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "ລາຍເດືອນ ຫຼື ຄັ້ງດຽວ, ບໍ່ມີຄ່າທຳນຽມແພລດຟອມ",
   "settings.support.sponsors_a11y": "ສະໜັບສະໜູນຜ່ານ GitHub Sponsors",
   "settings.support.note":
-    "ຂ້ອຍສ້າງ Airhop ໃນເວລາວ່າງ ບໍ່ມີນັກລົງທຶນ ແລະ ບໍ່ມີໂຄສະນາ ຖ້າມັນເປັນປະໂຫຍດຕໍ່ທ່ານ ການປະກອບສ່ວນຈະຊ່ວຍໄດ້ຫຼາຍໃນການໃຫ້ການພັດທະນາດຳເນີນຕໍ່ໄປ ທຸກຄຸນສົມບັດຍັງຟຣີບໍ່ວ່າທາງໃດ",
+    "ຂ້ອຍສ້າງ Airhop ໃນເວລາວ່າງ ບໍ່ມີນັກລົງທຶນ ແລະ ບໍ່ມີໂຄສະນາ ຖ້າມັນເປັນປະໂຫຍດຕໍ່ທ່ານ ການປະກອບສ່ວນຈະຊ່ວຍໃຫ້ຂ້ອຍສືບຕໍ່ພັດທະນາມັນ ທຸກຄຸນສົມບັດຍັງຟຣີບໍ່ວ່າທາງໃດ",
 
   // ---- Settings: about and version ----
   "settings.about.version": "ເວີຊັນ",

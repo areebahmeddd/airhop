@@ -225,7 +225,7 @@ export default function Compare() {
                             href={row.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sm font-medium text-secondary transition-colors duration-150 hover:text-ink"
+                            className="inline-flex min-h-6 items-center text-sm font-medium text-secondary transition-colors duration-150 hover:text-ink"
                           >
                             {row.name}
                           </a>

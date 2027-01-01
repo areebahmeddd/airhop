@@ -166,8 +166,8 @@ export async function startMeshWithPermissions(
 export function applyBlePermissionResult(perm: BlePermissionResult): void {
   // Denied but re-askable and denied for good need different fixes: only the
   // first is solved by asking again. The controller re-reads the device on its
-  // first pass and corrects this either way; setting it here makes the banner
-  // right from the first frames.
+  // first pass and corrects this either way, but setting it here makes the
+  // banner right from the first frames.
   const blocker = useMeshStateStore.getState().setBleBlocker;
   // Recorded separately, and BEFORE the mesh starts, so the controller's first
   // reconcile refines the platform's coarse "denied" into the permanent form
@@ -195,7 +195,7 @@ export function applyBlePermissionResult(perm: BlePermissionResult): void {
 // The mesh startMeshDependents last ran for. See below.
 let dependentsStartedFor: MeshService | null = null;
 
-// Follows the mint list for NIP-61; replaced, never stacked, on a restart.
+// Follows the mint list for NIP-61. Replaced, never stacked, on a restart.
 let stopMintFollow: (() => void) | null = null;
 
 function mintSetKey(mints: Record<string, unknown>): string {

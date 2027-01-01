@@ -38,7 +38,7 @@ import React, { useMemo, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-// Rules live in core/payments/scan.ts; re-exported so callers import one thing.
+// Rules live in core/payments/scan.ts. Re-exported so callers import one thing.
 export type { ScanTarget };
 
 interface Props {
@@ -59,7 +59,7 @@ export default function TokenScanSheet({
   const Colors = useThemeColors();
   const styles = useMemo(() => createStyles(Colors), [Colors]);
 
-  // True only once permission is granted; gates the camera mount.
+  // True only once permission is granted. Gates the camera mount.
   const [cameraReady, setCameraReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // The camera has seen a QR code it cannot use.

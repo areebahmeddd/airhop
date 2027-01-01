@@ -65,7 +65,7 @@ type PermKey =
 // What is known about one permission right now.
 //   granted    the OS has said yes
 //   askable    not granted, but the OS will still show its prompt
-//   blocked    denied for good; only system settings can change it
+//   blocked    denied for good, so only system settings can change it
 //   unmanaged  nothing to report on this platform (see the iOS notes below)
 type PermState = "granted" | "askable" | "blocked" | "unmanaged";
 
@@ -184,7 +184,8 @@ export default function PermissionsScreen({
         read(async () => {
           // iOS has no queryable Bluetooth permission from JS: CoreBluetooth
           // prompts on first use and the answer lives in the system settings.
-          // Reporting "unmanaged" there is honest; Android can really answer.
+          // Reporting "unmanaged" there is honest, while Android can really
+          // answer.
           if (Platform.OS !== "android") return "unmanaged";
           if (await hasBlePermissions()) return "granted";
           // Android cannot be asked whether a denial is permanent without an
@@ -281,7 +282,7 @@ export default function PermissionsScreen({
           break;
       }
     } catch {
-      // A prompt that could not be shown leaves the row exactly as it was; the
+      // A prompt that could not be shown leaves the row exactly as it was. The
       // refresh below re-reads the truth either way.
     }
     await refresh();
@@ -316,7 +317,8 @@ export default function PermissionsScreen({
             ? void request(key)
             : void Linking.openSettings().catch(() => undefined)
         }
-        // Named by its row; what a flip does differs by state, so it is the hint.
+        // Named by its row. What a flip does differs by state, so it is the
+        // hint.
         accessibilityHint={
           state === "askable"
             ? T("settings.permissions.allow")

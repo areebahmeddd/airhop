@@ -1,5 +1,5 @@
 // Airhop's stable ID for a private video note or clip. The vectors pin the
-// derivation, since a change breaks receipts between Airhop builds; the guards
+// derivation, since a change breaks receipts between Airhop builds. The guards
 // pin which names get one, since a name bitchat also writes must never be
 // deduplicated on less entropy than a UUID.
 

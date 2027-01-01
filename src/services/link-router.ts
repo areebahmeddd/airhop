@@ -5,7 +5,7 @@
 // pastes it into the Join sheet. Only the second is consent. Any installed app,
 // or a page that redirects, can fire an OS link, so that one only fills in the
 // Join sheet, and both take effect the same way: on Join, here. Everything is a
-// pure consequence of the link plus the stores; the caller only decides where
+// pure consequence of the link plus the stores. The caller only decides where
 // to navigate.
 //
 // Parsing stays in utils/deep-link (pure, no crypto). This module owns the side
@@ -85,10 +85,11 @@ export async function shareInstead(uri: string): Promise<void> {
 export type LinkOutcome =
   { channel: string } | { refused: "invalid" | "conflict" };
 
-// Apply a link. The caller navigates; nothing here touches navigation state.
+// Apply a link. The caller navigates, since nothing here touches navigation
+// state.
 export function applyAirhopLink(link: DeepLink): LinkOutcome {
   if (link.kind === "channel") {
-    // A private channel invite carries its E2E key; a public one does not.
+    // A private channel invite carries its E2E key. A public one does not.
     // joinPrivateChannel answers with the room it actually landed in, which
     // differs from the name asked for when that name is already taken by a
     // different key.
@@ -115,8 +116,8 @@ export function applyAirhopLink(link: DeepLink): LinkOutcome {
   // A contact card: verify and import the keys, then open the DM.
   const card = decodeQRContent(link.card);
   if (card === null) return { refused: "invalid" };
-  // Reject a card whose peer ID isn't the fingerprint of its Noise key;
-  // accepting it would encrypt every DM to whoever forged the card. Seeds the
+  // Reject a card whose peer ID isn't the fingerprint of its Noise key.
+  // Accepting it would encrypt every DM to whoever forged the card. Seeds the
   // routing registry and inbound Nostr map as a side effect.
   //
   // Deliberately NOT in person. Both routes into this function are links (the
@@ -140,7 +141,7 @@ export function applyAirhopLink(link: DeepLink): LinkOutcome {
     // never lowers a source.
     source: "link",
     // The card carries the peer's Nostr pubkey (internet reachability). An
-    // `airhop:v1/` link always has one; the guard is for the type, not the
+    // `airhop:v1/` link always has one. The guard is for the type, not the
     // format.
     ...(card.nostrPubKey !== undefined
       ? { nostrPubkeyHex: bytesToHex(card.nostrPubKey) }

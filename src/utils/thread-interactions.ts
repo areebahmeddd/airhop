@@ -1,8 +1,5 @@
-// Reactions and quoted replies as a thread sees them: which rows are reactions
-// (never drawn as bubbles), the chips each message carries, which rows take a
-// reaction, the message a quote points at, and the quote header a reply sends.
-// Pure, so every rule is testable without a screen; the wire forms live in
-// message-interaction.
+// Reactions and quoted replies as a thread sees them. Pure, so every rule is
+// testable without a screen. The wire forms live in message-interaction.
 
 import {
   aggregateReactions,
@@ -24,24 +21,24 @@ import { messagePreviewText } from "./message-preview";
 import { reactionTargetID } from "./message-reactions";
 import { truncateToUtf8Bytes, utf8ByteLength } from "./utf8-budget";
 
+// The palette's heart, byte for byte, so both land on one chip.
+const HEART = "❤️";
+
 type ThreadRow = Pick<
   ChatMessage,
   "id" | "text" | "senderID" | "isMine" | "isSystem" | "reactionID" | "status"
 >;
 
-// A reaction of this phone's that failed is taken to have reached nobody, so
-// it stays hidden but does not count, in the thread or the chat list: the chip
-// shows what peers were known to get, and the next tap adds the reaction
-// rather than taking it back.
+// A failed reaction is taken to have reached nobody. It stays hidden and does not
+// count, so the next tap adds it rather than taking it back.
 function isUnsentReaction(row: ThreadRow): boolean {
   return (
     row.isMine && row.status === "failed" && parseReaction(row.text) !== null
   );
 }
 
-// The visible thread, aggregated. A row Airhop wrote (systemKey) holds Airhop's
-// words rather than the sender's, so it is a system line here too: it neither
-// reacts nor takes reactions.
+// A row Airhop wrote (systemKey) holds Airhop's words rather than the sender's,
+// so it neither reacts nor takes reactions.
 export function threadReactions(
   rows: readonly (ThreadRow & Pick<ChatMessage, "systemKey">)[],
 ): ReactionSummary {
@@ -64,8 +61,8 @@ export function threadReactions(
   return summary;
 }
 
-// For a memoized bubble: a new summary rebuilds every array, so identity says
-// nothing about whether one message's chips changed.
+// For a memoized bubble. Every summary rebuilds its arrays, so identity cannot
+// tell whether one message's chips changed.
 export function sameReactions(
   a: readonly AggregatedReaction[] | undefined,
   b: readonly AggregatedReaction[] | undefined,
@@ -82,9 +79,8 @@ export function sameReactions(
   );
 }
 
-// Whether the reaction at `index` takes one back: the same sender's same
-// emoji on the same message an even number of times up to and including it.
-// Such a row is not news, so it neither notifies nor becomes a preview.
+// Whether the reaction at `index` takes an earlier one back. That is not news,
+// so it neither notifies nor becomes a preview.
 export function isRetractedReaction(
   rows: readonly ThreadRow[],
   index: number,
@@ -92,8 +88,8 @@ export function isRetractedReaction(
   return reactionOffAfter(rows, index, index);
 }
 
-// Whether the reaction at `index` is off once the rows up to `through` are
-// counted.
+// A reaction is off after an even number of the same emoji from one sender on
+// one message, here counted up to `through`.
 function reactionOffAfter(
   rows: readonly ThreadRow[],
   index: number,
@@ -114,9 +110,7 @@ function reactionOffAfter(
   return isReactionToggleOff(row.text, actorContents);
 }
 
-// The message a conversation row previews: the newest that is news. A
-// reaction counts only while it stands: one added and taken back since leaves
-// nothing to report.
+// The newest row that is news. A reaction taken back since is not.
 export function previewRow<T extends ThreadRow>(
   thread: readonly T[],
 ): T | undefined {
@@ -132,9 +126,8 @@ export function previewRow<T extends ThreadRow>(
   return undefined;
 }
 
-// A location peer is shown as "name#abcd", while the sender's own copy of
-// their message carries the bare name, so a quote written on one side names
-// the sender the other way round.
+// A location peer shows as "name#abcd" here and under the bare name on their own
+// phone, so a quote may carry either.
 const NAME_SUFFIX = /#[0-9a-f]{4}$/i;
 
 function nameKey(name: string): string {
@@ -151,14 +144,13 @@ function senderMatches(quoted: string, nickname: string): boolean {
   );
 }
 
-// The message a quote points at: the nearest one before the reply from the
-// quoted sender whose own snippet is the quoted one, else the nearest whose
-// preview or body holds it (a snippet written in another language, or cut
-// differently). Containment alone would take "ok" to a later "check the book".
-// Null when nothing matches, which is common: the original may be older than
-// the thread keeps.
-// `wireName` is the name a row's author goes by on the wire, when this phone
-// shows them under a label of its own.
+// The nearest earlier message from the quoted sender whose snippet is the quoted
+// one. Failing that, the nearest that contains it, for a snippet cut differently
+// or written in another language. An exact match wins because containment alone
+// would take "ok" to a later "check the book".
+//
+// Null is common: the original may be older than the thread keeps. `wireName` is
+// the author's name on the wire, where this phone shows a label of its own.
 export function findQuotedMessage<
   T extends Pick<ChatMessage, "text" | "senderNickname" | "isSystem">,
 >(
@@ -192,10 +184,9 @@ export function findQuotedMessage<
 }
 
 export interface ReplyQuote {
-  // What goes to encodeReply, already cut to fit; empty when the quote does
-  // not fit at all and the reply goes as plain text.
+  // Cut to fit. Empty when the reply goes as plain text.
   snippet: string;
-  // The header the body will follow, for the composer's length budget.
+  // Counts against the composer's length budget.
   prefix: string;
 }
 
@@ -207,10 +198,9 @@ function headerOf(senderName: string, snippet: string): string {
   return full === BODY_PROBE ? "" : full.slice(0, -BODY_PROBE.length);
 }
 
-// The quote a reply carries. `maxBytes` bounds the header in UTF-8, for a DM
-// whose whole message is a 255-byte field: the snippet gives way first, cut
-// to a shorter one ending in an ellipsis (which matchesQuotedSnippet ignores),
-// and only a name too long to leave room for any snippet drops the quote.
+// `maxBytes` bounds the header in UTF-8, since a whole DM is one 255-byte field.
+// The snippet is cut first, and only a name too long to leave room for one drops
+// the quote. matchesQuotedSnippet ignores the ellipsis.
 export function replyQuote(
   senderName: string,
   previewText: string,
@@ -232,15 +222,19 @@ export function replyQuote(
     : { snippet: "", prefix: "" };
 }
 
-// What a quote of this row reads as: its one-line preview, a photo or a voice
-// note by its label. It crosses the wire, so it leaves without isolates.
+// A quote crosses the wire, so it leaves without isolates.
 export function quotePreviewText(row: ChatMessage): string {
   return stripIsolates(messagePreviewText(row));
 }
 
-// Reactions go on somebody's words. Not on a row Airhop wrote, a live stream
-// still in progress, or a payment, where a stray tap would read as an answer
-// to money.
+// Sending your own reactions again takes them back.
+export function doubleTapReactions(
+  own: ReadonlySet<string> | undefined,
+): readonly string[] {
+  return own === undefined || own.size === 0 ? [HEART] : [...own];
+}
+
+// A payment takes no reaction: a stray tap would read as an answer to money.
 export function canReactTo(row: ChatMessage): boolean {
   return (
     row.isSystem !== true &&

@@ -12,7 +12,7 @@
 // comes or goes (AirhopTorProxy), where expo's downloader keeps a pool of its
 // own. It holds at most 2 MiB, so memory is no reason to stream to disk.
 //
-// bitchat refuses redirects; the platform client follows them. A redirect
+// bitchat refuses redirects, but the platform client follows them. A redirect
 // cannot change what renders (both digests are checked), but it can point the
 // GET somewhere the marker's host rule would refuse.
 
@@ -59,7 +59,7 @@ export type RemoteMediaStatus = "loading" | "failed" | RemoteMediaBlock;
 
 const inFlight = new Map<string, Promise<RemoteMediaResult>>();
 // Each row's last outcome short of loaded, so a thread scrolled past again
-// shows why rather than fetching on its own; a tap still does.
+// shows why rather than fetching on its own. A tap still does.
 const outcomes = new Map<string, "failed" | RemoteMediaBlock>();
 const listeners = new Set<() => void>();
 const activeRequests = new Set<XMLHttpRequest>();
@@ -135,7 +135,7 @@ async function fetchIntoRow(
 ): Promise<RemoteMediaResult> {
   const mimeType = media.mimeType.trim().toLowerCase();
   const type = typeFromMime(mimeType);
-  // Only an image or a voice note renders; anything else stays a card.
+  // Only an image or a voice note renders. Anything else stays a card.
   if ((type !== "image" && type !== "voice") || !isAllowedMime(mimeType)) {
     return "failed";
   }

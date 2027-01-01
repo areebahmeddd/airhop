@@ -77,7 +77,7 @@ interface Props {
   onClose: () => void;
   // Called once a leave is confirmed, so the parent can navigate away.
   onLeave?: () => void;
-  // Open a DM (or other channel) from a tapped member; navigates the app.
+  // Open a DM (or other channel) from a tapped member. Navigates the app.
   onNavigateToChannel?: (channel: string) => void;
   // The local user, so the member list can show a "You" row.
   localNickname?: string;
@@ -223,8 +223,8 @@ export default function ChannelInfoSheet({
 
   const isDefault = DEFAULT_CHANNEL_NAMES.has(channel);
   const scopeData = CHANNEL_SCOPE[channel];
-  // A channel with a key is private and end-to-end encrypted (custom channels);
-  // the built-in location channels have none and are public plaintext.
+  // A channel with a key is private and end-to-end encrypted (custom channels).
+  // The built-in location channels have none and are public plaintext.
   const isPrivate = channelKeys[channel] !== undefined;
   const overNostr = channelReach[channel] === "ble+nostr";
   // A private group is also end-to-end encrypted, through group-store rather
@@ -1032,8 +1032,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontWeight: FontWeight.medium,
       color: Colors.textPrimary,
     },
-    // "Teleported" tag and the "You" marker sit at the end of a member row;
-    // matching size and lineHeight keeps them on one baseline.
+    // "Teleported" tag and the "You" marker sit at the end of a member row.
+    // Matching size and lineHeight keeps them on one baseline.
     memberTag: {
       fontSize: FontSize.xs,
       lineHeight: LineHeight.xs,

@@ -220,7 +220,7 @@ export function useSettingHighlight(id: SettingId | undefined): {
 const RowLabelContext = createContext<string | undefined>(undefined);
 
 export interface SettingRowProps {
-  // Set on a row settings search can name; also its highlight target.
+  // Set on a row settings search can name. Also its highlight target.
   id?: SettingId;
   icon?: FeatherIconName;
   // Escape hatch for the rare row whose icon isn't in Feather's set (e.g. a
@@ -273,7 +273,7 @@ export function SettingRow({
 }
 
 // A pressable variant of SettingRow for rows that navigate or open a link.
-// `chevron` defaults to true (drill-in affordance); pass false for rows that
+// `chevron` defaults to true (drill-in affordance). Pass false for rows that
 // already show their own trailing control (e.g. a value or a switch).
 // `external` swaps that chevron for an outgoing-arrow glyph, marking rows
 // that leave the app (browser, mail client, GitHub) rather than navigate
@@ -503,7 +503,7 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       backgroundColor: Colors.border,
       marginStart: ROW_LABEL_INSET,
     },
-    // A row with a description is past the touch floor already; one without (a
+    // A row with a description is past the touch floor already. One without (a
     // bare label plus a switch) comes to about 39pt.
     settingRow: {
       flexDirection: "row",

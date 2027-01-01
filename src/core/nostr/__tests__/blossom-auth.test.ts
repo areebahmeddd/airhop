@@ -15,7 +15,7 @@ function eventOf(header: string): Event {
 }
 
 describe("blossomUploadAuthorization", () => {
-  it("signs an upload grant for one blob, expiring in five minutes", () => {
+  it("signs an upload grant for one blob, expiring in 5 minutes", () => {
     const event = eventOf(blossomUploadAuthorization(HASH, 1_700_000_000));
     expect(verifyEvent(event)).toBe(true);
     expect(event.kind).toBe(24242);

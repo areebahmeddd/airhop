@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { readFileSync } from "fs";
 import path from "path";
 import { defineConfig } from "vite";
+import { markdown } from "./plugins/markdown.ts";
 import { staticHtml } from "./plugins/static-html.ts";
 
 const appJson = JSON.parse(
@@ -18,7 +19,7 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(releaseDate)) {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), staticHtml()],
+  plugins: [react(), tailwindcss(), markdown(), staticHtml()],
   define: {
     __APP_VERSION__: JSON.stringify(appJson.expo.version),
     __RELEASE_DATE__: JSON.stringify(releaseDate),

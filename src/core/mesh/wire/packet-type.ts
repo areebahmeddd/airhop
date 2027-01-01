@@ -3,7 +3,7 @@
 //
 // Everything below 0x50 matches bitchat's message types. bitchat allocates
 // forward, so the values just past its newest are theirs to take, not ours.
-// Airhop's own types live at 0x50 and up; see the note there before adding one.
+// Airhop's own types live at 0x50 and up. See the note there before adding one.
 export const enum PacketType {
   ANNOUNCE = 0x01, // "I'm here" with nickname
   CHANNEL_MSG = 0x02, // #bluetooth message, bare UTF-8
@@ -24,9 +24,9 @@ export const enum PacketType {
   VIDEO_FRAME = 0x2d, // Live video packet (LIVE_VIDEO_V1)
 
   // Airhop extensions, allocated at 0x50 to stay clear of bitchat's frontier.
-  // It assigns forward, up to 0x2D (live video), so anything just past its last
-  // allocated value could come to mean two things. 0x50 leaves them 34 values
-  // of room. bitchat relays these types unread.
+  // It assigns forward, up to 0x2E (crew beacon), so anything just past its
+  // last allocated value could come to mean two things. 0x50 leaves them 33
+  // values of room. bitchat relays these types unread.
   CHANNEL_ENC = 0x50, // Airhop private channel: XChaCha20-Poly1305 sealed msg
   // Not 0x02: bitchat's BLE mesh has one public room, so a location cell sent as
   // 0x02 would render there, addressed to an audience its author never chose, on

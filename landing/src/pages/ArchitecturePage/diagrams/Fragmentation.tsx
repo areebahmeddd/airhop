@@ -103,8 +103,8 @@ export function Fragmentation() {
         ONE FRAGMENT EVERY 25 ms
       </Caption>
       <text x={16} y={210} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        The 25 ms pacing (30 ms in a room) is not a throttle for politeness.
-        Without it the radio drops fragments and the transfer never completes.
+        Without the 25 ms pacing (30 ms in a room), the radio drops fragments
+        and the transfer never completes.
       </text>
       <text x={16} y={230} fontFamily={MONO} fontSize={10} fill={MUTED}>
         464 payload bytes every 25 ms is where the ~18 KiB/s figure comes from,

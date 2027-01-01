@@ -148,7 +148,7 @@ describe("mid-session radio chaos and lifecycle", () => {
     v.assert();
   });
 
-  test("S16 Bluetooth flipped five times in two seconds", async () => {
+  test("S16 Bluetooth flipped 5 times in 2 seconds", async () => {
     const os = new DeviceOS({ platform: "android", apiLevel: 34 });
     const v = new Verdict(
       "S16",
@@ -403,7 +403,7 @@ describe("mid-session radio chaos and lifecycle", () => {
 });
 
 // Any installed app, or a page that redirects, can hand Airhop a link. What the
-// app does with one when it arrives is joinSheetPrefill (app.tsx); what the
+// app does with one when it arrives is joinSheetPrefill (app.tsx). What the
 // Join tap does is applyAirhopLink. Only the second may change anything.
 describe("a link from another app", () => {
   beforeEach(() => {

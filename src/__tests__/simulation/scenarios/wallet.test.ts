@@ -220,7 +220,7 @@ test("W02 ecash moves device to device with no mint reachable", async () => {
   );
 
   // Bob gets internet back and redeems. Alice's send is confirmed, as the
-  // Wallet screen does once delivery is acknowledged; until then her reserve is
+  // Wallet screen does once delivery is acknowledged. Until then her reserve is
   // still hers.
   mint.setConditions({ offline: false });
   alice.confirmLastSend();
@@ -500,8 +500,8 @@ test("W06 a locked nutzap that reached its owner late stops looking pending", as
   // transport carries the token either: the proofs are gone from alice's wallet
   // (locked to bob's key, so not hers to reclaim), there is no reservation, and
   // the transaction sits pending holding the token as the only way to the
-  // money. The state is staged; the token, the mint and the reconcile after it
-  // are real.
+  // money. The state is staged, but the token, the mint and the reconcile after
+  // it are real.
   //
   // 200 is not a sum of the denominations alice holds, so the token is the
   // smallest one that covers it, and the checks use that figure.
@@ -623,8 +623,8 @@ test("W07 a nutzap crosses the internet, locked to a key only the recipient hold
     bob.unverifiedBalance() === 0,
     `unverified=${bob.unverifiedBalance()}`,
   );
-  // NIP-61 observers verify the witness; bob's redemption checked it too,
-  // since a witness present must verify.
+  // NIP-61 observers verify the witness. Bob's redemption checked it too, since
+  // a witness present must verify.
   const zap = relay.eventsOfKind(KIND_NUTZAP)[0];
   const proofTags = (zap?.tags ?? []).filter((tag) => tag[0] === "proof");
   s.check(
@@ -835,7 +835,7 @@ test("W09 a Lightning payment that fails gives the money back", async () => {
     result === null,
   );
   // The mint paid nobody, so the proofs it was offered are still good. Left
-  // reserved, they would show as a balance the user cannot spend; dropped, they
+  // reserved, they would show as a balance the user cannot spend. Dropped, they
   // would be burned for a payment that never happened.
   s.check(
     "every sat is still alice's",
@@ -874,7 +874,7 @@ test("W10 a wiped phone gets its money back from twelve words", async () => {
   await alice.walletReady();
   await alice.addMint(mint.url);
 
-  // The phrase already exists from first launch; this hands it over and marks
+  // The phrase already exists from first launch. This hands it over and marks
   // backup on. The deposit below derives from it.
   const phrase = await alice.enableBackup();
   s.check(
@@ -917,7 +917,7 @@ test("W10 a wiped phone gets its money back from twelve words", async () => {
   // Restore has to push the derivation cursor past everything the mint has
   // already signed, or the very next swap re-derives a blinded message the mint
   // has seen and is refused as a duplicate. The balance does not show that
-  // failure; the first attempt to spend does.
+  // failure, but the first attempt to spend does.
   const token = await alice.prepareSend(64);
   s.check(
     "and spending after a restore still works",
@@ -955,7 +955,7 @@ test("W11 a withdrawal whose answer never arrives is resolved, not guessed", asy
   s.check("the withdrawal could not report success", result === null);
 
   // The money is neither spendable nor written off. Releasing it would let the
-  // user spend proofs the mint has already burned; dropping it would throw away
+  // user spend proofs the mint has already burned. Dropping it would throw away
   // the routing reserve the mint is holding.
   s.check(
     "the coins stay reserved rather than being handed back",
@@ -1034,7 +1034,7 @@ test("W21 a withdrawal whose change is unreachable is not read as a refusal", as
     `reserved=${alice.reservedBalance()}`,
   );
   // The full 116 leaves: the invoice, plus a reserve whose change is signed
-  // under keys that exist nowhere. That loss is real and recorded; the 384
+  // under keys that exist nowhere. That loss is real and recorded. The 384
   // still held was never at risk.
   s.check(
     "the payment is accounted for and the balance is not double-counted",
@@ -1701,8 +1701,8 @@ test("W16 a balance the mint has already spent does not linger", async () => {
 });
 
 test("W17 a swap whose answer never came back is replayed, not written off", async () => {
-  // A melt can ask its quote what happened and a deposit can ask its; a swap
-  // has neither. The mint takes the inputs, signs the outputs, and answers
+  // A melt can ask its quote what happened and a deposit can ask its, but a
+  // swap has neither. The mint takes the inputs, signs the outputs, and answers
   // exactly once, so a connection that gives out on the way back leaves the
   // money spent at the mint and the outputs nowhere: the blinding factors that
   // would unblind them were only in the memory of the call that sent the
@@ -2092,7 +2092,7 @@ test("W18 a mint with no response cache still gives the outputs back", async () 
 
 test("W22 a deposit whose answer never arrives is rebuilt, not written off", async () => {
   // The mint signs the outputs and marks the quote ISSUED, then the connection
-  // drops. The quote can be asked what happened, but it only says ISSUED; the
+  // drops. The quote can be asked what happened, but it only says ISSUED. The
   // coins exist nowhere until the outputs the wallet stored before the request
   // are replayed (NUT-19) or asked about (NUT-09). Both mints are tried.
   for (const nut19 of [true, false]) {

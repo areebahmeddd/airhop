@@ -21,7 +21,7 @@ allprojects {
   }
 
   // Pins every resolved dependency, transitive ones included, so two builds of
-  // one commit match. Regenerate after an upgrade; the root task does not
+  // one commit match. Regenerate after an upgrade. The root task does not
   // resolve subprojects, so all three are needed:
   //   ./gradlew dependencies --write-locks
   //   ./gradlew :app:dependencies --write-locks

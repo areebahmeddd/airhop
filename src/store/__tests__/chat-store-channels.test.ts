@@ -163,8 +163,8 @@ describe("joinPrivateChannel key clashes", () => {
   });
 
   it("keeps a suffixed label short enough to survive an invite link", () => {
-    // 30 chars is the parser's ceiling; a name at the limit must still fit
-    // once "-2" is appended, or the room could never be shared onwards.
+    // 30 chars is the parser's ceiling. A name at the limit must still fit once
+    // "-2" is appended, or the room could never be shared onwards.
     const long = "#" + "x".repeat(30);
     state().joinPrivateChannel(long, KEY_A, false);
     const landed = state().joinPrivateChannel(long, KEY_B, false);

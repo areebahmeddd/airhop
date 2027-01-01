@@ -60,7 +60,7 @@ const OPEN_MAPS_HIT_SLOP = {
   right: 0,
 } as const;
 
-// SI symbols read the same in every language; the number follows the locale.
+// SI symbols read the same in every language. The number follows the locale.
 function formatMeters(meters: number): string {
   const { value, unit } = roundedDistance(meters);
   return `${formatNumber(value)} ${unit}`;

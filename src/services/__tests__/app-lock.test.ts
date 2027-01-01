@@ -266,7 +266,7 @@ describe("across a remount", () => {
 
 describe("time away", () => {
   it("counts the larger clock, so sleep and a wound-back clock both count", () => {
-    // The monotonic clock stalled while the phone slept; wall time did not.
+    // The monotonic clock stalled while the phone slept, but wall time did not.
     expect(
       awayMs({ wallMs: 0, monoMs: 0 }, { wallMs: 600_000, monoMs: 1_000 }),
     ).toBe(600_000);

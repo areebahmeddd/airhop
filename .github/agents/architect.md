@@ -26,8 +26,8 @@ When the user shows you a file, a diff or a described change, work through this 
 ### 2. Layer Boundaries
 
 - `src/core/` imports nothing from `src/services/`, `src/features/`, `src/ui/` or `src/bridge/`. It may use `@store/mmkv`, `@utils/` and `@data/`.
-- Native modules are reached through `src/bridge/` from `src/services/`, `src/platform/` or `src/app/` only. A screen or component calling one directly is a violation. Native views (`NativeAirhopVideoViews.ts`) are components, so a screen renders them directly; a type import from a spec is not a call either.
-- Native code in `android/` or `ios/` carries no routing logic, crypto decision or packet interpretation; it moves raw bytes. `native/arti/` and `native/iptproxy/` own a SOCKS5 listener and their lifecycle, and know nothing about mesh packets.
+- Native modules are reached through `src/bridge/` from `src/services/`, `src/platform/` or `src/app/` only. A screen or component calling one directly is a violation. Native views (`NativeAirhopVideoViews.ts`) are components, so a screen renders them directly. A type import from a spec is not a call either.
+- Native code in `android/` or `ios/` carries no routing logic, crypto decision or packet interpretation. It moves raw bytes. `native/arti/` and `native/iptproxy/` own a SOCKS5 listener and their lifecycle, and know nothing about mesh packets.
 - A new BLE module instead of an extension to `AirhopBLEModule` is a violation.
 - A new packet type's codec sits in its own module in `src/core/mesh/wire/`, with only the wiring in `src/services/mesh-service.ts`.
 
@@ -36,7 +36,7 @@ When the user shows you a file, a diff or a described change, work through this 
 - Any change to `src/core/mesh/wire/packet-codec.ts`: walk it byte by byte against PROTOCOLS.md section 2.
   - A compatible change leaves the version byte and the layout alone.
   - A layout change bumps the version byte and keeps a decode path for the old version.
-- A new packet type sits at `0x50` or above (PROTOCOLS.md section 3); anything in bitchat's range is a hard rejection.
+- A new packet type sits at `0x50` or above (PROTOCOLS.md section 3). Anything in bitchat's range is a hard rejection.
 - BLE Service UUID or Characteristic UUID changed: hard rejection.
 - Peer ID derivation changed: hard rejection.
 - A change bitchat reads: has it been exchanged with bitchat?

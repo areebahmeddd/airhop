@@ -12,7 +12,7 @@
 // Self-contained: the mic's state machine also drives live voice, and a second
 // recorder threaded through it would put both at risk. The thread renders the
 // button, the overlay and, in the same recording bar a voice note uses, the
-// timer and controls (`bar`); it is handed a finished file.
+// timer and controls (`bar`), and is handed a finished file.
 
 import { MIN_BURST_KEEP_MS } from "@core/mesh/voice/voice-capture";
 import { MAX_FILE_BYTES, MAX_VIDEO_SECONDS } from "@core/mesh/wire/file-packet";
@@ -67,8 +67,8 @@ import {
 } from "./video-note-limit";
 
 // The bitrate the camera is asked for. With the platform's own AAC track on
-// top, a full-length note lands near 700 KB, inside the 1 MiB file ceiling;
-// the file-size stop below is the backstop for a device that overshoots.
+// top, a full-length note lands near 700 KB, inside the 1 MiB file ceiling. The
+// file-size stop below is the backstop for a device that overshoots.
 const VIDEO_BITRATE = 250_000;
 
 // Preview and ring geometry, in points.
@@ -141,12 +141,12 @@ export function useVideoNoteRecorder({
   const [elapsedSecs, setElapsedSecs] = useState(0);
 
   const cameraRef = useRef<CameraView | null>(null);
-  // Every press takes a number; anything that resolves for an older one is
+  // Every press takes a number. Anything that resolves for an older one is
   // stale. A permission prompt or a slow camera can outlast a quick tap.
   const holdSeq = useRef(0);
   const phaseRef = useRef<Phase>("idle");
   const outcomeRef = useRef<Outcome | null>(null);
-  // Whether the progress handler has already repeated a stop; see finish.
+  // Whether the progress handler has already repeated a stop (see finish).
   const stopResentRef = useRef(false);
   const startedAtRef = useRef(0);
   // Started from a screen reader, which has no hold: record straight into the
@@ -209,14 +209,14 @@ export function useVideoNoteRecorder({
         { label: t("chat.perm.mic_label"), ...purpose },
       );
       if (!mic || hold !== holdSeq.current) return;
-      // The camera opens on mount; recording starts once it reports ready.
+      // The camera opens on mount, and recording starts once it reports ready.
       setPhaseBoth("opening");
     },
     [enabled, setPhaseBoth],
   );
 
   // A release, a cancel or the ring closing all end here, by stopping the
-  // recorder; its promise then settles in startRecording below.
+  // recorder. Its promise then settles in startRecording below.
   const finish = useCallback(
     (outcome: Outcome): void => {
       holdSeq.current += 1;
@@ -230,7 +230,7 @@ export function useVideoNoteRecorder({
       }
       // The first decision stands. A release inside expo-camera's start gap
       // (phase "recording", recorder not yet running) asks a recorder that
-      // has not started to stop, so it keeps going; a later tap must not turn
+      // has not started to stop, so it keeps going. A later tap must not turn
       // that cancel into a send. The progress handler re-issues the stop.
       if (outcomeRef.current !== null) return;
       const tooShort = Date.now() - startedAtRef.current < MIN_BURST_KEEP_MS;
@@ -273,7 +273,7 @@ export function useVideoNoteRecorder({
     void setAudioForPlayback().catch(() => {});
     const durationMs = Date.now() - startedAtRef.current;
     // Null outcome: the recorder stopped on its own. At a limit that is the
-    // ring closing, a send; anything else (a call took the camera, the thread
+    // ring closing, a send. Anything else (a call took the camera, the thread
     // went away) is an interruption, and discards with the voice note's toast.
     const lastProgress = lastProgressRef.current;
     const atLimit =
@@ -469,8 +469,8 @@ export function useVideoNoteRecorder({
         accessibilityRole="button"
         accessibilityLabel={T("chat.video_note.hold")}
         accessibilityHint={T("chat.video_note.a11y_toggle")}
-        // The double tap arrives differently on each platform; see
-        // screen-reader-actions.ts.
+        // The double tap arrives differently on each platform (see
+        // screen-reader-actions.ts).
         accessibilityActions={activateOnly(Platform.OS)}
         onAccessibilityTap={toggleFromScreenReader}
         onAccessibilityAction={(event) => {
@@ -500,7 +500,7 @@ export function useVideoNoteRecorder({
   const overlay = active ? (
     <View
       style={[styles.overlay, { bottom: bottomInset }]}
-      // Held, the finger is on the button below and must stay there; locked,
+      // Held, the finger is on the button below and must stay there. Locked,
       // the thread under it waits until the bar's cancel or send.
       pointerEvents={phase === "locked" ? "auto" : "box-none"}
     >
@@ -517,8 +517,8 @@ export function useVideoNoteRecorder({
             onCameraReady={() => void startRecording()}
             onRecordingProgress={({ duration, fileSize }) => {
               // Progress is the first sign the recorder really runs. An ending
-              // decided before then had its stop land on nothing; repeat it
-              // now that it can take, once per recording.
+              // decided before then had its stop land on nothing. Repeat it now
+              // that it can take, once per recording.
               if (outcomeRef.current !== null && !stopResentRef.current) {
                 stopResentRef.current = true;
                 cameraRef.current?.stopRecording();
@@ -591,8 +591,8 @@ export function useVideoNoteRecorder({
   return { button, overlay, bar, active };
 }
 
-// The recorder writes to the camera's own cache; a discarded note goes now
-// rather than waiting for the retention sweep, which never sees that folder.
+// The recorder writes to the camera's own cache, so a discarded note is deleted
+// here rather than left for the retention sweep, which never sees that folder.
 function discard(uri: string): void {
   try {
     const file = new FileSystem.File(uri);

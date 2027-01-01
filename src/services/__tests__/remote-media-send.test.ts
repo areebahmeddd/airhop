@@ -1,6 +1,6 @@
 // A photo or voice note sent through a Blossom server: what is uploaded, the
 // marker that leaves in its place, and the row it settles. The server and the
-// mesh are fakes; the marker is opened the way a recipient opens it.
+// mesh are fakes, and the marker is opened the way a recipient opens it.
 
 let mockUploaded: Uint8Array | null = null;
 let mockUploadURL: string | null = "https://blossom.example.com/blob";
@@ -85,7 +85,7 @@ describe("sendRemoteMedia", () => {
     // What the server got is not the photo, and the marker opens it.
     expect(mockUploaded).not.toEqual(PHOTO);
     expect(openRemoteMediaBlob(mockUploaded!, media)).toEqual(PHOTO);
-    // The caption follows as a DM of its own; the row keeps its own text.
+    // The caption follows as a DM of its own, and the row keeps its own text.
     expect(mockSendDm.mock.calls[1]).toEqual(["aabbccdd00112233", "look"]);
     expect(row(DM, "m1")).toMatchObject({ text: "look", status: "sent" });
   });

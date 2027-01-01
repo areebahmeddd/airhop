@@ -89,8 +89,8 @@ class FrameReaderTest {
         assertArrayEquals(frame.copyOfRange(4, frame.size), r.next())
     }
 
-    // One byte just inside every read timeout never trips the per-read check;
-    // the whole-frame deadline is what ends it.
+    // One byte just inside every read timeout never trips the per-read check.
+    // The whole-frame deadline is what ends it.
     @Test
     fun dripClosesAtTheFrameDeadline() {
         val frame = Framing.encode(ByteArray(64))

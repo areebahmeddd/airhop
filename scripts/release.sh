@@ -27,7 +27,7 @@ fi
 VERSION="${MAJOR}.${MINOR}.${PATCH}"
 TAG="v${ARG}"
 FINAL_TAG="v${VERSION}"
-# The Android versionCode and iOS build number. The last two digits are the
+# The Android versionCode and iOS build number. The last 2 digits are the
 # candidate, or 99 for the final, so each upload sorts above the one before:
 # 1.1.0-rc.1 is 1010001, 1.1.0 is 1010099.
 BUILD=$((MAJOR * 1000000 + MINOR * 10000 + PATCH * 100 + ${RC:-99}))
@@ -72,7 +72,7 @@ if [ -n "$RC" ] && [ -n "$LAST_RC" ] && [ "$RC" -le "$LAST_RC" ]; then
   exit 1
 fi
 
-# main holds the last final's build number; anything not above it is a typo.
+# main holds the last final's build number. Anything not above it is a typo.
 CURRENT_BUILD="$(node -p "require('./app.json').expo.extra.versionCode")"
 if [ "$BUILD" -le "$CURRENT_BUILD" ]; then
   echo "${TAG} builds as ${BUILD}, not above the released ${CURRENT_BUILD}." >&2
@@ -81,7 +81,7 @@ fi
 
 if [ -n "$RC" ]; then
   git switch -q --detach
-  # Back to main however the script ends, discarding a half-done stamp; the
+  # Back to main however the script ends, discarding a half-done stamp. The
   # tag keeps the commit.
   trap 'git switch -q --discard-changes main' EXIT
 fi

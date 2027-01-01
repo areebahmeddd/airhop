@@ -37,7 +37,7 @@ pub extern "system" fn Java_org_onemindlabs_airhop_tor_ArtiNative_nativeStart<'l
     mut env: EnvUnowned<'local>,
     _class: JClass<'local>,
     data_dir: JString<'local>,
-    socks_port: jint,
+    socks_secret: JString<'local>,
     bridge_lines: JString<'local>,
     obfs4_port: jint,
     snowflake_port: jint,
@@ -48,11 +48,9 @@ pub extern "system" fn Java_org_onemindlabs_airhop_tor_ArtiNative_nativeStart<'l
             let Ok(dir) = data_dir.try_to_string(env) else {
                 return Ok(crate::AIRHOP_TOR_ERR_DATA_DIR);
             };
-            // A port outside the u16 range is a caller bug, not something to
-            // clamp into a port nobody asked for.
-            if !(1..=65535).contains(&socks_port) {
-                return Ok(crate::AIRHOP_TOR_ERR_BIND);
-            }
+            let Ok(secret) = socks_secret.try_to_string(env) else {
+                return Ok(crate::AIRHOP_TOR_ERR_SOCKS_SECRET);
+            };
             // A transport port of 0 is meaningful: it says that transport is
             // not running.
             let transport_ports = [obfs4_port, snowflake_port, webtunnel_port];
@@ -69,7 +67,7 @@ pub extern "system" fn Java_org_onemindlabs_airhop_tor_ArtiNative_nativeStart<'l
             };
             Ok(crate::start(
                 &dir,
-                socks_port as u16,
+                &secret,
                 &lines,
                 crate::TransportPorts {
                     obfs4: obfs4_port as u16,

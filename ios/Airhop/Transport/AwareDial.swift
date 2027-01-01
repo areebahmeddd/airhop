@@ -22,7 +22,7 @@ enum AwareDial {
   }
 
   // Both ends dial, so each pair opens two connections. The one whose
-  // initiator holds the lower token survives; the other end sees the same
+  // initiator holds the lower token survives. The other end sees the same
   // pair of tokens and reaches the opposite answer.
   static func keeps(localToken: Data, peerToken: Data, weInitiated: Bool) -> Bool {
     weInitiated

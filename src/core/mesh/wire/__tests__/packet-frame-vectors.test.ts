@@ -384,9 +384,9 @@ describe("ANNOUNCE TLV encoding", () => {
 
 // ---- Fragment Constants ----
 // PROTOCOLS.md: the FRAME is the budget, and the fragment header is 13 bytes.
-// The chunk is derived from the frame, never the other way around, so a
-// payload budget can never let an oversized frame through;
-// fragment-manager.test.ts asserts the encoded frame directly.
+// The chunk is derived from the frame, never the other way around, so a payload
+// budget can never let an oversized frame through. fragment-manager.test.ts
+// asserts the encoded frame directly.
 
 describe("fragment wire constants", () => {
   test("the frame budget is the 512-byte ATT attribute ceiling", () => {

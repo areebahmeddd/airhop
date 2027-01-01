@@ -1,7 +1,7 @@
 // Natural Earth geometry for the globe picker (public domain).
 //
 // Generated from assets/data/world/ by scripts/generate-world-geometry.js. Do
-// not edit: regenerate. The packing is described there; world-data.ts in
+// not edit: regenerate. The packing is described there, and world-data.ts in
 // src/utils decodes it.
 
 export interface PackedRings {
@@ -617,7 +617,7 @@ export const CITY_POINTS = [
   "//uj///dSf//sXv//61OAgAPBQAArpUBACNXAAAHvgEA",
 ].join("");
 
-// One byte per city: Natural Earth's label rank in the low four bits (0 is the
+// One byte per city: Natural Earth's label rank in the low 4 bits (0 is the
 // most prominent), then a capital bit (0x10) and a megacity bit (0x20).
 export const CITY_FLAGS = [
   "CgoKCgoKChgICAgIBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHFwcHFwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcH",

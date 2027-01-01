@@ -8,15 +8,15 @@
 //   - Direct mesh DMs (`dm:<peerID>`), which travel over BLE to that peer.
 //
 // It is OFF everywhere else:
-//   - Location channels and teleported `geohash:<gh>` cells are Nostr-scoped;
-//     media can't ride Nostr, so remote participants would never receive it.
+//   - Location channels and teleported `geohash:<gh>` cells are Nostr-scoped.
+//     Media can't ride Nostr, so remote participants would never receive it.
 //   - Private `#name` channels and `group:<id>` groups encrypt their text, so
 //     broadcasting unencrypted media would quietly break that privacy.
 //   - Geohash DMs (`dm:nostr_<pubkey>`) are Nostr-only pseudonym chats.
 //
 // A photo or voice note to a DM peer out of range, and a voice note to a group,
-// can go through a Blossom server instead, sealed end to end;
-// remote-media-send.ts decides that.
+// can go through a Blossom server instead, sealed end to end, as
+// remote-media-send.ts decides.
 
 import { MESH_PUBLIC_CHANNEL } from "@core/router/message-router";
 import { t } from "@i18n";

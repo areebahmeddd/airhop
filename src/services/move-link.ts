@@ -1,5 +1,5 @@
 // The transfer socket: a typed face over the move half of AirhopLAN. Bytes in,
-// bytes out; every decision lives in move-sender.ts and move-receiver.ts.
+// bytes out. Every decision lives in move-sender.ts and move-receiver.ts.
 
 import NativeAirhopLAN from "@bridge/NativeAirhopLAN";
 import { base64ToBytes, bytesToBase64 } from "@core/encoding/base64";

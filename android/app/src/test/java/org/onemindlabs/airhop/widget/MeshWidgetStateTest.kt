@@ -190,8 +190,9 @@ class MeshWidgetStateTest {
 
     @Test
     fun theCountIsWrittenInLatinDigitsWhateverTheLocale() {
-        // The plural line takes the count to pick its form; the number itself is
-        // drawn as the app writes it, under a locale with digits of its own too.
+        // The plural line takes the count to pick its form. The number itself
+        // is drawn as the app writes it, under a locale with digits of its own
+        // too.
         val before = Locale.getDefault()
         try {
             for (tag in listOf("ar-EG", "fa-IR", "my-MM", "ne-NP", "bn-BD")) {

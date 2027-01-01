@@ -126,7 +126,7 @@ describe("planTranscode at bitchat's budget", () => {
   });
 
   test("sound needs 30 kbps in all", () => {
-    // 753,664 bits over 25.1 s is 30,026 bps; over 25.2 s it is 29,907.
+    // 753,664 bits over 25.1 s is 30,026 bps. Over 25.2 s it is 29,907.
     const kept = planTranscode(
       source(25_100),
       BITCHAT_BITS,

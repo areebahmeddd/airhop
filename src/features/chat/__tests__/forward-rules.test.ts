@@ -1,6 +1,6 @@
-// Where a forward may go. Ecash is a bearer secret, refused into every room;
-// a bulk forward past the receivers' burst is refused into public rooms, where
-// the rest would be dropped; and a public room is named before anything is
+// Where a forward may go. Ecash is a bearer secret, refused into every room. A
+// bulk forward past the receivers' burst is refused into public rooms, where
+// the rest would be dropped. A public room is named before anything is
 // published there.
 
 import {

@@ -114,13 +114,13 @@ export default function DmList({
   const removeContact = useContactsStore((s) => s.removeContact);
   const contacts = useContactsStore((s) => s.contacts);
   // Subscribed so a group's row follows its name, from an invite through a
-  // rename; read by conversationName.
+  // rename. Read by conversationName.
   useGroupStore((s) => s.groups);
   useGroupStore((s) => s.invites);
   // Subscribe to the peers Map so the list re-renders when any peer
   // comes online or goes offline (Map reference changes on every upsert).
   const peerMap = usePeerStore((s) => s.peers);
-  // Snapshot of Date.now() refreshed every 15 s; avoids calling the impure
+  // Snapshot of Date.now() refreshed every 15 s. Avoids calling the impure
   // function inside renderItem (React Compiler / react-hooks/purity rule).
   const [nowMs, setNowMs] = useState(Date.now);
   useEffect(() => {
@@ -325,7 +325,7 @@ export default function DmList({
           const isPinned = pinnedChannels.includes(item);
           const isMuted = mutedChannels.includes(item);
           const verified = !isGroup && isVerified(contacts[peerID]);
-          // A group's preview names who spoke, as a room's does; a person's
+          // A group's preview names who spoke, as a room's does. A person's
           // only says when it was you.
           const sender =
             last === undefined

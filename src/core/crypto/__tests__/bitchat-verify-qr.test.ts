@@ -136,7 +136,7 @@ describe("parseBitchatVerifyQr", () => {
   });
 
   // The property their format has and ours does not: a screenshot goes stale.
-  it("refuses a code older than five minutes", () => {
+  it("refuses a code older than 5 minutes", () => {
     const qr = makeQr();
     expect(parseBitchatVerifyQr(qr, NOW + 6 * 60_000)).toEqual({
       ok: false,

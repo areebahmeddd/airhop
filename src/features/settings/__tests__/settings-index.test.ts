@@ -91,8 +91,8 @@ describe("settings index", () => {
   it("names a label the destination still renders", () => {
     const missing: string[] = [];
     for (const entry of ENTRIES) {
-      // A row's label is on the screen it points at; everything else is
-      // labeled by the screen its section names.
+      // A row's label is on the screen it points at. Everything else is labeled
+      // by the screen its section names.
       const view =
         entry.target.kind === "row"
           ? entry.target.view
@@ -147,12 +147,12 @@ describe("searchSettings", () => {
     expect(labels("   ")).toEqual([]);
   });
 
-  // Han and kana put no space between words, so a two-character word is
+  // Han and kana put no space between words, so a 2-character word is
   // always found mid-word and has to count.
   it("finds a short word inside unspaced Chinese and Japanese", () => {
     const keys = (q: string, code: "zh-Hans" | "ja"): string[] =>
       searchSettings(q, translatorFor(code)).map((h) => h.entry.key);
-    // "隐藏通知预览": "preview" is the last two characters.
+    // "隐藏通知预览": "preview" is the last 2 characters.
     expect(keys("预览", "zh-Hans")).toContain("hide-previews");
     // "通知のプレビューを隠す": "hide" closes the sentence.
     expect(keys("隠す", "ja")).toContain("hide-previews");

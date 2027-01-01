@@ -138,12 +138,12 @@ function base64UrlDecode(input: string): Uint8Array | null {
 const MAX_AMOUNT = 2_100_000_000_000_000;
 
 // The display sanitizers. Swift counts graphemes where these count UTF-16 units
-// or code points; the two agree on the ASCII every case here uses.
+// or code points. The two agree on the ASCII every case here uses.
 function sanitizedHost(mint: string): string | null {
   if (mint.length > 512) return null;
   let host: string;
   try {
-    // Swift's URL.host carries no port; WHATWG's `host` does, `hostname` not.
+    // Swift's URL.host carries no port, so use `hostname`, not WHATWG's `host`.
     host = new URL(mint).hostname;
   } catch {
     return null;

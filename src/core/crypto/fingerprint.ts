@@ -2,10 +2,10 @@
 // phones hold are the right ones.
 //
 // Key delivery and verification are separate steps. A QR scan does both at
-// once; every other way of learning someone's keys (an airhop:// link, a card
+// once. Every other way of learning someone's keys (an airhop:// link, a card
 // inside a geohash DM, a mesh session) does only the first. This is the second
-// on its own, so the confirming channel can be anything the two people trust:
-// a call, a radio, another app. The strength comes from that channel.
+// on its own, so the confirming channel can be anything the two people trust: a
+// call, a radio, another app. The strength comes from that channel.
 //
 // Three properties the rest of the feature rests on:
 //
@@ -17,7 +17,7 @@
 //     identities lets a man in the middle, who picks the fake key on each side,
 //     search for any two keys whose pair hashes collide: a birthday search of
 //     about 2^21 keys per side. A per-person code leaves nothing to collide
-//     with; the fake must match the one code its victim reads aloud.
+//     with: the fake must match the one code its victim reads aloud.
 //   * It imports nothing. A match sets a flag, a mismatch tells the user to
 //     stop. Neither writes a key, so unlike the scan path there is no
 //     re-pinning power to gate. The flag attests keys, not words, so a change
@@ -34,7 +34,7 @@ const CODE_CONTEXT = "airhop-safety-code-v1";
 const encoder = new TextEncoder();
 
 // One identity's fingerprint: 32 bytes over both of its public keys. Never
-// shown on its own; it is the input to the code below.
+// shown on its own: it is the input to the code below.
 export function peerFingerprint(
   noisePubKey: Uint8Array,
   signingPubKey: Uint8Array,
@@ -54,7 +54,7 @@ export function peerFingerprint(
 const SAFETY_CODE_ITERATIONS = 5200;
 
 // A code is public (it is read aloud), so caching it holds nothing secret. A
-// screen needs two at a time, your own and one contact's; the rest is headroom
+// screen needs two at a time, your own and one contact's. The rest is headroom
 // for switching between contacts without stretching again.
 const CODE_CACHE_LIMIT = 16;
 const codeCache = new Map<string, Uint8Array>();

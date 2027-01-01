@@ -77,7 +77,6 @@ export type SettingId =
   | "help-contact"
   | "help-bug"
   | "help-faq"
-  | "support-card"
   | "support-sponsors"
   | "release-notes"
   | "source";
@@ -580,14 +579,6 @@ export const SETTINGS_INDEX = [
 
   // ---- Support ----
   {
-    key: "support-card",
-    labelKey: "settings.support.card",
-    descriptionKey: "settings.support.card_desc",
-    sectionKey: "settings.section.support",
-    icon: "credit-card",
-    target: { kind: "row", view: "support", id: "support-card" },
-  },
-  {
     key: "support-sponsors",
     labelKey: "settings.support.sponsors",
     descriptionKey: "settings.support.sponsors_desc",
@@ -635,7 +626,7 @@ export interface SettingsHit {
   score: number;
 }
 
-// A name match is what was being looked for; a description match is a maybe.
+// A name match is what was being looked for. A description match is a maybe.
 // The section sits between, so "network" groups that screen's rows without
 // burying the row actually called Network.
 const LABEL_WEIGHT = 100;
@@ -648,7 +639,7 @@ const DESCRIPTION_WEIGHT = 1;
 export function searchSettings(query: string, T: Translator): SettingsHit[] {
   // Word by word, in any order: "storage data" has to find "Storage & data"
   // and "report bug" has to find "Report a bug". Every word must land
-  // somewhere on the entry; the score is the sum of each word's best field.
+  // somewhere on the entry. The score is the sum of each word's best field.
   const words = searchKey(query)
     .split(/\s+/)
     .filter((w) => w.length > 0);

@@ -5,8 +5,8 @@
 // encoder is run through it.
 //
 // The failure this guards is silent on both ends. bitchat logs a decode failure
-// to its own console and shows nothing; Airhop pages out every fragment, marks
-// the bubble sent, and is never told.
+// to its own console and shows nothing. Airhop sends every fragment, marks the
+// bubble sent, and is never told.
 
 import {
   encodeFilePacket,
@@ -223,7 +223,7 @@ describe("a live burst and its recording are one message", () => {
     expect(burstIDLikeBitchat(name)).toBe(burstIDHex);
   });
 
-  // Names Airhop could plausibly regress to. None errors; each just silently
+  // Names Airhop could plausibly regress to. None errors: each just silently
   // stops matching, which is what makes this worth pinning.
   it("rejects the names that leave the listener with two bubbles", () => {
     for (const name of [

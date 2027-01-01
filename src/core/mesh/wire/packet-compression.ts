@@ -6,7 +6,7 @@
 // packet-codec.ts), so only a packet this node originates passes through here,
 // and the signature covers the bytes this emits. The output still tracks
 // reference zlib byte for byte, so a peer that re-compresses to verify gets the
-// same bytes. pako's original hash does not match reference zlib;
+// same bytes. pako's original hash does not match reference zlib.
 // `legacyHash: false` selects the one that does, and it is set explicitly so
 // that parity does not ride on a default. Apple's encoder differs on some
 // inputs (PROTOCOLS.md section 2.2).
@@ -17,7 +17,7 @@ import { deflateRaw, Inflate } from "pako";
 export const COMPRESSION_THRESHOLD = 100;
 
 // decompress()'s own ceiling. The decoder refuses far smaller sizes per packet
-// type before calling it (see payload-limits.ts); this bounds any other caller.
+// type before calling it (see payload-limits.ts). This bounds any other caller.
 export const MAX_PAYLOAD_BYTES = 10 * 1024 * 1024;
 
 // zlib DEFAULT_COMPRESSION. Do not change: it would break the parity above.

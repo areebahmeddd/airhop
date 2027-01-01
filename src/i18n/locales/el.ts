@@ -625,7 +625,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Σήμερα {time}",
   "chat.info.sending": "Αποστολή…",
   "chat.info.failed": "Η αποστολή απέτυχε",
-  "chat.info.courier": "Το μεταφέρει ένας φίλος",
+  "chat.info.courier": "Πέρασε σε κάποιον κοντά",
   "chat.info.courier_desc":
     "Δόθηκε στο mesh για παράδοση με καλύτερη δυνατή προσπάθεια",
   "chat.info.sent": "Στάλθηκε",
@@ -1410,6 +1410,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· θα μεταφερθεί",
   "wallet.mint.issued_by": "Εκδότης",
   "wallet.mint.test_badge": "Δοκιμή",
+  "wallet.mint.notice": "Μήνυμα από {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Κατάθεση στο πορτοφόλι Airhop",
@@ -2310,8 +2311,6 @@ export const strings: Strings = {
     "Δεν ήταν δυνατή η έναρξη του Tor. Δοκιμάστε ξανά σε λίγο.",
   "settings.conn.tor_bad_bridges":
     "Το Tor δεν μπόρεσε να χρησιμοποιήσει αυτές τις γραμμές γέφυρας. Ελέγξτε τις ή επιλέξτε άλλη σύνδεση.",
-  "settings.conn.tor_port_busy":
-    "Μια άλλη εφαρμογή χρησιμοποιεί τη θύρα που χρειάζεται το Tor, συχνά μια άλλη εφαρμογή που εκτελεί Tor. Κλείστε την και δοκιμάστε ξανά.",
   "settings.tor.status": "Κατάσταση Tor",
   "settings.tor.connection": "Σύνδεση",
   "settings.tor.mode_off": "Άμεση",
@@ -2649,16 +2648,11 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Άνοιγμα της Πολιτικής απορρήτου",
 
   // ---- Settings: support ----
-  "settings.support.card": "Κάρτα ή UPI",
-  "settings.support.card_desc":
-    "Ηλεκτρονική τραπεζική και πορτοφόλια, παγκοσμίως",
-  "settings.support.card_a11y":
-    "Υποστήριξη με κάρτα, UPI, ηλεκτρονική τραπεζική ή πορτοφόλι",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc": "Μηνιαία ή εφάπαξ, χωρίς χρέωση πλατφόρμας",
   "settings.support.sponsors_a11y": "Υποστήριξη μέσω GitHub Sponsors",
   "settings.support.note":
-    "Φτιάχνω το Airhop στον ελεύθερο χρόνο μου. Δεν υπάρχουν επενδυτές ούτε διαφημίσεις. Αν σας είναι χρήσιμο, μια συνεισφορά βοηθά πολύ να συνεχιστεί η ανάπτυξη. Κάθε λειτουργία παραμένει δωρεάν σε κάθε περίπτωση.",
+    "Φτιάχνω το Airhop στον ελεύθερο χρόνο μου. Δεν υπάρχουν επενδυτές ούτε διαφημίσεις. Αν σας είναι χρήσιμο, μια συνεισφορά με βοηθά να συνεχίσω να δουλεύω πάνω του. Κάθε λειτουργία παραμένει δωρεάν σε κάθε περίπτωση.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Έκδοση",

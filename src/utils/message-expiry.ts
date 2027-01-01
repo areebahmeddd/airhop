@@ -53,12 +53,12 @@ export interface WalletClaims {
   keysets: readonly KeysetRef[];
 }
 
-// The window for a setting in days; 0 is Off.
+// The window for a setting in days, where 0 is Off.
 export function messageRetentionWindowMs(days: number): number {
   return days * DAY_MS;
 }
 
-// `addMessage` stamps every row it stores; a row built outside it has only the
+// `addMessage` stamps every row it stores. A row built outside it has only the
 // sender's clock.
 function arrivedAtMs(message: ExpiryFields): number {
   return message.receivedAtMs ?? message.timestampMs;
@@ -160,8 +160,8 @@ export function nextExpiryAtMs(
   return next;
 }
 
-// A thread without its expired messages; the same array when nothing expired,
-// so a memo downstream does not recompute for nothing.
+// A thread without its expired messages, or the same array when nothing
+// expired, so a memo downstream does not recompute for nothing.
 export function withoutExpired(
   list: ChatMessage[],
   nowMs: number,

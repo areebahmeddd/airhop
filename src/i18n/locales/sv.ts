@@ -609,7 +609,7 @@ export const strings: Strings = {
   "chat.info.today_at": "I dag {time}",
   "chat.info.sending": "Skickar…",
   "chat.info.failed": "Sändningen misslyckades",
-  "chat.info.courier": "Buret av en vän",
+  "chat.info.courier": "Lämnat vidare till någon i närheten",
   "chat.info.courier_desc":
     "Överlämnat till meshen för leverans efter bästa förmåga",
   "chat.info.sent": "Skickat",
@@ -885,7 +885,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Bara folk du bjuder in via länken kan läsa den. För alla andra förblir den dold, även för peers i närheten.",
   "chat.info.public_privacy":
-    "Alla som går med kan läsa varje meddelande. Använd ett direktmeddelande för privata samtal; direktmeddelanden är krypterade hela vägen.",
+    "Alla som går med kan läsa varje meddelande. Använd ett direktmeddelande för privata samtal. Direktmeddelanden är krypterade hela vägen.",
   "chat.info.remove_member": "Ta bort medlem",
   "chat.info.remove_member_body":
     "Ta bort {name} ur gruppen? Gruppnyckeln byts ut så att hen inte längre kan läsa nya meddelanden.",
@@ -1228,7 +1228,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Byggt offline av ecash du redan har. Inget lämnar saldot för gott förrän du bekräftar att tokenet kom fram.",
   "wallet.send.fee_note":
-    "{spend} {unit} lämnar ditt saldo; de extra {fee} täcker mintavgiften som de annars skulle betala",
+    "{spend} {unit} lämnar ditt saldo. De extra {fee} täcker mintavgiften som de annars skulle betala.",
   "wallet.send.qr_too_big":
     "Tokenet är uppdelat på för många mynt för att rymmas i en QR-kod. Dela eller kopiera det i stället, eller uppdatera hos minten för att slå ihop dem.",
   "wallet.send.bearer_note":
@@ -1289,12 +1289,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Kunde inte ta emot",
   "wallet.receive.title": "Ta emot ecash",
   "wallet.receive.body":
-    "Klistra in ett Cashu-token. Online löses det in hos minten direkt; offline sparas det och bekräftas automatiskt hos minten när du är online igen.",
+    "Klistra in ett Cashu-token. Online löses det in hos minten direkt. Offline sparas det och bekräftas automatiskt hos minten när du är online igen.",
   "wallet.receive.scan": "Skanna en ecash-QR-kod",
   "wallet.receive.receiving": "Tar emot…",
   "wallet.receive.paste": "Klistra in från urklipp",
   "wallet.receive.trust_mint_body":
-    "Lägg bara till {mint} om du litar på den som driver den: en mint håller de bitcoin som täcker din ecash. Att lägga till den kräver internet en gång; sedan kan dess token tas emot offline.",
+    "Lägg bara till {mint} om du litar på den som driver den: en mint håller de bitcoin som täcker din ecash. Att lägga till den kräver internet en gång. Sedan kan dess token tas emot offline.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1358,6 +1358,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· flyttas",
   "wallet.mint.issued_by": "Utgiven av",
   "wallet.mint.test_badge": "Test",
+  "wallet.mint.notice": "Meddelande från {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Påfyllning av Airhop-plånboken",
@@ -1379,7 +1380,7 @@ export const strings: Strings = {
     "Fakturan har gått ut. Om du redan har betalat den krediteras saldot automatiskt.",
   "wallet.ln.waiting_expires": "Väntar på betalning · går ut om {countdown}",
   "wallet.ln.withdraw_body":
-    "Klistra in en bolt11-faktura så betalar minten den ur din ecash. Du får först veta routingreserven; det routingen inte använder kommer tillbaka till ditt saldo.",
+    "Klistra in en bolt11-faktura så betalar minten den ur din ecash. Du får först veta routingreserven. Det routingen inte använder kommer tillbaka till ditt saldo.",
   "wallet.ln.up_to": "upp till {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Betala {amount} {unit}",
@@ -1631,7 +1632,7 @@ export const strings: Strings = {
     "Kameran kunde inte startas. Stäng andra kameraappar och försök igen.",
   "wallet.scan.close": "Stäng skannern",
   "wallet.scan.on_device":
-    "Den läses på den här enheten; inget skickas någonstans.",
+    "Den läses på den här enheten. Inget skickas någonstans.",
   "wallet.scan.aim_token": "Rikta mot en ecash-QR-kod.",
   "wallet.scan.aim_invoice": "Rikta mot QR-koden för en Lightning-faktura.",
   "wallet.scan.title_token": "Skanna ecash",
@@ -1766,7 +1767,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Fakturan har gått ut.",
   "wallet.svc.invoice_unpaid": "Fakturan är ännu inte betald.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Betalningsstatusen är okänd; kontrolleras igen vid nästa uppdatering.",
+    "{reason} Betalningsstatusen är okänd. Kontrolleras igen vid nästa uppdatering.",
   "wallet.svc.melt_change_pending": "Din faktura betalades.",
   "wallet.svc.melt_change_pending_body":
     "Minten har ännu inte lämnat tillbaka den oanvända routingavgiften. Den hämtas automatiskt vid nästa uppdatering, och inget går förlorat under tiden.",
@@ -1810,7 +1811,7 @@ export const strings: Strings = {
   "wallet.svc.no_nut": "Minten annonserar inte NUT-{nut}.",
   "wallet.svc.unknown_mint": "Betalningen uppger en mint du inte använder.",
   "wallet.svc.unknown_mint_body":
-    "Lägg till minten själv om du litar på den; inget löses in hos en mint du inte har valt.",
+    "Lägg till minten själv om du litar på den. Inget löses in hos en mint du inte har valt.",
   "wallet.svc.locked_undelivered":
     "Låst till deras nyckel men ännu inte levererat. Dela tokenet från den här transaktionen för att slutföra den.",
   "wallet.svc.swap_lost":
@@ -2204,13 +2205,11 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Tor-routing finns inte i den här versionen.",
   "settings.conn.tor_timeout":
-    "Tor har inte anslutit än. Det förblir påslaget och fortsätter försöka; Mesh-fliken säger till när trafiken dirigeras om, eller om nätverket blockerar det.",
+    "Tor har inte anslutit än. Det förblir påslaget och fortsätter försöka. Mesh-fliken säger till när trafiken dirigeras om, eller om nätverket blockerar det.",
   "settings.conn.tor_failed":
     "Det gick inte att starta Tor. Försök igen om en stund.",
   "settings.conn.tor_bad_bridges":
     "Tor kunde inte använda de här bryggraderna. Kontrollera dem eller välj en annan anslutning.",
-  "settings.conn.tor_port_busy":
-    "En annan app använder porten som Tor behöver, ofta en annan app som kör Tor. Stäng den och försök sedan igen.",
   "settings.tor.status": "Tor-status",
   "settings.tor.connection": "Anslutning",
   "settings.tor.mode_off": "Direkt",
@@ -2233,7 +2232,7 @@ export const strings: Strings = {
   "settings.tor.retry": "Försök igen",
   "settings.conn.mint_clearnet": "Tillåt mint-trafik över öppna nätet",
   "settings.conn.mint_clearnet_desc":
-    "Tor på iOS täcker bara Nostr. Lämna av för att blockera mint-förfrågningar; ecash över meshen fungerar oavsett.",
+    "Tor på iOS täcker bara Nostr. Lämna av för att blockera mint-förfrågningar. Ecash över meshen fungerar oavsett.",
   "settings.conn.gateway": "Internetgateway",
   "settings.conn.gateway_desc":
     "Låna ut din uppkoppling till en offline-telefon i närheten så att den ändå når platskanalerna",
@@ -2539,16 +2538,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Öppna integritetspolicyn",
 
   // ---- Settings: support ----
-  "settings.support.card": "Kort eller UPI",
-  "settings.support.card_desc": "Internetbank och plånböcker, världen över",
-  "settings.support.card_a11y":
-    "Stöd med kort, UPI, internetbank eller plånbok",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Månadsvis eller en gång, ingen plattformsavgift",
   "settings.support.sponsors_a11y": "Stöd via GitHub Sponsors",
   "settings.support.note":
-    "Jag bygger Airhop på fritiden. Det finns inga investerare och inga annonser. Om appen är till nytta för dig räcker ett bidrag långt för att hålla utvecklingen igång. Varje funktion förblir gratis oavsett.",
+    "Jag bygger Airhop på fritiden. Det finns inga investerare och inga annonser. Om appen är till nytta för dig hjälper ett bidrag mig att fortsätta arbeta med den. Varje funktion förblir gratis oavsett.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Version",

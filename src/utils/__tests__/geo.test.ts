@@ -95,7 +95,7 @@ describe("compassPoint", () => {
 describe("roundedDistance", () => {
   // A phone fix is good to tens of meters, so "183 m" claims confidence the
   // reading does not have.
-  it("rounds to ten meters under a kilometer", () => {
+  it("rounds to 10 meters under a kilometer", () => {
     expect(roundedDistance(183)).toEqual({ value: 180, unit: "m" });
     expect(roundedDistance(7)).toEqual({ value: 10, unit: "m" });
     expect(roundedDistance(0)).toEqual({ value: 0, unit: "m" });

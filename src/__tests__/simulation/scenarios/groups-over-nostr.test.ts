@@ -173,7 +173,7 @@ test("GN02 a member out of range learns a rotation over Nostr", async () => {
   await waitFor(s.world, () => bob.isInvitedTo(groupID), 60_000);
   bob.acceptGroupInvite(groupID);
 
-  // Bob walks off; carol walks up and alice adds her, which rotates the key.
+  // Bob walks off. Carol walks up and alice adds her, which rotates the key.
   radio.setIsolated(bob.id, true);
   radio.setIsolated(carol.id, false);
   // Once alice has carol's announce, adding her works.

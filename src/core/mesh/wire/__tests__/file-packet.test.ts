@@ -91,7 +91,7 @@ describe("file-packet", () => {
         mimeType: "image/jpeg",
         content: new Uint8Array(16).fill(1),
       })!;
-      // 0x07 is the caption tag; it must not appear when unused, so a plain
+      // 0x07 is the caption tag. It must not appear when unused, so a plain
       // file frame stays byte-for-byte what bitchat would produce.
       expect([...enc]).not.toContain(0x07);
       expect(decodeFilePacket(enc)!.caption).toBeUndefined();
@@ -233,7 +233,7 @@ describe("resolveMimeType", () => {
   });
 
   it("accepts the m4a spelling Android recorders use", () => {
-    // We send audio/mp4; some recorders say x-m4a.
+    // We send audio/mp4, and some recorders say x-m4a.
     expect(isAllowedMime("audio/x-m4a")).toBe(true);
     expect(typeFromMime("audio/x-m4a")).toBe("voice");
   });
@@ -355,7 +355,7 @@ describe("video note names", () => {
     expect(isVideoNoteName(`${stem} (1).mp4`)).toBe(true);
   });
 
-  // bitchat's finished live stream is `video_<16 hex>.mp4`; a clip is clip_*.
+  // bitchat's finished live stream is `video_<16 hex>.mp4`. A clip is `clip_*`.
   it("other videos are not notes", () => {
     for (const name of [
       undefined,

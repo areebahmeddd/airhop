@@ -1,6 +1,6 @@
 //! Bridge and pluggable transport configuration.
 //!
-//! A bridge is an unlisted entry relay; a transport disguises the connection to
+//! A bridge is an unlisted entry relay. A transport disguises the connection to
 //! it. Together they let Tor work on a network that blocks it, and stop that
 //! network seeing Tor is in use.
 //!
@@ -74,7 +74,7 @@ pub fn apply(
     for bridge in &parsed {
         match bridge.get_transport() {
             // An unlisted relay with no transport. Arti spells that as the
-            // empty name; a missing one means the same.
+            // empty name, and a missing one means the same.
             None | Some("") => {}
             Some(name) => {
                 let Some(transport) = ports.shipped().into_iter().find(|(n, _)| *n == name) else {
@@ -153,7 +153,7 @@ mod test {
     use super::*;
 
     // Documentation addresses (RFC 5737, RFC 3849) and a placeholder relay
-    // identity. The value does not matter to parsing; only its shape does.
+    // identity. Only the shape of the value matters to parsing.
     const FINGERPRINT: &str = "0123456789ABCDEF0123456789ABCDEF01234567";
     const OBFS4_LINE: &str = "obfs4 192.0.2.1:443 0123456789ABCDEF0123456789ABCDEF01234567 \
         cert=abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ012345 iat-mode=0";

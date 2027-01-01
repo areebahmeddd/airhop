@@ -56,7 +56,7 @@ describe("language table", () => {
   });
 
   it("gives every language a distinct short code and endonym", () => {
-    // Both are what a user scans the picker for; a duplicate makes two rows
+    // Both are what a user scans the picker for, so a duplicate makes two rows
     // indistinguishable.
     const shorts = LANGUAGE_ORDER.map((c) => LANGUAGES[c].shortCode);
     const endonyms = LANGUAGE_ORDER.map((c) => LANGUAGES[c].endonym);
@@ -168,8 +168,8 @@ describe("device language", () => {
     ["en-US", "en"],
     ["en-GB", "en"],
     ["pt-BR", "pt-BR"],
-    // Brazil is what a bare tag means; every other region follows the
-    // European orthography.
+    // Brazil is what a bare tag means. Every other region follows the European
+    // orthography.
     ["pt-PT", "pt-PT"],
     ["pt", "pt-BR"],
     ["pt-AO", "pt-PT"],
@@ -197,7 +197,7 @@ describe("device language", () => {
     ["pa-IN", "pa"],
     // Not shipped, so falling back is the right answer.
     ["he-IL", "en"],
-    // Gurmukhi is the catalog; Pakistan reads Shahmukhi and cannot use it.
+    // Gurmukhi is the catalog. Pakistan reads Shahmukhi and cannot use it.
     ["pa-PK", "en"],
     ["pa-Arab-PK", "en"],
     // Kurdish is two scripts: the script decides, never the region.
@@ -346,8 +346,9 @@ describe("plurals", () => {
   });
 
   it("groups the count in the reading language, not the device's", () => {
-    // Grouping follows the language (English by thousand, Hindi by lakh); the
-    // digits do not, so the app never renders two numbering systems at once.
+    // Grouping follows the language (English by thousand, Hindi by lakh) but
+    // the digits do not, so the app never renders two numbering systems at
+    // once.
     useSettingsStore.setState({ language: "en" });
     expect(tPlural("mesh.peers_in_range", 12_000)).toContain("12,000");
     useSettingsStore.setState({ language: "hi" });

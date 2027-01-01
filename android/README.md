@@ -56,14 +56,14 @@ JVM tests, no device, under `app/src/test/`. They cover the pure pieces: `Framin
 cd android && ./gradlew :app:testDebugUnitTest :wear:testDebugUnitTest
 ```
 
-Keep new logic of that kind in a pure object beside its module, so it can be tested the same way.
+Keep new logic that needs no radio in a pure object beside its module, so it can be tested the same way.
 
 ## Formatting
 
 ktfmt, pinned to one version and checked in CI.
 
 ```sh
-curl -sSfL -o /tmp/ktfmt.jar https://repo1.maven.org/maven2/com/facebook/ktfmt/0.64/ktfmt-0.64-with-dependencies.jar
+curl -sSfL -o /tmp/ktfmt.jar https://repo1.maven.org/maven2/org/jetbrains/kotlinx/ktfmt/0.65.1/ktfmt-0.65.1-with-dependencies.jar
 java -jar /tmp/ktfmt.jar --kotlinlang-style app/src wear/src            # format
 java -jar /tmp/ktfmt.jar --kotlinlang-style --dry-run --set-exit-if-changed app/src wear/src  # what CI checks
 ```

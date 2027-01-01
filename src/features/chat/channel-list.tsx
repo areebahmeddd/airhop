@@ -1,6 +1,6 @@
 // Channel list screen, in two sections: Default channels (cannot be left) and
 // Your channels (channels you created or joined). Private groups are listed
-// under Direct (utils/chat-list). Tap a row to open its thread; swipe or
+// under Direct (utils/chat-list). Tap a row to open its thread. Swipe or
 // long-press it for More: info, mute and clear, plus pin and Leave for Your
 // channels.
 //
@@ -180,7 +180,7 @@ export default function ChannelList({
   const [geoCounts, setGeoCounts] = useState<Record<string, number>>({});
   // Channel -> the geohash it currently resolves to, so a row can look up the
   // cell's place name. A named channel's cell depends on location (null when
-  // off); a teleported cell is fixed.
+  // off), while a teleported cell is fixed.
   const [geoHashes, setGeoHashes] = useState<Record<string, string>>({});
   const placeNames = usePlaceNamesStore((s) => s.names);
   useEffect(() => {
@@ -379,7 +379,7 @@ export default function ChannelList({
         })();
     // Reverse-geocoded place name for this cell, e.g. "~Old Town",
     // shown between the coverage tag and the active count. Only present once the
-    // cell has a geohash (teleported always; named only with location on).
+    // cell has a geohash (always when teleported, else only with location on).
     const rowGeohash = isManualGeo ? manualGh : geoHashes[item];
     const placeName =
       rowGeohash !== undefined
@@ -388,7 +388,7 @@ export default function ChannelList({
     const isDefault = DEFAULT_CHANNEL_NAMES.has(item);
     const isPinned = isYourChannel && pinnedChannels.includes(item);
     const isMuted = mutedChannels.includes(item);
-    // #bluetooth counts Bluetooth peers in range; a geohash channel counts
+    // #bluetooth counts Bluetooth peers in range. A geohash channel counts
     // people active in its cell over Nostr.
     const isGeo = isGeoChannel(item);
     // Others only: "nearby" and "active" say who else can hear you, as the
@@ -835,7 +835,8 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
     },
     // A spacer, not space-between, pushes the chevron to the end, so the title
     // stays at ROW_INSET beside an optional badge. Bottom padding is md so the
-    // tappable header reaches MIN_TOUCH; hitSlop would reach into the first row.
+    // tappable header reaches MIN_TOUCH. hitSlop would reach into the first
+    // row.
     sectionHeader: {
       flexDirection: "row",
       alignItems: "center",

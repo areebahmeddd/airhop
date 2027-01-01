@@ -1,8 +1,8 @@
 // The seam between the platform-agnostic PTT stack and the native audio module.
 //
-// The audio itself needs devices; these are the decisions around it. When live
-// voice is unavailable or dies mid-burst, the app must not hang, throw, or
-// leave the speaker open.
+// The audio itself needs devices. These tests cover the decisions around it.
+// When live voice is unavailable or dies mid-burst, the app must not hang,
+// throw, or leave the speaker open.
 
 import NativeAirhopVoice from "@bridge/NativeAirhopVoice";
 import { NativeAudioPlayback } from "../voice-audio-backend";
@@ -142,7 +142,7 @@ describe("NativeAudioPlayback", () => {
 
   it("gives up on a burst the speaker refused, without throwing", async () => {
     // A call takes the audio session mid-burst. Retrying into a device that is
-    // not listening is pointless; the finalized voice note is the fallback.
+    // not listening is pointless. The finalized voice note is the fallback.
     native.startPlayback.mockRejectedValueOnce(new Error("audio session busy"));
     const playback = new NativeAudioPlayback();
 

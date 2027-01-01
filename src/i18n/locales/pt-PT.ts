@@ -614,7 +614,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Hoje às {time}",
   "chat.info.sending": "A enviar…",
   "chat.info.failed": "Falha ao enviar",
-  "chat.info.courier": "Levada por um amigo",
+  "chat.info.courier": "Passada a alguém por perto",
   "chat.info.courier_desc": "Entregue à malha para levar como for possível",
   "chat.info.sent": "Enviada",
   "chat.info.queued": "A aguardar para sair",
@@ -894,7 +894,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Só quem convidares pela ligação consegue ler. Fica escondido de todos os outros, até dos pares por perto.",
   "chat.info.public_privacy":
-    "Qualquer pessoa que entre consegue ler todas as mensagens. Usa uma mensagem direta para conversa privada; as diretas são encriptadas ponta a ponta.",
+    "Qualquer pessoa que entre consegue ler todas as mensagens. Usa uma mensagem direta para conversa privada. As diretas são encriptadas ponta a ponta.",
   "chat.info.remove_member": "Remover o membro",
   "chat.info.remove_member_body":
     "Remover {name} do grupo? A chave do grupo é trocada para que a pessoa já não consiga ler as mensagens novas.",
@@ -1093,7 +1093,7 @@ export const strings: Strings = {
     "Localização desligada · canais de localização só chegam a quem está perto",
   "mesh.banner.battery_saver": "Poupança de bateria · procura menos frequente",
   "mesh.banner.wipe_incomplete":
-    "Limpeza incompleta · pode ter sobrado algum dado; reabrir tenta de novo",
+    "Limpeza incompleta · pode ter sobrado algum dado, reabrir tenta de novo",
   "mesh.banner.identity_elsewhere":
     "A tua identidade também está noutro telemóvel · limpa o que não usas",
   "mesh.banner.wifi_off":
@@ -1248,7 +1248,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Montado offline a partir do ecash que já tens. Nada sai do teu saldo em definitivo até confirmares que o token chegou.",
   "wallet.send.fee_note":
-    "{spend} {unit} saem do teu saldo; os {fee} a mais cobrem a taxa da casa de emissão que a pessoa pagaria",
+    "{spend} {unit} saem do teu saldo. Os {fee} a mais cobrem a taxa da casa de emissão que a pessoa pagaria.",
   "wallet.send.qr_too_big":
     "Este token está dividido em moedas a mais para caber num código QR. Partilha ou copia, ou atualiza na casa de emissão para as juntar.",
   "wallet.send.bearer_note":
@@ -1310,12 +1310,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Não foi possível receber",
   "wallet.receive.title": "Receber ecash",
   "wallet.receive.body":
-    "Cola um token Cashu. Online é resgatado na casa de emissão de imediato; offline fica guardado e é confirmado automaticamente com a casa de emissão assim que voltares a estar online.",
+    "Cola um token Cashu. Online é resgatado na casa de emissão de imediato. Offline fica guardado e é confirmado automaticamente com a casa de emissão assim que voltares a estar online.",
   "wallet.receive.scan": "Ler um código QR de ecash",
   "wallet.receive.receiving": "A receber…",
   "wallet.receive.paste": "Colar da área de transferência",
   "wallet.receive.trust_mint_body":
-    "Adiciona {mint} só se confiares em quem a gere: uma casa de emissão guarda o Bitcoin que suporta o teu ecash. Adicioná-la precisa de Internet uma vez; depois disso, os tokens dela podem ser recebidos offline.",
+    "Adiciona {mint} só se confiares em quem a gere: uma casa de emissão guarda o Bitcoin que suporta o teu ecash. Adicioná-la precisa de Internet uma vez. Depois disso, os tokens dela podem ser recebidos offline.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1380,6 +1380,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· será movido",
   "wallet.mint.issued_by": "Emitido por",
   "wallet.mint.test_badge": "Teste",
+  "wallet.mint.notice": "Mensagem de {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Carregamento da carteira Airhop",
@@ -1401,7 +1402,7 @@ export const strings: Strings = {
     "Esta fatura expirou. Se já a pagaste, o saldo é creditado automaticamente.",
   "wallet.ln.waiting_expires": "A aguardar o pagamento · expira em {countdown}",
   "wallet.ln.withdraw_body":
-    "Cola uma fatura bolt11 e a casa de emissão paga-a com o teu ecash. Primeiro recebes a cotação da reserva de encaminhamento; o que o encaminhamento não usar volta ao teu saldo.",
+    "Cola uma fatura bolt11 e a casa de emissão paga-a com o teu ecash. Primeiro recebes a cotação da reserva de encaminhamento. O que o encaminhamento não usar volta ao teu saldo.",
   "wallet.ln.up_to": "até {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "Pagar {amount} {unit}",
@@ -1658,7 +1659,7 @@ export const strings: Strings = {
     "Não foi possível iniciar a câmara. Fecha outras aplicações de câmara e tenta de novo.",
   "wallet.scan.close": "Fechar o leitor",
   "wallet.scan.on_device":
-    "É lido neste dispositivo; nada é enviado para lado nenhum.",
+    "É lido neste dispositivo. Nada é enviado para lado nenhum.",
   "wallet.scan.aim_token": "Aponta para um código QR de ecash.",
   "wallet.scan.aim_invoice": "Aponta para o código QR de uma fatura Lightning.",
   "wallet.scan.title_token": "Ler ecash",
@@ -1804,7 +1805,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Essa fatura expirou.",
   "wallet.svc.invoice_unpaid": "A fatura ainda não foi paga.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Estado do pagamento desconhecido; será verificado de novo na próxima atualização.",
+    "{reason} Estado do pagamento desconhecido. Será verificado de novo na próxima atualização.",
   "wallet.svc.melt_change_pending": "A tua fatura foi paga.",
   "wallet.svc.melt_change_pending_body":
     "A casa de emissão ainda não devolveu a taxa de encaminhamento não usada. É resgatada automaticamente na próxima atualização, e nada se perde entretanto.",
@@ -1846,7 +1847,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Esse pagamento cita uma casa de emissão que não usas.",
   "wallet.svc.unknown_mint_body":
-    "Adiciona-a tu mesmo se confiares nela; nada é resgatado de uma casa de emissão que não escolheste.",
+    "Adiciona-a tu mesmo se confiares nela. Nada é resgatado de uma casa de emissão que não escolheste.",
   "wallet.svc.locked_undelivered":
     "Trancado na chave da pessoa mas ainda não entregue. Partilha o token desta transação para concluir.",
   "wallet.svc.swap_lost":
@@ -2250,13 +2251,11 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "O encaminhamento por Tor não está disponível nesta versão.",
   "settings.conn.tor_timeout":
-    "O Tor ainda não se ligou. Fica ligado e continua a tentar; o separador Malha diz quando estiver a encaminhar, ou se esta rede o estiver a bloquear.",
+    "O Tor ainda não se ligou. Fica ligado e continua a tentar. O separador Malha diz quando estiver a encaminhar, ou se esta rede o estiver a bloquear.",
   "settings.conn.tor_failed":
     "Não foi possível iniciar o Tor. Tenta de novo daqui a pouco.",
   "settings.conn.tor_bad_bridges":
     "O Tor não conseguiu usar estas linhas de ponte. Verifica-as ou escolhe outra ligação.",
-  "settings.conn.tor_port_busy":
-    "Outra aplicação está a usar a porta de que o Tor precisa, muitas vezes outra aplicação que corre o Tor. Fecha-a e tenta de novo.",
   "settings.tor.status": "Estado do Tor",
   "settings.tor.connection": "Ligação",
   "settings.tor.mode_off": "Direta",
@@ -2281,7 +2280,7 @@ export const strings: Strings = {
   "settings.conn.mint_clearnet":
     "Permitir o tráfego da casa de emissão pela rede aberta",
   "settings.conn.mint_clearnet_desc":
-    "No iOS o Tor só cobre o Nostr. Deixa desligado para bloquear os pedidos à casa de emissão; de qualquer forma o ecash pela malha continua a funcionar.",
+    "No iOS o Tor só cobre o Nostr. Deixa desligado para bloquear os pedidos à casa de emissão. De qualquer forma o ecash pela malha continua a funcionar.",
   "settings.conn.gateway": "Ponte de Internet",
   "settings.conn.gateway_desc":
     "Empresta a tua ligação a um telemóvel offline por perto para que ele ainda alcance os canais de localização",
@@ -2590,16 +2589,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Abrir a Política de Privacidade",
 
   // ---- Settings: support ----
-  "settings.support.card": "Cartão ou UPI",
-  "settings.support.card_desc": "Homebanking e carteiras, em todo o mundo",
-  "settings.support.card_a11y":
-    "Apoiar por cartão, UPI, homebanking ou carteira",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Mensal ou pontual, sem comissão da plataforma",
   "settings.support.sponsors_a11y": "Apoiar através do GitHub Sponsors",
   "settings.support.note":
-    "Faço o Airhop nos tempos livres. Não há investidores nem anúncios. Se te for útil, uma contribuição ajuda muito a manter o desenvolvimento ativo. De qualquer forma, todas as funcionalidades continuam gratuitas.",
+    "Faço o Airhop nos tempos livres. Não há investidores nem anúncios. Se te for útil, uma contribuição ajuda-me a continuar a trabalhar nele. De qualquer forma, todas as funcionalidades continuam gratuitas.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Versão",

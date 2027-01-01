@@ -1,4 +1,5 @@
 import DitherWave from "@/components/ui/DitherWave";
+import { useDismiss } from "@/hooks/useDismiss";
 import {
   formatShortDate,
   useDirection,
@@ -23,7 +24,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
 interface DownloadOption {
   label?: string;
@@ -144,26 +145,8 @@ function DownloadDropdown() {
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    function onPointerDown(e: PointerEvent) {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    }
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(open, close, rootRef, triggerRef);
 
   return (
     <div ref={rootRef} className="relative">
@@ -243,7 +226,7 @@ function DownloadDropdown() {
                     href={option.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => setOpen(false)}
+                    onClick={close}
                     className={`${DOWNLOAD_ROW} transition-colors duration-150 hover:bg-inner active:bg-hover`}
                   >
                     {body}

@@ -128,7 +128,7 @@ describe("simulation harness", () => {
     for (const d of [a, b, c]) d.launch();
     await world.advance(3000);
 
-    // There is one router object; what must be separate is the listener set
+    // There is one router object. What must be separate is the listener set
     // behind it. Each phone's subscriptions are filed under its own id, and
     // nothing may be registered without a device context.
     const router = eventRouter();
@@ -143,8 +143,8 @@ describe("simulation harness", () => {
     for (const d of [a, b, c]) {
       if (d.bleLinkCount() !== 2) {
         throw new Error(
-          `${d.id} believes it holds ${d.bleLinkCount()} links out of 3 in the world; ` +
-            `it is only party to 2. service=[${d.bleLinkIDs().join(",")}] ` +
+          `${d.id} believes it holds ${d.bleLinkCount()} links out of 3 in the world, ` +
+            `but is only party to 2. service=[${d.bleLinkIDs().join(",")}] ` +
             `native=[${(d.native as unknown as { liveLinkIDs: () => string[] }).liveLinkIDs().join(",")}] ` +
             `fabric=[${radio.linkedPairs().join(" ")}]`,
         );

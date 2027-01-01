@@ -99,7 +99,7 @@ export function InternetGateway() {
       </text>
       <text x={16} y={234} fontFamily={MONO} fontSize={10} fill={MUTED}>
         verified against its own Schnorr signature first. It never carries
-        anyone's private messages, because it could not read them anyway.
+        anyone's private messages.
       </text>
     </svg>
   );

@@ -1,9 +1,9 @@
 // Last-message preview text for channel and DM list rows and notifications,
 // so an attachment-only message (no caption) never renders as a blank line.
 //
-// Two shapes of one answer. A list row re-renders on a language change and takes
-// the text; the bell persists what it logs and takes the key as well, the same
-// contract as `systemKey` on ChatMessage.
+// Two shapes of one answer. A list row re-renders on a language change and
+// takes the text. The bell persists what it logs and takes the key as well, the
+// same contract as `systemKey` on ChatMessage.
 
 import {
   previewOf,
@@ -82,9 +82,9 @@ function textPreview(text: string): {
     case "cashu":
       return { key: "chat.preview.ecash", literal: "" };
     case "text":
-      // A one-line summary reads *bold* and `code` as stray punctuation
-      // rather than styled text, so the delimiters come off here; the message
-      // itself still renders them in the thread.
+      // A one-line summary reads *bold* and `code` as stray punctuation rather
+      // than styled text, so the delimiters come off here. The message itself
+      // still renders them in the thread.
       return { literal: stripFormatting(preview.text) };
   }
 }

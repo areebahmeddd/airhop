@@ -145,11 +145,11 @@ export const MMKV_STORE_IDS = [
 ] as const;
 
 // What the wipe managed to do. Only the one claim the caller must not make
-// falsely; everything else is best-effort.
+// falsely. Everything else is best-effort.
 export interface PanicWipeResult {
   // False when the OS refused to release the keys: a locked Keychain on a
   // device that has booted but not been unlocked, which is precisely the
-  // seizure case. Everything else is still destroyed; the secrets are not.
+  // seizure case. Everything else is still destroyed, but the secrets are not.
   keysDestroyed: boolean;
 }
 
@@ -180,7 +180,7 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
   beginPanicWipe();
 
   // 0a. Invalidate startup work still in flight. Stopping the watcher below
-  //     only reaches one already installed; a startup mid-relay-publish would
+  //     only reaches one already installed. A startup mid-relay-publish would
   //     install its replacement afterwards. See wipe-generation.ts.
   bumpWipeGeneration();
 
@@ -220,8 +220,8 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
   //    to fail: the Keychain is unreadable on a device that has booted but not
   //    been unlocked, which is exactly the seizure scenario the panic wipe
   //    exists for. A throw here would leave every MMKV partition, the wallet
-  //    file and the media cache on disk; continuing destroys them even if the
-  //    keys resist, and `keysDestroyed` tells the caller.
+  //    file and the media cache on disk, while continuing destroys them even if
+  //    the keys resist, and `keysDestroyed` tells the caller.
   //
   //    wipeAllSecrets walks the item registry (expo-secure-store has no
   //    clear-all), attempting each even after one fails and throwing only if
@@ -287,7 +287,7 @@ async function runPanicWipe(): Promise<PanicWipeResult> {
     // The gate holding the Nostr transport down while Tor is wanted and no
     // circuit can carry it. The wipe turns Tor off, so a gate left shut would
     // leave a fresh install with no internet half and a banner about a Tor
-    // nobody asked for. teardownTorState clears it too; this covers either
+    // nobody asked for. teardownTorState clears it too, and this covers either
     // ordering.
     nostrBlockedByTor: false,
     bridgeActive: false,

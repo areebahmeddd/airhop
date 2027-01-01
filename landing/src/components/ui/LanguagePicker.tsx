@@ -1,3 +1,4 @@
+import { useDismiss } from "@/hooks/useDismiss";
 import {
   LANGUAGE_ORDER,
   languageName,
@@ -10,7 +11,7 @@ import {
 import { rememberLanguage } from "@/lib/language-hint";
 import { Check, ChevronDown, Languages } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 const ROW = "flex w-full items-center gap-3 rounded-[10px] px-2.5 py-2";
@@ -58,38 +59,9 @@ export default function LanguagePicker() {
   const wrapper = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
+  const close = useCallback(() => setOpen(false), []);
 
-  useEffect(() => {
-    if (!open) return;
-
-    function isOutside(target: EventTarget | null) {
-      return !wrapper.current?.contains(target as Node);
-    }
-
-    function onPointerDown(e: PointerEvent) {
-      if (isOutside(e.target)) setOpen(false);
-    }
-
-    function onFocusIn(e: FocusEvent) {
-      if (isOutside(e.target)) setOpen(false);
-    }
-
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
-    }
-
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("focusin", onFocusIn);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("focusin", onFocusIn);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
+  useDismiss(open, close, wrapper, toggleRef);
 
   return (
     <div ref={wrapper} className="relative shrink-0">

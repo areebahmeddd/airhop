@@ -31,7 +31,7 @@ export function applyPresence(next: PresenceStatus, nickname: string): void {
 
   if (next === "online") {
     // Coming back from Away means the whole mesh was stopped, so it needs a
-    // real start; from Invisible only advertising was off.
+    // real start. From Invisible only advertising was off.
     if (current === "away") mesh?.start(nickname);
     // Stated unconditionally, not only on the Invisible edge. The radio
     // controller holds `discoverable` across a stop on purpose, so an outage
@@ -44,7 +44,7 @@ export function applyPresence(next: PresenceStatus, nickname: string): void {
     mesh?.stop();
     // Away stops the whole mesh, so the internet gateway can no longer relay
     // for anyone. Turn it off outright rather than leaving a green toggle that
-    // does nothing; the user re-enables it when they come back. (Tor stays as
+    // does nothing. The user re-enables it when they come back. (Tor stays as
     // set: it is a privacy preference, and silently disabling it would risk
     // clear-net traffic on return.)
     useSettingsStore.getState().setGatewayEnabled(false);

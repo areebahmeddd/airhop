@@ -190,9 +190,9 @@ private enum class PowerMode(
 // nothing but the smallest frames go out unacknowledged.
 private const val DEFAULT_ATT_MTU = 23
 
-// ATT write-command header: one byte opcode plus a two-byte handle. The usable
+// ATT write-command header: 1-byte opcode plus a 2-byte handle. The usable
 // payload of a write without response is MTU minus this, and of a notification
-// too, whose header is the same three bytes.
+// too, whose header is the same 3 bytes.
 private const val ATT_WRITE_OVERHEAD = 3
 
 // The largest frame this app puts on the radio, mirroring MAX_BLE_FRAME in
@@ -306,7 +306,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     private val inactivityTimeoutMs = 60_000L
 
     // Error disconnects, and the window they must fall inside, before a device
-    // is refused. Five in five minutes is not a flaky radio but a device that
+    // is refused. Five in 5 minutes is not a flaky radio but a device that
     // cannot hold a link, and each retry costs a slot.
     private val errorLimit = 5
     private val errorWindowMs = 5 * 60_000L
@@ -349,7 +349,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         everSpoke.add(linkID)
     }
 
-    // linkID carries the peer's MAC; the diagnostics export reads BLE logs, so never log it raw.
+    // linkID carries the peer's MAC, and the diagnostics export reads BLE logs,
+    // so never log it raw.
     private fun linkRole(linkID: String): String =
         if (linkID.startsWith("c:")) "central" else "peripheral"
 
@@ -419,7 +420,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     private fun stopDeviceMonitor() {
         monitorTask?.let { mainHandler.removeCallbacks(it) }
         monitorTask = null
-        // Silence timers are meaningless with nothing watching them; the error
+        // Silence timers are meaningless with nothing watching them. The error
         // history and blocklist are NOT cleared here, so a device that has been
         // misbehaving does not get a clean slate from a scan restart.
         lastHeardAt.clear()
@@ -740,7 +741,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         try {
             adapter?.bluetoothLeScanner?.stopScan(scanCallback)
         } catch (e: Exception) {
-            // Adapter went away underneath us; the scan is gone either way.
+            // Adapter went away underneath us. The scan is gone either way.
         }
     }
 
@@ -935,10 +936,10 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             return
         }
         // Read through the context, not the module. `currentActivity` is a
-        // property of ReactContext; the module does not re-expose it. Null when
-        // the app has no Activity in front (backgrounded, or the Activity was
-        // destroyed while a foreground service kept the process), and there is
-        // nothing to show a dialog on top of in that case.
+        // property of ReactContext that the module does not re-expose. Null
+        // when the app has no Activity in front (backgrounded, or the Activity
+        // was destroyed while a foreground service kept the process), and there
+        // is nothing to show a dialog on top of in that case.
         val activity = reactContext.currentActivity
         if (activity == null) {
             promise.resolve(false)
@@ -946,7 +947,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         }
         synchronized(this) {
             if (pendingEnablePromise != null) {
-                // A dialog is already up; a second request would strand the
+                // A dialog is already up. A second request would strand the
                 // first promise unresolved.
                 promise.resolve(false)
                 return
@@ -997,7 +998,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             promise.resolve(null)
         } catch (e: Exception) {
             // Typically the background-start restriction. The mesh runs fine in
-            // the foreground either way; the reconciler retries on the next
+            // the foreground either way, and the reconciler retries on the next
             // resume.
             Log.w(
                 TAG,
@@ -1211,7 +1212,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // an Away phone, or one off screen with background running off, stays
     // connected to its neighbors, and after a panic wipe the new identity
     // announces down the connection that carried the old one's LEAVE. Duty
-    // cycling and power changes go through stopScanCycle and keep their links;
+    // cycling and power changes go through stopScanCycle and keep their links.
     // Invisible only stops advertising.
     @ReactMethod
     fun stopScanning(promise: Promise) {
@@ -1234,8 +1235,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // signal: the queue absorbs refusals and retries them.
     //
     // `ttlMs` above zero is how long the write may wait for its turn before it
-    // is dropped silently (live media, which is worthless late); zero or less
-    // never expires. TypeScript chooses it. Native never looks at the bytes.
+    // is dropped silently (live media, which is worthless late). Zero or less
+    // never expires. TypeScript chooses it, and native never looks at the
+    // bytes.
     //
     // WRITE_BUSY means the link's queue is full. A hand-off the stack refuses
     // stays queued and is retried, so it is never reported.
@@ -1250,7 +1252,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             }
 
         // Checked here so a closed door is reported to this caller, under the
-        // codes it already branches on; the hand-off checks again, since any of
+        // codes it already branches on. The hand-off checks again, since any of
         // these can change while a write waits.
         val gatt = centralLinks[linkID]
         if (gatt != null) {
@@ -1309,7 +1311,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
 
     private enum class HandOff {
         ACCEPTED,
-        // The stack would not take it now; the head stays for a retry.
+        // The stack would not take it now. The head stays for a retry.
         REFUSED,
         // The link, its characteristic or its subscription is gone.
         GONE,
@@ -1370,7 +1372,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // link's head, so the next may go.
     private fun onHandOffComplete(linkID: String, status: Int) {
         val queue = writeQueues[linkID] ?: return
-        // CONNECTION_CONGESTED still means the stack took the bytes; resending
+        // CONNECTION_CONGESTED still means the stack took the bytes. Resending
         // them would put duplicates on air exactly when the link is saturated.
         val delivered =
             status == BluetoothGatt.GATT_SUCCESS ||
@@ -1487,7 +1489,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         try {
             gatt.requestConnectionPriority(
                 if (high) BluetoothGatt.CONNECTION_PRIORITY_HIGH
-                else BluetoothGatt.CONNECTION_PRIORITY_BALANCED
+                else BluetoothGatt.CONNECTION_PRIORITY_BALANCED,
             )
         } catch (e: SecurityException) {
             Log.e(TAG, "BLUETOOTH_CONNECT permission missing", e)
@@ -1501,7 +1503,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     // is resumed unless a headless task is running (JavaTimerManager), so the
     // process the service holds up would receive and notify but never announce,
     // relay or save. One open-ended task, held exactly as long as the service,
-    // keeps them running; its JS side never settles on its own.
+    // keeps them running. Its JS side never settles on its own.
     //
     // Touched on the UI thread only. The generation moves on every start, so a
     // stop that waited out its grace can tell the service came back meanwhile.
@@ -1518,7 +1520,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 keepAliveTaskId =
                     HeadlessJsTaskContext.getInstance(reactContext)
                         .startTask(
-                            HeadlessJsTaskConfig(KEEP_ALIVE_TASK, Arguments.createMap(), 0, true)
+                            HeadlessJsTaskConfig(KEEP_ALIVE_TASK, Arguments.createMap(), 0, true),
                         )
             } catch (e: Exception) {
                 Log.w(TAG, "Keep-alive task refused: ${e.message}")
@@ -1550,7 +1552,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     companion object {
         // The module instance backing the live JS runtime, or null if there
         // isn't one. The background notification's "Stop mesh" action is
-        // handled by a Service, which has no bridge of its own; this is how it
+        // handled by a Service, which has no bridge of its own. This is how it
         // reaches JS, so the teardown runs through the one path that knows how
         // to shut a mesh down (services/presence-service.ts).
         @Volatile private var live: AirhopBLEModule? = null
@@ -1711,7 +1713,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 // A result already queued on the main looper when stopScanning
                 // ran would otherwise dial after its central-link teardown and
                 // leave an Away or wiped phone connected. The flag stays true
-                // across duty-cycle bursts; a power-mode change lowers it only
+                // across duty-cycle bursts. A power-mode change lowers it only
                 // while it restarts the scan.
                 if (!scanningRequested) return
                 val device = result.device
@@ -1846,7 +1848,8 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                             when {
                                 // A gap means the reassembly cannot be trusted. Refusing
                                 // makes the client abort the transaction, which is a
-                                // retry; accepting delivers a corrupt frame as valid.
+                                // retry. Accepting delivers a corrupt frame as
+                                // valid.
                                 offset != state.length -> {
                                     state.failed = true
                                     BluetoothGatt.GATT_INVALID_OFFSET
@@ -1861,7 +1864,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                                 }
                             }
                         }
-                    // A prepare response echoes offset and bytes verbatim; the
+                    // A prepare response echoes offset and bytes verbatim. The
                     // client compares and aborts on mismatch.
                     if (responseNeeded) {
                         gattServer?.sendResponse(device, requestId, status, offset, value)
@@ -1869,8 +1872,9 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                     return
                 }
 
-                // A plain write. Offset is always 0 for one of these; anything else
-                // is a client doing something we have no way to reassemble.
+                // A plain write. Offset is always 0 for one of these. Anything
+                // else is a client doing something we have no way to
+                // reassemble.
                 if (offset != 0) {
                     if (responseNeeded) {
                         gattServer?.sendResponse(
@@ -1897,7 +1901,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
             }
 
             // The commit half of a long write. Only here is the reassembled frame a
-            // packet; `execute` false is the client abandoning the transaction,
+            // packet. `execute` false is the client abandoning the transaction,
             // which discards it.
             override fun onExecuteWrite(device: BluetoothDevice, requestId: Int, execute: Boolean) {
                 val linkID = "p:${device.address}"
@@ -2000,7 +2004,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
     private fun peripheralMaxFrame(linkID: String): Int =
         minOf(MAX_BLE_FRAME, (serverMtu[linkID] ?: DEFAULT_ATT_MTU) - ATT_WRITE_OVERHEAD)
 
-    // TRANSPORT_LE forces a BLE (not BR/EDR) connection; omitting it is a
+    // TRANSPORT_LE forces a BLE (not BR/EDR) connection. Omitting it is a
     // common source of spurious GATT status 133 failures. On API 37 every
     // setting is explicit: this module negotiates MTU itself, and callbacks
     // stay on the binder thread the older overload used.

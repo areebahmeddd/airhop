@@ -119,7 +119,7 @@ describe("NUT-02 input fees", () => {
 
   it("rounds the total up once, not once per input", async () => {
     // NUT-02 sums the per-input rate and rounds the TOTAL. At 100 ppk that is
-    // one sat for anything up to ten inputs and two for eleven; rounding per
+    // one sat for anything up to ten inputs and two for eleven. Rounding per
     // input would charge one each and overcharge a multi-proof spend tenfold.
     const world = new World({ seed: 3 });
     const fabric = new MintFabric(world, "https://fee-round.test");

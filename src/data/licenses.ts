@@ -42,7 +42,7 @@ const CATALOG: {
     name: string;
     license: string;
     repo: string;
-    // Only for entries npm does not install; everything else is looked up.
+    // Only for entries npm does not install. Everything else is looked up.
     version?: string;
   }[];
 }[] = [
@@ -320,7 +320,7 @@ const CATALOG: {
         name: "Natural Earth",
         version: "1:110m and 1:50m",
         license: "Public domain",
-        repo: "https://www.naturalearthdata.com",
+        repo: "https://naturalearthdata.com",
       },
     ],
   },
@@ -337,7 +337,7 @@ const CATALOG: {
       },
       {
         name: "IPtProxy",
-        version: "5.10.0",
+        version: "5.11.0",
         license: "MIT",
         repo: "https://github.com/tladesignz/IPtProxy",
       },

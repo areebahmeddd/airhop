@@ -22,12 +22,12 @@ import {
   useThemeColors,
 } from "../theme";
 
-// A row's badge sits beside 13-15pt text and takes the larger circle; one
+// A row's badge sits beside 13-15pt text and takes the larger circle. One
 // beside chrome text or on an icon stays small enough not to hide it.
 const ROW_SIZE = 18;
 const COMPACT_SIZE = 16;
 
-// Past two digits the exact count stops mattering and starts widening the pill.
+// Past 2 digits the exact count stops mattering and starts widening the pill.
 const MAX_SHOWN = 99;
 
 interface Props {

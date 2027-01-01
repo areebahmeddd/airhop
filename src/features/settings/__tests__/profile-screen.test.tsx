@@ -141,7 +141,7 @@ it("opens the QR sheet from the peer ID sheet only once that one has gone", asyn
   );
   expect(screen.getByText(t("settings.peer_id_sheet.title"))).toBeTruthy();
 
-  // The hub's own Show QR pill comes first; the sheet's is the last one.
+  // The hub's own Show QR pill comes first. The sheet's is the last one.
   const showQR = screen.getAllByRole("button", { name: t("settings.qr.show") });
   await user.press(showQR[showQR.length - 1]);
   expect(screen.queryByText(t("settings.peer_id_sheet.title"))).toBeNull();

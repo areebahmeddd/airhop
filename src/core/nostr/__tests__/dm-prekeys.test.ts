@@ -313,7 +313,7 @@ describe("a contact's keys", () => {
     lastResort: { ...batch.lastResort, createdAt: clock },
   });
 
-  // The partition outlives a test; each starts holding nothing for Bob.
+  // The partition outlives a test. Each starts holding nothing for Bob.
   beforeEach(() => new PeerDmPrekeyStore(now).forget(BOB));
 
   test("one-time keys first, each once, then the last-resort key while fresh", () => {

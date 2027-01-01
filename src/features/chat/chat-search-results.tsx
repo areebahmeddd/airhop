@@ -7,7 +7,6 @@ import { isUrgent } from "@core/mesh/wire/board-packet";
 import { t, useT, type TranslationKey } from "@i18n";
 import { directionMark } from "@i18n/layout";
 import { fillRichText } from "@i18n/rich-text";
-import { bytesToHex } from "@noble/hashes/utils.js";
 import {
   Feather,
   type FeatherIconName,
@@ -16,7 +15,7 @@ import { isDmChannel, isGroupChannel, peerIDOfDm } from "@utils/channel-key";
 
 import { getMeshService } from "@services/mesh-service";
 import { useBlockedStore } from "@store/blocked-store";
-import { useBoardStore } from "@store/board-store";
+import { noticeKey, useBoardStore } from "@store/board-store";
 import { useChatStore } from "@store/chat-store";
 import { useLocationNotesStore } from "@store/location-notes-store";
 import { useSettingsStore } from "@store/settings-store";
@@ -212,7 +211,7 @@ export default function ChatSearchResults({
 
   // Board notices + Nostr location notes, normalized with their room resolved so
   // a tapped result opens the right board. The mesh board ("") lives on
-  // #bluetooth; a cell resolves to its named channel, else the teleport key. A
+  // #bluetooth. A cell resolves to its named channel, else the teleport key. A
   // note that is the bridged copy of a board post is dropped (the post wins).
   const searchableNotices = useMemo<SearchableNotice[]>(() => {
     const mesh = getMeshService();
@@ -225,7 +224,7 @@ export default function ChatSearchResults({
     for (const p of boardPosts) {
       seen.add(`${p.geohash}|${p.content}`);
       out.push({
-        id: bytesToHex(p.postID),
+        id: noticeKey(p),
         channel: roomFor(p.geohash),
         content: p.content,
         author: p.authorNickname || "anon",

@@ -25,8 +25,8 @@ interface Props {
   // Presence dot overlaid at the bottom end corner, shown only when the peer is
   // reachable. "offline" draws nothing: absence already says it, and a gray
   // dot on every offline avatar is noise. Omit for no dot. `ringColor` should
-  // match the background the avatar sits on so the dot reads as a badge;
-  // defaults to the base background.
+  // match the background the avatar sits on so the dot reads as a badge.
+  // Defaults to the base background.
   presence?: "online" | "offline";
   ringColor?: string;
 }

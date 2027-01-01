@@ -237,7 +237,7 @@ class AirhopForegroundService : Service() {
         }
 
         // Message alerts post on their own channels, so this page touches only
-        // the notice. Some OEM builds lack it; the app's page stands in.
+        // the notice. Some OEM builds lack it, so the app's page stands in.
         fun openChannelSettings(context: Context) {
             ensureChannel(context)
             val channel =
@@ -247,7 +247,7 @@ class AirhopForegroundService : Service() {
                 context.startActivity(forApp(context, channel))
             } catch (e: ActivityNotFoundException) {
                 context.startActivity(
-                    forApp(context, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS))
+                    forApp(context, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)),
                 )
             }
         }

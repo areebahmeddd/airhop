@@ -46,7 +46,7 @@ bash "$SCRIPT_DIR/fetch-sources.sh" "$@"
 export MSYS_NO_PATHCONV=1
 
 if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
-  echo "==> Builder image is missing; building it through native/arti"
+  echo "==> Builder image is missing, so building it through native/arti"
   bash "$ARTI_DIR/build-in-container.sh" --image-only
 fi
 

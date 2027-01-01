@@ -626,7 +626,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Heute {time}",
   "chat.info.sending": "Wird gesendet…",
   "chat.info.failed": "Senden fehlgeschlagen",
-  "chat.info.courier": "Von jemandem mitgenommen",
+  "chat.info.courier": "An jemanden in der Nähe weitergegeben",
   "chat.info.courier_desc":
     "Dem Mesh zur Zustellung nach bestem Bemühen übergeben",
   "chat.info.sent": "Gesendet",
@@ -908,7 +908,7 @@ export const strings: Strings = {
   "chat.info.invite_privacy":
     "Nur Personen, die du per Link einlädst, können mitlesen. Für alle anderen bleibt der Kanal verborgen, auch für Peers in der Nähe.",
   "chat.info.public_privacy":
-    "Jeder, der beitritt, kann jede Nachricht lesen. Nutze eine Direktnachricht für private Gespräche; DMs sind Ende-zu-Ende-verschlüsselt.",
+    "Jeder, der beitritt, kann jede Nachricht lesen. Nutze eine Direktnachricht für private Gespräche. DMs sind Ende-zu-Ende-verschlüsselt.",
   "chat.info.remove_member": "Mitglied entfernen",
   "chat.info.remove_member_body":
     "{name} aus der Gruppe entfernen? Der Gruppenschlüssel wird gewechselt, sodass die Person keine neuen Nachrichten mehr lesen kann.",
@@ -1259,7 +1259,7 @@ export const strings: Strings = {
   "wallet.send.body":
     "Offline aus Ecash erstellt, das du bereits hältst. Nichts verlässt dein Guthaben endgültig, bis du bestätigst, dass der Token angekommen ist.",
   "wallet.send.fee_note":
-    "{spend} {unit} verlassen dein Guthaben; die zusätzlichen {fee} decken die Mint-Gebühr, die sonst die Empfängerseite trüge",
+    "{spend} {unit} verlassen dein Guthaben. Die zusätzlichen {fee} decken die Mint-Gebühr, die sonst die Empfängerseite trüge.",
   "wallet.send.qr_too_big":
     "Dieser Token ist auf zu viele Münzen aufgeteilt, um in einen QR-Code zu passen. Teile oder kopiere ihn stattdessen, oder aktualisiere beim Mint, um zusammenzufassen.",
   "wallet.send.bearer_note":
@@ -1321,12 +1321,12 @@ export const strings: Strings = {
   "wallet.receive.failed": "Empfang nicht möglich",
   "wallet.receive.title": "Ecash empfangen",
   "wallet.receive.body":
-    "Füge einen Cashu-Token ein. Online wird er sofort beim Mint eingelöst; offline wird er gespeichert und automatisch mit dem Mint bestätigt, sobald du wieder online bist.",
+    "Füge einen Cashu-Token ein. Online wird er sofort beim Mint eingelöst. Offline wird er gespeichert und automatisch mit dem Mint bestätigt, sobald du wieder online bist.",
   "wallet.receive.scan": "Einen Ecash-QR-Code scannen",
   "wallet.receive.receiving": "Wird empfangen…",
   "wallet.receive.paste": "Aus Zwischenablage einfügen",
   "wallet.receive.trust_mint_body":
-    "Füge {mint} nur hinzu, wenn du den Betreibern vertraust: Ein Mint hält das Bitcoin, das dein Ecash deckt. Das Hinzufügen braucht einmal Internet; danach lassen sich seine Token auch offline empfangen.",
+    "Füge {mint} nur hinzu, wenn du den Betreibern vertraust: Ein Mint hält das Bitcoin, das dein Ecash deckt. Das Hinzufügen braucht einmal Internet. Danach lassen sich seine Token auch offline empfangen.",
 
   // ---- Wallet: zap ----
   "wallet.nutzap.received_title": "+{amount} {unit}",
@@ -1391,6 +1391,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· wird verschoben",
   "wallet.mint.issued_by": "Ausgegeben von",
   "wallet.mint.test_badge": "Test",
+  "wallet.mint.notice": "Nachricht von {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop-Wallet-Aufladung",
@@ -1412,7 +1413,7 @@ export const strings: Strings = {
     "Diese Rechnung ist abgelaufen. Falls du sie bereits bezahlt hast, wird das Guthaben automatisch gutgeschrieben.",
   "wallet.ln.waiting_expires": "Warte auf Zahlung · läuft in {countdown} ab",
   "wallet.ln.withdraw_body":
-    "Füge eine bolt11-Rechnung ein, und der Mint bezahlt sie aus deinem Ecash. Zuerst wird dir die Routing-Reserve genannt; was das Routing davon nicht braucht, kommt an dein Guthaben zurück.",
+    "Füge eine bolt11-Rechnung ein, und der Mint bezahlt sie aus deinem Ecash. Zuerst wird dir die Routing-Reserve genannt. Was das Routing davon nicht braucht, kommt an dein Guthaben zurück.",
   "wallet.ln.up_to": "bis zu {amount} {unit}",
   "wallet.ln.amount_unit": "{amount} {unit}",
   "wallet.ln.pay_amount": "{amount} {unit} zahlen",
@@ -1669,7 +1670,7 @@ export const strings: Strings = {
     "Die Kamera konnte nicht gestartet werden. Schließe andere Kamera-Apps und versuche es erneut.",
   "wallet.scan.close": "Scanner schließen",
   "wallet.scan.on_device":
-    "Es wird auf diesem Gerät gelesen; nichts wird irgendwohin gesendet.",
+    "Es wird auf diesem Gerät gelesen. Nichts wird irgendwohin gesendet.",
   "wallet.scan.aim_token": "Richte die Kamera auf einen Ecash-QR-Code.",
   "wallet.scan.aim_invoice":
     "Richte die Kamera auf den QR-Code einer Lightning-Rechnung.",
@@ -1818,7 +1819,7 @@ export const strings: Strings = {
   "wallet.svc.invoice_expired": "Diese Rechnung ist abgelaufen.",
   "wallet.svc.invoice_unpaid": "Die Rechnung wurde noch nicht bezahlt.",
   "wallet.svc.payment_unknown_after":
-    "{reason} Zahlungsstatus unbekannt; wird beim nächsten Aktualisieren erneut geprüft.",
+    "{reason} Zahlungsstatus unbekannt. Wird beim nächsten Aktualisieren erneut geprüft.",
   "wallet.svc.melt_change_pending": "Deine Rechnung wurde bezahlt.",
   "wallet.svc.melt_change_pending_body":
     "Der Mint hat die ungenutzte Routing-Gebühr noch nicht zurückgegeben. Sie wird beim nächsten Aktualisieren automatisch geholt, und in der Zwischenzeit geht nichts verloren.",
@@ -1864,7 +1865,7 @@ export const strings: Strings = {
   "wallet.svc.unknown_mint":
     "Diese Zahlung nennt einen Mint, den du nicht nutzt.",
   "wallet.svc.unknown_mint_body":
-    "Füge den Mint zuerst selbst hinzu, wenn du ihm vertraust; von einem Mint, den du nicht gewählt hast, wird nichts eingelöst.",
+    "Füge den Mint zuerst selbst hinzu, wenn du ihm vertraust. Von einem Mint, den du nicht gewählt hast, wird nichts eingelöst.",
   "wallet.svc.locked_undelivered":
     "An ihren Schlüssel gebunden, aber noch nicht zugestellt. Teile den Token aus dieser Transaktion, um sie abzuschließen.",
   "wallet.svc.swap_lost":
@@ -2270,13 +2271,11 @@ export const strings: Strings = {
   "settings.conn.tor_unavailable":
     "Tor-Routing ist in diesem Build nicht verfügbar.",
   "settings.conn.tor_timeout":
-    "Tor ist noch nicht verbunden. Es bleibt an und versucht es weiter; der Mesh-Tab meldet, wenn es leitet, oder wenn dieses Netzwerk es blockiert.",
+    "Tor ist noch nicht verbunden. Es bleibt an und versucht es weiter. Der Mesh-Tab meldet, wenn es leitet, oder wenn dieses Netzwerk es blockiert.",
   "settings.conn.tor_failed":
     "Tor konnte nicht gestartet werden. Versuche es gleich noch einmal.",
   "settings.conn.tor_bad_bridges":
     "Tor konnte diese Bridge-Zeilen nicht verwenden. Prüfe sie oder wähle eine andere Verbindung.",
-  "settings.conn.tor_port_busy":
-    "Eine andere App belegt den Port, den Tor braucht, oft eine andere App mit Tor. Schließe sie und versuche es dann erneut.",
   "settings.tor.status": "Tor-Status",
   "settings.tor.connection": "Verbindung",
   "settings.tor.mode_off": "Direkt",
@@ -2300,7 +2299,7 @@ export const strings: Strings = {
   "settings.tor.retry": "Erneut versuchen",
   "settings.conn.mint_clearnet": "Mint-Verkehr über das offene Netz erlauben",
   "settings.conn.mint_clearnet_desc":
-    "Tor deckt unter iOS nur Nostr ab. Lass es aus, um Mint-Anfragen zu blockieren; Ecash über das Mesh funktioniert so oder so weiter.",
+    "Tor deckt unter iOS nur Nostr ab. Lass es aus, um Mint-Anfragen zu blockieren. Ecash über das Mesh funktioniert so oder so weiter.",
   "settings.conn.gateway": "Internet-Gateway",
   "settings.conn.gateway_desc":
     "Leihe deine Verbindung einem Telefon in der Nähe ohne Internet, damit es die Standortkanäle trotzdem erreicht",
@@ -2612,16 +2611,12 @@ export const strings: Strings = {
   "settings.help.privacy_a11y": "Datenschutzerklärung öffnen",
 
   // ---- Settings: support ----
-  "settings.support.card": "Karte oder UPI",
-  "settings.support.card_desc": "Onlinebanking und Wallets, weltweit",
-  "settings.support.card_a11y":
-    "Mit Karte, UPI, Onlinebanking oder Wallet unterstützen",
   "settings.support.sponsors": "GitHub Sponsors",
   "settings.support.sponsors_desc":
     "Monatlich oder einmalig, ohne Plattformgebühr",
   "settings.support.sponsors_a11y": "Über GitHub Sponsors unterstützen",
   "settings.support.note":
-    "Ich baue Airhop in meiner Freizeit. Es gibt keine Investoren und keine Werbung. Wenn es dir nützt, hilft ein Beitrag sehr dabei, die Entwicklung am Laufen zu halten. Jede Funktion bleibt so oder so kostenlos.",
+    "Ich baue Airhop in meiner Freizeit. Es gibt keine Investoren und keine Werbung. Wenn es dir nützt, hilft mir ein Beitrag, weiter daran zu arbeiten. Jede Funktion bleibt so oder so kostenlos.",
 
   // ---- Settings: about and version ----
   "settings.about.version": "Version",

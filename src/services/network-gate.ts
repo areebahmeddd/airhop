@@ -3,7 +3,7 @@
 // Predicates rather than one verdict, because the sites compose them
 // differently. The OS geocoder refuses a Tor claim on both platforms, since it
 // runs in a system process no app proxy reaches. A Blossom request refuses it
-// on iOS only, where nothing but the Nostr socket is proxied; on Android the
+// on iOS only, where nothing but the Nostr socket is proxied. On Android the
 // request rides Tor. All refuse with the internet off.
 //
 // Stores only, no native module, so the panic wipe and the stores that import
@@ -27,7 +27,7 @@ export function torClaimed(): boolean {
   );
 }
 
-// An onion name resolves only inside Tor (RFC 7686); anywhere else it would
+// An onion name resolves only inside Tor (RFC 7686). Anywhere else it would
 // reach the system resolver. Android requests ride Tor once it is claimed, and
 // on iOS only the Nostr socket does.
 export function onionReachable(): boolean {

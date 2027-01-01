@@ -81,7 +81,7 @@ describe("updateRssi", () => {
 });
 
 describe("a peer on a link we hold", () => {
-  // A phone in the background announces once a minute or less; its link
+  // A phone in the background announces once a minute or less. Its link
   // dropping, not its silence, is what ends its presence.
   it("keeps a peer on a held link through a sweep until the link drops", () => {
     jest.useFakeTimers();

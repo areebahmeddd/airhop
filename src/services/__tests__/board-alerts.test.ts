@@ -15,9 +15,9 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-function notice(postID: string, channel = "#bluetooth") {
+function notice(noticeKey: string, channel = "#bluetooth") {
   return {
-    postID,
+    noticeKey,
     channel,
     authorNickname: "alice",
     content: "water at gate 3",
@@ -117,7 +117,7 @@ describe("noteUrgentNotice", () => {
     });
     jest.runAllTimers();
     const text = lines("#bluetooth")[0].systemVars?.content as string;
-    // The 120th code point is the virama, so the cut ends on it; with nothing
+    // The 120th code point is the virama, so the cut ends on it. With nothing
     // after it to join, it is backed off and the bare consonant stays.
     expect(text).toBe("x".repeat(118) + "\u0915…");
   });

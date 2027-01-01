@@ -1,7 +1,7 @@
 // Arti-based Tor integration for Airhop.
 //
-// Boots the embedded Tor client from native/arti and exposes its SOCKS5 proxy
-// on 127.0.0.1:39050. AirhopRelaySocket is the one path through that port.
+// Boots the embedded Tor client from native/arti, whose SOCKS5 proxy listens on
+// a loopback port. AirhopRelaySocket is the one path through that port.
 //
 // Binary dependency: ios/Frameworks/arti.xcframework, built by
 // native/arti/build-apple.sh from native/arti/src. The header beside the
@@ -22,13 +22,13 @@ import OSLog
 //
 // Bound by symbol rather than through a bridging header, which keeps the Xcode
 // target free of a modulemap for a handful of functions. A missing symbol is a
-// link error; what the linker cannot catch is one present in a device slice and
+// link error. What the linker cannot catch is one present in a device slice and
 // absent from a simulator slice, which build-apple.sh checks for.
 
 @_silgen_name("airhop_tor_start")
 private func airhop_tor_start(
   _ dataDir: UnsafePointer<CChar>,
-  _ socksPort: UInt16,
+  _ socksSecret: UnsafePointer<CChar>,
   _ bridgeLines: UnsafePointer<CChar>?,
   _ obfs4Port: UInt16,
   _ snowflakePort: UInt16,
@@ -48,13 +48,12 @@ private func airhop_tor_status() -> Int32
 private func airhop_tor_summary(_ buf: UnsafeMutablePointer<CChar>, _ len: Int32) -> Int32
 
 /// Return codes from the native client, mirroring AIRHOP_TOR_* in
-/// native/arti/src/lib.rs. Only the ones the app distinguishes are named; every
+/// native/arti/src/lib.rs. Only the ones the app distinguishes are named. Every
 /// other failure is reported by its number.
 enum AirhopTorRC {
   static let ok: Int32 = 0
   static let alreadyRunning: Int32 = -1
   static let dataDir: Int32 = -2
-  static let bind: Int32 = -5
   static let bridgeLine: Int32 = -7
   static let bridgeTransport: Int32 = -8
 }
@@ -78,9 +77,11 @@ struct ArtiStatus {
   let ready: Bool
   let blocked: Bool
   /// Circuits run through a bridge rather than a public relay. Decoded so the
-  /// struct mirrors the whole status word; nothing reads it.
+  /// struct mirrors the whole status word, though nothing reads it.
   let bridged: Bool
   let progress: Int
+  /// The SOCKS listener's loopback port, 0 while nothing is running.
+  let port: UInt16
 
   // Mirrors AIRHOP_TOR_STATUS_* in native/arti/src/lib.rs.
   private static let bitRunning: Int32 = 1 << 0
@@ -88,6 +89,7 @@ struct ArtiStatus {
   private static let bitBlocked: Int32 = 1 << 2
   private static let bitBridged: Int32 = 1 << 3
   private static let progressShift: Int32 = 8
+  private static let portShift: Int32 = 16
 
   init(packed: Int32) {
     running = packed & Self.bitRunning != 0
@@ -95,6 +97,7 @@ struct ArtiStatus {
     blocked = packed & Self.bitBlocked != 0
     bridged = packed & Self.bitBridged != 0
     progress = Int((packed >> Self.progressShift) & 0xFF)
+    port = UInt16(truncatingIfNeeded: packed >> Self.portShift)
   }
 
   /// Safe to read at any time, including before a start and after a stop.
@@ -125,16 +128,17 @@ extension Notification.Name {
   public static let AirhopTorDidStall = Notification.Name("AirhopTorDidStall")
 }
 
-// MARK: - SOCKS endpoint
+// MARK: - SOCKS secret
 
 /// Outside the manager because AirhopRelaySocket reads it off the main actor, and
-/// the manager is @MainActor. Both sides read these, so the port cannot drift.
-enum AirhopTorEndpoint {
-  /// 39050, not 9050, to stay clear of a separately installed Tor on the
-  /// conventional port. bitchat uses the same port, so with Tor on in both
-  /// apps the second start is refused as `tor_port_busy`.
-  static let socksHost = "127.0.0.1"
-  static let socksPort = 39050
+/// the manager is @MainActor.
+enum AirhopTorSecret {
+  /// The password Arti's listener is started with, so no other process can use
+  /// it. New with every launch and never stored.
+  static let value: String = {
+    var random = SystemRandomNumberGenerator()
+    return (0..<2).map { _ in String(format: "%016llx", random.next() as UInt64) }.joined()
+  }()
 }
 
 // MARK: - TorManager
@@ -246,15 +250,17 @@ public final class AirhopTorManager: ObservableObject {
         return
       }
       let rc = dir.withCString { dirPtr in
-        lines.withCString { linesPtr in
-          airhop_tor_start(
-            dirPtr,
-            UInt16(AirhopTorEndpoint.socksPort),
-            linesPtr,
-            ports[.obfs4] ?? 0,
-            ports[.snowflake] ?? 0,
-            ports[.webtunnel] ?? 0
-          )
+        AirhopTorSecret.value.withCString { secretPtr in
+          lines.withCString { linesPtr in
+            airhop_tor_start(
+              dirPtr,
+              secretPtr,
+              linesPtr,
+              ports[.obfs4] ?? 0,
+              ports[.snowflake] ?? 0,
+              ports[.webtunnel] ?? 0
+            )
+          }
         }
       }
       // Wound back here rather than on the main actor below, because
@@ -274,7 +280,7 @@ public final class AirhopTorManager: ObservableObject {
         // Already running is a success. startIfNeeded reads the
         // status before dispatching, so the JS toggle and the path
         // monitor arriving together both see a stopped client and both
-        // start; the second gets this code back.
+        // start. The second gets this code back.
         guard rc == AirhopTorRC.ok || rc == AirhopTorRC.alreadyRunning else {
           // Arti never started, so no bootstrap will run and no
           // deadline will elapse. Without reporting it here the banner

@@ -142,16 +142,16 @@ export function VoiceBurst() {
         w={226}
         h={60}
         label="late joiners catch up"
-        sub="and old clients still hear it"
+        sub="even with live voice off"
       />
 
       <text x={16} y={272} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        The two paths are not alternatives. Live frames give you sub-second
-        audio; the note that follows is what makes delivery
+        In the room and in DMs, both paths always run. Live frames give you
+        sub-second audio, and the note that follows
       </text>
       <text x={16} y={288} fontFamily={MONO} fontSize={10} fill={MUTED}>
-        reliable. If the note arrives after a complete burst it silently
-        replaces the partial file, with no second message.
+        is what makes delivery reliable. Live audio leaves nothing in the chat,
+        so the note is also the record of what was said.
       </text>
     </svg>
   );

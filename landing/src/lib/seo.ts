@@ -4,23 +4,34 @@ import {
   LANGUAGES,
   localizedPath,
   type LanguageCode,
+  type Translator,
 } from "../i18n/index.ts";
 import type { TranslationKey } from "../i18n/locales/types.ts";
+import { BLOG_POSTS, postPath, type BlogPost } from "./blog.ts";
 import { SITE_URL } from "./links.ts";
 
-export const LAST_UPDATED = "2026-12-01";
+export const LAST_UPDATED = "2027-01-01";
 
-export interface PageSeo {
+interface BasePage {
   path: string;
-  titleKey: TranslationKey;
-  descriptionKey: TranslationKey;
   type: "website" | "article";
-  breadcrumbKey?: TranslationKey;
   noIndex?: boolean;
   translated?: boolean;
 }
 
-export const SEO: Record<string, PageSeo> = {
+interface CatalogPage extends BasePage {
+  titleKey: TranslationKey;
+  descriptionKey: TranslationKey;
+  breadcrumbKey?: TranslationKey;
+}
+
+export interface PostPage extends BasePage {
+  post: BlogPost;
+}
+
+export type PageSeo = CatalogPage | PostPage;
+
+export const SEO: Record<string, CatalogPage> = {
   "/": {
     path: "/",
     titleKey: "seo.home.title",
@@ -34,6 +45,13 @@ export const SEO: Record<string, PageSeo> = {
     descriptionKey: "seo.architecture.description",
     type: "article",
     breadcrumbKey: "seo.architecture.breadcrumb",
+  },
+  "/blog": {
+    path: "/blog",
+    titleKey: "seo.blog.title",
+    descriptionKey: "page.blog.meta",
+    type: "website",
+    breadcrumbKey: "page.blog.title",
   },
   "/faq": {
     path: "/faq",
@@ -73,7 +91,26 @@ export const NOT_FOUND_SEO: PageSeo = {
   noIndex: true,
 };
 
-export const PAGES: PageSeo[] = Object.values(SEO);
+export const POST_PAGES: PostPage[] = BLOG_POSTS.map((post) => ({
+  path: postPath(post),
+  type: "article",
+  post,
+}));
+
+export const PAGES: PageSeo[] = [...Object.values(SEO), ...POST_PAGES];
+
+export function pageText(page: PageSeo, T: Translator) {
+  return "post" in page
+    ? {
+        title: `${page.post.title} — Airhop`,
+        description: page.post.description,
+      }
+    : { title: T(page.titleKey), description: T(page.descriptionKey) };
+}
+
+export function lastModified(page: PageSeo): string {
+  return "post" in page ? (page.post.updated ?? page.post.date) : LAST_UPDATED;
+}
 
 export function canonicalUrl(language: LanguageCode, path: string): string {
   const localized = localizedPath(language, path);
@@ -97,25 +134,33 @@ export function alternates(path: string): Alternate[] {
   return [...links, { hrefLang: "x-default", href: canonicalUrl("en", path) }];
 }
 
+function breadcrumbs(page: PageSeo, T: Translator) {
+  if ("post" in page) {
+    return [
+      { name: T("page.blog.title"), path: "/blog" },
+      { name: page.post.title, path: page.path },
+    ];
+  }
+  return page.breadcrumbKey
+    ? [{ name: T(page.breadcrumbKey), path: page.path }]
+    : [];
+}
+
 export function breadcrumbSchema(page: PageSeo, language: LanguageCode) {
-  if (!page.breadcrumbKey) return null;
   const T = getT(language);
+  const trail = breadcrumbs(page, T);
+  if (trail.length === 0) return null;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: T("seo.breadcrumb.home"),
-        item: canonicalUrl(language, "/"),
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: T(page.breadcrumbKey),
-        item: canonicalUrl(language, page.path),
-      },
-    ],
+      { name: T("seo.breadcrumb.home"), path: "/" },
+      ...trail,
+    ].map(({ name, path }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: canonicalUrl(language, path),
+    })),
   };
 }

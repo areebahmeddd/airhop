@@ -6,7 +6,7 @@
 // and its `radio` already means this phone (the radar's center, the Mesh tab).
 //
 // Colorless on purpose. Avatar tints itself from the peer ID so a crowd looks
-// like a crowd; equipment should recede instead.
+// like a crowd, but equipment should recede.
 //
 // Hidden from screen readers: the icon is a private-use character, and every
 // place that draws it says "relay node" in words beside it.

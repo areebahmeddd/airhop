@@ -316,7 +316,7 @@ test("BL04 couriered mail from a blocked peer still spends its one-time key", as
   radio.setTopology([["alice", "carrier"]]);
   await s.world.advance(90_000);
   const status = alice.send(`dm:${bob.peerID}`, "from behind the block");
-  s.check("a courier took it", status === "carried", `status=${status}`);
+  s.check("a courier was handed it", status === "carried", `status=${status}`);
 
   interface Carried {
     courier: { size: number; envelopes: { prekeyID?: number }[] };
@@ -795,7 +795,7 @@ test("BL10 a block made while the mesh was stopped still drops the mail queued f
   await s.world.advance(5_000);
   s.check("the second DM waits in the outbox", alice.outboxSize() === 1);
 
-  // Away stops the mesh; the block lands while nothing is subscribed.
+  // Away stops the mesh, so the block lands while nothing is subscribed.
   const mesh = alice.mesh as unknown as {
     stop: () => void;
     start: (nickname: string) => void;

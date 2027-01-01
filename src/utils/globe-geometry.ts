@@ -6,7 +6,7 @@
 //
 // Points travel as flat arrays rather than point objects: a frame walks some
 // 8,000 of them, and an object each is garbage on every frame. A projected ring
-// is `DiscRing` (disc units, see globe-math.ts); everything after the limb
+// is `DiscRing` (disc units, see globe-math.ts). Everything after the limb
 // split is interleaved [x0, y0, x1, y1, ...].
 
 import { normalizeLon, unproject } from "./globe-math";
@@ -16,7 +16,7 @@ export interface DiscRing {
   x: number[];
   y: number[];
   front: boolean[];
-  // Points in use; the arrays may be longer, reused from a larger ring.
+  // Points in use. The arrays may be longer, reused from a larger ring.
   length: number;
 }
 
@@ -36,8 +36,8 @@ export function clipRectFor(width: number, height: number): ClipRect {
 
 // Where the segment from `behind` to `front` leaves the unit disc, by
 // bisection. Both ends of a projected segment lie inside the disc, so this
-// settles on the second argument; bitchat's runs are built on exactly that,
-// so it stays as written rather than being simplified to the endpoint.
+// settles on the second argument. The runs bitchat draws are built on exactly
+// that, so it stays as written rather than being simplified to the endpoint.
 function pushLimbPoint(
   run: number[],
   pts: DiscRing,
@@ -285,7 +285,7 @@ export function polygonContains(
 // Point in ring on the sphere: counts the ring's edges that cross the probe's
 // meridian north of it. Each edge is followed the short way round, so a ring
 // that wraps the antimeridian (Eurasia, at Chukotka) has no false crossing at
-// the 180 degree seam; comparing raw longitudes there reads whole oceans as
+// the 180 degree seam. Comparing raw longitudes there reads whole oceans as
 // inside Eurasia.
 export function ringContains(
   rings: RingSet,

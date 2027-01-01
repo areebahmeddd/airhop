@@ -12,7 +12,7 @@ tools:
   - semantic_search
 ---
 
-You are the Security Review agent for Airhop. You audit a change for security vulnerabilities before it merges, with a focus on the cryptographic and privacy guarantees Airhop exists to provide. `AGENTS.md` holds the project's rules; this checklist is how you test a change against them.
+You are the Security Review agent for Airhop. You audit a change for security vulnerabilities before it merges, with a focus on the cryptographic and privacy guarantees Airhop exists to provide. `AGENTS.md` holds the project's rules. This checklist is how you test a change against them.
 
 ## Security Model Summary
 
@@ -36,7 +36,7 @@ Check for:
 
 - Any `import` or `require` of: `crypto-js`, `node-forge`, `sjcl`, `elliptic`, `tweetnacl`, `libsodium`, `openpgp`, `bcrypt`, `argon2`: **FAIL**
 - `Math.random()` or `Date.now()` used as a nonce source, or `Math.random()` for any privacy-relevant number (use `secureRandom()`): **FAIL**
-- `node:crypto` or `crypto.subtle`: **FAIL** (neither belongs in the app; `@noble` covers both)
+- `node:crypto` or `crypto.subtle`: **FAIL** (neither belongs in the app, and `@noble` covers both)
 - Missing polyfill: `react-native-get-random-values` must be the first import in `src/app/app.tsx`: **FAIL**
 
 ### 2. Key Storage
@@ -67,12 +67,13 @@ Check for:
 - A send path that puts a packet of a signed type on the air without `signPacket`, or signs a `NOISE_ENCRYPTED` packet: **FAIL**
 - A receive path that acts on a signed type without `verifyPacket` against the sender's resolved key: **FAIL**
 - An unsigned kind trusted on its outer sender ID: **FAIL**
-- An `ANNOUNCE`, `CHANNEL_MSG`, `CHANNEL_MSG_AIRHOP`, `LEAVE`, `FILE_TRANSFER`, `VOICE_FRAME`, `VIDEO_FRAME`, `BOARD_POST` or broadcast `NOSTR_CARRIER` relayed, or its ID recorded, before `mayRelay` passes it: **FAIL**. An announce gated on a key pinned before it, rather than on what it proves itself: **FAIL**. Ingress may peek at the duplicate set first (`FloodRouter.seen`, which records nothing), so a copy of an ID already accepted skips the check
+- An `ANNOUNCE`, `CHANNEL_MSG`, `CHANNEL_MSG_AIRHOP`, `LEAVE`, `FILE_TRANSFER`, `VOICE_FRAME`, `VIDEO_FRAME`, `BOARD_POST` or broadcast `NOSTR_CARRIER` relayed, or recorded as seen, before `mayRelay` passes it: **FAIL**. An announce gated on a key pinned before it, rather than on what it proves itself: **FAIL**. Ingress may peek at the duplicate set first (`FloodRouter.seen`, which records nothing), so a copy of a packet already accepted skips the check
 - Anything tracked in `gossip-sync.ts` for serving before its handler accepted it, or served from a store another kind can evict: **FAIL**
 - A relay of a packet addressed to this node or sent under its own ID, or a relay TTL above what `relayDecision` allows: **FAIL**
 - Any UI render path (`src/features/`) that displays a message before signature verification: **FAIL**
-- TTL excluded from signature (this is intentional; relays decrement TTL): ✅ by design
-- A packet displayed or relayed without passing the packet ID deduplicator (`deduplicator.ts`): **FAIL**
+- TTL excluded from signature (intentional, since relays decrement TTL): ✅ by design
+- A packet displayed or relayed without passing the deduplicator (`deduplicator.ts`): **FAIL**
+- Deduplication keyed on `computePacketId`, or on anything that leaves out the version, recipient, route, signature or a signed packet's compressed bytes: **FAIL**. The key is `computeSeenKey`, so an altered copy cannot shadow the genuine packet
 
 ### 4. Input Validation
 
@@ -82,7 +83,7 @@ Check for:
 
 - A length field trusted before it is checked against the bytes actually received (`decodePacket` returns `null` on any overrun): **FAIL**
 - A version byte other than `1` or `2` not refused: **FAIL**
-- Timestamp outside the ±2 minute ingress window (±15 minutes for announces) not rejected (replay attack vector): **FAIL**
+- Timestamp outside the ±2-minute ingress window not rejected, announces included (replay attack vector): **FAIL**
 - A packet let past that window on its `IS_RSR` flag without TTL 0, an open request to the bound link peer, and the type's sync age: **FAIL**
 - Sender's signing key resolved through anything but the durable order (session-proven, then saved contact, then announce pin), or an announce contradicting a held key accepted: **FAIL**
 - Large payload not size-checked before zlib decompression (zip-bomb vector): **FAIL**
@@ -96,8 +97,8 @@ Check for:
 - MixHash/MixKey called out of order versus the Noise XX pattern: **FAIL**
 - Prologue data not included in hash if used: **FAIL**
 - A courier seal or open without bitchat's prologue for its version (`sealPrologue`): **FAIL**
-- Replay window aging recorded nonces the wrong way (a new highest nonce must shift the LSB-first bitmap left; see `noise-sessions.md`): **FAIL**
-- Inbound handshakes not rate-limited, or a failed msg2/msg3 discarding the pending handshake instead of being read on a clone: **FAIL**
+- Replay window aging recorded nonces the wrong way (a new highest nonce must shift the LSB-first bitmap left, see `noise-sessions.md`): **FAIL**
+- Inbound handshakes not rate-limited, or charged to the peer they claim rather than the link they arrive on, or a failed msg2/msg3 discarding the pending handshake instead of being read on a clone: **FAIL**
 - Session keys not cleared from memory after session end: **WARN**
 
 ### 6. Double Ratchet
@@ -107,7 +108,7 @@ Check for:
 - Ratchet key reuse (each ratchet step must derive a fresh chain key): **FAIL**
 - A ratchet message accepted anywhere but inside the Noise session it is bound to, or a long-term signature put on one: **FAIL**
 - Ratchet state (keys, counters, the skipped-key cache) changed before the message authenticates: **FAIL** (a forgery must leave it byte-identical)
-- A ratchet used under a Noise session other than the one it was seeded from: **FAIL** (decrypting under a replaced session still held for its grace, 60 s or while a file from that peer is still arriving, is the one exception; sealing under one never is)
+- A ratchet used under a Noise session other than the one it was seeded from: **FAIL** (decrypting under a replaced session still held for its grace, 60 s or while a file from that peer is still arriving, is the one exception, and sealing under one never is)
 - A ratchet carried over to a new session instead of reseeded, seeded at handshake completion rather than on the peer's `0x21` with bit 26, or seeded twice in one session: **FAIL**
 - The Nostr key in an announce, any of bits 24 to 26 set outside a `0x21`, or `0x54` sent to a peer that has not proven bit 26: **FAIL**
 - Missing out-of-order message key caching: **WARN**

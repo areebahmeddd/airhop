@@ -116,7 +116,7 @@ describe("findTokensInText", () => {
   // base64url ends about one token in 192 with "-", which no word boundary
   // can follow, so the token is found whole and the full stop after it left.
   it("finds a token ending in a dash whole, before a full stop", () => {
-    // The memo closes the encoding: one ending in "~" (0x7e, low six bits 62)
+    // The memo closes the encoding: one ending in "~" (0x7e, low 6 bits 62)
     // and aligned to a whole base64 group ends the token in "-".
     let token = "";
     for (let pad = 0; pad < 3 && !token.endsWith("-"); pad++) {
@@ -573,8 +573,8 @@ describe("satsToBtc", () => {
 
 describe("token QR", () => {
   it("encodes the cashu: URI, once, whatever form it was given", () => {
-    // A phone's camera app routes a URI to the wallet that claims its scheme;
-    // bare text goes to whatever the camera offers for text.
+    // A phone's camera app routes a URI to the wallet that claims its scheme,
+    // while bare text goes to whatever the camera offers for text.
     const token = realToken([8]);
     expect(tokenQrPayload(token)).toBe(`cashu:${token}`);
     expect(tokenQrPayload(`cashu:${token}`)).toBe(`cashu:${token}`);
@@ -642,7 +642,7 @@ describe("selectProofsForAmount", () => {
   });
 
   it("trims redundant proofs from an inexact covering set", () => {
-    // 1 + 32 covers 10; the 1 is unnecessary once the 32 is in.
+    // 1 + 32 covers 10, but the 1 is unnecessary once the 32 is in.
     const result = selectProofsForAmount(proofSet([1, 32]), 10);
     expect(result?.selected).toHaveLength(1);
     expect(result?.total).toBe(32);
@@ -757,7 +757,7 @@ describe("isLikelyTestMint", () => {
   });
 
   // "latest" contains "test" but is not a test mint. Substring matching would
-  // get this wrong; the word boundaries are what make it safe.
+  // get this wrong. The word boundaries are what make it safe.
   it("does not match a word that merely contains test", () => {
     expect(
       isLikelyTestMint({

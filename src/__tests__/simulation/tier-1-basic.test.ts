@@ -1,5 +1,5 @@
 // Tier A: the app working, with nothing going wrong. Each scenario is something
-// a user does in the first five minutes: turn the app on, see somebody, say
+// a user does in the first 5 minutes: turn the app on, see somebody, say
 // something, get a reply. If one fails, fix it before reading a failure in
 // tiers B and C.
 

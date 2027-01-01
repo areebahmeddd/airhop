@@ -5,7 +5,7 @@
 // DELIVERED went missing resends the same ID from its outbox for up to
 // OUTBOX_TTL_MS. Without this record, an expired message would return as new,
 // with a fresh arrival time and a notification. chat-store writes it as a sweep
-// removes rows and reads it in addMessage, which refuses the resend; the
+// removes rows and reads it in addMessage, which refuses the resend. The
 // receive path still acknowledges it, so the sender stops.
 //
 // Kept like the Nostr inbox records (core/nostr/processed-events): one MMKV key

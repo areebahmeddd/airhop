@@ -13,7 +13,7 @@
 // decryption failure and gets diagnosed as a network problem.
 //
 // Nothing here touches the wire format. Base64 is how bytes cross the native
-// bridge and how text-only transports carry binary; the packet encoder works in
+// bridge and how text-only transports carry binary. The packet encoder works in
 // bytes throughout.
 
 // Standard base64 (RFC 4648 section 4), padded.

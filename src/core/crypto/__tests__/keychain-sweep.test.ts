@@ -79,8 +79,8 @@ describe("sweepOrphanedSecrets", () => {
     );
   });
 
-  // The mesh can mint and publish a prekey batch right after onboarding; a
-  // late delete would drop keys peers are already sealing to.
+  // The mesh can mint and publish a prekey batch right after onboarding. A late
+  // delete would drop keys peers are already sealing to.
   it("never touches the prekeys", async () => {
     mockDelete.mockResolvedValue(undefined);
     mockGet.mockResolvedValue(null);

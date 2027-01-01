@@ -1,4 +1,4 @@
-// Drawn over the app root while the app lock is engaged; Modals stand down
+// Drawn over the app root while the app lock is engaged. Modals stand down
 // through AppModal. The covered phase shows the same face without asking.
 // Prompts once per lock, only in front: the OS refuses one from the background.
 
@@ -21,7 +21,7 @@ export default function LockScreen(): React.JSX.Element | null {
   const authenticating = useAppLockStore((s) => s.authenticating);
 
   // Runs per generation. The listener covers a cold start rendered before the
-  // app reports active; promptIfDue asks once per generation either way.
+  // app reports active. promptIfDue asks once per generation either way.
   useEffect(() => {
     if (phase !== "locked") return;
     if (AppState.currentState === "active") promptIfDue();

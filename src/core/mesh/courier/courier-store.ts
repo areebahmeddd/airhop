@@ -8,23 +8,23 @@
 // public mailbag.
 //
 // This module owns the envelope and the bag it sits in: wire format, routing
-// tag, trust tiers, pool bounds, spray budget. Sealing and packet building stay
-// in mesh-service, which seals once per send pass and addresses the same bytes
-// to every courier in it. That is what lets `deposit` recognize the copies as
-// one envelope, so nothing here may re-seal.
+// tag, seal prologues, trust tiers, pool bounds, spray budget. Sealing and
+// packet building stay in mesh-service, which seals once per send pass and
+// addresses the same bytes to every courier in it. That is what lets `deposit`
+// recognize the copies as one envelope, so nothing here may re-seal.
 //
 // Envelope wire format (COURIER_ENV payload, and a kind 1401 drop's content):
 // TLVs of [type u8][length u16 BE][value].
 //   0x01  recipient tag   HMAC-SHA256(recipientNoisePub, dayEpoch)[0:16]
 //   0x02  expiry          Unix milliseconds, u64 BE
 //   0x03  ciphertext      Noise X sealed payload
-//   0x04  copies          spray-and-wait budget, u8; omitted at 1 (carry-only)
-//   0x05  prekey ID       one-time prekey sealed to (v2); absent for a static seal
+//   0x04  copies          spray-and-wait budget, u8, omitted at 1 (carry-only)
+//   0x05  prekey ID       one-time prekey sealed to (v2), absent for a static seal
 
 import { equalBytes } from "@noble/curves/utils.js";
 import { hmac } from "@noble/hashes/hmac.js";
 import { sha256 } from "@noble/hashes/sha2.js";
-import { bytesToHex, hexToBytes } from "@noble/hashes/utils.js";
+import { bytesToHex, concatBytes, hexToBytes } from "@noble/hashes/utils.js";
 import { getStorage } from "@store/mmkv";
 import { base64ToBytes, bytesToBase64 } from "../../encoding/base64";
 
@@ -61,26 +61,29 @@ const REMOTE_HANDOVER_COOLDOWN_MS = 10 * 60 * 1000;
 
 // ---- Seal prologues ----
 
-// The Noise X prologues. A static seal (v1) and a one-time-prekey seal (v2)
-// differ, and the v2 one binds the prekey ID, so a ciphertext cannot be opened
-// against another prekey.
+// The Noise X prologues. The prekey one binds the prekey ID, so a ciphertext
+// opens against no other prekey, and the recipient's static key. Without that
+// key, someone could publish another person's prekey as their own and pass on
+// the mail sealed to it as if it had been written to that person.
 export const COURIER_PROLOGUE = new TextEncoder().encode("bitchat-courier-v1");
-const PREKEY_PROLOGUE_PREFIX = new TextEncoder().encode("bitchat-prekey-v1");
+const PREKEY_PROLOGUE_PREFIX = new TextEncoder().encode("bitchat-prekey-v2");
 
-export function prekeyPrologue(prekeyID: number): Uint8Array {
-  const out = new Uint8Array(PREKEY_PROLOGUE_PREFIX.length + 4);
-  out.set(PREKEY_PROLOGUE_PREFIX, 0);
-  new DataView(out.buffer).setUint32(
-    PREKEY_PROLOGUE_PREFIX.length,
-    prekeyID >>> 0,
-    false,
-  );
-  return out;
+function prekeyPrologue(
+  prekeyID: number,
+  recipientNoisePubKey: Uint8Array,
+): Uint8Array {
+  const id = new Uint8Array(4);
+  new DataView(id.buffer).setUint32(0, prekeyID >>> 0, false);
+  return concatBytes(PREKEY_PROLOGUE_PREFIX, id, recipientNoisePubKey);
 }
 
-// The prologue an envelope was sealed under, from its prekey ID TLV.
-export function sealPrologue(prekeyID: number | undefined): Uint8Array {
-  return prekeyID === undefined ? COURIER_PROLOGUE : prekeyPrologue(prekeyID);
+export function sealPrologue(
+  prekeyID: number | undefined,
+  recipientNoisePubKey: Uint8Array,
+): Uint8Array {
+  return prekeyID === undefined
+    ? COURIER_PROLOGUE
+    : prekeyPrologue(prekeyID, recipientNoisePubKey);
 }
 
 // ---- Recipient tag ----
@@ -209,7 +212,7 @@ export function decodeEnvelopePayload(
         if (len > 0 && len <= MAX_ENVELOPE_BYTES) ciphertext = value;
         break;
       case ENV_TLV_COPIES:
-        // Clamped; see MAX_COPIES.
+        // Clamped (see MAX_COPIES).
         if (len === 1) copies = Math.min(Math.max(value[0], 1), MAX_COPIES);
         break;
       case ENV_TLV_PREKEY_ID:
@@ -374,7 +377,7 @@ export class CourierStore {
     //
     // The budget rises only while nothing has been sprayed yet: before a spray
     // a carry-only copy may arrive ahead of the original and the larger is
-    // right; after one, replaying the depositor's packet must never replenish
+    // right. After one, replaying the depositor's packet must never replenish
     // what was spent, or the scheme never terminates.
     const dupe = this.envelopes.find((e) =>
       equalBytes(e.ciphertext, env.ciphertext),
@@ -499,13 +502,13 @@ export class CourierStore {
   }
 
   // Spray: when meeting another courier-eligible peer, offer half the copy
-  // budget. NON-DESTRUCTIVE, like offerHandover; `commitSpray` spends the budget
-  // once the write is accepted, so a refused one leaves this peer eligible to be
-  // sprayed again on the next encounter.
+  // budget. NON-DESTRUCTIVE, like offerHandover: `commitSpray` spends the
+  // budget once the write is accepted, so a refused one leaves this peer
+  // eligible to be sprayed again on the next encounter.
   //
   // Four exclusions:
   //
-  //   copies < 2   nothing to halve; a carry-only copy is the end of its branch
+  //   copies < 2   nothing to halve. A carry-only copy ends its branch.
   //   sprayedTo    once per peer, not once per announce. Announces arrive
   //                continuously, so without it a budget decays 4 -> 2 -> 1
   //                against one neighbor without ever reaching a new carrier.
@@ -589,7 +592,7 @@ export class CourierStore {
   // the INCOMING envelope matters too: a verified arrival may never displace a
   // favorite, because that would let anyone who has merely announced push a
   // contact's mail out of a full pool. A favorite is evicted only when the
-  // incoming envelope is itself a favorite; otherwise the arrival is refused.
+  // incoming envelope is itself a favorite. Otherwise the arrival is refused.
   //
   // Two passes rather than one score over tier and age, which would always find
   // an index in a full pool, so a verified arrival could displace a favorite.

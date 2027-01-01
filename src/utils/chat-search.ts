@@ -107,7 +107,7 @@ export function messageMatchesFilter(
 }
 
 // Messages matching a media filter, optionally narrowed by a text query.
-// Filter-only results are newest first; when a query is present they rank by
+// Filter-only results are newest first. When a query is present, they rank by
 // match quality then recency, the same as the plain message search.
 export function filterMessages(
   filter: MediaFilter,
@@ -249,7 +249,7 @@ function displayIndex(display: string, hayIndex: number): number {
   return index;
 }
 
-// `hayIndex` and `hayLength` locate the match in `hay`; `text` is `display`.
+// `hayIndex` and `hayLength` locate the match in `hay`. `text` is `display`.
 function buildSnippet(
   text: string,
   hayIndex: number,
@@ -285,7 +285,7 @@ export function searchChats(query: string, channels: string[]): ChatHit[] {
     const { hay } = searchable(name);
     const index = hay.indexOf(q);
     if (index === -1) continue;
-    // The row still shows the name as written; only the match ran on the key.
+    // The row still shows the name as written. Only the match ran on the key.
     hits.push({
       channel,
       displayName: name,
