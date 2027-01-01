@@ -24,6 +24,7 @@ jest.mock("@bridge/NativeAirhopWiFi", () => {
 });
 
 import { ratchetEncrypt, type RatchetState } from "@core/crypto/double-ratchet";
+import type { NoiseSession } from "@core/crypto/noise-xx";
 import {
   HELD_SESSION_GRACE_MS,
   REKEY_AT_MS,
@@ -193,6 +194,11 @@ function ratchetSeeded(device: SimDevice, peerID: string): boolean {
   );
 }
 
+function exporterCleared(device: SimDevice, peerID: string): boolean {
+  const session = internals(device).registry.sessionFor(peerID) as NoiseSession;
+  return session.exporterSecret.every((byte) => byte === 0);
+}
+
 // Make the session this phone holds with `peerID` look `ageMs` old.
 function age(device: SimDevice, peerID: string, ageMs: number): void {
   const m = internals(device);
@@ -307,6 +313,15 @@ test("SK01 the ratchet seeds only after both proofs, and the Nostr key arrives i
   s.check(
     "both hold a ratchet bound to the session",
     ratchetSeeded(alice, bob.peerID) && ratchetSeeded(bob, alice.peerID),
+  );
+  s.check(
+    "neither session keeps the secret that seeded it",
+    exporterCleared(alice, bob.peerID) && exporterCleared(bob, alice.peerID),
+  );
+  s.check(
+    "and the conversation carries on both ways",
+    (await delivered(s, bob, alice, "hi")) &&
+      (await delivered(s, alice, bob, "how are you")),
   );
   s.check(
     "each holds the other's Nostr key",

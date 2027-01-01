@@ -4229,9 +4229,15 @@ export class MeshService {
       DR_SEED_INFO,
       32,
     );
-    return role === "initiator"
-      ? initSender(rootKey, session.remoteStaticPubKey)
-      : initReceiver(rootKey, this.identity.noiseStaticPrivKey);
+    const ratchet =
+      role === "initiator"
+        ? initSender(rootKey, session.remoteStaticPubKey)
+        : initReceiver(rootKey, this.identity.noiseStaticPrivKey);
+    // Erased once used: with the responder's static key it would rebuild the
+    // first chain for as long as the session lives. Only after the ratchet
+    // exists, so a retry never seeds from zeros.
+    session.exporterSecret.fill(0);
+    return ratchet;
   }
 
   // The ratchet for a peer, only while the session it was seeded from is the
