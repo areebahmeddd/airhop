@@ -177,6 +177,8 @@ const IGNORE = new Set([
   // The transmitted screenshot notice, which bitchat recognizes by the same
   // English words. The reader's own app renders it in their language.
   "took a screenshot *",
+  // Nutshell's sample mint notice, compared against so it is never shown.
+  "Message to users",
   // Invariant breaches in the coin selector, thrown at a stack trace and never
   // rendered. Same rule as the `src/core/` skip above.
   "offline selection did not map back to stored proofs (matched",
