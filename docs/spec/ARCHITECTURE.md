@@ -438,7 +438,7 @@ Used for every live DM session, over whichever link the peer is on.
 - Ephemeral keys are fresh per session, so a leaked static key does not expose past sessions
 - Neither party can prove to a third party what was said
 
-The handshake produces `send` and `recv` keys. Messages are then encrypted with [ChaCha20-Poly1305](https://datatracker.ietf.org/doc/html/rfc7539) under a counter nonce, and a 1024-nonce window refuses any nonce already seen.
+The handshake produces `send` and `recv` keys. Messages are then encrypted with [ChaCha20-Poly1305](https://datatracker.ietf.org/doc/html/rfc8439) under a counter nonce, and a 1024-nonce window refuses any nonce already seen.
 
 Sessions live in memory and are kept across link drops, since resuming one is far cheaper than a fresh handshake and radios drop links constantly. They are not kept forever: at 21.6 hours of age (90% of a day, polled each minute) a fresh handshake replaces the session, so a leaked transport key reads at most a day of traffic.
 

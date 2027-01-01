@@ -185,13 +185,13 @@ export function receivedFileName(name: string, mimeType: string): string {
   return `${dot > 0 ? leaf.slice(0, dot) : leaf}.${extension}`;
 }
 
-// RFC 4122 version 4, from the platform CSPRNG so ids never repeat: two photos
+// RFC 9562 version 4, from the platform CSPRNG so ids never repeat: two photos
 // naming the same id would collide in the receiver's dedup and the second would
 // be discarded as a duplicate.
 function uuidV4(): string {
   const b = crypto.getRandomValues(new Uint8Array(16));
   b[6] = (b[6] & 0x0f) | 0x40; // version 4
-  b[8] = (b[8] & 0x3f) | 0x80; // RFC 4122 variant
+  b[8] = (b[8] & 0x3f) | 0x80; // RFC 9562 variant
   const hex = bytesToHex(b);
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
