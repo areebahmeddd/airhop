@@ -88,7 +88,6 @@ import {
   decodeGroupEnvelope,
   decodeGroupState,
   encodeGroupState,
-  GROUP_KEY_LENGTH,
   GROUP_MAX_MEMBERS,
   GROUP_NAME_MAX_BYTES,
   groupAdmins,
@@ -99,6 +98,7 @@ import {
   newGroupID,
   newGroupKey,
   openGroupMessage,
+  REMOVAL_NOTICE_KEY,
   sealGroupMessage,
   signGroupState,
   verifyGroupStateFromSender,
@@ -7878,7 +7878,7 @@ export class MeshService {
   // Creator-side: remove a member by fingerprint. Rotates the key so the
   // removed member can no longer decrypt, key-updates every remaining member
   // (0x07), and sends the removee a creator-signed state (roster without them)
-  // carrying an all-zero throwaway key so their client deactivates the group.
+  // carrying REMOVAL_NOTICE_KEY so their client deactivates the group.
   removeGroupMember(groupIDHex: string, fingerprint: string): boolean {
     const group = useGroupStore.getState().get(groupIDHex);
     if (group === undefined) return false;
@@ -7914,22 +7914,21 @@ export class MeshService {
       );
     }
 
-    // Removal notice, throwaway zero key. Queued like any other state, so a
-    // member who is away learns it on return instead of sending into a group
-    // that no longer reads them.
-    const zeroState = signGroupState(
+    // Queued like any other state, so a member who is away learns it on return
+    // instead of sending into a group that no longer reads them.
+    const notice = signGroupState(
       rotated,
-      new Uint8Array(GROUP_KEY_LENGTH),
+      REMOVAL_NOTICE_KEY,
       this.identity.signingPrivKey,
     );
-    const zeroBytes = zeroState === null ? null : encodeGroupState(zeroState);
-    if (zeroBytes !== null) {
+    const noticeBytes = notice === null ? null : encodeGroupState(notice);
+    if (noticeBytes !== null) {
       // The notice's roster no longer names them, so their route comes from
       // the roster they were on.
       this.sendGroupStateQueued(
         peerIDFromFingerprint(fingerprint),
         NoisePayloadType.GROUP_KEY_UPDATE,
-        zeroBytes,
+        noticeBytes,
         true,
         true,
         group.members.find((m) => m.fingerprint === fingerprint)
@@ -8016,13 +8015,12 @@ export class MeshService {
     // A pending invite is pinned the same way as a group we hold.
     const action = groupStateAction(state, {
       heldCreatorFingerprint: known?.creatorFingerprint,
-      heldCreatorSigningKey: known?.members.find(
-        (m) => m.fingerprint === known.creatorFingerprint,
-      )?.signingKey,
+      heldMembers: known?.members,
       heldEpoch: known?.epoch,
       heldKey: known?.key,
       myFingerprint,
     });
+      mySigningKey: this.identity.signingPubKey,
     if (action === "reject") return;
     // A state that changes our key answers any key-sync request out for this
     // group. One that changes nothing, such as an admin's reply with the key we
@@ -8085,8 +8083,7 @@ export class MeshService {
     }
 
     // A creator-signed roster that no longer lists us is a removal: drop the
-    // group's key so nothing further can be read. (The notice carries a throwaway
-    // zero key, so there is nothing to keep anyway.)
+    // group's key so nothing further can be read.
     //
     // The thread stays, read-only by virtue of having no key, with a system
     // line saying what happened. `removeChannel` would take the whole message

@@ -37,6 +37,9 @@ import { bytesToHex, concatBytes, hexToBytes } from "@noble/hashes/utils.js";
 
 export const GROUP_ID_LENGTH = 16;
 export const GROUP_KEY_LENGTH = 32;
+// The key a removal notice carries in place of the group's. No member may hold
+// it, so a notice can never be taken for a rotation.
+export const REMOVAL_NOTICE_KEY = new Uint8Array(GROUP_KEY_LENGTH).fill(0xff);
 // bitchat's cap. It bounds the roster, the admin list and the routing map
 // alike.
 export const GROUP_MAX_MEMBERS = 64;
@@ -233,8 +236,19 @@ function truncatedNickname(nickname: string): Uint8Array {
   return bytes;
 }
 
+// A post is attributed by its author's signing key, so two entries sharing one
+// would put a member's words under another name.
+function listsSomeoneTwice(members: readonly GroupMember[]): boolean {
+  return (
+    new Set(members.map((m) => m.fingerprint)).size < members.length ||
+    new Set(members.map((m) => bytesToHex(m.signingKey))).size < members.length
+  );
+}
+
 export function encodeRoster(members: GroupMember[]): Uint8Array | null {
-  if (members.length > GROUP_MAX_MEMBERS) return null;
+  if (members.length > GROUP_MAX_MEMBERS || listsSomeoneTwice(members)) {
+    return null;
+  }
   const parts: Uint8Array[] = [new Uint8Array([members.length])];
   for (const m of members) {
     const fp = groupFingerprintBytes(m.fingerprint);
@@ -270,7 +284,7 @@ export function decodeRoster(data: Uint8Array): GroupMember[] | null {
     members.push({ fingerprint, signingKey, nickname });
     off = nickStart + nickLen;
   }
-  if (off !== data.length) return null;
+  if (off !== data.length || listsSomeoneTwice(members)) return null;
   return members;
 }
 
@@ -1250,13 +1264,15 @@ export interface GroupStateContext {
   // The creator fingerprint of the group we already hold under this ID, or
   // undefined when this is the first time we have seen it.
   heldCreatorFingerprint?: string;
-  // That creator's signing key and the epoch we hold, for the same group.
-  heldCreatorSigningKey?: Uint8Array;
+  // The roster, whose signing keys are pinned, and the epoch we hold, for the
+  // same group.
+  heldMembers?: readonly GroupMember[];
   heldEpoch?: number;
   // The epoch key we hold, to settle two admins rotating to the same epoch.
   heldKey?: Uint8Array;
-  // Our own group fingerprint, to find ourselves in the roster.
+  // Our own group fingerprint and signing key, to find ourselves in the roster.
   myFingerprint: string;
+  mySigningKey: Uint8Array;
 }
 
 // Byte-wise lexicographic order, as Swift's lexicographicallyPrecedes.
@@ -1276,21 +1292,27 @@ function precedes(a: Uint8Array, b: Uint8Array): boolean {
 //      verifyGroupState looks the signing key up inside the roster it is
 //      verifying, and the sender-is-signer test then passes because they are
 //      the peer they named. Neither says anything about the group we hold.
-//   2. Then staleness. An older epoch, even from the real creator, would
+//   2. Then the other members' signing keys. A co-admin could otherwise put a
+//      key of its own under a member's name, and write as them. Only the
+//      creator may correct one, or a phone invited with a false key would
+//      refuse every later state from the creator.
+//   3. Then staleness. An older epoch, even from the real creator, would
 //      otherwise replay a past roster, including one that dropped us. Two
 //      co-admins rotating to the same epoch make different keys. The smaller
-//      key wins, so every member converges whatever the arrival order.
-//   3. Then removal. A roster that omits us is an admin dropping us.
-//   4. Then apply.
+//      key wins, so every member converges whatever the arrival order. A
+//      removal notice carries no real key, so it takes no part in that.
+//   4. Then removal. A roster that omits us is an admin dropping us.
+//   5. Then apply, if it lists us under our own signing key. Under any other,
+//      the members would refuse what we post.
 //
-// Running 3 before 1 gives a silent eviction primitive. A group ID rides in the
+// Running 4 before 1 gives a silent eviction primitive. A group ID rides in the
 // clear on every group message so relays can carry group traffic, so anyone who
 // has seen one could craft a state naming themselves creator with a roster that
 // omits the victim, and the victim's client would destroy its own key and drop
 // the room.
 export function groupStateAction(
   state: Pick<GroupStatePayload, "creatorFingerprint" | "members" | "epoch"> &
-    Partial<Pick<GroupStatePayload, "key">>,
+    Partial<Pick<GroupStatePayload, "key" | "signerFingerprint">>,
   ctx: GroupStateContext,
 ): GroupStateAction {
   if (
@@ -1299,16 +1321,16 @@ export function groupStateAction(
   ) {
     return "reject";
   }
-  if (ctx.heldCreatorSigningKey !== undefined) {
-    const creator = state.members.find(
-      (m) => m.fingerprint === state.creatorFingerprint,
-    );
-    if (
-      creator === undefined ||
-      !equalBytes(creator.signingKey, ctx.heldCreatorSigningKey)
-    ) {
-      return "reject";
+  const fromCreator = groupStateSigner(state) === state.creatorFingerprint;
+  for (const held of ctx.heldMembers ?? []) {
+    const isCreator = held.fingerprint === state.creatorFingerprint;
+    if (fromCreator && !isCreator) continue;
+    const named = state.members.find((m) => m.fingerprint === held.fingerprint);
+    if (named === undefined) {
+      if (isCreator) return "reject";
+      continue;
     }
+    if (!equalBytes(named.signingKey, held.signingKey)) return "reject";
   }
   if (
     ctx.heldEpoch !== undefined &&
@@ -1317,7 +1339,10 @@ export function groupStateAction(
   ) {
     return "reject";
   }
+  const isNotice =
+    state.key !== undefined && equalBytes(state.key, REMOVAL_NOTICE_KEY);
   if (
+    !isNotice &&
     ctx.heldEpoch !== undefined &&
     state.epoch === ctx.heldEpoch &&
     ctx.heldKey !== undefined &&
@@ -1327,10 +1352,12 @@ export function groupStateAction(
   ) {
     return "reject";
   }
-  if (!state.members.some((m) => m.fingerprint === ctx.myFingerprint)) {
+  const me = state.members.find((m) => m.fingerprint === ctx.myFingerprint);
+  if (me === undefined) {
     // Only a group we hold can be removed. A roster that never included us is
     // not an eviction.
     return ctx.heldCreatorFingerprint === undefined ? "reject" : "remove";
   }
+  if (isNotice || !equalBytes(me.signingKey, ctx.mySigningKey)) return "reject";
   return "apply";
 }

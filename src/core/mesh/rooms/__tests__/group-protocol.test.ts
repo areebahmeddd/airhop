@@ -16,6 +16,7 @@ import {
   newGroupID,
   newGroupKey,
   openGroupMessage,
+  REMOVAL_NOTICE_KEY,
   sealGroupMessage,
   signGroupState,
   verifyGroupState,
@@ -49,6 +50,18 @@ describe("group roster", () => {
     expect(decoded).toHaveLength(2);
     expect(decoded[0].nickname).toBe("alice");
     expect(decoded[1].fingerprint).toBe(b.fingerprint);
+  });
+
+  it("refuses a roster listing a fingerprint or signing key twice", () => {
+    const a = member("alice").member;
+    const b = member("bob").member;
+    const alias = { ...b, signingKey: a.signingKey };
+    expect(encodeRoster([a, { ...b, fingerprint: a.fingerprint }])).toBeNull();
+    expect(encodeRoster([a, alias])).toBeNull();
+    // The same on the wire, from an encoder that does not check.
+    const one = encodeRoster([a])!.slice(1);
+    const two = encodeRoster([alias])!.slice(1);
+    expect(decodeRoster(new Uint8Array([2, ...one, ...two]))).toBeNull();
   });
 
   it("cuts an over-long name between characters, never inside an emoji", () => {
@@ -230,13 +243,18 @@ describe("group message (0x25)", () => {
 // security property is on the function.
 describe("groupStateAction", () => {
   const ME = "a".repeat(64);
+  const BOB = "b".repeat(64);
   const CREATOR = "c".repeat(64);
   const ATTACKER = "e".repeat(64);
 
-  const member = (fingerprint: string) => ({
+  const KEY = new Uint8Array(32);
+  const OTHER_KEY = new Uint8Array(32).fill(9);
+  const SELF = { myFingerprint: ME, mySigningKey: KEY };
+
+  const member = (fingerprint: string, signingKey = KEY) => ({
     fingerprint,
     nickname: "x",
-    signingKey: new Uint8Array(32),
+    signingKey,
   });
 
   const state = (
@@ -245,21 +263,19 @@ describe("groupStateAction", () => {
     epoch = 2,
   ) => ({
     creatorFingerprint,
-    members: memberFps.map(member),
+    members: memberFps.map((fp) => member(fp)),
     epoch,
   });
 
   it("a first-contact invite that includes us is applied", () => {
-    expect(
-      groupStateAction(state(CREATOR, [CREATOR, ME]), { myFingerprint: ME }),
-    ).toBe("apply");
+    expect(groupStateAction(state(CREATOR, [CREATOR, ME]), SELF)).toBe("apply");
   });
 
   it("a new epoch from the same creator is applied", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR, ME]), {
         heldCreatorFingerprint: CREATOR,
-        myFingerprint: ME,
+        ...SELF,
       }),
     ).toBe("apply");
   });
@@ -268,7 +284,7 @@ describe("groupStateAction", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR]), {
         heldCreatorFingerprint: CREATOR,
-        myFingerprint: ME,
+        ...SELF,
       }),
     ).toBe("remove");
   });
@@ -277,7 +293,7 @@ describe("groupStateAction", () => {
     expect(
       groupStateAction(state(ATTACKER, [ATTACKER, ME]), {
         heldCreatorFingerprint: CREATOR,
-        myFingerprint: ME,
+        ...SELF,
       }),
     ).toBe("reject");
   });
@@ -286,9 +302,7 @@ describe("groupStateAction", () => {
   // group rather than an eviction. The removal branch stays reachable only with
   // a held group.
   it("a roster for a group we do not hold is refused, not removed", () => {
-    expect(
-      groupStateAction(state(CREATOR, [CREATOR]), { myFingerprint: ME }),
-    ).toBe("reject");
+    expect(groupStateAction(state(CREATOR, [CREATOR]), SELF)).toBe("reject");
   });
 
   // Same fingerprint, different key: the fingerprint is a hash of the Noise
@@ -297,8 +311,50 @@ describe("groupStateAction", () => {
     expect(
       groupStateAction(state(CREATOR, [CREATOR, ME]), {
         heldCreatorFingerprint: CREATOR,
-        heldCreatorSigningKey: new Uint8Array(32).fill(9),
-        myFingerprint: ME,
+        heldMembers: [member(CREATOR, OTHER_KEY)],
+        ...SELF,
+      }),
+    ).toBe("reject");
+  });
+
+  // A co-admin could otherwise write as Bob under a key of its own.
+  describe("a state naming a held member under another signing key", () => {
+    const rekeyed = {
+      ...state(CREATOR, [CREATOR, ME]),
+      members: [member(CREATOR), member(ME), member(BOB, OTHER_KEY)],
+    };
+    const ctx = {
+      heldCreatorFingerprint: CREATOR,
+      heldMembers: [member(CREATOR), member(ME), member(BOB)],
+      ...SELF,
+    };
+
+    it("is refused from a co-admin", () => {
+      expect(
+        groupStateAction({ ...rekeyed, signerFingerprint: BOB }, ctx),
+      ).toBe("reject");
+    });
+
+    it("is applied from the creator, who may correct a false key", () => {
+      expect(groupStateAction(rekeyed, ctx)).toBe("apply");
+    });
+
+    it("leaves a co-admin free to add and remove members", () => {
+      const added = "d".repeat(64);
+      expect(
+        groupStateAction(
+          { ...state(CREATOR, [CREATOR, ME, added]), signerFingerprint: BOB },
+          ctx,
+        ),
+      ).toBe("apply");
+    });
+  });
+
+  it("a state listing us under another signing key is refused", () => {
+    expect(
+      groupStateAction(state(CREATOR, [CREATOR, ME]), {
+        ...SELF,
+        mySigningKey: OTHER_KEY,
       }),
     ).toBe("reject");
   });
@@ -309,7 +365,7 @@ describe("groupStateAction", () => {
       groupStateAction(state(CREATOR, [CREATOR], 1), {
         heldCreatorFingerprint: CREATOR,
         heldEpoch: 2,
-        myFingerprint: ME,
+        ...SELF,
       }),
     ).toBe("reject");
   });
@@ -318,11 +374,20 @@ describe("groupStateAction", () => {
     const ctx = {
       heldCreatorFingerprint: CREATOR,
       heldEpoch: 2,
-      myFingerprint: ME,
+      ...SELF,
     };
     const at = (epoch: number) => state(CREATOR, [CREATOR, ME], epoch);
     expect(groupStateAction(at(2 + GROUP_MAX_EPOCH_STEP), ctx)).toBe("apply");
     expect(groupStateAction(at(3 + GROUP_MAX_EPOCH_STEP), ctx)).toBe("reject");
+  });
+
+  it("the removal notice's key never becomes a group's key", () => {
+    expect(
+      groupStateAction(
+        { ...state(CREATOR, [CREATOR, ME], 3), key: REMOVAL_NOTICE_KEY },
+        { heldCreatorFingerprint: CREATOR, heldEpoch: 2, ...SELF },
+      ),
+    ).toBe("reject");
   });
 
   it("the creator check runs before the roster check", () => {
@@ -332,13 +397,13 @@ describe("groupStateAction", () => {
     expect(
       groupStateAction(hostile, {
         heldCreatorFingerprint: CREATOR,
-        myFingerprint: ME,
+        ...SELF,
       }),
     ).toBe("reject");
     expect(
       groupStateAction(hostile, {
         heldCreatorFingerprint: ATTACKER,
-        myFingerprint: ME,
+        ...SELF,
       }),
     ).toBe("remove");
   });
@@ -352,7 +417,7 @@ describe("groupStateAction", () => {
       heldCreatorFingerprint: CREATOR,
       heldEpoch: 2,
       heldKey,
-      myFingerprint: ME,
+      ...SELF,
     });
     const at2 = (key: Uint8Array) => ({
       ...state(CREATOR, [CREATOR, ME], 2),
@@ -365,6 +430,14 @@ describe("groupStateAction", () => {
 
     it("the larger key is refused", () => {
       expect(groupStateAction(at2(high), ctx(low))).toBe("reject");
+    });
+
+    it("a removal notice is honored whatever key is held", () => {
+      const notice = {
+        ...state(CREATOR, [CREATOR], 2),
+        key: REMOVAL_NOTICE_KEY,
+      };
+      expect(groupStateAction(notice, ctx(low))).toBe("remove");
     });
 
     it("the same key is applied again", () => {

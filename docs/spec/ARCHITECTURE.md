@@ -623,7 +623,7 @@ A fixed set of people rather than a place. An admin signs a roster and delivers 
 - Members are reached over Bluetooth and, when the internet is on, over Nostr: a member with no link gets each message and state there instead, when a route to them is known. A state no relay accepted is kept on disk and published once one does, since an invite may have no other way to its member. A held post lives in memory
 - Rotating the key bumps the epoch. Older epochs are refused, except that a replaced key still opens copies sealed before a rotation for 24 hours, from a sender still on the roster
 - A post under a newer epoch than the key held (a member back from away hears it through sync before the key update arrives) is held, up to 64 across groups with the one furthest ahead dropped first, and read once that update lands. The member also asks the admins for the current state (a `BCKS1` key-sync request), and an Airhop admin answers one
-- A group pins its creator, and a state naming a different creator is refused even at a higher epoch
+- A group pins its creator, and a state naming a different creator is refused even at a higher epoch. It pins every member's signing key too, which only the creator may correct, so a co-admin cannot write as someone else
 - A state is accepted only from its signer, and for a group already held only from an admin pinned for it. Being removed is recorded as leaving at the removal's epoch, so an older key update arriving late is not taken for an invite
 - Live push-to-talk reaches the members in range, one sealed copy each
 
