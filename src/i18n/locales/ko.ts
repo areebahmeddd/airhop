@@ -596,7 +596,7 @@ export const strings: Strings = {
   "chat.info.today_at": "오늘 {time}",
   "chat.info.sending": "보내는 중…",
   "chat.info.failed": "보내지 못함",
-  "chat.info.courier": "다른 기기가 실어 나름",
+  "chat.info.courier": "근처 사람에게 맡김",
   "chat.info.courier_desc": "최선 전달을 위해 메시에 넘겨짐",
   "chat.info.sent": "보냄",
   "chat.info.queued": "전송 대기 중",

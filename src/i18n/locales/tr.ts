@@ -610,7 +610,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Bugün {time}",
   "chat.info.sending": "Gönderiliyor…",
   "chat.info.failed": "Gönderilemedi",
-  "chat.info.courier": "Bir dost tarafından taşındı",
+  "chat.info.courier": "Yakındaki birine verildi",
   "chat.info.courier_desc":
     "Elden gelenin en iyisiyle teslim için mesh'e devredildi",
   "chat.info.sent": "Gönderildi",

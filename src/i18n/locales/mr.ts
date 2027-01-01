@@ -587,7 +587,7 @@ export const strings: Strings = {
   "chat.info.today_at": "आज {time}",
   "chat.info.sending": "पाठवत आहे…",
   "chat.info.failed": "पाठवता आले नाही",
-  "chat.info.courier": "मित्राच्या फोनमार्फत पोहोचवला जात आहे",
+  "chat.info.courier": "जवळच्या एका व्यक्तीकडे दिला",
   "chat.info.courier_desc": "शक्य तितक्या प्रयत्नाने पोहोचवण्यासाठी मेशकडे सोपवला",
   "chat.info.sent": "पाठवले",
   "chat.info.queued": "पाठवण्याच्या प्रतीक्षेत",

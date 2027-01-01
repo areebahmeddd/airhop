@@ -602,7 +602,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Jodi a {time}",
   "chat.info.sending": "Ap voye…",
   "chat.info.failed": "Pa t ka voye l",
-  "chat.info.courier": "Yon zanmi ap pote l",
+  "chat.info.courier": "Li pase bay yon moun toupre",
   "chat.info.courier_desc": "Li remèt mesh la pou l livre l jan li kapab",
   "chat.info.sent": "Li ale",
   "chat.info.queued": "Ap tann pou l ale",

@@ -615,7 +615,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Leo {time}",
   "chat.info.sending": "Inatuma…",
   "chat.info.failed": "Imeshindwa kutuma",
-  "chat.info.courier": "Umebebwa na rafiki",
+  "chat.info.courier": "Umepewa mtu aliye karibu",
   "chat.info.courier_desc":
     "Umekabidhiwa kwa mesh kwa ufikishaji wa kadiri iwezekanavyo",
   "chat.info.sent": "Umetumwa",

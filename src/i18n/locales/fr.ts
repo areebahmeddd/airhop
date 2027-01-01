@@ -620,7 +620,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Aujourd’hui à {time}",
   "chat.info.sending": "Envoi…",
   "chat.info.failed": "Échec de l’envoi",
-  "chat.info.courier": "Transporté par un ami",
+  "chat.info.courier": "Transmis à quelqu’un à proximité",
   "chat.info.courier_desc": "Confié au maillage pour une remise au mieux",
   "chat.info.sent": "Envoyé",
   "chat.info.queued": "En attente d’envoi",

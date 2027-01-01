@@ -316,7 +316,7 @@ test("BL04 couriered mail from a blocked peer still spends its one-time key", as
   radio.setTopology([["alice", "carrier"]]);
   await s.world.advance(90_000);
   const status = alice.send(`dm:${bob.peerID}`, "from behind the block");
-  s.check("a courier took it", status === "carried", `status=${status}`);
+  s.check("a courier was handed it", status === "carried", `status=${status}`);
 
   interface Carried {
     courier: { size: number; envelopes: { prekeyID?: number }[] };

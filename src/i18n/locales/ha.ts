@@ -610,7 +610,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Yau {time}",
   "chat.info.sending": "Ana aikawa…",
   "chat.info.failed": "An kasa aikawa",
-  "chat.info.courier": "Aboki ne ke kai shi",
+  "chat.info.courier": "An ba wani na kusa",
   "chat.info.courier_desc": "An miƙa wa raga don isarwa gwargwadon iko",
   "chat.info.sent": "An aika",
   "chat.info.queued": "Ana jiran aikawa",

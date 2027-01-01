@@ -583,7 +583,7 @@ export const strings: Strings = {
   "chat.info.today_at": "આજે {time}",
   "chat.info.sending": "મોકલાઈ રહ્યું છે…",
   "chat.info.failed": "મોકલી શકાયું નહીં",
-  "chat.info.courier": "મિત્ર દ્વારા પહોંચાડાય છે",
+  "chat.info.courier": "નજીકની એક વ્યક્તિને અપાયો",
   "chat.info.courier_desc": "શક્ય હોય ત્યારે પહોંચાડવા મેશને સોંપાયો, ખાતરી નથી",
   "chat.info.sent": "મોકલેલ",
   "chat.info.queued": "મોકલવાની રાહ",

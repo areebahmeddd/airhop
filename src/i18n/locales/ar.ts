@@ -589,7 +589,7 @@ export const strings: Strings = {
   "chat.info.today_at": "اليوم {time}",
   "chat.info.sending": "جارٍ الإرسال…",
   "chat.info.failed": "فشل الإرسال",
-  "chat.info.courier": "حملها شخص آخر",
+  "chat.info.courier": "مُرّرت إلى شخص قريب",
   "chat.info.courier_desc": "سُلّمت إلى الشبكة للتوصيل قدر المستطاع",
   "chat.info.sent": "أُرسلت",
   "chat.info.queued": "بانتظار الإرسال",

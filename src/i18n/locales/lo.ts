@@ -557,7 +557,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ມື້ນີ້ {time}",
   "chat.info.sending": "ກຳລັງສົ່ງ…",
   "chat.info.failed": "ສົ່ງບໍ່ສຳເລັດ",
-  "chat.info.courier": "ຝາກໝູ່ນຳໄປສົ່ງ",
+  "chat.info.courier": "ສົ່ງຕໍ່ໃຫ້ຄົນທີ່ຢູ່ໃກ້",
   "chat.info.courier_desc": "ຝາກໄວ້ກັບເມຊເພື່ອສົ່ງແບບພະຍາຍາມສຸດຄວາມສາມາດ",
   "chat.info.sent": "ສົ່ງແລ້ວ",
   "chat.info.queued": "ລໍຖ້າສົ່ງ",

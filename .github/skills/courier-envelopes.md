@@ -128,7 +128,7 @@ The sender seals **once** per send pass and addresses the same bytes to every co
 - **Relay drop.** When relays are up, a copy with `copies: 1` is parked as kind 1401, one live drop per message renewed once it lapses, whether or not a courier was in range.
 - **Retries.** `courierQueuedMail` offers every queued DM for an unreachable recipient to whatever carriers are in range on a direct announce, and `flushOutbox` retries the courier on a resume or a reconnect, so mail written with nobody near leaves with the first phone that walks up.
 
-`sendViaCourier` returns true only when a courier took it. A relay drop alone is not "carried by a friend".
+`sendViaCourier` returns true only when a courier was handed a copy, which it may still refuse without saying so. A relay drop alone is not "Passed to someone nearby".
 
 ## Carrying
 

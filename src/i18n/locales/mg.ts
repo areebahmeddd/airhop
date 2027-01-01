@@ -622,7 +622,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Androany {time}",
   "chat.info.sending": "Alefa…",
   "chat.info.failed": "Tsy voalefa",
-  "chat.info.courier": "Nentin'ny namana",
+  "chat.info.courier": "Nomena olona akaiky",
   "chat.info.courier_desc":
     "Natolotra ny harato mba hoentina araka izay azo atao",
   "chat.info.sent": "Nalefa",

@@ -6125,7 +6125,7 @@ export class MeshService {
   >();
 
   // Seal a DM to a peer we can't currently reach and hand it to the mesh.
-  // Returns false when nothing actually took a copy, so the caller can fall back
+  // Returns false when nobody was handed a copy, so the caller can fall back
   // to the local outbox and the composer does not claim a carrier it never had.
   private sendViaCourier(
     recipientPeerID: string,
@@ -6141,7 +6141,7 @@ export class MeshService {
     // Refuse when nobody can carry it, rather than reporting success.
     //
     // Nothing re-originates an envelope later, so true here would show
-    // "carried by a friend" for a message no friend received.
+    // "Passed to someone nearby" for a message nobody was handed.
     const now = Date.now();
     const prior = this.courieredTo.get(messageID);
     const round =
@@ -6251,9 +6251,10 @@ export class MeshService {
         );
       }
 
-      // TRUE means a courier took it, nothing else. The caller renders this as
-      // "Carried by a friend", which a drop parked on a relay is not: it stays
-      // queued until a receipt returns.
+      // TRUE means a courier was handed a copy, which it may still refuse
+      // without saying so. The caller renders this as "Passed to someone
+      // nearby", which a drop parked on a relay is not: it stays queued until a
+      // receipt returns.
       return couriers.length > 0;
     } catch {
       return false;
@@ -8957,7 +8958,7 @@ export class MeshService {
     if (result === "needs-courier") {
       // No route now. Hand a sealed copy to the mesh so any peer that meets the
       // recipient can deliver it, beside our own queued copy in case they
-      // simply walk back to us. "carried" only when a courier took a copy.
+      // simply walk back to us. "carried" only when a courier was handed one.
       return this.sendViaCourier(recipientPeerID, text, msgID)
         ? "needs-courier"
         : "queued";

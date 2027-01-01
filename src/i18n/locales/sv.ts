@@ -609,7 +609,7 @@ export const strings: Strings = {
   "chat.info.today_at": "I dag {time}",
   "chat.info.sending": "Skickar…",
   "chat.info.failed": "Sändningen misslyckades",
-  "chat.info.courier": "Buret av en vän",
+  "chat.info.courier": "Lämnat vidare till någon i närheten",
   "chat.info.courier_desc":
     "Överlämnat till meshen för leverans efter bästa förmåga",
   "chat.info.sent": "Skickat",

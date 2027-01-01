@@ -576,7 +576,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ថ្ងៃនេះ {time}",
   "chat.info.sending": "កំពុងផ្ញើ…",
   "chat.info.failed": "ការផ្ញើបរាជ័យ",
-  "chat.info.courier": "មិត្តភក្ដិកំពុងនាំយក",
+  "chat.info.courier": "បានឱ្យទៅមនុស្សម្នាក់នៅក្បែរ",
   "chat.info.courier_desc": "បានប្រគល់ឱ្យបណ្ដាញសំណាញ់ ដើម្បីបញ្ជូនតាមលទ្ធភាព",
   "chat.info.sent": "បានផ្ញើ",
   "chat.info.queued": "កំពុងរង់ចាំផ្ញើ",

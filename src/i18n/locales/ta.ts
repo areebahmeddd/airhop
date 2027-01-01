@@ -605,7 +605,7 @@ export const strings: Strings = {
   "chat.info.today_at": "இன்று {time}",
   "chat.info.sending": "அனுப்புகிறது…",
   "chat.info.failed": "அனுப்ப முடியவில்லை",
-  "chat.info.courier": "ஒரு நண்பர் சுமந்து சென்றார்",
+  "chat.info.courier": "அருகிலுள்ள ஒருவரிடம் கொடுக்கப்பட்டது",
   "chat.info.courier_desc": "இயன்றவரை சேர்ப்பிக்க மெஷிடம் ஒப்படைக்கப்பட்டது",
   "chat.info.sent": "அனுப்பப்பட்டது",
   "chat.info.queued": "அனுப்பக் காத்திருக்கிறது",

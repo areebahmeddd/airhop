@@ -585,7 +585,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ယနေ့ {time}",
   "chat.info.sending": "ပို့နေသည်…",
   "chat.info.failed": "ပို့၍ မရပါ",
-  "chat.info.courier": "မိတ်ဆွေတစ်ဦးက သယ်ဆောင်ပေးသည်",
+  "chat.info.courier": "အနီးအနားရှိ တစ်စုံတစ်ဦးကို ပေးထားသည်",
   "chat.info.courier_desc": "အတတ်နိုင်ဆုံး ပို့ဆောင်ရန် မက်ရှ်ထံ အပ်နှံထားသည်",
   "chat.info.sent": "ပို့ပြီး",
   "chat.info.queued": "ပို့ရန် စောင့်နေသည်",

@@ -566,7 +566,7 @@ export const strings: Strings = {
   "chat.info.today_at": "今天 {time}",
   "chat.info.sending": "傳送中…",
   "chat.info.failed": "傳送失敗",
-  "chat.info.courier": "由一位朋友捎帶",
+  "chat.info.courier": "已轉交給附近的人",
   "chat.info.courier_desc": "已交給網狀網路盡力遞送",
   "chat.info.sent": "已傳送",
   "chat.info.queued": "等著傳送",

@@ -590,7 +590,7 @@ export const strings: Strings = {
   "chat.info.today_at": "අද {time}",
   "chat.info.sending": "යවමින්…",
   "chat.info.failed": "යැවීම අසාර්ථකයි",
-  "chat.info.courier": "මිතුරෙකු රැගෙන යයි",
+  "chat.info.courier": "අසල කෙනෙකුට ලබා දෙන ලදී",
   "chat.info.courier_desc": "හැකි පමණින් භාරදීම සඳහා මෙෂ් ජාලයට භාර දෙන ලදී",
   "chat.info.sent": "යවන ලදී",
   "chat.info.queued": "යැවීමට පොරොත්තුවෙන්",

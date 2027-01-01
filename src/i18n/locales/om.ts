@@ -627,7 +627,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Har'a {time}",
   "chat.info.sending": "Ergamaa jira…",
   "chat.info.failed": "Erguun hin milkoofne",
-  "chat.info.courier": "Hiriyyaan geessa",
+  "chat.info.courier": "Nama dhiyoo jiru tokkotti kenname",
   "chat.info.courier_desc": "Akka danda'ametti akka ga'uuf gara mesh ergame",
   "chat.info.sent": "Ergame",
   "chat.info.queued": "Erguuf eegaa jira",

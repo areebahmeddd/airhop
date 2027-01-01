@@ -605,7 +605,7 @@ export const strings: Strings = {
   "chat.info.today_at": "今日 {time}",
   "chat.info.sending": "送信中…",
   "chat.info.failed": "送信できませんでした",
-  "chat.info.courier": "別の人が運んでいます",
+  "chat.info.courier": "近くの人に渡しました",
   "chat.info.courier_desc": "できる限り届けるようメッシュに委ねました",
   "chat.info.sent": "送信済み",
   "chat.info.queued": "送信待ち",

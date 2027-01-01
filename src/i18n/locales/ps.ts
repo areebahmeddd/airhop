@@ -603,7 +603,7 @@ export const strings: Strings = {
   "chat.info.today_at": "نن {time}",
   "chat.info.sending": "لېږل کېږي…",
   "chat.info.failed": "ونه لېږل شو",
-  "chat.info.courier": "یو ملګري یې وړي",
+  "chat.info.courier": "یو نږدې کس ته ورکړل شو",
   "chat.info.courier_desc": "مېش ته وسپارل شو، تر وسه وسه رسول کېږي",
   "chat.info.sent": "ولېږل شو",
   "chat.info.queued": "د لېږلو په تمه",

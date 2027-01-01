@@ -628,7 +628,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Ngayon {time}",
   "chat.info.sending": "Ipinapadala…",
   "chat.info.failed": "Nabigong maipadala",
-  "chat.info.courier": "Dinala ng isang kaibigan",
+  "chat.info.courier": "Ipinasa sa isang malapit na tao",
   "chat.info.courier_desc":
     "Ibinigay sa mesh para sa paghahatid na kayang-kaya",
   "chat.info.sent": "Naipadala",

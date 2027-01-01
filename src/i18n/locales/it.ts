@@ -617,7 +617,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Oggi alle {time}",
   "chat.info.sending": "Invio…",
   "chat.info.failed": "Invio non riuscito",
-  "chat.info.courier": "Trasportato da un amico",
+  "chat.info.courier": "Passato a qualcuno nelle vicinanze",
   "chat.info.courier_desc":
     "Affidato alla mesh perché faccia del suo meglio per consegnarlo",
   "chat.info.sent": "Inviato",

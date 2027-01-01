@@ -569,7 +569,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ሎሚ {time}",
   "chat.info.sending": "ይስደድ ኣሎ…",
   "chat.info.failed": "ምስዳድ ኣይተዓወተን",
-  "chat.info.courier": "ብዓርኪ ተሰኪሙ",
+  "chat.info.courier": "ንሓደ ኣብ ቀረባ ዘሎ ሰብ ተመሓላሊፉ",
   "chat.info.courier_desc": "ብዝከኣል መጠን ክበጽሕ ናብ መርበብ ተዋሂቡ",
   "chat.info.sent": "ተሰዲዱ",
   "chat.info.queued": "ክስደድ ኣብ ምጽባይ",

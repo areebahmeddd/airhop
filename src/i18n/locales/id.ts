@@ -612,7 +612,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Hari ini {time}",
   "chat.info.sending": "Mengirim…",
   "chat.info.failed": "Gagal terkirim",
-  "chat.info.courier": "Dibawa seorang teman",
+  "chat.info.courier": "Dititipkan ke seseorang di dekat sini",
   "chat.info.courier_desc": "Diserahkan ke mesh untuk pengiriman sebisanya",
   "chat.info.sent": "Terkirim",
   "chat.info.queued": "Menunggu untuk dikirim",

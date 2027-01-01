@@ -583,7 +583,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ఈరోజు {time}",
   "chat.info.sending": "పంపుతోంది…",
   "chat.info.failed": "పంపడం విఫలమైంది",
-  "chat.info.courier": "స్నేహితుల ఫోన్ ద్వారా చేరుతుంది",
+  "chat.info.courier": "సమీపంలోని ఒకరికి ఇవ్వబడింది",
   "chat.info.courier_desc": "ఉత్తమ ప్రయత్నంగా డెలివరీ కోసం మెష్‌కు అప్పగించబడింది",
   "chat.info.sent": "పంపబడింది",
   "chat.info.queued": "పంపడానికి వేచి ఉంది",

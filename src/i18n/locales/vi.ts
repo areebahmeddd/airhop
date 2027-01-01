@@ -603,7 +603,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Hôm nay {time}",
   "chat.info.sending": "Đang gửi…",
   "chat.info.failed": "Gửi thất bại",
-  "chat.info.courier": "Được một người bạn mang giúp",
+  "chat.info.courier": "Đã chuyển cho một người ở gần",
   "chat.info.courier_desc":
     "Đã giao cho mạng lưới chuyển đi trong khả năng tốt nhất",
   "chat.info.sent": "Đã gửi",

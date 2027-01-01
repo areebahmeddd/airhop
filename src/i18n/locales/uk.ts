@@ -612,7 +612,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Сьогодні {time}",
   "chat.info.sending": "Надсилаємо…",
   "chat.info.failed": "Не вдалося надіслати",
-  "chat.info.courier": "Несе друг",
+  "chat.info.courier": "Віддано комусь поблизу",
   "chat.info.courier_desc": "Передано в mesh для доставлення в міру можливості",
   "chat.info.sent": "Надіслано",
   "chat.info.queued": "Чекає на надсилання",

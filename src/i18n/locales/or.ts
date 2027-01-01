@@ -591,7 +591,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ଆଜି {time}",
   "chat.info.sending": "ପଠାଯାଉଛି…",
   "chat.info.failed": "ପଠାଇବା ବିଫଳ ହେଲା",
-  "chat.info.courier": "ଜଣେ ବନ୍ଧୁ ନେଇଯାଉଛନ୍ତି",
+  "chat.info.courier": "ପାଖରେ ଥିବା ଜଣଙ୍କୁ ଦିଆଗଲା",
   "chat.info.courier_desc": "ଯଥାସମ୍ଭବ ଚେଷ୍ଟା ଭିତ୍ତିରେ ପହଞ୍ଚାଇବା ପାଇଁ ମେସକୁ ଦିଆଗଲା",
   "chat.info.sent": "ପଠାଗଲା",
   "chat.info.queued": "ପଠାଇବାକୁ ଅପେକ୍ଷାରେ",

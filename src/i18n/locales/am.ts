@@ -565,7 +565,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ዛሬ {time}",
   "chat.info.sending": "እየተላከ…",
   "chat.info.failed": "መላክ አልተሳካም",
-  "chat.info.courier": "በጓደኛ የተጓጓዘ",
+  "chat.info.courier": "በአቅራቢያ ላለ ሰው ተላልፏል",
   "chat.info.courier_desc": "በተቻለ መጠን እንዲደርስ ለሜሹ ተሰጥቷል",
   "chat.info.sent": "ተልኳል",
   "chat.info.queued": "ለመላክ በመጠባበቅ ላይ",

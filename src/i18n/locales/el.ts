@@ -625,7 +625,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Σήμερα {time}",
   "chat.info.sending": "Αποστολή…",
   "chat.info.failed": "Η αποστολή απέτυχε",
-  "chat.info.courier": "Το μεταφέρει ένας φίλος",
+  "chat.info.courier": "Πέρασε σε κάποιον κοντά",
   "chat.info.courier_desc":
     "Δόθηκε στο mesh για παράδοση με καλύτερη δυνατή προσπάθεια",
   "chat.info.sent": "Στάλθηκε",

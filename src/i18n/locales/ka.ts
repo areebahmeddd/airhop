@@ -610,7 +610,7 @@ export const strings: Strings = {
   "chat.info.today_at": "დღეს {time}",
   "chat.info.sending": "იგზავნება…",
   "chat.info.failed": "გაგზავნა ვერ მოხერხდა",
-  "chat.info.courier": "მეგობარმა წაიღო",
+  "chat.info.courier": "ახლომყოფ ადამიანს მიეცა",
   "chat.info.courier_desc": "გადაეცა მეშს, რომ შეძლებისდაგვარად მიიტანოს",
   "chat.info.sent": "გაგზავნილია",
   "chat.info.queued": "ელოდება გაგზავნას",

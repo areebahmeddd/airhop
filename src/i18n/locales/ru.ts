@@ -609,7 +609,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Сегодня {time}",
   "chat.info.sending": "Отправка…",
   "chat.info.failed": "Не отправлено",
-  "chat.info.courier": "Несёт другой человек",
+  "chat.info.courier": "Отдано кому-то поблизости",
   "chat.info.courier_desc": "Передано сети для доставки по возможности",
   "chat.info.sent": "Отправлено",
   "chat.info.queued": "Ждёт отправки",

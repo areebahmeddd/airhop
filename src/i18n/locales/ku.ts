@@ -608,7 +608,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Îro {time}",
   "chat.info.sending": "Tê şandin…",
   "chat.info.failed": "Nehat şandin",
-  "chat.info.courier": "Hevalek wê dibe",
+  "chat.info.courier": "Ji kesekî nêzîk re hat dayîn",
   "chat.info.courier_desc":
     "Ji bo gihandina bi qasî ku pêkan be radestî tevnê hat kirin",
   "chat.info.sent": "Hat şandin",

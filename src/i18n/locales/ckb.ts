@@ -614,7 +614,7 @@ export const strings: Strings = {
   "chat.info.today_at": "ئەمڕۆ {time}",
   "chat.info.sending": "دەنێردرێت…",
   "chat.info.failed": "نەنێردرا",
-  "chat.info.courier": "هاوڕێیەک بردی",
+  "chat.info.courier": "درا بە کەسێکی نزیک",
   "chat.info.courier_desc": "درایە مەشەکە بۆ گەیاندن بەپێی توانا",
   "chat.info.sent": "نێردرا",
   "chat.info.queued": "چاوەڕێی ناردن",

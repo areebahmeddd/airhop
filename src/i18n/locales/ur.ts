@@ -602,7 +602,7 @@ export const strings: Strings = {
   "chat.info.today_at": "آج {time}",
   "chat.info.sending": "بھیجا جا رہا ہے…",
   "chat.info.failed": "بھیجنے میں ناکام",
-  "chat.info.courier": "ایک دوست لے گیا",
+  "chat.info.courier": "قریب کے کسی شخص کو دے دیا گیا",
   "chat.info.courier_desc": "حسب استطاعت پہنچانے کے لیے میش کے سپرد",
   "chat.info.sent": "بھیج دیا گیا",
   "chat.info.queued": "بھیجے جانے کا منتظر",

@@ -621,7 +621,7 @@ export const strings: Strings = {
   "chat.info.today_at": "Maanta {time}",
   "chat.info.sending": "Waa la dirayaa…",
   "chat.info.failed": "Lama diri karin",
-  "chat.info.courier": "Saaxiib baa sida",
+  "chat.info.courier": "Waxaa la siiyay qof u dhow",
   "chat.info.courier_desc":
     "Waxaa loo dhiibay shabagga si loogu gaarsiiyo hadba sida suurtagalka ah",
   "chat.info.sent": "La diray",

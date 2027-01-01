@@ -600,7 +600,7 @@ export const strings: Strings = {
   "chat.info.today_at": "امروز {time}",
   "chat.info.sending": "در حال فرستادن…",
   "chat.info.failed": "فرستادن ناموفق بود",
-  "chat.info.courier": "دستگاهی دیگر آن را برد",
+  "chat.info.courier": "به فردی در نزدیکی داده شد",
   "chat.info.courier_desc": "برای تحویل با بیشترین تلاش به مش سپرده شد",
   "chat.info.sent": "فرستاده شد",
   "chat.info.queued": "در انتظار ارسال",
