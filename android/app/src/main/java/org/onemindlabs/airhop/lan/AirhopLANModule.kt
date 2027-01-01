@@ -1089,7 +1089,7 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
                 WritableNativeMap().apply {
                     putString("address", address)
                     putInt("prefixLength", prefixLength)
-                }
+                },
             )
         }
         promise.resolve(subnets)
@@ -1120,7 +1120,7 @@ class AirhopLANModule(private val reactContext: ReactApplicationContext) :
             WritableNativeMap().apply {
                 putInt("port", port)
                 putArray("hosts", hosts)
-            }
+            },
         )
     }
 

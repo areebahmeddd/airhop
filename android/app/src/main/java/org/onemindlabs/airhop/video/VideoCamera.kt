@@ -234,7 +234,7 @@ internal object VideoCamera {
                     ResolutionStrategy(
                         ANALYSIS_SIZE,
                         ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER,
-                    )
+                    ),
                 )
                 .build()
         val nextPreview = Preview.Builder().build()

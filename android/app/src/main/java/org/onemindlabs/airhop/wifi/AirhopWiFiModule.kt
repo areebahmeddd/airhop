@@ -748,7 +748,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
                                 peer.publishHandle?.let { "publish" },
                             )
                             .joinToString("+")
-                            .ifEmpty { "none" }
+                            .ifEmpty { "none" },
                     )
                 peer.linkID?.let { out.append(", link ").append(it) }
                 out.append('\n')
@@ -1060,7 +1060,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
         peer.token = token
         subscribeHandles[peerHandle] = instance
         logI(
-            "Discovered ${instance.take(8)}, ${if (prefersInitiator(peer)) "dialing" else "waiting for its dial"}"
+            "Discovered ${instance.take(8)}, ${if (prefersInitiator(peer)) "dialing" else "waiting for its dial"}",
         )
         if (
             peer.state == DialState.IDLE && prefersInitiator(peer) && now() >= peer.nextAttemptAtMs
@@ -1165,7 +1165,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
                 runCatching { socket?.close() }
                 if (attempt < CONNECT_ATTEMPTS) {
                     logI(
-                        "Connect to ${peer.instance.take(8)} attempt $attempt failed: ${e.message}"
+                        "Connect to ${peer.instance.take(8)} attempt $attempt failed: ${e.message}",
                     )
                 }
             }
@@ -1338,7 +1338,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
         val jitter = (backoff / 4 * (Math.random() * 2 - 1)).toLong()
         peer.nextAttemptAtMs = now() + backoff + jitter
         logI(
-            "Attempt with ${peer.instance.take(8)} failed (${peer.attempts}), next in ${(backoff + jitter) / 1000}s"
+            "Attempt with ${peer.instance.take(8)} failed (${peer.attempts}), next in ${(backoff + jitter) / 1000}s",
         )
     }
 
@@ -1542,7 +1542,7 @@ class AirhopWiFiModule(private val reactContext: ReactApplicationContext) :
             attachLink(link, peer)
         } else if (link.peerInstance != instance) {
             logW(
-                "Link ${link.id} hello names ${instance.take(8)}, expected ${link.peerInstance?.take(8)}"
+                "Link ${link.id} hello names ${instance.take(8)}, expected ${link.peerInstance?.take(8)}",
             )
             closeLink(link.id, "hello mismatch")
             return

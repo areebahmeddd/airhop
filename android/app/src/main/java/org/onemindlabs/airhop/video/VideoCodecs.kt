@@ -105,7 +105,7 @@ internal object VideoNal {
             split(data).filter {
                 val type = codec.nalType(it)
                 type !in codec.parameterSets && type != codec.delimiter
-            }
+            },
         )
 
     // What a decoder or a muxer is told of the stream: H.264 takes each
@@ -191,7 +191,7 @@ internal class H264Encoder(
             // spare capacity.
             if (
                 capabilities.encoderCapabilities?.isBitrateModeSupported(
-                    MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR
+                    MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_CBR,
                 ) == true
             ) {
                 attempt.setInteger(
@@ -241,7 +241,7 @@ internal class H264Encoder(
     fun requestKeyframe() {
         runCatching {
             codec.setParameters(
-                Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) }
+                Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) },
             )
         }
     }
@@ -251,7 +251,7 @@ internal class H264Encoder(
         currentBitrate = bitrate
         runCatching {
             codec.setParameters(
-                Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_VIDEO_BITRATE, bitrate) }
+                Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_VIDEO_BITRATE, bitrate) },
             )
         }
     }
@@ -281,7 +281,7 @@ internal class H264Encoder(
                                     forWire(bytes, keyframe),
                                     info.presentationTimeUs,
                                     keyframe,
-                                )
+                                ),
                             )
                         }
                     }

@@ -247,7 +247,7 @@ class AirhopForegroundService : Service() {
                 context.startActivity(forApp(context, channel))
             } catch (e: ActivityNotFoundException) {
                 context.startActivity(
-                    forApp(context, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS))
+                    forApp(context, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)),
                 )
             }
         }

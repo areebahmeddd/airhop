@@ -16,6 +16,6 @@ class AirhopLANPackage : ReactPackage {
 
     @Suppress("OVERRIDE_DEPRECATION")
     override fun createViewManagers(
-        reactContext: ReactApplicationContext
+        reactContext: ReactApplicationContext,
     ): List<ViewManager<*, *>> = emptyList()
 }

@@ -242,7 +242,7 @@ class AirhopTorProxyTest {
                 ),
                 proxy,
                 InetSocketAddress.createUnresolved(host, port),
-            )
+            ),
         )
 
     private fun request(url: String) = Request.Builder().url(url).build()

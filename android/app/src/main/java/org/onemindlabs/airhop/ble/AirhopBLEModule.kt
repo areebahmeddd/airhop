@@ -1489,7 +1489,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
         try {
             gatt.requestConnectionPriority(
                 if (high) BluetoothGatt.CONNECTION_PRIORITY_HIGH
-                else BluetoothGatt.CONNECTION_PRIORITY_BALANCED
+                else BluetoothGatt.CONNECTION_PRIORITY_BALANCED,
             )
         } catch (e: SecurityException) {
             Log.e(TAG, "BLUETOOTH_CONNECT permission missing", e)
@@ -1520,7 +1520,7 @@ class AirhopBLEModule(private val reactContext: ReactApplicationContext) :
                 keepAliveTaskId =
                     HeadlessJsTaskContext.getInstance(reactContext)
                         .startTask(
-                            HeadlessJsTaskConfig(KEEP_ALIVE_TASK, Arguments.createMap(), 0, true)
+                            HeadlessJsTaskConfig(KEEP_ALIVE_TASK, Arguments.createMap(), 0, true),
                         )
             } catch (e: Exception) {
                 Log.w(TAG, "Keep-alive task refused: ${e.message}")

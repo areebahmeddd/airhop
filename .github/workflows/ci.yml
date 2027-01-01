@@ -117,11 +117,11 @@ jobs:
 
       - name: Check Kotlin formatting
         env:
-          KTFMT_VERSION: "0.64"
-          KTFMT_SHA256: "5b3d5286fd2defcc7dc8e28c21ddf156cc6b2d8682bdcd929ce4333e7a6201f2"
+          KTFMT_VERSION: "0.65.1"
+          KTFMT_SHA256: "97caf2a7f78fe4d129e96b53d6df238d00540c2fc35cb930a86548ebfeb36da1"
         run: |
           set -euo pipefail
-          curl -sSfL -o ktfmt.jar "https://repo1.maven.org/maven2/com/facebook/ktfmt/${KTFMT_VERSION}/ktfmt-${KTFMT_VERSION}-with-dependencies.jar"
+          curl -sSfL -o ktfmt.jar "https://repo1.maven.org/maven2/org/jetbrains/kotlinx/ktfmt/${KTFMT_VERSION}/ktfmt-${KTFMT_VERSION}-with-dependencies.jar"
           echo "${KTFMT_SHA256}  ktfmt.jar" | sha256sum -c -
           java -jar ktfmt.jar --kotlinlang-style --dry-run --set-exit-if-changed android/app/src android/wear/src
 

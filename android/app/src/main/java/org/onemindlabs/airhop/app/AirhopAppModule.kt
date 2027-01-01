@@ -289,7 +289,7 @@ class AirhopAppModule(private val reactContext: ReactApplicationContext) :
                         AudioAttributes.Builder()
                             .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
                             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                            .build()
+                            .build(),
                     )
                     setDataSource(context, uri)
                     isLooping = true

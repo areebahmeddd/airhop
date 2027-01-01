@@ -633,7 +633,7 @@ class AirhopVoiceModule(private val reactContext: ReactApplicationContext) :
                             .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                             .setSampleRate(SAMPLE_RATE)
                             .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                            .build()
+                            .build(),
                     )
                     .setBufferSizeInBytes(maxOf(minBuffer, PCM_BYTES_PER_FRAME * 4))
                     .setTransferMode(AudioTrack.MODE_STREAM)

@@ -174,7 +174,7 @@ class AirhopVideoModule(private val reactContext: ReactApplicationContext) :
                 WritableNativeMap().apply {
                     putDouble("durationMs", durationMs.toDouble())
                     putDouble("sizeBytes", writer.file.length().toDouble())
-                }
+                },
             )
         }
         // Null is the "no recording" answer the caller already handles.
@@ -205,7 +205,7 @@ class AirhopVideoModule(private val reactContext: ReactApplicationContext) :
                 promise.resolve(
                     WritableNativeArray().apply {
                         frames.forEach { pushString(Base64.encodeToString(it, Base64.NO_WRAP)) }
-                    }
+                    },
                 )
             } catch (error: Exception) {
                 opusStreams.put(key, null)?.release()
@@ -233,7 +233,7 @@ class AirhopVideoModule(private val reactContext: ReactApplicationContext) :
                         putDouble("width", probe.width.toDouble())
                         putDouble("height", probe.height.toDouble())
                         putBoolean("hasAudio", probe.hasAudio)
-                    }
+                    },
                 )
             },
             { failure -> promise.reject(failure.code, failure.message) },
@@ -285,7 +285,7 @@ class AirhopVideoModule(private val reactContext: ReactApplicationContext) :
                     WritableNativeMap().apply {
                         putDouble("sizeBytes", sizeBytes.toDouble())
                         putDouble("durationMs", durationMs.toDouble())
-                    }
+                    },
                 )
             },
             onFail = { failure -> promise.reject(failure.code, failure.message) },

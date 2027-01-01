@@ -152,7 +152,7 @@ class AwareDialTest {
         val mine = byteArrayOf(9, 8, 7, 6, 5, 4, 3, 2)
         val theirs = byteArrayOf(9, 8, 7, 6, 5, 4, 3, 1)
         assertTrue(
-            AwareDial.prefersInitiator(mine, theirs) != AwareDial.prefersInitiator(theirs, mine)
+            AwareDial.prefersInitiator(mine, theirs) != AwareDial.prefersInitiator(theirs, mine),
         )
     }
 
