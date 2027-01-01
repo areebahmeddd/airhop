@@ -28,7 +28,7 @@ import {
   verifyPositions,
 } from "@core/payments/wallet-seed";
 import { t, tPlural, useT, useTPlural } from "@i18n";
-import { chevronForward, textAlignEnd } from "@i18n/layout";
+import { chevronForward, contentTextAlign, textAlignEnd } from "@i18n/layout";
 import { useRichText } from "@i18n/rich-text";
 import { copySecret } from "@platform/clipboard";
 import { acknowledged, succeeded } from "@platform/haptics";
@@ -179,6 +179,9 @@ const CARD_MARK_SLOP = {
   bottom: Spacing.xs,
 };
 
+// The close mark on a mint's notice.
+const NOTICE_CLOSE_SIZE = 16;
+
 // The action circles in the balance card. The column around a circle is the
 // MIN_TOUCH target.
 const ACTION_CIRCLE = 48;
@@ -233,6 +236,7 @@ export default function WalletScreen({
   // Narrow subscriptions: the store changes on every history write.
   const proofs = useWalletStore((s) => s.proofs);
   const mints = useWalletStore((s) => s.mints);
+  const updateMint = useWalletStore((s) => s.updateMint);
   const reserved = useWalletStore((s) => s.reserved);
   const history = useWalletStore((s) => s.history);
   const backupEnabled = useWalletStore((s) => s.backupEnabled);
@@ -1055,7 +1059,8 @@ export default function WalletScreen({
   function openMintActions(account: AccountBalance): void {
     const record = mints[account.mintUrl];
     const host = hostOf(account.mintUrl);
-    showAlert(record?.name ?? host, record?.name !== undefined ? host : "", [
+    const details = [record?.name !== undefined ? host : null, record?.motd];
+    showAlert(record?.name ?? host, details.filter(Boolean).join("\n\n"), [
       ...(networkBlocked
         ? []
         : [
@@ -1627,6 +1632,42 @@ export default function WalletScreen({
           <Text style={styles.bannerText}>{T("wallet.balance.offline")}</Text>
         </View>
       )}
+
+      {mintList.map(({ url, motd, dismissedMotd }) => {
+        if (motd === undefined || motd === dismissedMotd) return null;
+        const title = T("wallet.mint.notice", { mint: hostOf(url) });
+        return (
+          <View key={url} style={[styles.banner, styles.bannerWarn]}>
+            <Feather name="info" size={16} color={Colors.textSecondary} />
+            <View style={styles.noticeBody}>
+              <Text style={styles.noticeTitle}>{title}</Text>
+              {/* Selectable: a notice can carry an address to write to. */}
+              <Text
+                style={[
+                  styles.noticeText,
+                  { textAlign: contentTextAlign(motd) },
+                ]}
+                selectable
+              >
+                {motd}
+              </Text>
+            </View>
+            <Pressable
+              style={({ pressed }) => pressed && styles.noticePressed}
+              onPress={() => updateMint(url, { dismissedMotd: motd })}
+              hitSlop={hitSlopFor(NOTICE_CLOSE_SIZE)}
+              accessibilityRole="button"
+              accessibilityLabel={T("mesh.banner.dismiss", { label: title })}
+            >
+              <Feather
+                name="x"
+                size={NOTICE_CLOSE_SIZE}
+                color={Colors.textMuted}
+              />
+            </Pressable>
+          </View>
+        );
+      })}
 
       <View style={styles.balanceCard}>
         {/* Hidden from screen readers: a triple-tap is all it answers. */}
@@ -3337,6 +3378,25 @@ function createStyles(Colors: ReturnType<typeof useThemeColors>) {
       fontSize: FontSize.sm,
       color: Colors.textSecondary,
       lineHeight: LineHeight.sm,
+    },
+    noticeBody: {
+      flex: 1,
+      gap: Spacing["2xs"],
+    },
+    noticeTitle: {
+      fontSize: FontSize.sm,
+      lineHeight: LineHeight.sm,
+      fontWeight: FontWeight.semibold,
+      color: Colors.textPrimary,
+    },
+    noticeText: {
+      fontSize: FontSize.sm,
+      lineHeight: LineHeight.sm,
+      color: Colors.textSecondary,
+    },
+    // No fill of its own, so a press dims it.
+    noticePressed: {
+      opacity: PRESSED_OPACITY,
     },
     // The accent inverts with the theme, so text uses textInverse and dims by
     // opacity: the gray tokens are tuned for the page, not this fill.

@@ -114,8 +114,9 @@ import {
 } from "@store/wallet-store";
 import { amountParts, formatUnitAmount, unitLabel } from "@utils/format";
 import { txFailure, type TxFailure } from "@utils/message-text";
+import { stripInvisibles } from "@utils/strip-invisibles";
 import { nostrId } from "@utils/username";
-import { utf8ByteLength } from "@utils/utf8-budget";
+import { truncateToCodePoints, utf8ByteLength } from "@utils/utf8-budget";
 import { Platform } from "react-native";
 import {
   currentWipeGeneration,
@@ -395,6 +396,13 @@ function cacheWallet(key: string, wallet: Wallet): void {
   }
 }
 
+// Room for a full notice, bounded so it fits the mint's dialog, which does not
+// scroll.
+const MAX_MOTD_CHARS = 500;
+
+// What Nutshell's sample config sets, so a mint that never wrote a notice.
+const PLACEHOLDER_MOTD = "Message to users";
+
 // Persist what the mint told us so a cold start works offline: keys for DLEQ,
 // fees for selection, units and NUTs for feature gating. Only addMint and a
 // restore (`create`) make the record: an operation still in flight when its
@@ -427,6 +435,7 @@ function persistMintSnapshot(
   let name: string | undefined;
   let description: string | undefined;
   let demo: boolean | undefined;
+  let motd: string | undefined;
   let supportedNuts: number[] | undefined;
   try {
     // The raw /v1/info response, which `loadMintFromCache` wants back.
@@ -437,6 +446,12 @@ function persistMintSnapshot(
         ? info.description.slice(0, 200)
         : undefined;
     demo = info.demo === true;
+    if (typeof info.motd === "string") {
+      const notice = stripInvisibles(info.motd, { singleLine: true }).trim();
+      if (notice !== "" && notice !== PLACEHOLDER_MOTD) {
+        motd = truncateToCodePoints(notice, MAX_MOTD_CHARS);
+      }
+    }
     supportedNuts = Object.keys(info.nuts ?? {})
       .map((n) => Number.parseInt(n, 10))
       .filter((n) => Number.isFinite(n));
@@ -452,7 +467,8 @@ function persistMintSnapshot(
       ? { units }
       : { units: [unit] }),
     ...(supportedNuts !== undefined ? { supportedNuts } : {}),
-    ...(info !== undefined ? { infoResponse: info } : {}),
+    // `motd` is written even when absent, so a withdrawn notice goes away.
+    ...(info !== undefined ? { infoResponse: info, motd } : {}),
     ...(cache !== undefined
       ? { keysetCache: cache, keysetCacheAtMs: Date.now() }
       : {}),
@@ -2622,7 +2638,11 @@ async function dropSpentProofs(pass: PassGuard): Promise<void> {
   const { mintUrl, unit } = parseAccountKey(key);
   try {
     if (pass.halted()) return;
-    const wallet = await getWallet(mintUrl, unit);
+    // A process can live for weeks, so a day-old snapshot is fetched again:
+    // otherwise a mint's new notice or fee waits for a pull-to-refresh.
+    const wallet = await getWallet(mintUrl, unit, {
+      forceRefresh: (feeCacheAgeMs(mintUrl) ?? 0) >= KEYSET_TTL_MS,
+    });
     if (pass.halted()) return;
     const bySecret = new Map(held.map((p) => [p.secret, p]));
     const grouped = await wallet.groupProofsByState(held.map(toProofLike));

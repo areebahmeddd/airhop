@@ -107,6 +107,8 @@ export interface MintConditions {
   // /v1/info. Off models the mints that do not, where an identical retry is a
   // fresh request and the inputs are already spent.
   nut19: boolean;
+  // The notice /v1/info carries for the mint's users (NUT-06), or none.
+  motd: string | undefined;
   // NUT-02 input fee, in parts per thousand PER INPUT PROOF, charged on every
   // swap and melt. Real mints charge one: Nutshell's default is 100, which is a
   // whole sat on any spend of ten proofs or fewer, because the total is rounded
@@ -199,6 +201,7 @@ const DEFAULT_CONDITIONS: MintConditions = {
   meltRoutesSlowly: null,
   meltPendingCode: 20005,
   nut09: true,
+  motd: undefined,
   httpFailures: {},
 };
 
@@ -557,6 +560,7 @@ export class MintFabric {
         ),
       ),
       version: "sim/1.0",
+      motd: this.conditions.motd,
       nuts: {
         // `description: true` is what lets a mint quote carry a memo. Moving a
         // balance between mints needs it: the destination invoice is labeled

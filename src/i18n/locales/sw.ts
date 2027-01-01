@@ -1373,6 +1373,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· itahamishwa",
   "wallet.mint.issued_by": "Imetolewa na",
   "wallet.mint.test_badge": "Jaribio",
+  "wallet.mint.notice": "Ujumbe kutoka {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Kujaza pochi ya Airhop",

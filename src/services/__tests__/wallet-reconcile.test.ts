@@ -4,6 +4,7 @@
 // Runs the real wallet service against the simulated mint.
 
 import { getDecodedToken } from "@cashu/cashu-ts";
+import { KEYSET_TTL_MS } from "@core/payments/keyset-age";
 import { useSettingsStore } from "@store/settings-store";
 import { accountKey, keysetRefsOf, useWalletStore } from "@store/wallet-store";
 import { Platform } from "react-native";
@@ -93,6 +94,7 @@ beforeEach(async () => {
     offline: false,
     latencyMs: 0,
     swapResponseLost: false,
+    motd: undefined,
   });
   useSettingsStore.setState({
     internetEnabled: true,
@@ -103,6 +105,10 @@ beforeEach(async () => {
   useWalletStore.getState().clearAll();
   expect(await initWalletService()).toBe(true);
   await addMint(fabric.url);
+});
+
+afterEach(() => {
+  jest.restoreAllMocks();
 });
 
 describe("Tor switched on while a pass is running (iOS)", () => {
@@ -224,6 +230,32 @@ describe("offline receipts once the network is back", () => {
     }
     expect(swaps).toBe(1);
     expect(unverifiedAt(fabric.url)).toBe(0);
+  });
+});
+
+describe("a mint's notice to its users", () => {
+  it("arrives, and goes once withdrawn, with no refresh from the user", async () => {
+    await receiveToken(await strangersToken(16));
+    const record = () => useWalletStore.getState().mints[fabric.url];
+    // The same process throughout, so nothing but the clock makes it refetch.
+    const now = jest.spyOn(Date, "now");
+    const passADayLater = async () => {
+      now.mockReturnValue(Date.now() + KEYSET_TTL_MS);
+      await reconcile();
+    };
+
+    fabric.setConditions({ motd: " Closing on January 8.\u202E " });
+    await passADayLater();
+    expect(record()?.motd).toBe("Closing on January 8.");
+
+    fabric.setConditions({ motd: undefined });
+    await passADayLater();
+    expect(record()?.motd).toBeUndefined();
+
+    // Nutshell's sample text, left in by a mint with nothing to say.
+    fabric.setConditions({ motd: "Message to users" });
+    await passADayLater();
+    expect(record()?.motd).toBeUndefined();
   });
 });
 

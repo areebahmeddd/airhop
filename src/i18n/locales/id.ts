@@ -1375,6 +1375,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· akan dipindahkan",
   "wallet.mint.issued_by": "Diterbitkan oleh",
   "wallet.mint.test_badge": "Uji",
+  "wallet.mint.notice": "Pesan dari {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Isi ulang dompet Airhop",

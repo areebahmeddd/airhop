@@ -1308,6 +1308,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· सारिनेछ",
   "wallet.mint.issued_by": "जारी गर्ने",
   "wallet.mint.test_badge": "परीक्षण",
+  "wallet.mint.notice": "{mint} बाट सन्देश",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop वालेटमा रकम थप्ने",

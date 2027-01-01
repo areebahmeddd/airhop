@@ -1351,6 +1351,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· لېږدول کېږي",
   "wallet.mint.issued_by": "صادروونکې",
   "wallet.mint.test_badge": "ازمېښتي",
+  "wallet.mint.notice": "د {mint} له خوا پیغام",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "د Airhop بټوې ته پیسې ورزیاتول",

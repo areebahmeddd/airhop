@@ -1410,6 +1410,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· θα μεταφερθεί",
   "wallet.mint.issued_by": "Εκδότης",
   "wallet.mint.test_badge": "Δοκιμή",
+  "wallet.mint.notice": "Μήνυμα από {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Κατάθεση στο πορτοφόλι Airhop",

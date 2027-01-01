@@ -1272,6 +1272,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· ይዛወራል",
   "wallet.mint.issued_by": "አውጪ",
   "wallet.mint.test_badge": "ሙከራ",
+  "wallet.mint.notice": "ከ{mint} የመጣ መልእክት",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "የAirhop ቦርሳ ሙሌት",

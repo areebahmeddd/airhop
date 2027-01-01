@@ -1274,6 +1274,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· 将被转移",
   "wallet.mint.issued_by": "发行方",
   "wallet.mint.test_badge": "测试",
+  "wallet.mint.notice": "来自 {mint} 的消息",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop 钱包充值",

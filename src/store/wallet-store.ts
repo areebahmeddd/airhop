@@ -120,6 +120,10 @@ export interface StoredMint {
   description?: string;
   // NUT-06: the mint says its ecash is not backed by real funds.
   demo?: boolean;
+  // NUT-06 `motd`: the mint's notice to its users, such as a closing date.
+  motd?: string;
+  // The notice the user closed. A changed one shows again.
+  dismissedMotd?: string;
   units?: string[];
   supportedNuts?: number[];
   // cashu-ts `keyChain.cache`, verbatim. Public keys only, so not secret, but

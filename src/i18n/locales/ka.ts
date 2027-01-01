@@ -1363,6 +1363,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· გადატანილი იქნება",
   "wallet.mint.issued_by": "გამომცემი",
   "wallet.mint.test_badge": "ტესტი",
+  "wallet.mint.notice": "შეტყობინება {mint}-ისგან",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop-ის საფულის შევსება",

@@ -1281,6 +1281,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· ክሰጋገር እዩ",
   "wallet.mint.issued_by": "ዝሓተሞ",
   "wallet.mint.test_badge": "ፈተነ",
+  "wallet.mint.notice": "መልእኽቲ ካብ {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "ምምላእ ቦርሳ Airhop",

@@ -1258,6 +1258,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· ຈະຖືກຍ້າຍ",
   "wallet.mint.issued_by": "ອອກໂດຍ",
   "wallet.mint.test_badge": "ທົດສອບ",
+  "wallet.mint.notice": "ຂໍ້ຄວາມຈາກ {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "ເຕີມເງິນກະເປົາເງິນ Airhop",

@@ -1397,6 +1397,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· waa la wareejin doonaa",
   "wallet.mint.issued_by": "Waxaa soo saaray",
   "wallet.mint.test_badge": "Tijaabo",
+  "wallet.mint.notice": "Fariin ka timid {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Ku shubista boorsada Airhop",

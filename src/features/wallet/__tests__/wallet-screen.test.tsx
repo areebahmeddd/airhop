@@ -279,3 +279,22 @@ it("shows each mint's balance in its unit when consolidating", async () => {
     screen.getByText(formatUnitAmount(150, "usd"), { exact: false }),
   ).toBeTruthy();
 });
+
+it("shows a mint's notice until it is closed, and again once it changes", async () => {
+  const { updateMint } = useWalletStore.getState();
+  updateMint(MINT, { motd: "Closing on January 8." });
+  await renderScreen();
+  expect(screen.getByText("Closing on January 8.")).toBeTruthy();
+
+  const title = t("wallet.mint.notice", { mint: "mint.example" });
+  const user = userEvent.setup();
+  await user.press(
+    screen.getByRole("button", {
+      name: t("mesh.banner.dismiss", { label: title }),
+    }),
+  );
+  expect(screen.queryByText("Closing on January 8.")).toBeNull();
+
+  await act(async () => updateMint(MINT, { motd: "Closing on January 15." }));
+  expect(screen.getByText("Closing on January 15.")).toBeTruthy();
+});

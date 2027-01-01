@@ -1308,6 +1308,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· ရွှေ့ပါမည်",
   "wallet.mint.issued_by": "ထုတ်ပေးသူ",
   "wallet.mint.test_badge": "စမ်းသပ်",
+  "wallet.mint.notice": "{mint} ထံမှ မက်ဆေ့ချ်",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop ပိုက်ဆံအိတ် ငွေဖြည့်",

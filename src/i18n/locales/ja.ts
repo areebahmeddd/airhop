@@ -1359,6 +1359,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· 移動されます",
   "wallet.mint.issued_by": "発行元",
   "wallet.mint.test_badge": "テスト",
+  "wallet.mint.notice": "{mint} からのメッセージ",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhopウォレットへのチャージ",

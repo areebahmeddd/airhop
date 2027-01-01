@@ -1341,6 +1341,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· 옮겨질 예정",
   "wallet.mint.issued_by": "발행처",
   "wallet.mint.test_badge": "테스트",
+  "wallet.mint.notice": "{mint}에서 보낸 메시지",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Airhop 지갑 충전",

@@ -659,6 +659,7 @@ Cashu is Chaumian ecash: a token is a string that carries value, signed blind so
 - **Scan.** Reads a token, a bolt11 invoice or an npub and opens the sheet that handles it, filled in. It never claims or pays by itself.
 - **`cashu:` links.** Airhop registers NUT-00's scheme and token QRs carry it, so a camera scan opens Receive filled in, never claimed. When the OS hands Airhop's own link straight back because no other wallet is installed, Share opens instead.
 - **Adding a mint.** A mint not yet held is never added silently: Receive and a chat card's Claim ask first, and adding it needs internet once. Until its keysets are cached, a chat card reads the token's metadata.
+- **Mint notices.** A mint's own message (NUT-06 `motd`), such as a closing date, shows untranslated in a banner that names the mint. Closing it hides it until the text changes, and the mint's dialog keeps it. Pull-to-refresh fetches the latest one, and so does the background pass once a day for mints that hold ecash.
 - **Removing a mint.** It gives up every unit held there: its proofs and reservations go, and its unsettled rows close as failed (mint removed) with their stored outputs, so no later pass contacts it or adds it back. The confirm lists each unit's holdings and how many payments are unsettled.
 - **Recovery phrase row.** The backup's status, opening its sheet.
 - **Activity.** Sends still waiting to be claimed lead with their actions, then the latest 3 transactions, expandable.

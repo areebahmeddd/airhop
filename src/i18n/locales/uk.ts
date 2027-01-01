@@ -1364,6 +1364,7 @@ export const strings: Strings = {
   "wallet.mint.will_move": "· буде перенесено",
   "wallet.mint.issued_by": "Випущено",
   "wallet.mint.test_badge": "Тест",
+  "wallet.mint.notice": "Повідомлення від {mint}",
 
   // ---- Wallet: Lightning ----
   "wallet.ln.deposit_memo": "Поповнення гаманця Airhop",
