@@ -32,14 +32,19 @@ afterEach(() => {
 
 function makePost(
   a: { priv: Uint8Array; pub: Uint8Array },
-  opts: { createdAt: number; lifetimeMs?: number; geohash?: string } = {
+  opts: {
+    createdAt: number;
+    lifetimeMs?: number;
+    geohash?: string;
+    postID?: Uint8Array;
+  } = {
     createdAt: 0,
   },
 ): BoardPost {
   const createdAt = opts.createdAt;
   return signBoardPost(
     {
-      postID: newPostID(),
+      postID: opts.postID ?? newPostID(),
       geohash: opts.geohash ?? "u4pruy",
       content: `notice @ ${createdAt}`,
       authorSigningKey: a.pub,
@@ -158,17 +163,35 @@ describe("board store", () => {
         .ingest({ kind: "tombstone", tombstone: genuine }, now),
     ).toBe("accepted");
     expect(useBoardStore.getState().posts).toHaveLength(0);
-    const held = useBoardStore.getState().tombstones;
-    expect(held).toHaveLength(1);
-    expect(bytesToHex(held[0].tombstone.authorSigningKey)).toBe(
-      bytesToHex(a.pub),
-    );
     expect(
       useBoardStore
         .getState()
         .ingest({ kind: "tombstone", tombstone: genuine }, now),
     ).toBe("duplicate");
     expect(useBoardStore.getState().ingest(post(p), now)).toBe("rejected");
+  });
+
+  // A post ID is public, so a stranger can reuse it under their own key.
+  it("keeps two authors' posts under one ID apart", () => {
+    const a = author();
+    const stranger = author();
+    const p = makePost(a, { createdAt: now - 1000 });
+    const copy = makePost(stranger, { createdAt: now, postID: p.postID });
+    const store = useBoardStore.getState();
+    // The stranger's arrives first and does not shut the author's out.
+    expect(store.ingest(post(copy), now)).toBe("accepted");
+    expect(store.ingest(post(p), now)).toBe("accepted");
+
+    const remove = (who: typeof a): BoardWire => ({
+      kind: "tombstone",
+      tombstone: signBoardTombstone(p.postID, who.pub, now, who.priv),
+    });
+    expect(store.ingest(remove(a), now)).toBe("accepted");
+    expect(useBoardStore.getState().posts).toEqual([copy]);
+    // Nor does the stranger deleting theirs bring the author's back.
+    expect(store.ingest(remove(stranger), now)).toBe("accepted");
+    expect(store.ingest(post(p), now)).toBe("rejected");
+    expect(useBoardStore.getState().posts).toEqual([]);
   });
 
   it("keeps the author's tombstone through a flood of orphans for its post", () => {

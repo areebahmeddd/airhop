@@ -530,7 +530,7 @@ When no transport reaches a DM's recipient, the sender seals it with Noise X to 
 
 ### Bulletin board
 
-Signed public notices (`0x23`) that outlive a conversation. Each post carries an expiry its author chose, 1 hour, 6 hours, 24 hours (the default) or 7 days, and catches up over gossip sync. It mirrors to Nostr as kind 1, and a location cell can also take a permanent note, which lives on Nostr only. An urgent post also writes one line into the chat it belongs to. The urgent tag on a note received over Nostr is ignored, since anyone can set it, so such a note shows no badge. A received reply, media note or empty note is hidden.
+Signed public notices (`0x23`) that outlive a conversation. Each post carries an expiry its author chose, 1 hour, 6 hours, 24 hours (the default) or 7 days, and catches up over gossip sync. A notice is named by its post ID and author key together, so a stranger reusing an ID can neither hide nor delete someone else's. It mirrors to Nostr as kind 1, and a location cell can also take a permanent note, which lives on Nostr only. An urgent post also writes one line into the chat it belongs to. The urgent tag on a note received over Nostr is ignored, since anyone can set it, so such a note shows no badge. A received reply, media note or empty note is hidden.
 
 ### Attachments
 

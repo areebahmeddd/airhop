@@ -307,6 +307,7 @@ import { useActivityStore } from "@store/activity-store";
 import { useBlockedStore } from "@store/blocked-store";
 import {
   isLivePost,
+  noticeKey,
   useBoardStore,
   type PendingBridgedDelete,
 } from "@store/board-store";
@@ -7295,7 +7296,7 @@ export class MeshService {
     if (wire === null) return;
     const result = useBoardStore.getState().ingest(wire);
     // What the board still holds, or already held, is worth offering. What it
-    // refused is not (a tombstoned post, a delete by someone else).
+    // refused is not (a tombstoned post).
     if (result !== "rejected") this.gossip.track(packet);
     // Surface a new post from someone else on the notification bell and the
     // room's board-icon badge. "accepted" excludes duplicates, so this fires
@@ -7304,7 +7305,7 @@ export class MeshService {
       this.recordNoticeActivity(wire.post);
     }
     if (wire.kind === "tombstone" && result === "accepted") {
-      retractUrgentNotices([bytesToHex(wire.tombstone.postID)]);
+      retractUrgentNotices([noticeKey(wire.tombstone)]);
     }
   }
 
@@ -7343,14 +7344,14 @@ export class MeshService {
     const channel = this.channelForNoticeGeohash(post.geohash);
     if (isUrgent(post)) {
       noteUrgentNotice({
-        postID: bytesToHex(post.postID),
+        noticeKey: noticeKey(post),
         channel,
         authorNickname: post.authorNickname,
         content: post.content,
       });
     }
     useActivityStore.getState().record({
-      id: bytesToHex(post.postID),
+      id: noticeKey(post),
       channel,
       isDM: false,
       senderID: bytesToHex(post.authorSigningKey),
@@ -8019,8 +8020,8 @@ export class MeshService {
       heldEpoch: known?.epoch,
       heldKey: known?.key,
       myFingerprint,
-    });
       mySigningKey: this.identity.signingPubKey,
+    });
     if (action === "reject") return;
     // A state that changes our key answers any key-sync request out for this
     // group. One that changes nothing, such as an admin's reply with the key we
@@ -9918,7 +9919,7 @@ export class MeshService {
           useBoardStore
             .getState()
             .posts.filter((p) => bytesToHex(p.authorSigningKey) === keyHex)
-            .map((p) => bytesToHex(p.postID)),
+            .map(noticeKey),
         );
         useBoardStore.getState().forgetAuthor(signingKey);
       }

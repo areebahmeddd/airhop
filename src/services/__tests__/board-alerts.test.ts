@@ -15,9 +15,9 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-function notice(postID: string, channel = "#bluetooth") {
+function notice(noticeKey: string, channel = "#bluetooth") {
   return {
-    postID,
+    noticeKey,
     channel,
     authorNickname: "alice",
     content: "water at gate 3",

@@ -24,7 +24,7 @@ import { MaterialDesignIcons } from "@react-native-vector-icons/material-design-
 import { getMeshService } from "@services/mesh-service";
 import { showAlert } from "@store/alert-store";
 import { useBlockedStore } from "@store/blocked-store";
-import { useBoardStore } from "@store/board-store";
+import { noticeKey, useBoardStore } from "@store/board-store";
 import {
   matchesBridged,
   noticeAuthor,
@@ -104,7 +104,7 @@ interface NoticeRow {
 // the same predicate when a tombstone arrives, so the two must not drift.
 function mergeNotices(posts: BoardPost[], notes: LocationNote[]): NoticeRow[] {
   const rows: NoticeRow[] = posts.map((post) => ({
-    id: bytesToHex(post.postID),
+    id: noticeKey(post),
     author: noticeAuthor(post.authorNickname),
     content: post.content,
     createdAtMs: post.createdAt,
