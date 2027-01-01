@@ -337,7 +337,7 @@ const CATALOG: {
       },
       {
         name: "IPtProxy",
-        version: "5.10.0",
+        version: "5.11.0",
         license: "MIT",
         repo: "https://github.com/tladesignz/IPtProxy",
       },

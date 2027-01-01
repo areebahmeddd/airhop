@@ -76,7 +76,7 @@ npm run verify:vendored
    GOOS=ios GOARCH=arm64 CGO_ENABLED=0 ../../go-tools/govulncheck ./...
    ```
 
-   A reachable finding goes upstream as an issue, and the update waits for a tag that carries the fix. Known and accepted: GO-2026-7068 and GO-2026-7069 (`pion/dtls` session caching lets a DTLS server skip client authentication), reached only through Snowflake's proxy mode, which Airhop never starts; and GO-2026-7051 (`x/net` IDNA conversion is slow on a crafted hostname), where the only hostnames are the broker and front domains in the bridge configuration.
+   A reachable finding goes upstream as an issue, and the update waits for a tag that carries the fix.
 
 Run the container build twice from clean and confirm `SHA256SUMS.android` does not move. If it does, something unpinned leaked into the build.
 
