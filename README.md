@@ -59,7 +59,6 @@ For the full design, read the Airhop whitepaper, ["Strangers Are Zero-Trust Peer
 |                   | Public channels           | IRC-style group chat rooms anyone nearby can join                                                                                   |
 |                   | Location channels         | Public rooms for any place, from a block to a region, bridged over the internet                                                     |
 |                   | Bulletin board            | Pin notices to your mesh or location for up to 7 days, with urgent flags                                                            |
-|                   | Ring                      | Make a nearby contact's phone ring so they check their messages                                                                     |
 | 📎 **Sharing**    | Photos & videos           | Send photos (PNG, JPG, GIF, WebP, up to 512 KiB) and videos (MP4, MOV, up to 1 MiB)                                                 |
 |                   | Voice notes               | Send voice notes (AAC, up to 512 KiB) over the mesh                                                                                 |
 |                   | Live voice                | Hold the mic to talk to people in range, walkie-talkie style                                                                        |
@@ -79,7 +78,6 @@ For the full design, read the Airhop whitepaper, ["Strangers Are Zero-Trust Peer
 |                   | LAN mesh                  | Run the mesh over shared Wi-Fi or a phone hotspot, iPhone to Android                                                                |
 |                   | Linux nodes               | [airhop-cli](https://github.com/areebahmeddd/airhop-cli) runs the mesh on Linux and Raspberry Pi, with a terminal chat screen       |
 |                   | Relay nodes               | [Airlink](https://github.com/areebahmeddd/airlink) turns an ESP32 board into a relay that extends the mesh, with LoRa to link nodes |
-|                   | bitchat compatibility     | Airhop nodes communicate directly with bitchat on iOS and Android                                                                   |
 | 🌐 **Internet**   | Internet fallback         | DMs and channels keep flowing over Nostr relays when a user moves out of Bluetooth range                                            |
 |                   | Geo-relay discovery       | Discover location-based channels across hundreds of distributed Nostr relays                                                        |
 |                   | Mesh bridge               | Link this area's public #bluetooth chat with another out-of-range Bluetooth crowd over the internet                                 |

@@ -12,6 +12,7 @@ FEATURES
 - Live video to one contact or everyone nearby
 - Bulletin boards for local announcements
 - Cashu ecash payments
+- Wear OS app (with a tile and complication for unread messages)
 
 WORKS WITH BITCHAT
 
